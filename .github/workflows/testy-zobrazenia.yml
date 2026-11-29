@@ -1,0 +1,56 @@
+# Testy zobrazenia webu wasgensteig.com: sadzba, animácia opráv a tlač v Safari (WebKit na macOS, iOS simulátor)
+# a vo Firefoxe. Repozitár je verejný, preto sú minúty Actions zadarmo aj na macOS.
+# Hlavný repozitár (Wasgensteig/wasgensteig-web) testy zobrazenia nespúšťa.
+# Výsledky (PDF, PNG, TXT) sa uložia späť do test-animacie/vysledky v tomto repozitári.
+# Commit so slovami [len firefox] spustí len Firefox (Linux).
+name: Testy zobrazenia
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "test-animacie/vysledky/**"
+      - "README.md"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  firefox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright numpy pillow selenium pymupdf imageio-ffmpeg
+      - run: python -m playwright install --with-deps firefox
+      - run: mkdir -p test-animacie/vysledky/sadzba && python test-animacie/sadzba/sadzba-test.py firefox test-animacie/sadzba/test 8991 test-animacie/vysledky/sadzba | tee test-animacie/vysledky/sadzba-firefox.txt
+      - run: python test-animacie/sadzba/tlac-firefox.py test-animacie/sadzba/test 8992 test-animacie/vysledky/sadzba | tee test-animacie/vysledky/sadzba-tlac-firefox.txt
+      - run: python test-animacie/sadzba/regres-site.py firefox test-animacie/sadzba/old test-animacie/sadzba/new | tee test-animacie/vysledky/sadzba-regres-firefox.txt
+      - name: Výsledky do repozitára
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add test-animacie/vysledky; git commit -q -m "Výsledky testov: Firefox" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
+  safari:
+    if: ${{ !contains(github.event.head_commit.message, '[len firefox]') }}
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright numpy pillow selenium pymupdf imageio-ffmpeg
+      - run: python -m playwright install webkit
+      - run: mkdir -p test-animacie/vysledky/sadzba && python test-animacie/sadzba/sadzba-test.py webkit test-animacie/sadzba/test 8981 test-animacie/vysledky/sadzba | tee test-animacie/vysledky/sadzba-webkit.txt
+      - run: python test-animacie/sadzba/tlac-safari-mac.py test-animacie/sadzba/test 8982 test-animacie/vysledky/sadzba | tee test-animacie/vysledky/sadzba-tlac-safari-mac.txt
+      - run: python test-animacie/sadzba/regres-site.py webkit test-animacie/sadzba/old test-animacie/sadzba/new | tee test-animacie/vysledky/sadzba-regres-webkit.txt
+      - run: python test-animacie/sadzba/ios/tlac-ios.py test-animacie/sadzba/test 8983 test-animacie/vysledky/sadzba | tee test-animacie/vysledky/sadzba-ios.txt
+      - name: Výsledky do repozitára
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add test-animacie/vysledky; git commit -q -m "Výsledky testov: Safari" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done

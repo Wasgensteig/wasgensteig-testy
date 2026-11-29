@@ -1,0 +1,7 @@
+firefox anim/t96-bez.html snímok 819 dlhé (začiatok ms, trvanie ms): [(196, 45), (241, 40)]
+firefox anim/t96-bez.html udalosti: [['DOMContentLoaded', 240], ['load', 269], ['fonts.ready', 289]]
+firefox anim/t96.html snímok 820 dlhé (začiatok ms, trvanie ms): [(203, 42), (245, 36)]
+firefox anim/t96.html udalosti: [['DOMContentLoaded', 244], ['load', 269], ['fonts.ready', 297], ['priprav', 311, 1], ['priprav', 312, 2], ['priprav hotové', 316], ['priprav hotové', 316]]
+firefox anim/t96.html odkry: volaní 154 prvé 1535 posledné 11103 najdlhšie volanie 2 ms
+firefox anim/t96.html   dlhá snímka 203 42 ms, volania odkry v nej: 0 []
+firefox anim/t96.html   dlhá snímka 245 36 ms, volania odkry v nej: 0 []

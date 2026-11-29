@@ -1,0 +1,7 @@
+ProductName:		macOS
+ProductVersion:		26.7.2
+BuildVersion:		25G332
+
+stav pred tlačou: Optional(17 prvkov so zásahom)
+TLAČ safari t22-safari-mac-tlac.pdf: hotovo 
+{"pdf": "safari-mac-tlač", "strany": 2, "em pt": 17.62, "stĺpce": [3.6209, 3.622, 3.6209, 3.6222, 3.6209, 3.6219], "odsadenie (Priedomie, Svet v dome)": [2.5994, 2.5994], "začiatok strofy Svet": 0.0, "schod (slovo dá)": 4.0646, "okraj": [{"vľavo": 14.0163, "vpravo": 18.6839, "písmo %": 70.0}, {"vľavo": 14.0163, "vpravo": 17.7998, "písmo %": 70.0}, {"vľavo": 14.0163, "vpravo": 16.5923, "písmo %": 70.0}, {"vľavo": 14.0163, "vpravo": 17.2265, "písmo %": 70.0}], "medzera vo verši (čas   čítať)": 0.6}

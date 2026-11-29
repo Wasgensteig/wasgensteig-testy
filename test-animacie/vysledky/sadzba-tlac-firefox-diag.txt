@@ -1,0 +1,233 @@
+Firefox 160.0.1
+18-11-2026-A-nic                                 strán 1 | text@1:109 34@1:705 O mne
+@1:765
+18-11-2026-K-main-bez-spodku                     strán 1 | text@1:109 34@1:735 O mne
+@1:765
+19-11-2026-A-nic                                 strán 1 | text@1:109 35@1:705 O mne
+@1:765
+19-11-2026-K-main-bez-spodku                     strán 1 | text@1:109 35@1:735 O mne
+@1:765
+ako-som-obisiel-A-nic                            strán 1 | text@1:109 36@1:705 O mne
+@1:765
+ako-som-obisiel-K-main-bez-spodku                strán 1 | text@1:109 36@1:735 O mne
+@1:765
+bez-masiek-A-nic                                 strán 1 | text@1:109 16@1:705 O mne
+@1:765
+bez-masiek-K-main-bez-spodku                     strán 1 | text@1:109 16@1:735 O mne
+@1:765
+bez-otazok-a-ocakavani-A-nic                     strán 1 | text@1:109 15@1:705 O mne
+@1:765
+bez-otazok-a-ocakavani-K-main-bez-spodku         strán 1 | text@1:109 15@1:735 O mne
+@1:765
+cap-zahradnikom-A-nic                            strán 1 | text@1:109 46@1:705 O mne
+@1:765
+cap-zahradnikom-K-main-bez-spodku                strán 1 | text@1:109 46@1:735 O mne
+@1:765
+carodej-A-nic                                    strán 1 | text@1:109 55@1:705 O mne
+@1:765
+carodej-K-main-bez-spodku                        strán 1 | text@1:109 55@1:735 O mne
+@1:765
+co-oko-to-srdce-A-nic                            strán 1 | text@1:109 40@1:705 O mne
+@1:765
+co-oko-to-srdce-K-main-bez-spodku                strán 1 | text@1:109 40@1:735 O mne
+@1:765
+duchovne-skoly-A-nic                             strán 1 | text@1:109 44@1:705 O mne
+@1:765
+duchovne-skoly-K-main-bez-spodku                 strán 1 | text@1:109 44@1:735 O mne
+@1:765
+duchovny-hlas-A-nic                              strán 1 | text@1:109 11@1:705 O mne
+@1:765
+duchovny-hlas-K-main-bez-spodku                  strán 1 | text@1:109 11@1:735 O mne
+@1:765
+dusa-slobodna-A-nic                              strán 1 | text@1:109 21@1:705 O mne
+@1:765
+dusa-slobodna-K-main-bez-spodku                  strán 1 | text@1:109 21@1:735 O mne
+@1:765
+inspiracia-A-nic                                 strán 1 | text@1:109 4@1:705 O mne
+@1:765
+inspiracia-K-main-bez-spodku                     strán 1 | text@1:109 4@1:735 O mne
+@1:765
+jama-A-nic                                       strán 1 | text@1:109 42@1:705 O mne
+@1:765
+jama-K-main-bez-spodku                           strán 1 | text@1:109 42@1:735 O mne
+@1:765
+jestvoje-A-nic                                   strán 1 | text@1:109 38@1:705 O mne
+@1:765
+jestvoje-K-main-bez-spodku                       strán 1 | text@1:109 38@1:735 O mne
+@1:765
+ked-sa-laska-zalubi-A-nic                        strán 1 | text@1:109 13@1:705 O mne
+@1:765
+ked-sa-laska-zalubi-K-main-bez-spodku            strán 1 | text@1:109 13@1:735 O mne
+@1:765
+kocur-A-nic                                      strán 1 | text@1:109 57@1:705 O mne
+@1:765
+kocur-K-main-bez-spodku                          strán 1 | text@1:109 57@1:735 O mne
+@1:765
+kto-ma-cas-citat-A-nic                           strán 1 | text@1:109 26@1:705 O mne
+@1:765
+kto-ma-cas-citat-K-main-bez-spodku               strán 1 | text@1:109 26@1:735 O mne
+@1:765
+kusok-hliny-A-nic                                strán 3 | text@1:109 52@3:681 O mne
+@3:741
+kusok-hliny-K-main-bez-spodku                    strán 3 | text@1:109 52@3:681 O mne
+@3:711
+letak-A-nic                                      strán 1 | text@1:109 45@1:705 O mne
+@1:765
+letak-K-main-bez-spodku                          strán 1 | text@1:109 45@1:735 O mne
+@1:765
+luby-pan-A-nic                                   strán 1 | text@1:109 56@1:705 O mne
+@1:765
+luby-pan-K-main-bez-spodku                       strán 1 | text@1:109 56@1:735 O mne
+@1:765
+marketing-A-nic                                  strán 1 | text@1:109 30@1:705 O mne
+@1:765
+marketing-K-main-bez-spodku                      strán 1 | text@1:109 30@1:735 O mne
+@1:765
+meditacia-A-nic                                  strán 3 | PRVÁ STRANA BEZ TEXTU 28@2:706 O mne
+@3:49
+meditacia-K-main-bez-spodku                      strán 2 | text@1:109 28@1:766 O mne
+@2:49
+mier-a-laska-A-nic                               strán 1 | text@1:109 2@1:705 O mne
+@1:765
+mier-a-laska-K-main-bez-spodku                   strán 1 | text@1:109 2@1:735 O mne
+@1:765
+mojej-dcere-A-nic                                strán 1 | text@1:109 14@1:705 O mne
+@1:765
+mojej-dcere-K-main-bez-spodku                    strán 1 | text@1:109 14@1:735 O mne
+@1:765
+mudrejsia-jak-vcera-A-nic                        strán 1 | text@1:109 54@1:705 O mne
+@1:765
+mudrejsia-jak-vcera-K-main-bez-spodku            strán 1 | text@1:109 54@1:735 O mne
+@1:765
+mysel-v-tichu-A-nic                              strán 1 | text@1:109 8@1:705 O mne
+@1:765
+mysel-v-tichu-K-main-bez-spodku                  strán 1 | text@1:109 8@1:735 O mne
+@1:765
+nanestastie-nestastie-A-nic                      strán 1 | text@1:109 25@1:705 O mne
+@1:765
+nanestastie-nestastie-K-main-bez-spodku          strán 1 | text@1:109 25@1:735 O mne
+@1:765
+nutene-rady-A-nic                                strán 1 | text@1:109 9@1:705 O mne
+@1:765
+nutene-rady-K-main-bez-spodku                    strán 1 | text@1:109 9@1:735 O mne
+@1:765
+ochrana-A-nic                                    strán 1 | text@1:109 43@1:705 O mne
+@1:765
+ochrana-K-main-bez-spodku                        strán 1 | text@1:109 43@1:735 O mne
+@1:765
+odporucanie-A-nic                                strán 1 | text@1:109 50@1:705 O mne
+@1:765
+odporucanie-K-main-bez-spodku                    strán 1 | text@1:109 50@1:735 O mne
+@1:765
+okamih-A-nic                                     strán 1 | text@1:109 5@1:705 O mne
+@1:765
+okamih-K-main-bez-spodku                         strán 1 | text@1:109 5@1:735 O mne
+@1:765
+okienko-A-nic                                    strán 1 | text@1:109 37@1:705 O mne
+@1:765
+okienko-K-main-bez-spodku                        strán 1 | text@1:109 37@1:735 O mne
+@1:765
+peklo-a-raj-A-nic                                strán 1 | text@1:109 20@1:705 O mne
+@1:765
+peklo-a-raj-K-main-bez-spodku                    strán 1 | text@1:109 20@1:735 O mne
+@1:765
+poucenie-A-nic                                   strán 1 | text@1:109 19@1:705 O mne
+@1:765
+poucenie-K-main-bez-spodku                       strán 1 | text@1:109 19@1:735 O mne
+@1:765
+pri-koryte-A-nic                                 strán 1 | text@1:109 49@1:705 O mne
+@1:765
+pri-koryte-K-main-bez-spodku                     strán 1 | text@1:109 49@1:735 O mne
+@1:765
+rada-A-nic                                       strán 1 | text@1:109 17@1:705 O mne
+@1:765
+rada-K-main-bez-spodku                           strán 1 | text@1:109 17@1:735 O mne
+@1:765
+rovnovaha-A-nic                                  strán 1 | text@1:109 18@1:705 O mne
+@1:765
+rovnovaha-K-main-bez-spodku                      strán 1 | text@1:109 18@1:735 O mne
+@1:765
+s-vlkmi-zit-A-nic                                strán 1 | text@1:109 39@1:705 O mne
+@1:765
+s-vlkmi-zit-K-main-bez-spodku                    strán 1 | text@1:109 39@1:735 O mne
+@1:765
+sila-A-nic                                       strán 1 | text@1:109 10@1:705 O mne
+@1:765
+sila-K-main-bez-spodku                           strán 1 | text@1:109 10@1:735 O mne
+@1:765
+skromunosnost-A-nic                              strán 1 | text@1:109 32@1:705 O mne
+@1:765
+skromunosnost-K-main-bez-spodku                  strán 1 | text@1:109 32@1:735 O mne
+@1:765
+sloboda-A-nic                                    strán 1 | text@1:109 24@1:705 O mne
+@1:765
+sloboda-K-main-bez-spodku                        strán 1 | text@1:109 24@1:735 O mne
+@1:765
+slobodna-A-nic                                   strán 3 | PRVÁ STRANA BEZ TEXTU 3@2:706 O mne
+@3:49
+slobodna-K-main-bez-spodku                       strán 2 | text@1:109 3@1:766 O mne
+@2:49
+snaha-zaujat-A-nic                               strán 1 | text@1:109 6@1:705 O mne
+@1:765
+snaha-zaujat-K-main-bez-spodku                   strán 1 | text@1:109 6@1:735 O mne
+@1:765
+spro-100ty-A-nic                                 strán 1 | text@1:109 47@1:705 O mne
+@1:765
+spro-100ty-K-main-bez-spodku                     strán 1 | text@1:109 47@1:735 O mne
+@1:765
+sprostorekost-A-nic                              strán 1 | text@1:109 51@1:705 O mne
+@1:765
+sprostorekost-K-main-bez-spodku                  strán 1 | text@1:109 51@1:735 O mne
+@1:765
+staromodny-A-nic                                 strán 1 | text@1:109 22@1:705 O mne
+@1:765
+staromodny-K-main-bez-spodku                     strán 1 | text@1:109 22@1:735 O mne
+@1:765
+svedectvo-A-nic                                  strán 1 | text@1:109 31@1:705 O mne
+@1:765
+svedectvo-K-main-bez-spodku                      strán 1 | text@1:109 31@1:735 O mne
+@1:765
+tri-podoby-jazyka-A-nic                          strán 1 | text@1:109 23@1:705 O mne
+@1:765
+tri-podoby-jazyka-K-main-bez-spodku              strán 1 | text@1:109 23@1:735 O mne
+@1:765
+ucty-hodny-A-nic                                 strán 1 | text@1:109 27@1:705 O mne
+@1:765
+ucty-hodny-K-main-bez-spodku                     strán 1 | text@1:109 27@1:735 O mne
+@1:765
+usne-A-nic                                       strán 1 | text@1:109 48@1:705 O mne
+@1:765
+usne-K-main-bez-spodku                           strán 1 | text@1:109 48@1:735 O mne
+@1:765
+vrabec-v-hrsti-A-nic                             strán 1 | text@1:109 53@1:705 O mne
+@1:765
+vrabec-v-hrsti-K-main-bez-spodku                 strán 1 | text@1:109 53@1:735 O mne
+@1:765
+vrana-A-nic                                      strán 1 | text@1:109 41@1:705 O mne
+@1:765
+vrana-K-main-bez-spodku                          strán 1 | text@1:109 41@1:735 O mne
+@1:765
+zachytenie-A-nic                                 strán 1 | text@1:109 33@1:705 O mne
+@1:765
+zachytenie-K-main-bez-spodku                     strán 1 | text@1:109 33@1:735 O mne
+@1:765
+zaluzie-A-nic                                    strán 2 | text@1:109 1@2:85 O mne
+@2:145
+zaluzie-K-main-bez-spodku                        strán 2 | text@1:109 1@2:85 O mne
+@2:115
+zivnost-A-nic                                    strán 1 | text@1:109 29@1:705 O mne
+@1:765
+zivnost-K-main-bez-spodku                        strán 1 | text@1:109 29@1:735 O mne
+@1:765
+zlost-A-nic                                      strán 1 | text@1:109 7@1:705 O mne
+@1:765
+zlost-K-main-bez-spodku                          strán 1 | text@1:109 7@1:735 O mne
+@1:765
+zrkadlo-lasky-A-nic                              strán 1 | text@1:109 12@1:705 O mne
+@1:765
+zrkadlo-lasky-K-main-bez-spodku                  strán 1 | text@1:109 12@1:735 O mne
+@1:765
+test-sadzba-v-priestore-A-nic                    strán 3 | PRVÁ STRANA BEZ TEXTU O mne
+@3:49
+test-sadzba-v-priestore-K-main-bez-spodku        strán 2 | text@1:133 O mne
+@2:49

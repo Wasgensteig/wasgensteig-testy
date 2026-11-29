@@ -1,0 +1,32 @@
+== webkit 27.2 text 95
+  Ža      nadpis ciara  dĺžka 0.4310 em  uhol   0.00°   modul: ciara  0.4310 em   0.00°
+  veľk           lomka  dĺžka 0.2549 em  uhol  66.65°   modul: lomka  0.2549 em  66.65°  rozdiel +0.0000 em -0.00°
+  ká             ciara  dĺžka 0.2970 em  uhol   0.00°   modul: ciara  0.2970 em   0.00°  rozdiel -0.0000 em +0.00°
+  veľk           lomka  dĺžka 0.2549 em  uhol  66.65°   modul: lomka  0.2549 em  66.65°  rozdiel +0.0000 em -0.00°
+   mňa           ciara  dĺžka 0.3560 em  uhol   0.00°   modul: ciara  0.3560 em   0.00°  rozdiel -0.0000 em +0.00°
+  Čo             ciara  dĺžka 0.4310 em  uhol   0.00°   modul: ciara  0.4310 em   0.00°  rozdiel +0.0000 em +0.00°
+  liť            ciara  dĺžka 0.2030 em  uhol   0.00°   modul: ciara  0.2030 em   0.00°  rozdiel +0.0000 em +0.00°
+  svät           ciara  dĺžka 0.4170 em  uhol   0.00°   modul: ciara  0.4170 em   0.00°  rozdiel -0.0000 em +0.00°
+  ptúr           ciara  dĺžka 0.2970 em  uhol   0.00°   modul: ciara  0.2970 em   0.00°  rozdiel +0.0000 em +0.00°
+  Keď            lomka  dĺžka 0.2554 em  uhol  58.61°   modul: lomka  0.2554 em  58.61°  rozdiel +0.0000 em +0.00°
+  ľu      vsuvka lomka  dĺžka 0.1808 em  uhol  58.61°   modul: lomka  0.1808 em  58.61°  rozdiel +0.0000 em +0.00°
+  Ľa             lomka  dĺžka 0.2751 em  uhol  58.68°   modul: lomka  0.2751 em  58.68°  rozdiel +0.0000 em +0.00°
+   hĺb           ciara  dĺžka 0.3600 em  uhol   0.00°   modul: ciara  0.3600 em   0.00°  rozdiel +0.0000 em +0.00°
+  j ďa           lomka  dĺžka 0.2407 em  uhol  58.61°   modul: lomka  0.2407 em  58.61°  rozdiel -0.0000 em +0.00°
+== webkit 27.2 text 94
+  Veľk    nadpis lomka  dĺžka 0.2929 em  uhol  55.71°
+  veľk           lomka  dĺžka 0.2549 em  uhol  66.65°
+  koľk           lomka  dĺžka 0.2549 em  uhol  66.65°
+  toľk           lomka  dĺžka 0.2549 em  uhol  66.65°
+  ľu             lomka  dĺžka 0.2127 em  uhol  58.61°
+  , ľú           lomka  dĺžka 0.2127 em  uhol  58.61°
+  veľa           lomka  dĺžka 0.2407 em  uhol  58.61°
+  Keď,           lomka  dĺžka 0.2554 em  uhol  58.61°
+  , ďa           lomka  dĺžka 0.2407 em  uhol  58.61°
+  , ďa           lomka  dĺžka 0.2407 em  uhol  58.61°
+  hĺb            ciara  dĺžka 0.3600 em  uhol   0.00°
+  , Ĺ,           ciara  dĺžka 0.3070 em  uhol   0.00°
+  , ťa           ciara  dĺžka 0.2030 em  uhol   0.00°
+  Ďu             ciara  dĺžka 0.4310 em  uhol   0.00°
+  , Ľa           lomka  dĺžka 0.2751 em  uhol  58.68°
+  veľk    vsuvka lomka  dĺžka 0.2166 em  uhol  66.65°

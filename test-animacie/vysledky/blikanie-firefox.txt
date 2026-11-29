@@ -1,0 +1,6 @@
+firefox rAF snímok 818 dlhých (>34 ms) 2 najdlhšia 18 video snímok 748
+firefox oblúčiky 0 max 223 bliknutí 0 snímky []
+firefox oblúčiky 1 max 100 bliknutí 0 snímky []
+firefox bez prípravy rAF snímok 815 dlhých (>34 ms) 1 najdlhšia 18 video snímok 742
+firefox bez prípravy oblúčiky 0 max 223 bliknutí 0 snímky []
+firefox bez prípravy oblúčiky 1 max 100 bliknutí 0 snímky []

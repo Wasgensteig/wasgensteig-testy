@@ -1,0 +1,8 @@
+firefox 159.0 {"čas ms": 1700, "článok px": 0, "článok max": 0, "oblúčiky px": 0, "oblúčiky max": 0, "--obluciky-cele": [true, true], "po tlači hneď": [true, true]}
+firefox 159.0 {"čas ms": 4300, "článok px": 0, "článok max": 0, "oblúčiky px": 0, "oblúčiky max": 0, "--obluciky-cele": [true, true], "po tlači hneď": [true, true]}
+firefox 159.0 {"čas ms": 4900, "článok px": 0, "článok max": 0, "oblúčiky px": 0, "oblúčiky max": 0, "--obluciky-cele": [true, true], "po tlači hneď": [true, true]}
+firefox 159.0 {"čas ms": 9700, "článok px": 0, "článok max": 0, "oblúčiky px": 0, "oblúčiky max": 0, "--obluciky-cele": [true, true], "po tlači hneď": [true, true]}
+firefox 159.0 {"čas ms": 10200, "článok px": 0, "článok max": 0, "oblúčiky px": 0, "oblúčiky max": 0, "--obluciky-cele": [true, true], "po tlači hneď": [true, true]}
+firefox stav ponechaný {oblucik: 0, podiel: 0} {"tlač oproti celým px": 0, "max": 0, "(na obrazovke sa stav líši px)": 1057}
+firefox stav ponechaný {oblucik: 1, podiel: 0.5} {"tlač oproti celým px": 0, "max": 0, "(na obrazovke sa stav líši px)": 747}
+firefox stav ponechaný (() => ({hrana: (sp.getBound {"tlač oproti celým px": 0, "max": 0, "(na obrazovke sa stav líši px)": 579}

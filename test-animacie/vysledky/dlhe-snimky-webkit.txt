@@ -1,0 +1,15 @@
+webkit anim/t96-bez.html snímok 811 dlhé (začiatok ms, trvanie ms): [(214, 114), (328, 44)]
+webkit anim/t96-bez.html udalosti: [['DOMContentLoaded', 312], ['load', 323], ['fonts.ready', 328]]
+webkit anim/t96.html snímok 809 dlhé (začiatok ms, trvanie ms): [(13, 72), (1873, 49)]
+webkit anim/t96.html udalosti: [['DOMContentLoaded', 50], ['load', 58], ['fonts.ready', 62], ['priprav', 88, 0], ['priprav', 88, 0], ['priprav hotové', 92], ['priprav hotové', 92]]
+webkit anim/t96.html odkry: volaní 156 prvé 1306 posledné 10889 najdlhšie volanie 1 ms
+webkit anim/t96.html   dlhá snímka 13 72 ms, volania odkry v nej: 0 []
+webkit anim/t96.html   dlhá snímka 1873 49 ms, volania odkry v nej: 0 []
+webkit anim/t96.html bez prípravy snímok 810 dlhé (začiatok ms, trvanie ms): [(14, 72)]
+webkit anim/t96.html bez prípravy udalosti: [['DOMContentLoaded', 52], ['load', 68], ['fonts.ready', 72], ['priprav (vypnuté)', 88], ['priprav (vypnuté)', 88]]
+webkit anim/t96.html bez prípravy odkry: volaní 154 prvé 1303 posledné 10878 najdlhšie volanie 1 ms
+webkit anim/t96.html bez prípravy   dlhá snímka 14 72 ms, volania odkry v nej: 0 []
+webkit anim/t96.html snímok 812 dlhé (začiatok ms, trvanie ms): [(19, 92)]
+webkit anim/t96.html udalosti: [['DOMContentLoaded', 84], ['load', 96], ['fonts.ready', 106], ['priprav', 116, 0], ['priprav', 116, 0], ['priprav hotové', 123], ['priprav hotové', 123]]
+webkit anim/t96.html odkry: volaní 158 prvé 1342 posledné 10907 najdlhšie volanie 4 ms
+webkit anim/t96.html   dlhá snímka 19 92 ms, volania odkry v nej: 0 []

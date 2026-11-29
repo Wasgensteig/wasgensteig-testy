@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skúška značiek – Keď sa láska zaľúbi – WASGENSTEIG</title>
+  <link rel="preload" href="assets/fonts/eb-garamond-v33-latin_latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/styl.css">
+  <link rel="stylesheet" href="assets/css/wasgensteig-vsuvka.css">
+  <script src="assets/js/wasgensteig-vsuvka.js" defer></script>
+  
+  <script src="assets/js/animacia.js" defer></script>
+</head>
+<body>
+  <a class="preskocit" href="#obsah">Preskočiť na obsah</a>
+  <header class="hlavicka">
+  <div class="hlavicka-riadok">
+    <a class="logo" href="/sk/">
+      <img src="assets/img/wasgensteig-napis.svg" alt="Wasgensteig" width="1000" height="88">
+    </a>
+    <nav class="menu" aria-label="Hlavné menu">
+      <ul>
+        <li><a href="/sk/texty/" aria-current="true">Obsah</a></li>
+      </ul>
+    </nav>
+    
+<nav class="jazyky" aria-label="Jazyk">
+  <details>
+    <summary title="Slovenčina"><span lang="sk">SK</span><svg class="jazyky-sipka" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></summary>
+    <ul>
+      <li>
+        <span lang="sk" aria-current="true">Slovenčina</span>
+      </li>
+      <li>
+        <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+      </li>
+      <li>
+        <a href="/en/" lang="en" hreflang="en">English</a>
+      </li>
+    </ul>
+  </details>
+</nav>
+
+  </div>
+</header>
+
+  <main id="obsah">
+    
+<article class="text text--vers" data-animacia>
+  <header class="text-hlavicka">
+    
+    <div class="druh-riadok">
+      <p class="druh">báseň</p>
+      <button type="button" class="animacia-znova" aria-label="Prehrať znova" title="Prehrať znova" hidden><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13.237 A7 7 0 1 0 12 6.237 L9.525 6.237 M12 3.763 L9.525 6.237 L12 8.712"/></svg></button>
+    </div>
+    <h1>Keď sa láska zaľúbi</h1>
+  </header>
+  <div class="text-telo">
+    <p class="strofa"><span class="vers">Keď bude ľudstvo žiariť <span class="podciarknute znacka-cervena">hviezdam</span> na cestu</span><span class="vers">a&nbsp;Zem sa k&nbsp;nám bude ťahať ľudskou <span class="slabiky znacka-cervena">príťažlivosťou</span>.</span></p>
+<p class="strofa"><span class="vers">Keď démoni sa budú <ins class="vsuvka medzi">ľudí</ins> báť</span><span class="vers">a&nbsp;anjeli si od nich <span class="zakruzkovane znacka-cervena">rady</span> brať.</span></p>
+<p class="strofa"><span class="vers">Keď svetlo <span class="podciarknute znacka-cervena">v&nbsp;srdci človeka</span> sa ustaví</span><span class="vers">a&nbsp;láska sa <span class="slabiky znacka-cervena">zaľúbi</span> do každého z&nbsp;nás.</span></p>
+
+  </div>
+</article>
+
+  
+<section class="text" style="margin-top:3rem;font-size:0.8em" id="casy">
+<h2>Poradie a časy: web a video</h2>
+<p>Skúšobná stránka (nie je na webe): verše textu 13 so značkami v rumelke ako vo videu wasgensteig-test-znacky-opravy.mp4. Skript Grafiky wasgensteig-vsuvka.js 1.12 z 22. 11. 2026, CSS 1.23. Časy webu počíta animácia z rozloženia tejto stránky, časy videa sú z udalostí videa (t20-test-znacky.json, zvuk škrtov 1.1).</p>
+<table id="tabulka" style="border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums"></table>
+</section>
+<script>
+(function () {
+  var ref = [{"druh": "podciarknutie", "t0": 3.4, "t1": 3.7048}, {"druh": "obluciky", "t0": 4.1548, "t1": 4.4048}, {"druh": "obluciky", "t0": 4.4548, "t1": 4.7048}, {"druh": "obluciky", "t0": 4.7548, "t1": 5.0048}, {"druh": "obluciky", "t0": 5.0548, "t1": 5.3048}, {"druh": "obluciky", "t0": 5.3548, "t1": 5.6048}, {"druh": "striska", "t0": 6.0548, "t1": 6.4548}, {"druh": "text", "t0": 6.6048, "t1": 6.9548}, {"druh": "kruzok", "t0": 7.4048, "t1": 8.1808}, {"druh": "podciarknutie", "t0": 8.6308, "t1": 9.0869}, {"druh": "obluciky", "t0": 9.5369, "t1": 9.7869}, {"druh": "obluciky", "t0": 9.8369, "t1": 10.0869}, {"druh": "obluciky", "t0": 10.1369, "t1": 10.3869}];
+  var meno = { podciarknutie: "podčiarknutie", obluciky: "oblúčik", striska: "stríška", text: "text vsuvky", kruzok: "krúžok" };
+  function druh(p) { return /^podčiarknutie/.test(p) ? "podciarknutie" : /^oblúčik \d/.test(p) ? "obluciky" : /^stríška/.test(p) ? "striska" : /^text/.test(p) ? "text" : /^krúžok/.test(p) ? "kruzok" : null; }
+  function vypis() {
+    if (!window.WasgensteigAnimacia) return;
+    var p = WasgensteigAnimacia.plan(document.querySelector("[data-animacia]"), true);
+    if (!p) return;
+    var k = p.kroky.filter(function (x) { return x.d > 0 && druh(x.popis); });
+    var t = document.getElementById("tabulka"), f = function (x) { return (x / 1000).toFixed(3).replace(".", ",") + " s"; };
+    var html = "<tr><th style='text-align:left'>krok</th><th>web</th><th>video</th><th>rozdiel začiatku / trvania</th></tr>";
+    k.forEach(function (x, i) {
+      var r = ref[i], d = druh(x.popis);
+      var zhoda = r && r.druh === d;
+      html += "<tr style='border-top:1px solid #ddd'><td>" + x.popis.replace(/:.*$/, "") + "</td><td style='text-align:right'>" + f(x.t) + " – " + f(x.t + x.d) +
+        "</td><td style='text-align:right'>" + (r ? f(r.t0 * 1000) + " – " + f(r.t1 * 1000) : "–") + "</td><td style='text-align:right'>" +
+        (r ? (zhoda ? "" : "iný krok! ") + Math.round(x.t - r.t0 * 1000) + " ms / " + Math.round(x.d - (r.t1 - r.t0) * 1000) + " ms" : "") + "</td></tr>";
+    });
+    if (ref.length !== k.length) html += "<tr><td colspan=4>počet krokov: web " + k.length + ", video " + ref.length + "</td></tr>";
+    t.innerHTML = html;
+  }
+  var pisma = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  window.addEventListener("load", function () { pisma.then(function () { setTimeout(vypis, 200); }); });
+})();
+</script>
+</main>
+  
+<footer class="paticka">
+  <ul>
+    <li><a href="/sk/o-mne/">O mne</a></li>
+    <li><a href="/sk/impressum/">Impressum</a></li>
+    <li><a href="/sk/ochrana-udajov/">Ochrana osobných údajov</a></li>
+  </ul>
+</footer>
+
+  <script>
+    // Rozbalený výber jazyka sa zatvorí klikom mimo neho alebo klávesom Esc.
+    // (Bez JavaScriptu funguje tiež, len sa zatvára opätovným klikom na SK.)
+    document.addEventListener("click", function (e) {
+      var d = document.querySelector(".jazyky details[open]");
+      if (d && !d.contains(e.target)) d.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      var d = document.querySelector(".jazyky details[open]");
+      if (d && e.key === "Escape") {
+        d.open = false;
+        d.querySelector("summary").focus();
+      }
+    });
+  </script>
+</body>
+</html>

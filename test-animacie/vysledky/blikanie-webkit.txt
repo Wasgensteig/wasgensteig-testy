@@ -1,0 +1,6 @@
+webkit rAF snímok 790 dlhých (>34 ms) 2 najdlhšia 371 video snímok 682
+webkit oblúčiky 0 max 150 bliknutí 0 snímky []
+webkit oblúčiky 1 max 75 bliknutí 0 snímky []
+webkit bez prípravy rAF snímok 785 dlhých (>34 ms) 6 najdlhšia 397 video snímok 684
+webkit bez prípravy oblúčiky 0 max 150 bliknutí 0 snímky []
+webkit bez prípravy oblúčiky 1 max 75 bliknutí 0 snímky []

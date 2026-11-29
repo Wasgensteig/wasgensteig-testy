@@ -1,0 +1,7 @@
+firefox 159.0 {"čas ms": 1700, "článok px": 0, "článok max": 0, "znamienka px": 0, "znamienka max": 0}
+firefox 159.0 {"čas ms": 3500, "článok px": 0, "článok max": 0, "znamienka px": 0, "znamienka max": 0}
+firefox 159.0 {"čas ms": 9800, "článok px": 0, "článok max": 0, "znamienka px": 0, "znamienka max": 0}
+firefox 159.0 {"čas ms": 11550, "článok px": 0, "článok max": 0, "znamienka px": 0, "znamienka max": 0}
+firefox 159.0 {"čas ms": 12300, "článok px": 0, "článok max": 0, "znamienka px": 0, "znamienka max": 0}
+firefox maska ponechaná linear-gradient(transparent, transparent {"tlač oproti celým px": 0, "max": 0, "(na obrazovke sa líši px)": 475}
+firefox maska ponechaná linear-gradient(to right, #000 0px, tran {"tlač oproti celým px": 0, "max": 0, "(na obrazovke sa líši px)": 475}

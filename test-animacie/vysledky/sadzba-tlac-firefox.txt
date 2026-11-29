@@ -1,0 +1,2 @@
+Firefox 160.0.1
+{"pdf": "firefox-tlač", "strany": 3, "em pt": 15.0, "stĺpce": [3.6225, 3.6225, 3.6225, 3.6225, 3.6225, 3.6217], "odsadenie (Priedomie, Svet v dome)": [2.6, 2.6], "začiatok strofy Svet": 0.0, "schod (slovo dá)": 4.065, "okraj": [{"vľavo": 14.0125, "vpravo": 18.6818, "písmo %": 70.0}, {"vľavo": 14.0117, "vpravo": 17.7974, "písmo %": 70.0}, {"vľavo": 14.015, "vpravo": 16.5915, "písmo %": 70.0}, {"vľavo": 14.0142, "vpravo": 17.2235, "písmo %": 70.0}], "medzera vo verši (čas   čítať)": 0.6003}

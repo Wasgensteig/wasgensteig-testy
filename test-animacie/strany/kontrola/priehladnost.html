@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="sk"><head><meta charset="utf-8"><title>Priehľadnosť pri tlači</title>
+<style>
+  body { font: 16px Georgia, serif; margin: 20px; }
+  .r { display: flex; gap: 16px; align-items: center; margin: 10px 0; }
+  .b { width: 120px; height: 60px; border: 1px solid #888; }
+  .ex { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .g1 { background: linear-gradient(to right, transparent 50%, #A73923 50%); }
+  .g2 { background: linear-gradient(to bottom right, transparent 45%, #A73923 45%, #A73923 55%, transparent 55%); }
+  .g3 { background: rgba(167, 57, 35, .3); }
+  .g4 { background: #A73923; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Cpath d='M3 21.5L18 2.5L33 21.5' fill='none' stroke='black' stroke-width='5'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Cpath d='M3 21.5L18 2.5L33 21.5' fill='none' stroke='black' stroke-width='5'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+  .p { position: relative; display: inline-block; width: 120px; height: 60px; border: 1px solid #888; }
+  .p::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom right, transparent 45%, #A73923 45%, #A73923 55%, transparent 55%); }
+</style></head><body>
+<p>Každý riadok: vľavo s print-color-adjust: exact, vpravo bez.</p>
+<div class="r">1 gradient s priehľadnou polovicou <div class="b g1 ex"></div><div class="b g1"></div></div>
+<div class="r">2 šikmá čiara (ako lomka) <div class="b g2 ex"></div><div class="b g2"></div></div>
+<div class="r">3 polopriehľadná farba <div class="b g3 ex"></div><div class="b g3"></div></div>
+<div class="r">4 farba s maskou (ako stríška) <div class="b g4 ex"></div><div class="b g4"></div></div>
+<div class="r">5 ::after so šikmou čiarou <span class="p ex"></span><span class="p"></span></div>
+</body></html>
