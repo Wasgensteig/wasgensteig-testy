@@ -1,0 +1,11 @@
+ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPhone 17 Pro
+t22 NACITAVAM http://127.0.0.1:8983/sk/texty/test-sadzba-v-priestore/ obrazovka (402.0, 874.0)
+t22 MERANIE {"sirka":402,"pismo":20,"info":{"mierka":1,"odstup":1,"potreba":16.264,"sirka":18.1,"pole":18.1,"stlpce":true,"okraj":true},"okrajOdPravehoOkraja":[0.02,17.7,41.83,29.14],"scrollW":402}
+t22 OBRAZOVKA1 (402.0, 874.0) x3.0
+t22 OBRAZOVKA2 (402.0, 874.0) x3.0
+t22 TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/7F81FA48-EEA2-44A5-AC62-55FB6DDF82EA/data/Containers/Data/Application/9C11036F-6E49-4BA1-99EF-F89EAEB65C11/Documents/tlac.pdf
+zvyr NACITAVAM http://127.0.0.1:8983/sk/texty/test-zvyraznenie/ obrazovka (402.0, 874.0)
+zvyr MERANIE {"sirka":402,"riadky":[[7785,1137,"zvýraznenie: a Zem sa k nám bude ťahať ľudskou príťažlivosťou. (1)"],[9072,471,"zvýraznenie: a Zem sa k nám bude ťahať ľudskou príťažlivosťou. (2)"]],"vrstvy":5}
+zvyr OBRAZOVKA1 (402.0, 874.0) x3.0
+zvyr OBRAZOVKA2 (402.0, 874.0) x3.0
+zvyr sk.wasgensteig.balik: 14513
