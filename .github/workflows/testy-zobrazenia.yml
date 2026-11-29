@@ -24,9 +24,9 @@ jobs:
           python-version: "3.12"
       - run: pip install playwright numpy pillow selenium pymupdf imageio-ffmpeg
       - run: python -m playwright install --with-deps firefox
-      - run: mkdir -p test-animacie/vysledky/sadzba && python test-animacie/sadzba/sadzba-test.py firefox test-animacie/sadzba/test 8991 test-animacie/vysledky/sadzba | tee test-animacie/vysledky/sadzba-firefox.txt
-      - run: python test-animacie/sadzba/tlac-firefox.py test-animacie/sadzba/test 8992 test-animacie/vysledky/sadzba | tee test-animacie/vysledky/sadzba-tlac-firefox.txt
-      - run: python test-animacie/sadzba/regres-site.py firefox test-animacie/sadzba/old test-animacie/sadzba/new | tee test-animacie/vysledky/sadzba-regres-firefox.txt
+      - run: mkdir -p test-animacie/vysledky/balik-1272 && python test-animacie/balik-1272/zvyr-snimky.py test-animacie/balik-1272/test 8991 test-animacie/vysledky/balik-1272 firefox | tee test-animacie/vysledky/balik-1272/zvyr-firefox.txt
+      - run: python test-animacie/balik-1272/uzke.py test-animacie/balik-1272/test 8992 firefox test-animacie/vysledky/balik-1272 | tee test-animacie/vysledky/balik-1272/uzke-firefox.txt
+      - run: python test-animacie/sadzba/regres-site.py firefox test-animacie/balik-1272/old test-animacie/balik-1272/new | tee test-animacie/vysledky/balik-1272/regres-firefox.txt
       - name: Výsledky do repozitára
         if: always()
         run: |
@@ -44,10 +44,10 @@ jobs:
           python-version: "3.12"
       - run: pip install playwright numpy pillow selenium pymupdf imageio-ffmpeg
       - run: python -m playwright install webkit
-      - run: mkdir -p test-animacie/vysledky/sadzba && python test-animacie/sadzba/sadzba-test.py webkit test-animacie/sadzba/test 8981 test-animacie/vysledky/sadzba | tee test-animacie/vysledky/sadzba-webkit.txt
-      - run: python test-animacie/sadzba/tlac-safari-mac.py test-animacie/sadzba/test 8982 test-animacie/vysledky/sadzba | tee test-animacie/vysledky/sadzba-tlac-safari-mac.txt
-      - run: python test-animacie/sadzba/regres-site.py webkit test-animacie/sadzba/old test-animacie/sadzba/new | tee test-animacie/vysledky/sadzba-regres-webkit.txt
-      - run: python test-animacie/sadzba/ios/tlac-ios.py test-animacie/sadzba/test 8983 test-animacie/vysledky/sadzba | tee test-animacie/vysledky/sadzba-ios.txt
+      - run: mkdir -p test-animacie/vysledky/balik-1272 && python test-animacie/balik-1272/zvyr-snimky.py test-animacie/balik-1272/test 8981 test-animacie/vysledky/balik-1272 webkit | tee test-animacie/vysledky/balik-1272/zvyr-webkit.txt
+      - run: python test-animacie/balik-1272/uzke.py test-animacie/balik-1272/test 8982 webkit test-animacie/vysledky/balik-1272 | tee test-animacie/vysledky/balik-1272/uzke-webkit.txt
+      - run: python test-animacie/sadzba/regres-site.py webkit test-animacie/balik-1272/old test-animacie/balik-1272/new | tee test-animacie/vysledky/balik-1272/regres-webkit.txt
+      - run: python test-animacie/balik-1272/ios/beh-ios.py test-animacie/balik-1272/test 8983 test-animacie/vysledky/balik-1272 | tee test-animacie/vysledky/balik-1272/ios.txt
       - name: Výsledky do repozitára
         if: always()
         run: |
