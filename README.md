@@ -1,0 +1,24 @@
+# Wasgensteig – testy zobrazenia
+
+Testy zobrazenia webu [wasgensteig.com](https://www.wasgensteig.com): sadzba textov, animácia opráv a tlač
+v Safari (WebKit na macOS, iOS simulátor) a vo Firefoxe. Samotný web je v súkromnom repozitári
+a tieto testy nespúšťa.
+
+## Čo sem patrí
+
+- testovacie stránky a zostavené kópie webu len so **zverejnenými** a **skúšobnými** textami,
+- CSS, JavaScript, písmo a logo, ktoré na webe aj tak sú,
+- skripty testov a ich výsledky (`test-animacie/vysledky`).
+
+Nepatria sem poznámky, pokyny, špecifikácia, nezverejnené texty ani žiadne prístupové údaje.
+
+## Ako to beží
+
+Každý push do `main` (okrem výsledkov) alebo tlačidlo „Run workflow“ v karte Actions spustí workflow
+`Testy zobrazenia`: Firefox na Linuxe a Safari na macOS. Výsledky sa uložia späť do `test-animacie/vysledky`.
+Commit so slovami `[len firefox]` spustí len Firefox.
+
+## Práva
+
+Repozitár nemá licenciu: texty a grafika Wasgensteig, všetky práva vyhradené.
+Písmo EB Garamond je pod licenciou SIL Open Font License (súbor `OFL.txt` pri písmach).

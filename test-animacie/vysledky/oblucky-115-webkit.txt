@@ -1,0 +1,2 @@
+webkit 27.2 hustota 2 prvkov 2 {"celé": {"px": 0, "max": 0}, "skryté (podiel 0)": {"px": 0, "max": 0}, "oblúčik 2 z polovice": {"px": 0, "max": 0}, "hrana v strede": {"px": 0, "max": 0}, "podiel 0 oproti bez oblúčikov": {"px": 0, "max": 0}}
+webkit 27.2 hustota 3 prvkov 2 {"celé": {"px": 0, "max": 0}, "skryté (podiel 0)": {"px": 0, "max": 0}, "oblúčik 2 z polovice": {"px": 0, "max": 0}, "hrana v strede": {"px": 0, "max": 0}, "podiel 0 oproti bez oblúčikov": {"px": 0, "max": 0}}

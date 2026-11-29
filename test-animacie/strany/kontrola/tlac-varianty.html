@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="sk"><head><meta charset="utf-8"><title>Lomka a stríška pri tlači – varianty</title>
+<style>
+  body { font: 20px Georgia, serif; margin: 20px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .r { margin: 14px 0; } .r b { display: inline-block; width: 430px; font-weight: 400; font-size: 15px; }
+  .z { position: relative; display: inline-block; width: 40px; height: 40px; border: 1px dotted #999; vertical-align: middle; }
+  .ciara { background: linear-gradient(to bottom right, transparent calc(50% - 1.5px), #A73923 calc(50% - 1.5px), #A73923 calc(50% + 1.5px), transparent calc(50% + 1.5px)); }
+  .svgL { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40L40 0' stroke='%23A73923' stroke-width='3'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+  .svgS { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Cpath d='M3 21.5L18 2.5L33 21.5' fill='none' stroke='%23A73923' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+  .maska { background: #A73923; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Cpath d='M3 21.5L18 2.5L33 21.5' fill='none' stroke='black' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Cpath d='M3 21.5L18 2.5L33 21.5' fill='none' stroke='black' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+  .a1::after, .a2::after, .a3::after, .a4::after, .a5::after, .a6::after, .a7::after, .a8::after { content: ""; }
+  .a1::after { position: absolute; inset: 0; }
+  .a2::after { display: inline-block; width: 40px; height: 40px; }
+  .a3::after { position: absolute; inset: 0; }
+  .a4::after { position: absolute; inset: 0; }
+  .a5::after { position: absolute; inset: 0; }
+  .a6::after { position: absolute; left: 50%; top: 0; width: 56.6px; height: 3px; background: #A73923; transform-origin: 0 50%; transform: translate(-50%, 18.5px) rotate(-45deg) translateX(0); }
+  .a7::after { position: absolute; inset: 0; transform: translateX(0); }
+  .a8::after { position: absolute; inset: 0; opacity: .999; }
+  .s1 { position: absolute; inset: 0; }
+</style></head><body>
+<div class="r"><b>A prvok (div) s gradientom, bez polohy</b><span class="z ciara"></span></div>
+<div class="r"><b>B skutočný span, position: absolute, gradient</b><span class="z"><span class="s1 ciara"></span></span></div>
+<div class="r"><b>C ::after, position: absolute, gradient (ako lomka 1.20)</b><span class="z a1"></span></div>
+<div class="r"><b>D ::after bez polohy (inline-block), gradient</b><span class="z a2" style="border:0"></span></div>
+<div class="r"><b>E ::after, absolute, obrázok SVG (lomka)</b><span class="z a3"></span></div>
+<div class="r"><b>F ::after, absolute, maska (ako stríška 1.20)</b><span class="z a4"></span></div>
+<div class="r"><b>G ::after, absolute, obrázok SVG (stríška)</b><span class="z a5"></span></div>
+<div class="r"><b>H ::after, absolute, plná čiara otočená (transform)</b><span class="z a6"></span></div>
+<div class="r"><b>I ::after, absolute, gradient + transform</b><span class="z a7"></span></div>
+<div class="r"><b>J ::after, absolute, gradient + opacity .999</b><span class="z a8"></span></div>
+<style>
+  .a1::after, .a2::after, .a7::after, .a8::after { background: linear-gradient(to bottom right, transparent calc(50% - 1.5px), #A73923 calc(50% - 1.5px), #A73923 calc(50% + 1.5px), transparent calc(50% + 1.5px)); }
+  .a3::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40L40 0' stroke='%23A73923' stroke-width='3'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+  .a4::after { background: #A73923; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Cpath d='M3 21.5L18 2.5L33 21.5' fill='none' stroke='black' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Cpath d='M3 21.5L18 2.5L33 21.5' fill='none' stroke='black' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+  .a5::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Cpath d='M3 21.5L18 2.5L33 21.5' fill='none' stroke='%23A73923' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+</style>
+</body></html>

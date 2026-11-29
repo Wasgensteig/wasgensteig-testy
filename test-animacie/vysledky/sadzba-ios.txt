@@ -1,0 +1,8 @@
+SDK /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk
+ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPhone 17 Pro
+NACITAVAM http://127.0.0.1:8983/sk/texty/test-sadzba-v-priestore/ obrazovka (402.0, 874.0)
+MERANIE {"em":19.35829,"sirkaTextu":18.7,"sirkaOkna":402,"scrollW":402,"stlpce":[3.616,3.616,3.616,3.616,3.616,3.616],"odsadenie":[2.5829,2.5829],"schod":[4.0293],"okraj":[{"l":14.0161,"r":18.6839,"y":-2},{"l":14.0161,"r":17.8,"y":-2},{"l":14.0161,"r":16.5925,"y":-2},{"l":14.0161,"r":17.227,"y":-2}]}
+OBRAZOVKA1 (402.0, 874.0) x3.0
+OBRAZOVKA2 (402.0, 874.0) x3.0
+TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/7F81FA48-EEA2-44A5-AC62-55FB6DDF82EA/data/Containers/Data/Application/DEAA19CB-C421-4189-959C-231F6BC625C5/Documents/tlac.pdf
+{"pdf": "ios-tlač", "strany": 2, "em pt": 16.002, "stĺpce": [3.6218, 3.622, 3.6218, 3.6217, 3.6218, 3.622], "odsadenie (Priedomie, Svet v dome)": [2.6, 2.6], "začiatok strofy Svet": 0.0, "schod (slovo dá)": 4.0648, "okraj": [{"vľavo": 14.0156, "vpravo": 18.6832, "písmo %": 70.0}, {"vľavo": 14.0156, "vpravo": 17.7991, "písmo %": 70.0}, {"vľavo": 14.0156, "vpravo": 16.5916, "písmo %": 70.0}, {"vľavo": 14.0156, "vpravo": 17.2258, "písmo %": 70.0}], "medzera vo verši (čas   čítať)": 0.6}

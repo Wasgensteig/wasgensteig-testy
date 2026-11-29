@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prečiarknutie 1.22 – kontrola na iPhone</title>
+<link rel="stylesheet" href="assets/css/styl.css">
+<link rel="stylesheet" href="assets/css/wasgensteig-vsuvka.css">
+<script src="assets/js/wasgensteig-vsuvka.js" defer></script>
+<script src="assets/js/animacia.js" defer></script>
+<style>
+  .kontrola { font-size: 0.85em; margin: 0 0 3rem; }
+  .kontrola h2 { font-size: 1em; font-weight: 400; font-style: italic; margin: 0 0 0.6em; }
+  .kontrola ol { margin: 0; padding-left: 1.3em; }
+  .kontrola li { margin: 0 0 0.35em; }
+  .oddiel { font-size: 0.8em; font-style: italic; margin: 3rem 0 1rem; border-top: 1px solid currentColor; padding-top: 0.6rem; }
+</style>
+</head>
+<body>
+<main id="obsah">
+<section class="kontrola">
+<h2>Čo skontrolovať (Safari na iPhone, CSS 1.22)</h2>
+<ol>
+<li>„ľudstvo“: červená čiara ide súvisle cez písmená, písmená sú čierne; ani pri zväčšení nie sú v čiare tmavšie obrysy písmen.</li>
+<li>Dlhá prečiarknutá veta: čiara pokračuje na každom riadku, odsek je zarovnaný na oboch stranách.</li>
+<li>„Lomka“: šikmá čiarka cez „a“.</li>
+<li>„nové“ nad riadkom so stríškou (vsuvka) a „staré“ prečiarknuté s „nové“ nad ním (náhrada).</li>
+<li>„farebný text v škrte“: slovo „text“ je zelené, čiara cez neho červená.</li>
+<li>Prečiarknuté „ťažké“ a „čaká“ majú všetky znamienka čierne; neprečiarknuté „ľudstvo“ má mäkčeň v rumelke.</li>
+<li>„slovo v podklade tu“: sivý podklad pod „v podklade“ je vidno, písmená aj čiara idú cez neho.</li>
+<li>Všetky čiary sú rovnako hrubé – v každom riadku, aj vo vsuvke („re“ nad „príklad“) a aj v oddiele 3 s väčším písmom.</li>
+<li>Animácia dole: čiary vznikajú cez čierne písmená (nie pod nimi) a po skončení nikde neostane stopa. Šípka vpravo hore ju prehrá znova.</li>
+<li>Tlač (Zdieľať → Tlačiť, stačí náhľad): v oddiele 4 sú všetky lomky tenké a cez písmeno, aj vo vsuvke „ií“ (nie hrubý klin); stríšky v troch farbách, podčiarknuté „jedno“ a krúžok okolo „í“ vo vsuvke sú vidieť. Sivý podklad sa tlačí.</li>
+<li>Oddiel 4 na obrazovke: pod „jedno“ vo vsuvke je čiara.</li>
+</ol>
+</section>
+<p class="oddiel">1. Hotový text</p>
+<article class="text">
+<header class="text-hlavicka"><p class="druh">báseň v próze</p><h1>Skúška škrtu</h1></header>
+<div class="text-telo"><p>Prečiarknuté <span class="preciarknute">ľudstvo</span> má čiaru cez písmená.</p>
+<p>V zarovnanom texte je dlhý prečiarknutý úsek, ktorý sa zalomí: <span class="preciarknute">toto je dlhá prečiarknutá veta, ktorá určite pokračuje na ďalšom riadku textu a ešte ďalej</span>, a text ide ďalej, aby bol odsek zarovnaný do bloku na oboch stranách.</p>
+<p>Lomk<span class="preciarknute">a</span> a <ins class="vsuvka medzi">nové</ins> slovo, <span class="nahrada"><del>staré</del><ins class="vsuvka">nové</ins></span> a <span class="preciarknute">farebný <span class="farba-zelena">text</span> v škrte</span> a <span class="preciarknute"><span class="diakritika">ťažké</span></span> a <span class="diakritika">ľudstvo</span>.</p>
+<p>Diakritika v škrte: <span class="diakritika"><span class="preciarknute">čaká</span></span> a <span class="preciarknute">slovo <span class="zvyraznene">v podklade</span> tu</span> a ďalej.</p>
+<p>Vsuvka so škrtom: <span class="vsuvka-slovo">p<ins class="vsuvka"><span class="preciarknute">re</span>rí</ins>klad</span> a ďalší riadok, aby sa čiary dali porovnať v rôznych výškach riadkov: <span class="preciarknute">jeden</span>, <span class="preciarknute">dva</span>, <span class="preciarknute">tri</span> a <span class="preciarknute">štyri</span>.</p>
+</div>
+</article>
+<p class="oddiel">2. Animácia opráv</p>
+<article class="text" data-animacia>
+<header class="text-hlavicka"><div class="druh-riadok"><p class="druh">báseň v próze</p><button type="button" class="animacia-znova" aria-label="Prehrať znova" title="Prehrať znova" hidden><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13.237 A7 7 0 1 0 12 6.237 L9.525 6.237 M12 3.763 L9.525 6.237 L12 8.712"/></svg></button></div><h1>Skúška škrtu</h1></header>
+<div class="text-telo"><p>Prečiarknuté <span class="preciarknute">ľudstvo</span> má čiaru cez písmená.</p>
+<p>V zarovnanom texte je dlhý prečiarknutý úsek, ktorý sa zalomí: <span class="preciarknute">toto je dlhá prečiarknutá veta, ktorá určite pokračuje na ďalšom riadku textu a ešte ďalej</span>, a text ide ďalej, aby bol odsek zarovnaný do bloku na oboch stranách.</p>
+<p>Lomk<span class="preciarknute">a</span> a <ins class="vsuvka medzi">nové</ins> slovo, <span class="nahrada"><del>staré</del><ins class="vsuvka">nové</ins></span> a <span class="preciarknute">farebný <span class="farba-zelena">text</span> v škrte</span> a <span class="preciarknute"><span class="diakritika">ťažké</span></span> a <span class="diakritika">ľudstvo</span>.</p>
+<p>Diakritika v škrte: <span class="diakritika"><span class="preciarknute">čaká</span></span> a <span class="preciarknute">slovo <span class="zvyraznene">v podklade</span> tu</span> a ďalej.</p>
+<p>Vsuvka so škrtom: <span class="vsuvka-slovo">p<ins class="vsuvka"><span class="preciarknute">re</span>rí</ins>klad</span> a ďalší riadok, aby sa čiary dali porovnať v rôznych výškach riadkov: <span class="preciarknute">jeden</span>, <span class="preciarknute">dva</span>, <span class="preciarknute">tri</span> a <span class="preciarknute">štyri</span>.</p>
+</div>
+</article>
+<p class="oddiel">3. Hrúbka čiar pri väčšom písme (22 px ako na iPade, 25 px ako nadpis)</p>
+<article class="text" style="font-size:1.375rem;margin-bottom:2.5rem"><div class="text-telo"><p>Vsuvka so škrtom: <span class="vsuvka-slovo">p<ins class="vsuvka"><span class="preciarknute">re</span>rí</ins>klad</span> a ďalší riadok, aby sa čiary dali porovnať v rôznych výškach riadkov: <span class="preciarknute">jeden</span>, <span class="preciarknute">dva</span>, <span class="preciarknute">tri</span> a <span class="preciarknute">štyri</span>.</p></div></article>
+<article class="text" style="font-size:1.5625rem"><div class="text-telo"><p>Vsuvka so škrtom: <span class="vsuvka-slovo">p<ins class="vsuvka"><span class="preciarknute">re</span>rí</ins>klad</span> a ďalší riadok, aby sa čiary dali porovnať v rôznych výškach riadkov: <span class="preciarknute">jeden</span>, <span class="preciarknute">dva</span>, <span class="preciarknute">tri</span> a <span class="preciarknute">štyri</span>.</p></div></article>
+<article class="text" style="margin-top:2.5rem"><header class="text-hlavicka"><p class="druh">oddiel 4</p><h1>Sk<span class="preciarknute">o</span>úška tlače</h1></header><div class="text-telo"><p>Lomky v štyroch farbách: s<span class="preciarknute">a</span>i, s<span class="preciarknute znacka-zelena">a</span>i, s<span class="preciarknute znacka-modra">a</span>i a s<span class="preciarknute znacka-cierna">a</span>i.</p>
+<p>Lomka vo vsuvke: <span class="vsuvka-slovo">p<ins class="vsuvka"><span class="preciarknute">i</span>í</ins>smeno</span> a dlhšia <ins class="vsuvka medzi"><span class="preciarknute">zlé</span>dobré</ins> vsuvka.</p>
+<p>Stríšky v troch farbách: <span class="vsuvka-slovo">p<ins class="vsuvka">í</ins>smeno,</span> <span class="vsuvka-slovo">p<ins class="vsuvka zelena">í</ins>smeno</span> a <span class="vsuvka-slovo">p<ins class="vsuvka modra">í</ins>smeno.</span></p>
+<p>Vo vsuvke podčiarknutie a krúžok: tu <ins class="vsuvka medzi"><span class="podciarknute">jedno</span></ins> slovo a tu <ins class="vsuvka medzi"><span class="zakruzkovane">í</span></ins> znak.</p>
+<p>Oblúčiky: <span class="slabiky">Keď je myseľ v tichu,</span> ručne <span class="obluciky">slovos<span class="hranica-oblucika"></span>led</span> a farebné <span class="slabiky znacka-cervena">pod slabikami</span>.</p>
+<p>Náhrada s lomkou: <span class="vsuvka-slovo">s<span class="nahrada"><del>a</del><ins class="vsuvka">i</ins></span></span> a <span class="nahrada"><del>staré</del><ins class="vsuvka">nové</ins></span> a prečiarknuté <span class="preciarknute">slovo</span>.</p>
+</div></article>
+</main>
+<script>
+(function(){
+  var L = window.__log = [];
+  function m(t){ var a=document.querySelector('.text-telo'); L.push(Math.round(performance.now())+' '+t+': iw='+innerWidth+' tw='+(a?Math.round(a.getBoundingClientRect().width):-1)+' print='+matchMedia('print').matches); }
+  var U = function(t){ m(t); if (window.WasgensteigVsuvka) { WasgensteigVsuvka.uprav(document); m(t+' po uprav'); } };
+  var V = 'nic';
+  addEventListener('beforeprint', function(){ V.indexOf('bp')>=0 ? U('beforeprint') : m('beforeprint'); });
+  addEventListener('afterprint', function(){ V.indexOf('bp')>=0 ? U('afterprint') : m('afterprint'); });
+  addEventListener('resize', function(){ m('resize'); });
+  matchMedia('print').addEventListener('change', function(e){ V.indexOf('mq')>=0 ? U('mql '+e.matches) : m('mql '+e.matches); });
+  new MutationObserver(function(ms){ var n=ms.filter(function(x){return x.target.matches && x.target.matches('.slabiky, .obluciky');}).length; if(n) m('oblúčiky prekreslené ('+n+')'); }).observe(document.body,{subtree:true,attributes:true,attributeFilter:['style']});
+})();
+</script>
+</body>
+</html>
