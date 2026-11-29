@@ -1,0 +1,4 @@
+firefox 390 [[4340, 4835, "zvýraznenie: žiariť hviezdam"], [7785, 8923, "zvýraznenie: a Zem sa k nám bude ťahať ľudskou príťažlivosťou. (1)"], [9073, 9543, "zvýraznenie: a Zem sa k nám bude ťahať ľudskou príťažlivosťou. (2)"], [9993, 10243, "zvýraznenie: láska"], [11043, 11293, "zvýraznenie: anjeli"], [11743, 11993, "zvýraznenie: veru"]]
+firefox 390 po animácii zhodné s hotovým: True {'vrstvy': 0, 'styl': ['vsuvka medzi zelena: --b: 0.502;']}
+firefox 1280 [[4340, 4835, "zvýraznenie: žiariť hviezdam"], [7785, 9393, "zvýraznenie: a Zem sa k nám bude ťahať ľudskou príťažlivosťou."], [9843, 10093, "zvýraznenie: láska"], [10893, 11143, "zvýraznenie: anjeli"], [11593, 11843, "zvýraznenie: veru"]]
+firefox 1280 po animácii zhodné s hotovým: True {'vrstvy': 0, 'styl': ['vsuvka medzi zelena: --b: 0.502;']}
