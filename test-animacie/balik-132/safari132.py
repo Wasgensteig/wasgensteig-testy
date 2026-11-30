@@ -22,7 +22,7 @@ def pridaj(meno, url, sirka, js, snimka=None, cakat=2.0):
     kam = OUT if meno[0] == "anim" or (meno[0] == "bez" and meno[2] == "c") else TMP
     mena.append(meno); ulohy.append(dict(url=url, sirka=sirka, js=js, snimka=snimka and os.path.join(kam, snimka), cakat=cakat))
 for s, v in VZORY: pridaj(("plan", s, v), U(s), 1280, JS_PLAN)
-KROKY = {"test-diakritika": 12, "test-diakritika-proza": 3}
+KROKY = {"test-diakritika": 12, "test-diakritika-proza": 3, "test-diakritika-blok": 7}
 for s, n in KROKY.items():
     pridaj(("bez", s, "a"), U(s), 1280, "() => (" + JS_BEZ + ")(false)", f"safari-mac-{s}-so-znamienkami.png")
     pridaj(("bez", s, "c"), U(s), 1280, "() => (" + JS_BEZ + ")(true)", f"safari-mac-{s}-bez-znamienok.png")
