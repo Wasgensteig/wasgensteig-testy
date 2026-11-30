@@ -1,0 +1,95 @@
+firefox 390: šírka riadkov textu 58 oproti textu bez značiek (em): +0.0000 +0.0000 +0.0150 +0.0000 +0.0000 +0.0000 +0.0000 +0.0150 -0.0000
+firefox 390 zabehnuty-system               OK  'k'                      výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+firefox 390 zabehnuty-system               OK  't'                      výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 390 zabehnuty-system               OK  'o'                      výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+firefox 390 zabehnuty-system               OK  'r'                      výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 390 zabehnuty-system               OK  'n'                      výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+firefox 390 zabehnuty-system               OK  'š'                      výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+firefox 390 zabehnuty-system               OK  'e'                      výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 390 zabehnuty-system               OK  't'                      výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+firefox 390 zabehnuty-system               OK  'i'                      výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+firefox 390 zabehnuty-system               OK  'r'                      výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+firefox 390 zabehnuty-system               OK  's'                      výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 390 zabehnuty-system               OK  'k'                      výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+firefox 390 zabehnuty-system               OK  't'                      výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 390 zabehnuty-system               OK  'a'                      výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+firefox 390 zabehnuty-system               OK  'o'                      výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+firefox 390 zabehnuty-system               OK  'n'                      výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+firefox 390 zabehnuty-system               OK  'l'                      výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(243, 227, 224)
+firefox 390 zabehnuty-system               OK  'y'                      výška 1.360 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 390 zabehnuty-system               OK  'a'                      výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+firefox 390 zabehnuty-system               OK  'a'                      výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+firefox 390 zabehnuty-system               OK  '!'                      výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 390 test-zvyraznenie-nadpis-vsuvka OK  '(Nane)'                 výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 390 test-zvyraznenie-nadpis-vsuvka OK  'ť'                      vsuvka výška 1.365 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+firefox 390 test-zvyraznenie-nadpis-vsuvka OK  'm'                      vsuvka výška 1.365 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(243, 227, 224)
+firefox 390 test-zvyraznenie-nadpis-vsuvka OK  'ám'                     vsuvka výška 1.365 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 390 test-zvyraznenie-nadpis-vsuvka OK  'sm'                     výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(227, 232, 242)
+firefox 390 test-zvyraznenie-nadpis-vsuvka OK  'ú'                      vsuvka výška 1.365 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 390 test-zvyraznenie-nadpis-vsuvka OK  'tku'                    výška 1.360 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+firefox 390 test-zvyraznenie-nadpis-vsuvka OK  'Po'                     vsuvka výška 1.365 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+firefox 390 test-zvyraznenie-nadpis-vsuvka OK  'do'                     vsuvka výška 1.365 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(219, 219, 219)
+firefox 390 test-zvyraznenie-nadpis-vsuvka OK  '?'                      vsuvka výška 1.365 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+firefox 390 test-zvyraznenie-proza         OK  'červenom slnku nad obz' výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(224, 235, 232)
+firefox 390 test-zvyraznenie-proza         OK  'červenom slnku nad obz' výška 1.360 em (očak. 1.365), presah vľavo 0.000 vpravo 0.000 em, multiply, rgb(224, 235, 232)
+firefox 390 test-zvyraznenie-proza         OK  'červenom slnku nad obz' výška 1.360 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 390 test-zvyraznenie-proza         OK  'život'                  výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(219, 219, 219)
+firefox 390 test-zvyraznenie-proza         OK  'moja minulosť'          výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+firefox 390 test-zvyraznenie-proza         OK  'budúcnosť'              prečiarknuté výška 1.300 em (očak. 1.305), presah vľavo 0.000 vpravo 0.000 em, normal, rgb(243, 227, 224)
+firefox 390 test-zvyraznenie-proza         OK  'ľah'                    výška 1.360 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(243, 227, 224)
+firefox 390 test-zvyraznenie-proza         OK  'kosť'                   výška 1.360 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+firefox 390 vsuvka OK  'ť'    --b 0.739 / bez zvýraznenia 0.739, posun 0.0000 em
+firefox 390 vsuvka OK  'mám'  --b 0.690 / bez zvýraznenia 0.690, posun 0.0000 em
+firefox 390 vsuvka OK  'ú'    --b 0.561 / bez zvýraznenia 0.561, posun 0.0000 em
+firefox 390 vsuvka OK  'Po'   --b 0.787 / bez zvýraznenia 0.787, posun 0.0000 em
+firefox 390 vsuvka OK  'i'    --b 0.787 / bez zvýraznenia 0.787, posun 0.0000 em
+firefox 390 vsuvka OK  'do'   --b 0.787 / bez zvýraznenia 0.787, posun 0.0000 em
+firefox 390 vsuvka OK  '?'    --b 0.787 / bez zvýraznenia 0.787, posun 0.0000 em
+firefox 390: chýb v tvare a polohe 0
+firefox 1280: šírka riadkov textu 58 oproti textu bez značiek (em): +0.0000 +0.0000 +0.0152 +0.0000 +0.0000 +0.0000 +0.0000 +0.0152 +0.0000
+firefox 1280 zabehnuty-system               OK  'k'                      výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+firefox 1280 zabehnuty-system               OK  't'                      výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 1280 zabehnuty-system               OK  'o'                      výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+firefox 1280 zabehnuty-system               OK  'r'                      výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 1280 zabehnuty-system               OK  'n'                      výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+firefox 1280 zabehnuty-system               OK  'š'                      výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+firefox 1280 zabehnuty-system               OK  'e'                      výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 1280 zabehnuty-system               OK  't'                      výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+firefox 1280 zabehnuty-system               OK  'i'                      výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+firefox 1280 zabehnuty-system               OK  'r'                      výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+firefox 1280 zabehnuty-system               OK  's'                      výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 1280 zabehnuty-system               OK  'k'                      výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+firefox 1280 zabehnuty-system               OK  't'                      výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 1280 zabehnuty-system               OK  'a'                      výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+firefox 1280 zabehnuty-system               OK  'o'                      výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+firefox 1280 zabehnuty-system               OK  'n'                      výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+firefox 1280 zabehnuty-system               OK  'l'                      výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(243, 227, 224)
+firefox 1280 zabehnuty-system               OK  'y'                      výška 1.370 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 1280 zabehnuty-system               OK  'a'                      výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+firefox 1280 zabehnuty-system               OK  'a'                      výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+firefox 1280 zabehnuty-system               OK  '!'                      výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 1280 test-zvyraznenie-nadpis-vsuvka OK  '(Nane)'                 výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 1280 test-zvyraznenie-nadpis-vsuvka OK  'ť'                      vsuvka výška 1.365 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+firefox 1280 test-zvyraznenie-nadpis-vsuvka OK  'm'                      vsuvka výška 1.365 em (očak. 1.365), presah vľavo 0.100 vpravo -0.000 em, multiply, rgb(243, 227, 224)
+firefox 1280 test-zvyraznenie-nadpis-vsuvka OK  'ám'                     vsuvka výška 1.365 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 1280 test-zvyraznenie-nadpis-vsuvka OK  'sm'                     výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(227, 232, 242)
+firefox 1280 test-zvyraznenie-nadpis-vsuvka OK  'ú'                      vsuvka výška 1.365 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 1280 test-zvyraznenie-nadpis-vsuvka OK  'tku'                    výška 1.370 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+firefox 1280 test-zvyraznenie-nadpis-vsuvka OK  'Po'                     vsuvka výška 1.365 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+firefox 1280 test-zvyraznenie-nadpis-vsuvka OK  'do'                     vsuvka výška 1.365 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(219, 219, 219)
+firefox 1280 test-zvyraznenie-nadpis-vsuvka OK  '?'                      vsuvka výška 1.365 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+firefox 1280 test-zvyraznenie-proza         OK  'červenom slnku nad obz' výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(224, 235, 232)
+firefox 1280 test-zvyraznenie-proza         OK  'červenom slnku nad obz' výška 1.370 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+firefox 1280 test-zvyraznenie-proza         OK  'život'                  výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(219, 219, 219)
+firefox 1280 test-zvyraznenie-proza         OK  'moja minulosť'          výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+firefox 1280 test-zvyraznenie-proza         OK  'budúcnosť'              prečiarknuté výška 1.309 em (očak. 1.305), presah vľavo 0.000 vpravo 0.000 em, normal, rgb(243, 227, 224)
+firefox 1280 test-zvyraznenie-proza         OK  'ľah'                    výška 1.370 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(243, 227, 224)
+firefox 1280 test-zvyraznenie-proza         OK  'kosť'                   výška 1.370 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+firefox 1280 vsuvka OK  'ť'    --b 0.739 / bez zvýraznenia 0.739, posun 0.0000 em
+firefox 1280 vsuvka OK  'mám'  --b 0.690 / bez zvýraznenia 0.690, posun 0.0000 em
+firefox 1280 vsuvka OK  'ú'    --b 0.561 / bez zvýraznenia 0.561, posun 0.0000 em
+firefox 1280 vsuvka OK  'Po'   --b 0.787 / bez zvýraznenia 0.787, posun 0.0000 em
+firefox 1280 vsuvka OK  'i'    --b 0.787 / bez zvýraznenia 0.787, posun 0.0000 em
+firefox 1280 vsuvka OK  'do'   --b 0.787 / bez zvýraznenia 0.787, posun 0.0000 em
+firefox 1280 vsuvka OK  '?'    --b 0.787 / bez zvýraznenia 0.787, posun 0.0000 em
+firefox 1280: chýb v tvare a polohe 0
