@@ -1,0 +1,10 @@
+skript-1.22 safari-mac 300 {"sirka":300,"pismo":17,"info":{"mierka":0.85,"odstup":0.5,"potreba":15.764,"sirka":13,"pole":15.294,"stlpce":true,"okraj":true,"doladenie":0},"scrollW":300,"zalomene":["Oddelené jemným závesom.a"]}
+skript-1.22 safari-mac 310 {"sirka":310,"pismo":17.128,"info":{"mierka":0.8564,"odstup":0.5,"potreba":15.764,"sirka":13.5,"pole":15.764,"stlpce":true,"okraj":true,"doladenie":0},"scrollW":310,"zalomene":["Oddelené jemným závesom.a"]}
+skript-1.22 safari-mac 320 {"sirka":320,"pismo":17.761999,"info":{"mierka":0.8881,"odstup":0.5,"potreba":15.764,"sirka":14,"pole":15.764,"stlpce":true,"okraj":true,"doladenie":0},"scrollW":320,"zalomene":["Oddelené jemným závesom.a"]}
+skript-1.22 safari-mac 330 {"sirka":330,"pismo":18.396,"info":{"mierka":0.9198,"odstup":0.5,"potreba":15.764,"sirka":14.5,"pole":15.764,"stlpce":true,"okraj":true,"doladenie":0},"scrollW":330,"zalomene":[]}
+skript-1.22 safari-mac 340 {"sirka":340,"pismo":19.030001,"info":{"mierka":0.9515,"odstup":0.5,"potreba":15.764,"sirka":15,"pole":15.765,"stlpce":true,"okraj":true,"doladenie":0},"scrollW":340,"zalomene":[]}
+rezerva safari-mac 300 {"sirka":300,"pismo":17,"info":{"mierka":0.85,"odstup":0.5,"potreba":15.764,"sirka":13,"pole":15.294,"stlpce":true,"okraj":true,"doladenie":0},"scrollW":300,"zalomene":["Oddelené jemným závesom.a"]}
+rezerva safari-mac 310 {"sirka":310,"pismo":17.094,"info":{"mierka":0.8547,"odstup":0.5,"potreba":15.764,"sirka":13.5,"pole":15.795,"stlpce":true,"okraj":true,"doladenie":0},"scrollW":310,"zalomene":[]}
+rezerva safari-mac 320 {"sirka":320,"pismo":17.726,"info":{"mierka":0.8863,"odstup":0.5,"potreba":15.764,"sirka":14,"pole":15.796,"stlpce":true,"okraj":true,"doladenie":0},"scrollW":320,"zalomene":[]}
+rezerva safari-mac 330 {"sirka":330,"pismo":18.360001,"info":{"mierka":0.918,"odstup":0.5,"potreba":15.764,"sirka":14.5,"pole":15.795,"stlpce":true,"okraj":true,"doladenie":0},"scrollW":330,"zalomene":[]}
+rezerva safari-mac 340 {"sirka":340,"pismo":18.992001,"info":{"mierka":0.9496,"odstup":0.5,"potreba":15.764,"sirka":15,"pole":15.796,"stlpce":true,"okraj":true,"doladenie":0},"scrollW":340,"zalomene":[]}
