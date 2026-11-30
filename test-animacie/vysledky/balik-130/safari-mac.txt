@@ -1,0 +1,115 @@
+ProductName:		macOS, ProductVersion:		26.7.2, BuildVersion:		25G332
+safari-mac t22 300: šírka 300, skript 1.25, {"mierka": 0.85, "odstup": 0.5, "potreba": 15.764, "sirka": 13, "pole": 15.294, "stlpce": true, "okraj": true, "doladenie": 0}, scrollWidth 300, zalomené ['Oddelené jemným závesom.a']
+safari-mac t22 310: šírka 310, skript 1.25, {"mierka": 0.8547, "odstup": 0.5, "potreba": 15.764, "sirka": 13.5, "pole": 15.795, "stlpce": true, "okraj": true, "doladenie": 0}, scrollWidth 310, zalomené []
+safari-mac t22 320: šírka 320, skript 1.25, {"mierka": 0.8863, "odstup": 0.5, "potreba": 15.764, "sirka": 14, "pole": 15.796, "stlpce": true, "okraj": true, "doladenie": 0}, scrollWidth 320, zalomené []
+safari-mac t22 330: šírka 330, skript 1.25, {"mierka": 0.918, "odstup": 0.5, "potreba": 15.764, "sirka": 14.5, "pole": 15.795, "stlpce": true, "okraj": true, "doladenie": 0}, scrollWidth 330, zalomené []
+safari-mac t22 340: šírka 340, skript 1.25, {"mierka": 0.9496, "odstup": 0.5, "potreba": 15.764, "sirka": 15, "pole": 15.796, "stlpce": true, "okraj": true, "doladenie": 0}, scrollWidth 340, zalomené []
+safari-mac t22 390: šírka 390, skript 1.25, {"mierka": 1, "odstup": 1, "potreba": 16.264, "sirka": 17.5, "pole": 17.5, "stlpce": true, "okraj": true, "doladenie": 0}, scrollWidth 390, zalomené []
+safari-mac test-zvyraznenie: udalostí vzor 43, web 43, druhy zhodné, najväčší rozdiel času 0.0000 s
+safari-mac test-zvyraznenie-spolu: udalostí vzor 43, web 43, druhy zhodné, najväčší rozdiel času 0.0000 s
+safari-mac zabehnuty-system: udalostí vzor 43, web 43, druhy zhodné, najväčší rozdiel času 0.0000 s
+safari-mac test-zvyraznenie-nadpis-vsuvka: udalostí vzor 23, web 23, druhy zhodné, najväčší rozdiel času 0.0000 s
+safari-mac test-zvyraznenie-nadpis-vsuvka-spolu: udalostí vzor 23, web 23, druhy zhodné, najväčší rozdiel času 0.0000 s
+safari-mac test-zvyraznenie-proza: udalostí vzor 7, web 7, druhy zhodné, najväčší rozdiel času 0.4203 s
+safari-mac test-poradie-farieb: udalostí vzor 21, web 21, druhy zhodné, najväčší rozdiel času 0.0000 s
+safari-mac 390 test-zvyraznenie-nadpis-vsuvka OK  '(Nane)'                 výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac 390 test-zvyraznenie-nadpis-vsuvka OK  'ť'                      vsuvka výška 1.364 em (očak. 1.365), presah vľavo 0.099 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+safari-mac 390 test-zvyraznenie-nadpis-vsuvka OK  'm'                      vsuvka výška 1.364 em (očak. 1.365), presah vľavo 0.099 vpravo 0.000 em, multiply, rgb(243, 227, 224)
+safari-mac 390 test-zvyraznenie-nadpis-vsuvka OK  'ám'                     vsuvka výška 1.364 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac 390 test-zvyraznenie-nadpis-vsuvka OK  'sm'                     výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(227, 232, 242)
+safari-mac 390 test-zvyraznenie-nadpis-vsuvka OK  'ú'                      vsuvka výška 1.364 em (očak. 1.365), presah vľavo 0.099 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac 390 test-zvyraznenie-nadpis-vsuvka OK  'tku'                    výška 1.359 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+safari-mac 390 test-zvyraznenie-nadpis-vsuvka OK  'Po'                     vsuvka výška 1.364 em (očak. 1.365), presah vľavo 0.099 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+safari-mac 390 test-zvyraznenie-nadpis-vsuvka OK  'do'                     vsuvka výška 1.364 em (očak. 1.365), presah vľavo 0.099 vpravo 0.100 em, multiply, rgb(219, 219, 219)
+safari-mac 390 test-zvyraznenie-nadpis-vsuvka OK  '?'                      vsuvka výška 1.364 em (očak. 1.365), presah vľavo 0.099 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+safari-mac 390 test-zvyraznenie-proza         OK  'červenom slnku nad obz' výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(224, 235, 232)
+safari-mac 390 test-zvyraznenie-proza         OK  'červenom slnku nad obz' výška 1.359 em (očak. 1.365), presah vľavo 0.000 vpravo 0.000 em, multiply, rgb(224, 235, 232)
+safari-mac 390 test-zvyraznenie-proza         OK  'červenom slnku nad obz' výška 1.359 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac 390 test-zvyraznenie-proza         OK  'život'                  výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(219, 219, 219)
+safari-mac 390 test-zvyraznenie-proza         OK  'moja minulosť'          výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+safari-mac 390 test-zvyraznenie-proza         OK  'budúcnosť'              prečiarknuté výška 1.300 em (očak. 1.305), presah vľavo 0.000 vpravo 0.000 em, normal, rgb(243, 227, 224)
+safari-mac 390 test-zvyraznenie-proza         OK  'ľah'                    výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(243, 227, 224)
+safari-mac 390 test-zvyraznenie-proza         OK  'kosť'                   výška 1.359 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+safari-mac 390 zabehnuty-system               OK  'k'                      výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+safari-mac 390 zabehnuty-system               OK  't'                      výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac 390 zabehnuty-system               OK  'o'                      výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+safari-mac 390 zabehnuty-system               OK  'r'                      výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac 390 zabehnuty-system               OK  'n'                      výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+safari-mac 390 zabehnuty-system               OK  'š'                      výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+safari-mac 390 zabehnuty-system               OK  'e'                      výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac 390 zabehnuty-system               OK  't'                      výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+safari-mac 390 zabehnuty-system               OK  'i'                      výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+safari-mac 390 zabehnuty-system               OK  'r'                      výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+safari-mac 390 zabehnuty-system               OK  's'                      výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac 390 zabehnuty-system               OK  'k'                      výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+safari-mac 390 zabehnuty-system               OK  't'                      výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac 390 zabehnuty-system               OK  'a'                      výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+safari-mac 390 zabehnuty-system               OK  'o'                      výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+safari-mac 390 zabehnuty-system               OK  'n'                      výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+safari-mac 390 zabehnuty-system               OK  'l'                      výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(243, 227, 224)
+safari-mac 390 zabehnuty-system               OK  'y'                      výška 1.359 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac 390 zabehnuty-system               OK  'a'                      výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+safari-mac 390 zabehnuty-system               OK  'a'                      výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+safari-mac 390 zabehnuty-system               OK  '!'                      výška 1.359 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac 1280 test-zvyraznenie-nadpis-vsuvka OK  '(Nane)'                 výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac 1280 test-zvyraznenie-nadpis-vsuvka OK  'ť'                      vsuvka výška 1.349 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+safari-mac 1280 test-zvyraznenie-nadpis-vsuvka OK  'm'                      vsuvka výška 1.349 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(243, 227, 224)
+safari-mac 1280 test-zvyraznenie-nadpis-vsuvka OK  'ám'                     vsuvka výška 1.349 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac 1280 test-zvyraznenie-nadpis-vsuvka OK  'sm'                     výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(227, 232, 242)
+safari-mac 1280 test-zvyraznenie-nadpis-vsuvka OK  'ú'                      vsuvka výška 1.349 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac 1280 test-zvyraznenie-nadpis-vsuvka OK  'tku'                    výška 1.368 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+safari-mac 1280 test-zvyraznenie-nadpis-vsuvka OK  'Po'                     vsuvka výška 1.349 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+safari-mac 1280 test-zvyraznenie-nadpis-vsuvka OK  'do'                     vsuvka výška 1.349 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(219, 219, 219)
+safari-mac 1280 test-zvyraznenie-nadpis-vsuvka OK  '?'                      vsuvka výška 1.349 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+safari-mac 1280 test-zvyraznenie-proza         OK  'červenom slnku nad obz' výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(224, 235, 232)
+safari-mac 1280 test-zvyraznenie-proza         OK  'červenom slnku nad obz' výška 1.368 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac 1280 test-zvyraznenie-proza         OK  'život'                  výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(219, 219, 219)
+safari-mac 1280 test-zvyraznenie-proza         OK  'moja minulosť'          výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+safari-mac 1280 test-zvyraznenie-proza         OK  'budúcnosť'              prečiarknuté výška 1.309 em (očak. 1.305), presah vľavo 0.000 vpravo -0.000 em, normal, rgb(243, 227, 224)
+safari-mac 1280 test-zvyraznenie-proza         OK  'ľah'                    výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(243, 227, 224)
+safari-mac 1280 test-zvyraznenie-proza         OK  'kosť'                   výška 1.368 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+safari-mac 1280 zabehnuty-system               OK  'k'                      výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+safari-mac 1280 zabehnuty-system               OK  't'                      výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac 1280 zabehnuty-system               OK  'o'                      výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+safari-mac 1280 zabehnuty-system               OK  'r'                      výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac 1280 zabehnuty-system               OK  'n'                      výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+safari-mac 1280 zabehnuty-system               OK  'š'                      výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+safari-mac 1280 zabehnuty-system               OK  'e'                      výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac 1280 zabehnuty-system               OK  't'                      výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+safari-mac 1280 zabehnuty-system               OK  'i'                      výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+safari-mac 1280 zabehnuty-system               OK  'r'                      výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+safari-mac 1280 zabehnuty-system               OK  's'                      výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac 1280 zabehnuty-system               OK  'k'                      výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+safari-mac 1280 zabehnuty-system               OK  't'                      výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac 1280 zabehnuty-system               OK  'a'                      výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+safari-mac 1280 zabehnuty-system               OK  'o'                      výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+safari-mac 1280 zabehnuty-system               OK  'n'                      výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+safari-mac 1280 zabehnuty-system               OK  'l'                      výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(243, 227, 224)
+safari-mac 1280 zabehnuty-system               OK  'y'                      výška 1.368 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac 1280 zabehnuty-system               OK  'a'                      výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+safari-mac 1280 zabehnuty-system               OK  'a'                      výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+safari-mac 1280 zabehnuty-system               OK  '!'                      výška 1.368 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+safari-mac snímka zabehnuty-system 3.6 s: dopísaný text: k + zvýraznenie spolu s textom: k
+safari-mac snímka zabehnuty-system 11.0 s: dopísaný text: r + zvýraznenie spolu s textom: r
+safari-mac snímka test-zvyraznenie-nadpis-vsuvka-spolu 14.45 s: zvýraznenie: smtku
+safari-mac snímka test-zvyraznenie-proza 7.8 s: None
+safari-mac 390: šírka riadkov textu 58 oproti textu bez značiek (em): +0.0000 +0.0000 +0.0150 +0.0000 +0.0000 +0.0000 -0.0000 +0.0150 +0.0000
+safari-mac 1280: šírka riadkov textu 58 oproti textu bez značiek (em): +0.0000 +0.0000 +0.0150 +0.0000 +0.0000 +0.0000 +0.0000 +0.0150 +0.0000
+safari-mac 390 vsuvka ZLE 'ť'    --b 0.739 / bez zvýraznenia 0.739, posun 0.0500 em
+safari-mac 390 vsuvka ZLE 'mám'  --b 0.690 / bez zvýraznenia 0.690, posun 0.0500 em
+safari-mac 390 vsuvka ZLE 'ú'    --b 0.561 / bez zvýraznenia 0.561, posun 0.0500 em
+safari-mac 390 vsuvka ZLE 'Po'   --b 0.787 / bez zvýraznenia 0.787, posun 0.0500 em
+safari-mac 390 vsuvka OK  'i'    --b 0.787 / bez zvýraznenia 0.787, posun 0.0000 em
+safari-mac 390 vsuvka ZLE 'do'   --b 0.787 / bez zvýraznenia 0.787, posun 0.0500 em
+safari-mac 390 vsuvka ZLE '?'    --b 0.787 / bez zvýraznenia 0.787, posun 0.0500 em
+safari-mac 1280 vsuvka ZLE 'ť'    --b 0.739 / bez zvýraznenia 0.739, posun 0.0364 em
+safari-mac 1280 vsuvka ZLE 'mám'  --b 0.690 / bez zvýraznenia 0.690, posun 0.0364 em
+safari-mac 1280 vsuvka ZLE 'ú'    --b 0.561 / bez zvýraznenia 0.561, posun 0.0364 em
+safari-mac 1280 vsuvka ZLE 'Po'   --b 0.787 / bez zvýraznenia 0.787, posun 0.0364 em
+safari-mac 1280 vsuvka OK  'i'    --b 0.787 / bez zvýraznenia 0.787, posun 0.0000 em
+safari-mac 1280 vsuvka ZLE 'do'   --b 0.787 / bez zvýraznenia 0.787, posun 0.0364 em
+safari-mac 1280 vsuvka ZLE '?'    --b 0.787 / bez zvýraznenia 0.787, posun 0.0364 em
+safari-mac: chýb 12
+safari-mac tlač zabehnuty-system: 2 strán
+safari-mac tlač test-zvyraznenie-nadpis-vsuvka: 2 strán
+safari-mac tlač test-zvyraznenie-proza: 2 strán

@@ -1,0 +1,2 @@
+webkit screen 58 textov, rozdiely: [(390, 'zabehnuty-system', 26633, 225), (1280, 'zabehnuty-system', 49696, 225)]
+webkit print 58 textov, rozdiely: [(390, 'zabehnuty-system', 26633, 225), (1280, 'zabehnuty-system', 49696, 225)]

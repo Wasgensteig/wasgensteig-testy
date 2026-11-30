@@ -1,0 +1,108 @@
+ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPhone 17e
+  iPhone_17e t22: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/30AE725E-B3F5-4BE7-A8C4-E5777374B9B6/Documents/tlac.pdf
+ios iPhone_17e t22: šírka 390, skript 1.25, {"mierka": 1, "odstup": 1, "potreba": 16.264, "sirka": 17.5, "pole": 17.5, "stlpce": true, "okraj": true, "doladenie": 0}, scrollWidth 390, zalomené []
+  iPhone_17e 58: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/30AE725E-B3F5-4BE7-A8C4-E5777374B9B6/Documents/tlac.pdf
+ios iPhone_17e 58: tlač 1 strán
+ios iPhone_17e zabehnuty-system: udalostí vzor 43, web 43, druhy zhodné, najväčší rozdiel času 0.0000 s
+  iPhone_17e 26: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/30AE725E-B3F5-4BE7-A8C4-E5777374B9B6/Documents/tlac.pdf
+ios iPhone_17e 26: tlač 1 strán
+ios iPhone_17e test-zvyraznenie-nadpis-vsuvka-spolu: udalostí vzor 23, web 23, druhy zhodné, najväčší rozdiel času 0.0000 s
+  iPhone_17e 26tvar: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/30AE725E-B3F5-4BE7-A8C4-E5777374B9B6/Documents/tlac.pdf
+ios iPhone_17e test-zvyraznenie-nadpis-vsuvka ZLE '(Nane)'                 výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+ios iPhone_17e test-zvyraznenie-nadpis-vsuvka OK  'ť'                      vsuvka výška 1.364 em (očak. 1.365), presah vľavo 0.099 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+ios iPhone_17e test-zvyraznenie-nadpis-vsuvka OK  'm'                      vsuvka výška 1.364 em (očak. 1.365), presah vľavo 0.099 vpravo 0.000 em, multiply, rgb(243, 227, 224)
+ios iPhone_17e test-zvyraznenie-nadpis-vsuvka OK  'ám'                     vsuvka výška 1.364 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+ios iPhone_17e test-zvyraznenie-nadpis-vsuvka ZLE 'sm'                     výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(227, 232, 242)
+ios iPhone_17e test-zvyraznenie-nadpis-vsuvka OK  'ú'                      vsuvka výška 1.364 em (očak. 1.365), presah vľavo 0.099 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+ios iPhone_17e test-zvyraznenie-nadpis-vsuvka ZLE 'tku'                    výška 1.409 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+ios iPhone_17e test-zvyraznenie-nadpis-vsuvka OK  'Po'                     vsuvka výška 1.364 em (očak. 1.365), presah vľavo 0.099 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+ios iPhone_17e test-zvyraznenie-nadpis-vsuvka OK  'do'                     vsuvka výška 1.364 em (očak. 1.365), presah vľavo 0.099 vpravo 0.100 em, multiply, rgb(219, 219, 219)
+ios iPhone_17e test-zvyraznenie-nadpis-vsuvka OK  '?'                      vsuvka výška 1.364 em (očak. 1.365), presah vľavo 0.099 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+  iPhone_17e 58tvar: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/30AE725E-B3F5-4BE7-A8C4-E5777374B9B6/Documents/tlac.pdf
+ios iPhone_17e zabehnuty-system               ZLE 'k'                      výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+ios iPhone_17e zabehnuty-system               ZLE 't'                      výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+ios iPhone_17e zabehnuty-system               ZLE 'o'                      výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+ios iPhone_17e zabehnuty-system               ZLE 'r'                      výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+ios iPhone_17e zabehnuty-system               ZLE 'n'                      výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+ios iPhone_17e zabehnuty-system               ZLE 'š'                      výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+ios iPhone_17e zabehnuty-system               ZLE 'e'                      výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+ios iPhone_17e zabehnuty-system               ZLE 't'                      výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+ios iPhone_17e zabehnuty-system               ZLE 'i'                      výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+ios iPhone_17e zabehnuty-system               ZLE 'r'                      výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+ios iPhone_17e zabehnuty-system               ZLE 's'                      výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+ios iPhone_17e zabehnuty-system               ZLE 'k'                      výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+ios iPhone_17e zabehnuty-system               ZLE 't'                      výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+ios iPhone_17e zabehnuty-system               ZLE 'a'                      výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+ios iPhone_17e zabehnuty-system               ZLE 'o'                      výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+ios iPhone_17e zabehnuty-system               ZLE 'n'                      výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+ios iPhone_17e zabehnuty-system               ZLE 'l'                      výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(243, 227, 224)
+ios iPhone_17e zabehnuty-system               ZLE 'y'                      výška 1.409 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+ios iPhone_17e zabehnuty-system               ZLE 'a'                      výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+ios iPhone_17e zabehnuty-system               ZLE 'a'                      výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+ios iPhone_17e zabehnuty-system               ZLE '!'                      výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+  iPhone_17e proza: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/30AE725E-B3F5-4BE7-A8C4-E5777374B9B6/Documents/tlac.pdf
+ios iPhone_17e proza: tlač 1 strán
+ios iPhone_17e test-zvyraznenie-proza         ZLE 'červenom slnku nad obz' výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(224, 235, 232)
+ios iPhone_17e test-zvyraznenie-proza         ZLE 'červenom slnku nad obz' výška 1.409 em (očak. 1.365), presah vľavo 0.000 vpravo 0.000 em, multiply, rgb(224, 235, 232)
+ios iPhone_17e test-zvyraznenie-proza         ZLE 'červenom slnku nad obz' výška 1.409 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+ios iPhone_17e test-zvyraznenie-proza         ZLE 'život'                  výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(219, 219, 219)
+ios iPhone_17e test-zvyraznenie-proza         ZLE 'moja minulosť'          výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+ios iPhone_17e test-zvyraznenie-proza         ZLE 'budúcnosť'              prečiarknuté výška 1.350 em (očak. 1.305), presah vľavo 0.000 vpravo 0.000 em, normal, rgb(243, 227, 224)
+ios iPhone_17e test-zvyraznenie-proza         ZLE 'ľah'                    výška 1.409 em (očak. 1.365), presah vľavo 0.100 vpravo 0.000 em, multiply, rgb(243, 227, 224)
+ios iPhone_17e test-zvyraznenie-proza         ZLE 'kosť'                   výška 1.409 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(227, 232, 242)
+  iPhone_17e 58anim: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/30AE725E-B3F5-4BE7-A8C4-E5777374B9B6/Documents/tlac.pdf
+ios iPhone_17e snímka uprostred animácie: dopísaný text: r + zvýraznenie spolu s textom: r
+ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPad Air 13-inch (M4)
+  iPad_Air_13-inch_(M4) t22: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/33C4C12B-696C-4E2E-944C-E0922CEF07B3/Documents/tlac.pdf
+ios iPad_Air_13-inch_(M4) t22: šírka 1024, skript 1.25, {"mierka": 1, "odstup": 1, "potreba": 16.264, "sirka": 24, "pole": 18.684, "stlpce": true, "okraj": true, "doladenie": 0}, scrollWidth 1024, zalomené []
+  iPad_Air_13-inch_(M4) 58: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/33C4C12B-696C-4E2E-944C-E0922CEF07B3/Documents/tlac.pdf
+ios iPad_Air_13-inch_(M4) 58: tlač 2 strán
+ios iPad_Air_13-inch_(M4) zabehnuty-system: udalostí vzor 43, web 43, druhy zhodné, najväčší rozdiel času 0.0000 s
+  iPad_Air_13-inch_(M4) 26: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/33C4C12B-696C-4E2E-944C-E0922CEF07B3/Documents/tlac.pdf
+ios iPad_Air_13-inch_(M4) 26: tlač 2 strán
+ios iPad_Air_13-inch_(M4) test-zvyraznenie-nadpis-vsuvka-spolu: udalostí vzor 23, web 23, druhy zhodné, najväčší rozdiel času 0.0000 s
+  iPad_Air_13-inch_(M4) 26tvar: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/33C4C12B-696C-4E2E-944C-E0922CEF07B3/Documents/tlac.pdf
+ios iPad_Air_13-inch_(M4) test-zvyraznenie-nadpis-vsuvka ZLE '(Nane)'                 výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(224, 235, 232)
+ios iPad_Air_13-inch_(M4) test-zvyraznenie-nadpis-vsuvka ZLE 'ť'                      vsuvka výška 1.327 em (očak. 1.365), presah vľavo 0.099 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+ios iPad_Air_13-inch_(M4) test-zvyraznenie-nadpis-vsuvka ZLE 'm'                      vsuvka výška 1.327 em (očak. 1.365), presah vľavo 0.099 vpravo 0.001 em, multiply, rgb(243, 227, 224)
+ios iPad_Air_13-inch_(M4) test-zvyraznenie-nadpis-vsuvka ZLE 'ám'                     vsuvka výška 1.327 em (očak. 1.365), presah vľavo 0.000 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+ios iPad_Air_13-inch_(M4) test-zvyraznenie-nadpis-vsuvka ZLE 'sm'                     výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.000 em, multiply, rgb(227, 232, 242)
+ios iPad_Air_13-inch_(M4) test-zvyraznenie-nadpis-vsuvka ZLE 'ú'                      vsuvka výška 1.327 em (očak. 1.365), presah vľavo 0.099 vpravo 0.100 em, multiply, rgb(224, 235, 232)
+ios iPad_Air_13-inch_(M4) test-zvyraznenie-nadpis-vsuvka ZLE 'tku'                    výška 1.423 em (očak. 1.365), presah vľavo 0.000 vpravo 0.099 em, multiply, rgb(227, 232, 242)
+ios iPad_Air_13-inch_(M4) test-zvyraznenie-nadpis-vsuvka ZLE 'Po'                     vsuvka výška 1.327 em (očak. 1.365), presah vľavo 0.099 vpravo 0.100 em, multiply, rgb(243, 227, 224)
+ios iPad_Air_13-inch_(M4) test-zvyraznenie-nadpis-vsuvka ZLE 'do'                     vsuvka výška 1.327 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(219, 219, 219)
+ios iPad_Air_13-inch_(M4) test-zvyraznenie-nadpis-vsuvka ZLE '?'                      vsuvka výška 1.327 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(227, 232, 242)
+  iPad_Air_13-inch_(M4) 58tvar: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/33C4C12B-696C-4E2E-944C-E0922CEF07B3/Documents/tlac.pdf
+ios iPad_Air_13-inch_(M4) zabehnuty-system               ZLE 'k'                      výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(243, 227, 224)
+ios iPad_Air_13-inch_(M4) zabehnuty-system               ZLE 't'                      výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(224, 235, 232)
+ios iPad_Air_13-inch_(M4) zabehnuty-system               ZLE 'o'                      výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(243, 227, 224)
+ios iPad_Air_13-inch_(M4) zabehnuty-system               ZLE 'r'                      výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(224, 235, 232)
+ios iPad_Air_13-inch_(M4) zabehnuty-system               ZLE 'n'                      výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(243, 227, 224)
+ios iPad_Air_13-inch_(M4) zabehnuty-system               ZLE 'š'                      výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(227, 232, 242)
+ios iPad_Air_13-inch_(M4) zabehnuty-system               ZLE 'e'                      výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(224, 235, 232)
+ios iPad_Air_13-inch_(M4) zabehnuty-system               ZLE 't'                      výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(243, 227, 224)
+ios iPad_Air_13-inch_(M4) zabehnuty-system               ZLE 'i'                      výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(227, 232, 242)
+ios iPad_Air_13-inch_(M4) zabehnuty-system               ZLE 'r'                      výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(243, 227, 224)
+ios iPad_Air_13-inch_(M4) zabehnuty-system               ZLE 's'                      výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(224, 235, 232)
+ios iPad_Air_13-inch_(M4) zabehnuty-system               ZLE 'k'                      výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(227, 232, 242)
+ios iPad_Air_13-inch_(M4) zabehnuty-system               ZLE 't'                      výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(224, 235, 232)
+ios iPad_Air_13-inch_(M4) zabehnuty-system               ZLE 'a'                      výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(227, 232, 242)
+ios iPad_Air_13-inch_(M4) zabehnuty-system               ZLE 'o'                      výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(243, 227, 224)
+ios iPad_Air_13-inch_(M4) zabehnuty-system               ZLE 'n'                      výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(227, 232, 242)
+ios iPad_Air_13-inch_(M4) zabehnuty-system               ZLE 'l'                      výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.000 em, multiply, rgb(243, 227, 224)
+ios iPad_Air_13-inch_(M4) zabehnuty-system               ZLE 'y'                      výška 1.423 em (očak. 1.365), presah vľavo 0.000 vpravo 0.099 em, multiply, rgb(224, 235, 232)
+ios iPad_Air_13-inch_(M4) zabehnuty-system               ZLE 'a'                      výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(227, 232, 242)
+ios iPad_Air_13-inch_(M4) zabehnuty-system               ZLE 'a'                      výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(243, 227, 224)
+ios iPad_Air_13-inch_(M4) zabehnuty-system               ZLE '!'                      výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(224, 235, 232)
+  iPad_Air_13-inch_(M4) proza: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/33C4C12B-696C-4E2E-944C-E0922CEF07B3/Documents/tlac.pdf
+ios iPad_Air_13-inch_(M4) proza: tlač 2 strán
+ios iPad_Air_13-inch_(M4) test-zvyraznenie-proza         ZLE 'červenom slnku nad obz' výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.000 em, multiply, rgb(224, 235, 232)
+ios iPad_Air_13-inch_(M4) test-zvyraznenie-proza         ZLE 'červenom slnku nad obz' výška 1.423 em (očak. 1.365), presah vľavo 0.000 vpravo 0.099 em, multiply, rgb(224, 235, 232)
+ios iPad_Air_13-inch_(M4) test-zvyraznenie-proza         ZLE 'život'                  výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(219, 219, 219)
+ios iPad_Air_13-inch_(M4) test-zvyraznenie-proza         ZLE 'moja minulosť'          výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.099 em, multiply, rgb(227, 232, 242)
+ios iPad_Air_13-inch_(M4) test-zvyraznenie-proza         ZLE 'budúcnosť'              prečiarknuté výška 1.364 em (očak. 1.305), presah vľavo 0.000 vpravo 0.000 em, normal, rgb(243, 227, 224)
+ios iPad_Air_13-inch_(M4) test-zvyraznenie-proza         ZLE 'ľah'                    výška 1.423 em (očak. 1.365), presah vľavo 0.099 vpravo 0.000 em, multiply, rgb(243, 227, 224)
+ios iPad_Air_13-inch_(M4) test-zvyraznenie-proza         ZLE 'kosť'                   výška 1.423 em (očak. 1.365), presah vľavo 0.000 vpravo 0.099 em, multiply, rgb(227, 232, 242)
+  iPad_Air_13-inch_(M4) 58anim: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/33C4C12B-696C-4E2E-944C-E0922CEF07B3/Documents/tlac.pdf
+ios iPad_Air_13-inch_(M4) snímka uprostred animácie: dopísaný text: r + zvýraznenie spolu s textom: r
+ios: chýb 70
