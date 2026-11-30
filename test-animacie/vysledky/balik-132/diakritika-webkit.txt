@@ -1,0 +1,25 @@
+webkit 27.2
+webkit test-diakritika trieda diakritika-bez-znamienok: OK  font-palette True, maska True, textových úsekov 42, posun písmen s triedou 0.0000 px, písmen so znamienkom 29
+    rumelka #A73923: farebných bodov bez triedy 898 (priemer (179, 86, 67)), s triedou 0
+    medenka #1E7359: farebných bodov bez triedy 118 (priemer (44, 124, 99)), s triedou 0
+    lazurit #3A5AA1: farebných bodov bez triedy 129 (priemer (75, 104, 169)), s triedou 0
+webkit test-diakritika kópie  3.575 s OK  znamienka: zaľúbi: kópií 2, porovnaných 2, najväčší rozdiel bodu 16, písmená s bodmi nad 64 (znak, max, počet): []
+webkit test-diakritika kópie  5.032 s ZLE znamienka: Keď démoni sa budú ľudí báť: kópií 7, porovnaných 7, najväčší rozdiel bodu 220, písmená s bodmi nad 64 (znak, max, počet): [('ď', 79, 9), ('é', 220, 47), ('ú', 124, 21), ('ľ', 120, 12), ('í', 215, 31), ('á', 198, 33), ('ť', 202, 33)]
+webkit test-diakritika kópie  6.515 s ZLE znamienka: sväteckých: kópií 2, porovnaných 2, najväčší rozdiel bodu 166, písmená s bodmi nad 64 (znak, max, počet): [('ä', 101, 16), ('ý', 166, 24)]
+webkit test-diakritika kópie  7.679 s ZLE znamienka: ťĽ Ď Ť Ô Ä Á Í: kópií 8, porovnaných 8, najväčší rozdiel bodu 220, písmená s bodmi nad 64 (znak, max, počet): [('Ľ', 220, 35), ('Ď', 95, 8), ('Ť', 162, 30), ('Ô', 137, 24), ('Ä', 220, 50), ('Á', 157, 21), ('Í', 220, 35)]
+webkit test-diakritika kópie  9.186 s ZLE znamienka: S ľahkosťou maľujú: kópií 4, porovnaných 4, najväčší rozdiel bodu 163, písmená s bodmi nad 64 (znak, max, počet): [('ú', 163, 24)]
+webkit test-diakritika kópie 15.647 s OK  znamienka: láska: kópií 1, porovnaných 1, najväčší rozdiel bodu 32, písmená s bodmi nad 64 (znak, max, počet): []
+webkit test-diakritika kópie 16.797 s ZLE znamienka: ublížili: kópií 2, porovnaných 2, najväčší rozdiel bodu 183, písmená s bodmi nad 64 (znak, max, počet): [('í', 183, 25), ('ž', 119, 19)]
+webkit test-diakritika kópie 17.651 s ZLE znamienka: S ľahkosťou: kópií 2, porovnaných 2, najväčší rozdiel bodu 225, písmená s bodmi nad 64 (znak, max, počet): [('ľ', 130, 13), ('ť', 225, 41)]
+webkit test-diakritika kópie 18.505 s ZLE znamienka: veľká: kópií 2, porovnaných 2, najväčší rozdiel bodu 212, písmená s bodmi nad 64 (znak, max, počet): [('ľ', 199, 16), ('á', 212, 30)]
+webkit test-diakritika kópie 19.305 s OK  znamienka: ŕ: kópií 1, porovnaných 1, najväčší rozdiel bodu 24, písmená s bodmi nad 64 (znak, max, počet): []
+webkit test-diakritika kópie 20.455 s ZLE znamienka: môj: kópií 1, porovnaných 1, najväčší rozdiel bodu 197, písmená s bodmi nad 64 (znak, max, počet): [('ô', 197, 65)]
+webkit test-diakritika kópie 21.255 s ZLE znamienka: zaľúbi: kópií 2, porovnaných 2, najväčší rozdiel bodu 197, písmená s bodmi nad 64 (znak, max, počet): [('ľ', 197, 19), ('ú', 197, 72)]
+webkit test-diakritika-proza trieda diakritika-bez-znamienok: OK  font-palette True, maska True, textových úsekov 9, posun písmen s triedou 0.0000 px, písmen so znamienkom 5
+    rumelka #A73923: farebných bodov bez triedy 50 (priemer (179, 86, 67)), s triedou 0
+    medenka #1E7359: farebných bodov bez triedy 98 (priemer (49, 127, 103)), s triedou 0
+    lazurit #3A5AA1: farebných bodov bez triedy 0 (priemer None), s triedou 0
+webkit test-diakritika-proza kópie  4.375 s ZLE znamienka: červenom slnku nad obzorom.: kópií 1, porovnaných 1, najväčší rozdiel bodu 92, písmená s bodmi nad 64 (znak, max, počet): [('č', 92, 21)]
+webkit test-diakritika-proza kópie  5.525 s ZLE znamienka: Melanchólia sa vydala za ľahkosť a splodili dieťa okamihu. (1): kópií 4, porovnaných 4, najväčší rozdiel bodu 225, písmená s bodmi nad 64 (znak, max, počet): [('ó', 191, 31), ('ľ', 225, 14), ('ť', 211, 33)]
+webkit test-diakritika-proza kópie  6.519 s ZLE znamienka: Melanchólia sa vydala za ľahkosť a splodili dieťa okamihu. (2): kópií 4, porovnaných 4, najväčší rozdiel bodu 225, písmená s bodmi nad 64 (znak, max, počet): [('ó', 191, 31), ('ľ', 225, 14), ('ť', 211, 33)]
+webkit: chýb 12
