@@ -1114,18 +1114,24 @@
   function zmerajDiakritiku(els, zaklad, zakladY) {
     els = [].concat(els);
     var dc = farbaTriedy(els[0], "znacka-"), ins = els[0].closest("ins.vsuvka"), pismena = [], riadky = [];
-    // posun pera písmena bez vyrovnania s nasledujúcim (Range ho zahŕňa): samotné písmeno v dočasnom prvku
+    // Polohy písmen: ľavý okraj úseku textového uzla v riadku (Range celého uzla) + posun pera v úseku (šírka
+    // textu od začiatku úseku po písmeno vrátane vyrovnania dvojíc, mínus písmeno samé, v dočasnom prvku
+    // s rovnakým písmom – ako modul) + roztiahnutie medzier pri zarovnaní do bloku (z rámikov začiatkov slov).
+    // Rámik jedného znaku z Range sa použije, len keď sa s výpočtom zhoduje: WebKit ho zaokrúhľuje na celé body displeja.
     var miera = document.createElement("span");
     miera.setAttribute("aria-hidden", "true");
-    miera.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;white-space:pre;letter-spacing:normal";
+    miera.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;white-space:pre;letter-spacing:normal;word-spacing:normal";
     miera.appendChild(document.createTextNode(""));
     document.body.appendChild(miera);
-    var rm = document.createRange();
-    function posunPera(cs, znak) {
-      KOPIA.forEach(function (p) { var h = cs.getPropertyValue(p); if (h) miera.style.setProperty(p, h); });
-      miera.firstChild.nodeValue = znak;
-      rm.selectNodeContents(miera.firstChild);
-      return rm.getBoundingClientRect().width;
+    function sirka(text) {
+      miera.firstChild.nodeValue = text;
+      return miera.getBoundingClientRect().width;
+    }
+    var r = document.createRange();
+    function ramik(n, k) {
+      r.setStart(n, k);
+      r.setEnd(n, k + 1);
+      return Array.prototype.filter.call(r.getClientRects(), function (x) { return x.width > 0; })[0] || null;
     }
     els.forEach(function (el) {
       var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
@@ -1134,18 +1140,50 @@
         if (rod.closest(CIARA) || rod.closest("ins.vsuvka") !== ins) continue;
         var lc = farbaPismena(n);
         if (lc === dc) continue;
-        var cs = getComputedStyle(rod), kurziva = cs.fontStyle !== "normal";
-        for (var k = 0; k < n.nodeValue.length; k++) {
-          var znak = n.nodeValue.charAt(k), ob = oblastZnaku(znak, kurziva);
-          if (!ob) continue;
-          var r = document.createRange();
-          r.setStart(n, k);
-          r.setEnd(n, k + 1);
-          var q = Array.prototype.filter.call(r.getClientRects(), function (x) { return x.width > 0; })[0];
-          if (!q) continue;
-          pismena.push({ uzol: n, k: k, znak: znak, ob: ob, lc: lc, rod: rod, fs: parseFloat(cs.fontSize),
-                         l: q.left - zaklad, p: q.left - zaklad + posunPera(cs, znak), t: q.top - zakladY });
+        var cs = getComputedStyle(rod), kurziva = cs.fontStyle !== "normal", t = n.nodeValue, potrebne = [];
+        for (var k = 0; k < t.length; k++) if (oblastZnaku(t.charAt(k), kurziva)) potrebne.push(k);
+        if (!potrebne.length) continue;
+        KOPIA.forEach(function (p) { var h = cs.getPropertyValue(p); if (h) miera.style.setProperty(p, h); });
+        var zlucit = !/^pre/.test(cs.whiteSpace), blok = /^justify/.test(cs.textAlign);
+        var pre = function (x) { return zlucit ? x.replace(/[ \t\n\r\f]+/g, " ") : x; };
+        r.selectNodeContents(n);
+        var useky = Array.prototype.filter.call(r.getClientRects(), function (x) { return x.width > 0; });
+        // úsek každého znaku (podľa zvislého stredu jeho rámika) a začiatok úseku
+        var usekZnaku = [], zaciatok = [];
+        for (k = 0; k < t.length; k++) {
+          var q = ramik(n, k), f = -1;
+          if (q) useky.forEach(function (x, i) {
+            var st = (q.top + q.bottom) / 2;
+            if (f < 0 && st >= x.top && st <= x.bottom && q.right > x.left - 1 && q.left < x.right + 1) f = i;
+          });
+          usekZnaku.push({ q: q, f: f });
+          if (f >= 0 && zaciatok[f] === undefined) zaciatok[f] = k;
         }
+        var poPero = function (k, f) { return sirka(pre(t.slice(zaciatok[f], k + 1))) - sirka(t.charAt(k)); };
+        var medzier = function (k, f) { return (pre(t.slice(zaciatok[f], k)).match(/ /g) || []).length; };
+        // roztiahnutie jednej medzery v úseku (zarovnanie do bloku): najmenšie štvorce cez začiatky slov
+        var roztiahnutie = useky.map(function (x, f) {
+          if (!blok || zaciatok[f] === undefined) return 0;
+          var su = 0, ss = 0;
+          for (var k = zaciatok[f] + 1; k < t.length; k++) {
+            var u = usekZnaku[k];
+            if (u.f !== f || !u.q || !/\s/.test(t.charAt(k - 1)) || /\s/.test(t.charAt(k))) continue;
+            var m = medzier(k, f);
+            if (!m) continue;
+            su += m * (u.q.left - x.left - poPero(k, f)); ss += m * m;
+          }
+          return ss ? su / ss : 0;
+        });
+        potrebne.forEach(function (k) {
+          var u = usekZnaku[k], znak = t.charAt(k);
+          if (!u.q) return;
+          var x = u.f >= 0 ? useky[u.f] : null;
+          var l = x ? x.left + poPero(k, u.f) + roztiahnutie[u.f] * medzier(k, u.f) : u.q.left;
+          // Range znaku je presnejší (bez dvojitého zaokrúhlenia šírok na 1/64 px), ak nie je zaokrúhlený na body displeja
+          if (Math.abs(u.q.left - l) < 0.04) l = u.q.left;
+          pismena.push({ uzol: n, k: k, znak: znak, ob: oblastZnaku(znak, kurziva), lc: lc, rod: rod, fs: parseFloat(cs.fontSize),
+                         l: l - zaklad, p: l - zaklad + sirka(znak), t: (x ? x.top : u.q.top) - zakladY });
+        });
       }
     });
     document.body.removeChild(miera);
@@ -1166,7 +1204,7 @@
     };
   }
   // Znamienka pribúdajú vo vrstve nad textom: každé písmeno ako kópia (rovnaké písmo, rez, veľkosť a paleta,
-  // na mieste písmena podľa Range), orezaná na oblasť znamienka (clip-path), takže z kópie je vidieť len
+  // na zmeranom mieste písmena), orezaná na oblasť znamienka (clip-path), takže z kópie je vidieť len
   // znamienko a písmeno sa nekreslí dvakrát. Pôvodný úsek má medzitým triedu diakritika-bez-znamienok
   // (CSS 1.33: znamienka priehľadné, písmená na mieste). Odkrýva maska s mäkkou hranou ako pri texte.
   // (Kópia s priehľadným písmenom nejde: Chromium násobí priehľadnosťou farby písma aj farebné vrstvy.)
@@ -1192,16 +1230,14 @@
       z.kopia = c;
       z.sonda = sonda;
     });
-    // doladenie polohy: písmeno kópie presne na písmeno textu (oba rámiky z Range, rovnaké písmo); na 6 miest,
-    // lebo prehliadač zaokrúhľuje polohy na 1/64 px a iný zlomok by písmeno vykreslil inak
+    // doladenie polohy: písmeno kópie (rámik celého textu kópie z Range, rovnaké písmo) presne na zmeranú polohu
+    // písmena; na 6 miest, lebo prehliadač zaokrúhľuje polohy na 1/64 px a iný zlomok by písmeno vykreslil inak
     var r = document.createRange();
     for (var kolo = 0; kolo < 2; kolo++) {   // druhé kolo: zvyšok po zaokrúhlení na 1/64 px
       var posun = a.pismena.map(function (z) {
-        r.setStart(z.uzol, z.k); r.setEnd(z.uzol, z.k + 1);
-        var o = Array.prototype.filter.call(r.getClientRects(), function (x) { return x.width > 0; })[0];
         r.selectNodeContents(z.kopia.firstChild);
         var q = r.getBoundingClientRect();
-        return o ? [o.left - q.left, o.top - q.top] : [0, 0];
+        return [z.l + kb.left - q.left, z.t + kb.top - q.top];
       });
       a.pismena.forEach(function (z, i) {
         if (posun[i][0]) z.kopia.style.left = cislo(parseFloat(z.kopia.style.left) + posun[i][0], 6);
