@@ -1,0 +1,31 @@
+firefox test-zvyraznenie: udalostí vzor 43, web 43, druhy zhodné, najväčší rozdiel času 0.0000 s
+firefox test-zvyraznenie-spolu: udalostí vzor 43, web 43, druhy zhodné, najväčší rozdiel času 0.0000 s
+firefox test-zvyraznenie-nadpis-vsuvka: udalostí vzor 23, web 23, druhy zhodné, najväčší rozdiel času 0.0000 s
+firefox test-zvyraznenie-nadpis-vsuvka-spolu: udalostí vzor 23, web 23, druhy zhodné, najväčší rozdiel času 0.0000 s
+firefox test-zvyraznenie-proza: udalostí vzor 7, web 7, druhy zhodné, najväčší rozdiel času 0.4221 s
+firefox test-poradie-farieb: udalostí vzor 21, web 21, druhy zhodné, najväčší rozdiel času 0.0000 s
+firefox test-diakritika: udalostí vzor 19, web 19, druhy zhodné, najväčší rozdiel času 0.0001 s
+    diakritika 3.400–3.750 cervena           | diakritika 3.400–3.750 znamienka: zaľúbi
+    diakritika 4.200–5.866 cervena           | diakritika 4.200–5.866 znamienka: Keď démoni sa budú ľudí báť
+    diakritika 6.316–6.718 cervena           | diakritika 6.316–6.718 znamienka: sväteckých
+    diakritika 7.168–8.202 cervena           | diakritika 7.168–8.202 znamienka: ťĽ Ď Ť Ô Ä Á Í
+    diakritika 8.652–9.737 cervena           | diakritika 8.652–9.737 znamienka: S ľahkosťou maľujú
+    text 10.187–10.930 cervena               | text 10.187–10.930 dopísaný text: S ľahkosťou
+    ciara 11.380–11.630 cervena              | ciara 11.380–11.630 výmaz: ľudstvo
+    ciara 12.080–12.330 cervena              | ciara 12.080–12.330 výmaz: ť
+    striska 12.780–13.180 cervena            | striska 12.780–13.180 stríška: veľká
+    text 13.330–13.680 cervena               | text 13.330–13.680 text: veľká
+    striska 14.130–14.530 cervena            | striska 14.130–14.530 stríška: ŕ
+    text 14.680–15.030 cervena               | text 14.680–15.030 text: ŕ
+    diakritika 15.480–15.830 cervena         | diakritika 15.480–15.830 znamienka: láska
+    diakritika 16.630–16.980 zelena          | diakritika 16.630–16.980 znamienka: ublížili
+    diakritika 17.430–17.892 zelena          | diakritika 17.430–17.892 znamienka: S ľahkosťou
+    diakritika 18.341–18.692 zelena          | diakritika 18.342–18.692 znamienka: veľká
+    diakritika 19.142–19.491 zelena          | diakritika 19.142–19.492 znamienka: ŕ
+    diakritika 20.291–20.642 modra           | diakritika 20.292–20.642 znamienka: môj
+    diakritika 21.091–21.442 modra           | diakritika 21.092–21.442 znamienka: zaľúbi
+firefox test-diakritika-proza: udalostí vzor 3, web 3, druhy zhodné, najväčší rozdiel času 0.7562 s
+    diakritika 4.200–4.550 cervena           | diakritika 4.200–4.550 znamienka: červenom slnku nad obzorom.
+    diakritika 5.350–6.456 zelena            | diakritika 5.350–5.700 znamienka: Melanchólia sa vydala za ľahkosť a splo
+    diakritika 6.606–7.534 zelena            | diakritika 5.850–7.187 znamienka: Melanchólia sa vydala za ľahkosť a splo
+firefox: animované zverejnené texty pred a po (15), zmena: žiadna
