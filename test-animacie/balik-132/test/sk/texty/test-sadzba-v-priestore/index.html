@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tri podoby jazyka – WASGENSTEIG</title>
+  <link rel="canonical" href="https://www.wasgensteig.com/sk/texty/test-sadzba-v-priestore/">
+  
+  <link rel="alternate" hreflang="sk" href="https://www.wasgensteig.com/sk/texty/test-sadzba-v-priestore/">
+  
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/wasgensteig-favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/wasgensteig-favicon-180.png">
+  <link rel="preload" href="/assets/fonts/eb-garamond-v33-latin_latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="/assets/css/styl.css?v=mx3ocpdy">
+  <link rel="stylesheet" href="/assets/css/wasgensteig-vsuvka.css?v=mx3ocpdy">
+  <script src="/assets/js/wasgensteig-vsuvka.js?v=mx3ocpdy" defer></script>
+</head>
+<body>
+  <a class="preskocit" href="#obsah">Preskočiť na obsah</a>
+  <header class="hlavicka">
+  <div class="hlavicka-riadok">
+    <a class="logo" href="/sk/">
+      <img src="/assets/img/wasgensteig-napis.svg" alt="Wasgensteig" width="1000" height="88">
+    </a>
+    <nav class="menu" aria-label="Hlavné menu">
+      <ul>
+        <li><a href="/sk/texty/" aria-current="true">Obsah</a></li>
+      </ul>
+    </nav>
+    
+<nav class="jazyky" aria-label="Jazyk">
+  <details>
+    <summary title="Slovenčina"><span lang="sk">SK</span><svg class="jazyky-sipka" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></summary>
+    <ul>
+      <li>
+        <span lang="sk" aria-current="true">Slovenčina</span>
+      </li>
+      <li>
+        <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+      </li>
+      <li>
+        <a href="/en/" lang="en" hreflang="en">English</a>
+      </li>
+    </ul>
+  </details>
+</nav>
+
+  </div>
+</header>
+
+  <main id="obsah">
+    
+<article class="text text--vers">
+  <header class="text-hlavicka">
+    <p class="druh">báseň</p>
+    <h1>Tri podoby jazyka</h1>
+  </header>
+  <div class="text-telo">
+    <p class="strofa"><span class="vers">Jazyk<span class="stlpec"></span>plodný,</span><span class="vers">nie vždy<span class="stlpec"></span>vhodný.</span></p>
+<p class="strofa"><span class="vers">Jazyk<span class="stlpec"></span>rodný,</span><span class="vers">pestuj<span class="stlpec"></span>plodný.</span></p>
+<p class="strofa"><span class="vers">Jazyk<span class="stlpec"></span>vhodný,</span><span class="vers">srdcu<span class="stlpec"></span>schodný.</span></p>
+<p class="strofa"><span class="vers">Svet</span><span class="vers" style="--odsadenie: 13">Priedomie</span><span class="vers">Svetlo</span><span class="vers" style="--odsadenie: 13">Svet v&nbsp;dome</span><span class="vers">Svedomie</span></p>
+<p class="strofa"><span class="vers">Slovo bodá.</span><span class="vers">Sloboda –</span><span class="vers schod">slovo dá</span><span class="vers">Ale máme čas&nbsp;&nbsp; čítať?</span></p>
+<p class="strofa"><span class="vers">Peklo a&nbsp;raj.<span class="okraj">Som staromódny,</span></span><span class="vers">Sú v&nbsp;jednej izbe.<span class="okraj">alebo len starý</span></span><span class="vers">Oddelené jemným závesom.<span class="okraj">a&nbsp;módny?</span></span><span class="vers">Je otvorené okno.</span><span class="vers">A&nbsp;fúka vietor.<span class="okraj"><em>Staromódny</em></span></span></p>
+
+  </div>
+  
+</article>
+
+  </main>
+  
+<footer class="paticka">
+  <ul>
+    <li><a href="/sk/o-mne/">O mne</a></li>
+    <li><a href="/sk/impressum/">Impressum</a></li>
+    <li><a href="/sk/ochrana-udajov/">Ochrana osobných údajov</a></li>
+  </ul>
+</footer>
+
+  <script>
+    // Rozbalený výber jazyka sa zatvorí klikom mimo neho alebo klávesom Esc.
+    // (Bez JavaScriptu funguje tiež, len sa zatvára opätovným klikom na SK.)
+    document.addEventListener("click", function (e) {
+      var d = document.querySelector(".jazyky details[open]");
+      if (d && !d.contains(e.target)) d.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      var d = document.querySelector(".jazyky details[open]");
+      if (d && e.key === "Escape") {
+        d.open = false;
+        d.querySelector("summary").focus();
+      }
+    });
+  </script>
+</body>
+</html>

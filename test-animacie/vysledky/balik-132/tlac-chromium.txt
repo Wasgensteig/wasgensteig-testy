@@ -1,0 +1,44 @@
+Chromium 158.0.8127.36
+chromium-tlac-zabehnuty-system.pdf strana 1: obrázkov 0, znakov textu 386, podkladov 21
+   podklad #F3E3E0 „k“ písmo 15.00 pt: presah vľavo -0.013 em, vpravo -0.006 em, výška 1.350 em
+   podklad #E0EBE8 „t“ písmo 15.00 pt: presah vľavo -0.008 em, vpravo -0.006 em, výška 1.350 em
+   podklad #F3E3E0 „o“ písmo 15.00 pt: presah vľavo +0.005 em, vpravo -0.000 em, výška 1.350 em
+   podklad #E0EBE8 „r“ písmo 15.00 pt: presah vľavo -0.015 em, vpravo -0.019 em, výška 1.350 em
+   podklad #F3E3E0 „n“ písmo 15.00 pt: presah vľavo +0.024 em, vpravo -0.002 em, výška 1.350 em
+   podklad #E3E8F2 „š“ písmo 15.00 pt: presah vľavo +0.015 em, vpravo +0.012 em, výška 1.350 em
+   podklad #E0EBE8 „e“ písmo 15.00 pt: presah vľavo +0.002 em, vpravo +0.008 em, výška 1.350 em
+   podklad #F3E3E0 „t“ písmo 15.00 pt: presah vľavo -0.008 em, vpravo -0.006 em, výška 1.350 em
+   podklad #E3E8F2 „i“ písmo 15.00 pt: presah vľavo +0.020 em, vpravo -0.015 em, výška 1.350 em
+   podklad #F3E3E0 „r“ písmo 15.00 pt: presah vľavo -0.015 em, vpravo -0.019 em, výška 1.350 em
+   podklad #E0EBE8 „s“ písmo 15.00 pt: presah vľavo +0.002 em, vpravo +0.025 em, výška 1.350 em
+   podklad #E3E8F2 „k“ písmo 15.00 pt: presah vľavo -0.013 em, vpravo -0.007 em, výška 1.350 em
+   podklad #E0EBE8 „t“ písmo 15.00 pt: presah vľavo -0.008 em, vpravo -0.006 em, výška 1.350 em
+   podklad #E3E8F2 „a“ písmo 15.00 pt: presah vľavo +0.013 em, vpravo -0.012 em, výška 1.350 em
+   podklad #F3E3E0 „o“ písmo 15.00 pt: presah vľavo +0.019 em, vpravo -0.014 em, výška 1.350 em
+   podklad #E3E8F2 „n“ písmo 15.00 pt: presah vľavo +0.023 em, vpravo -0.001 em, výška 1.350 em
+   podklad #F3E3E0 „l“ písmo 15.00 pt: presah vľavo -0.014 em, vpravo +0.024 em, výška 1.350 em
+   podklad #E0EBE8 „y“ písmo 15.00 pt: presah vľavo -0.023 em, vpravo -0.015 em, výška 1.350 em
+   podklad #E3E8F2 „a“ písmo 15.00 pt: presah vľavo +0.024 em, vpravo -0.023 em, výška 1.350 em
+   podklad #F3E3E0 „a“ písmo 15.00 pt: presah vľavo +0.014 em, vpravo -0.013 em, výška 1.350 em
+   podklad #E0EBE8 „!“ písmo 15.00 pt: presah vľavo +0.015 em, vpravo -0.015 em, výška 1.350 em
+chromium-tlac-test-zvyraznenie-nadpis-vsuvka.pdf strana 1: obrázkov 0, znakov textu 154, podkladov 10
+   podklad #E0EBE8 „(Nane)“ písmo 15.00 pt: presah vľavo -0.025 em, vpravo -0.002 em, výška 1.350 em
+   podklad #E3E8F2 „smú“ písmo 15.00 pt: presah vľavo +0.023 em, vpravo -0.199 em, výška 1.350 em
+   podklad #E3E8F2 „tkuú“ písmo 15.00 pt: presah vľavo -0.249 em, vpravo +0.015 em, výška 1.350 em
+   podklad #F3E3E0 „ť“ písmo 12.75 pt: presah vľavo +0.072 em, vpravo +0.085 em, výška 1.353 em
+   podklad #F3E3E0 „m“ písmo 12.75 pt: presah vľavo +0.072 em, vpravo -0.026 em, výška 1.353 em
+   podklad #E0EBE8 „ám“ písmo 12.75 pt: presah vľavo +0.027 em, vpravo +0.090 em, výška 1.353 em
+   podklad #E0EBE8 „ú“ písmo 12.75 pt: presah vľavo +0.119 em, vpravo +0.119 em, výška 1.412 em
+   podklad #F3E3E0 „Po“ písmo 12.75 pt: presah vľavo +0.108 em, vpravo +0.072 em, výška 1.353 em
+   podklad #DBDBDB „do“ písmo 12.75 pt: presah vľavo +0.078 em, vpravo +0.097 em, výška 1.353 em
+   podklad #E3E8F2 „?“ písmo 12.75 pt: presah vľavo +0.101 em, vpravo +0.111 em, výška 1.353 em
+chromium-tlac-test-zvyraznenie-proza.pdf strana 1: obrázkov 0, znakov textu 296, podkladov 7
+   podklad #E0EBE8 „červenomslnkunadobzorom.Nebodo“ písmo 15.00 pt: presah vľavo -0.020 em, vpravo +0.025 em, výška 1.350 em
+   podklad #E0EBE8 „mňapreniklosvojímpohľadom.“ písmo 15.00 pt: presah vľavo -0.025 em, vpravo -0.008 em, výška 1.350 em
+   podklad #DBDBDB „život“ písmo 15.00 pt: presah vľavo +0.002 em, vpravo +0.004 em, výška 1.350 em
+   podklad #E3E8F2 „mojaminulosť“ písmo 15.00 pt: presah vľavo -0.025 em, vpravo -0.007 em, výška 1.350 em
+   podklad #F3E3E0 „budúcnosť“ písmo 15.00 pt: presah vľavo +0.008 em, vpravo +0.015 em, výška 1.300 em
+   podklad #F3E3E0 „ľah“ písmo 15.00 pt: presah vľavo +0.004 em, vpravo -0.022 em, výška 1.350 em
+   podklad #E3E8F2 „kosť“ písmo 15.00 pt: presah vľavo +0.023 em, vpravo -0.024 em, výška 1.350 em
+chromium-tlac-test-diakritika.pdf strana 1: obrázkov 0, znakov textu 462, podkladov 0
+Chromium tlač: strán s obrázkami 0

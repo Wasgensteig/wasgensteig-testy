@@ -25,13 +25,11 @@ jobs:
           python-version: "3.12"
       - run: pip install playwright numpy pillow selenium pymupdf imageio-ffmpeg
       - run: python -m playwright install --with-deps firefox
-      - run: mkdir -p test-animacie/vysledky/balik-130 && python test-animacie/balik-130/casy.py firefox test-animacie/balik-130/test test-animacie/balik-130/old test-animacie/balik-130/new 8990 | tee test-animacie/vysledky/balik-130/casy-firefox.txt
-      - run: python test-animacie/balik-130/kontrola130.py test-animacie/balik-130/test 8994 firefox 390 | tee test-animacie/vysledky/balik-130/kontrola-firefox.txt
-      - run: python test-animacie/balik-130/kontrola130.py test-animacie/balik-130/test 8995 firefox 1280 | tee -a test-animacie/vysledky/balik-130/kontrola-firefox.txt
-      - run: python test-animacie/balik-1272/uzke.py test-animacie/balik-130/test 8996 firefox test-animacie/vysledky/balik-130 | tee test-animacie/vysledky/balik-130/uzke-firefox.txt
-      - run: python test-animacie/balik-130/regres.py firefox test-animacie/balik-130/old test-animacie/balik-130/new | tee test-animacie/vysledky/balik-130/regres-firefox.txt
-      - run: python test-animacie/balik-130/regres.py firefox test-animacie/balik-130/old test-animacie/balik-130/new print | tee -a test-animacie/vysledky/balik-130/regres-firefox.txt
-      - run: for s in zabehnuty-system test-zvyraznenie-nadpis-vsuvka test-zvyraznenie-proza; do python test-animacie/balik-130/tlac-firefox-strana.py test-animacie/balik-130/test 8997 test-animacie/vysledky/balik-130 $s; done | tee test-animacie/vysledky/balik-130/tlac-firefox.txt
+      - run: mkdir -p test-animacie/vysledky/balik-132 && python test-animacie/balik-132/casy132.py firefox test-animacie/balik-132/test test-animacie/balik-132/old test-animacie/balik-132/new 8990 | tee test-animacie/vysledky/balik-132/casy-firefox.txt
+      - run: python test-animacie/balik-132/diakritika132.py firefox test-animacie/balik-132/test 8994 test-animacie/vysledky/balik-132 2 | tee test-animacie/vysledky/balik-132/diakritika-firefox.txt
+      - run: python test-animacie/balik-130/regres.py firefox test-animacie/balik-132/old test-animacie/balik-132/new | tee test-animacie/vysledky/balik-132/regres-firefox.txt
+      - run: python test-animacie/balik-130/regres.py firefox test-animacie/balik-132/old test-animacie/balik-132/new print | tee -a test-animacie/vysledky/balik-132/regres-firefox.txt
+      - run: python test-animacie/balik-132/tlac-firefox132.py test-animacie/balik-132/test 8997 test-animacie/vysledky/balik-132 | tee test-animacie/vysledky/balik-132/tlac-firefox.txt
       - name: Výsledky do repozitára
         if: always()
         run: |
@@ -49,14 +47,12 @@ jobs:
           python-version: "3.12"
       - run: pip install playwright numpy pillow selenium pymupdf imageio-ffmpeg
       - run: python -m playwright install webkit
-      - run: mkdir -p test-animacie/vysledky/balik-130 && python test-animacie/balik-130/casy.py webkit test-animacie/balik-130/test test-animacie/balik-130/old test-animacie/balik-130/new 8980 | tee test-animacie/vysledky/balik-130/casy-webkit.txt
-      - run: python test-animacie/balik-130/kontrola130.py test-animacie/balik-130/test 8984 webkit 390 | tee test-animacie/vysledky/balik-130/kontrola-webkit.txt
-      - run: python test-animacie/balik-130/kontrola130.py test-animacie/balik-130/test 8985 webkit 1280 | tee -a test-animacie/vysledky/balik-130/kontrola-webkit.txt
-      - run: python test-animacie/balik-1272/uzke.py test-animacie/balik-130/test 8986 webkit test-animacie/vysledky/balik-130 | tee test-animacie/vysledky/balik-130/uzke-webkit.txt
-      - run: python test-animacie/balik-130/regres.py webkit test-animacie/balik-130/old test-animacie/balik-130/new | tee test-animacie/vysledky/balik-130/regres-webkit.txt
-      - run: python test-animacie/balik-130/regres.py webkit test-animacie/balik-130/old test-animacie/balik-130/new print | tee -a test-animacie/vysledky/balik-130/regres-webkit.txt
-      - run: python test-animacie/balik-130/safari130.py test-animacie/balik-130/test 8987 test-animacie/vysledky/balik-130 | tee test-animacie/vysledky/balik-130/safari-mac.txt
-      - run: python test-animacie/balik-130/ios/beh-ios.py test-animacie/balik-130/test 8988 test-animacie/vysledky/balik-130 | tee test-animacie/vysledky/balik-130/ios.txt
+      - run: mkdir -p test-animacie/vysledky/balik-132 && python test-animacie/balik-132/casy132.py webkit test-animacie/balik-132/test test-animacie/balik-132/old test-animacie/balik-132/new 8980 | tee test-animacie/vysledky/balik-132/casy-webkit.txt
+      - run: python test-animacie/balik-132/diakritika132.py webkit test-animacie/balik-132/test 8984 test-animacie/vysledky/balik-132 2 | tee test-animacie/vysledky/balik-132/diakritika-webkit.txt
+      - run: python test-animacie/balik-130/regres.py webkit test-animacie/balik-132/old test-animacie/balik-132/new | tee test-animacie/vysledky/balik-132/regres-webkit.txt
+      - run: python test-animacie/balik-130/regres.py webkit test-animacie/balik-132/old test-animacie/balik-132/new print | tee -a test-animacie/vysledky/balik-132/regres-webkit.txt
+      - run: python test-animacie/balik-132/safari132.py test-animacie/balik-132/test 8987 test-animacie/vysledky/balik-132 | tee test-animacie/vysledky/balik-132/safari-mac.txt
+      - run: python test-animacie/balik-132/ios/beh-ios132.py test-animacie/balik-132/test 8988 test-animacie/vysledky/balik-132 | tee test-animacie/vysledky/balik-132/ios.txt
       - name: Výsledky do repozitára
         if: always()
         run: |

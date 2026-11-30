@@ -1,0 +1,27 @@
+{
+ "video": "t15-test-diakritika-proza",
+ "pocetSnimok": 316,
+ "snimokZaSekundu": 30,
+ "nadpisPosledny": false,
+ "zvyraznenieSpolu": false,
+ "udalosti": [
+  {
+   "druh": "diakritika",
+   "t0": 4.2,
+   "t1": 4.55,
+   "farba": "cervena"
+  },
+  {
+   "druh": "diakritika",
+   "t0": 5.35,
+   "t1": 6.4562,
+   "farba": "zelena"
+  },
+  {
+   "druh": "diakritika",
+   "t0": 6.6062,
+   "t1": 7.5339,
+   "farba": "zelena"
+  }
+ ]
+}
