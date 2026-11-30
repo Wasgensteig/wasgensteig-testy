@@ -1,0 +1,72 @@
+Firefox 160.0.1
+firefox-tlac-zabehnuty-system.pdf strana 1: obrázkov 0, znakov textu 386, podkladov 21
+   podklad #F3E3E0 „k“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E0EBE8 „t“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #F3E3E0 „o“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo -0.015 em, výška 1.360 em
+   podklad #E0EBE8 „r“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #F3E3E0 „n“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E3E8F2 „š“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E0EBE8 „e“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #F3E3E0 „t“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E3E8F2 „i“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #F3E3E0 „r“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E0EBE8 „s“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E3E8F2 „k“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E0EBE8 „t“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E3E8F2 „a“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #F3E3E0 „o“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E3E8F2 „n“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #F3E3E0 „l“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E0EBE8 „y“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E3E8F2 „a“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #F3E3E0 „a“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E0EBE8 „!“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+firefox-tlac-zabehnuty-system-pozadia.pdf strana 1: obrázkov 0, znakov textu 386, podkladov 21
+   podklad #F3E3E0 „k“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E0EBE8 „t“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #F3E3E0 „o“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo -0.015 em, výška 1.360 em
+   podklad #E0EBE8 „r“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #F3E3E0 „n“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E3E8F2 „š“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E0EBE8 „e“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #F3E3E0 „t“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E3E8F2 „i“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #F3E3E0 „r“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E0EBE8 „s“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E3E8F2 „k“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E0EBE8 „t“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E3E8F2 „a“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #F3E3E0 „o“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E3E8F2 „n“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #F3E3E0 „l“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E0EBE8 „y“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E3E8F2 „a“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #F3E3E0 „a“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E0EBE8 „!“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+firefox-tlac-test-zvyraznenie-nadpis-vsuvka.pdf strana 1: obrázkov 7, znakov textu 144, podkladov 3
+   podklad #E0EBE8 „(Nane)“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E3E8F2 „sm“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E3E8F2 „tku“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo -0.000 em, výška 1.360 em
+firefox-tlac-test-zvyraznenie-nadpis-vsuvka-pozadia.pdf strana 1: obrázkov 7, znakov textu 144, podkladov 3
+   podklad #E0EBE8 „(Nane)“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E3E8F2 „sm“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E3E8F2 „tku“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo -0.000 em, výška 1.360 em
+firefox-tlac-test-zvyraznenie-proza.pdf strana 1: obrázkov 0, znakov textu 296, podkladov 7
+   podklad #E0EBE8 „červenomslnkunadobzorom.Nebodo“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E0EBE8 „mňapreniklosvojímpohľadom.“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo -0.000 em, výška 1.360 em
+   podklad #DBDBDB „život“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E3E8F2 „mojaminulosť“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #F3E3E0 „budúcnosť“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.300 em
+   podklad #F3E3E0 „ľah“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo -0.000 em, výška 1.360 em
+   podklad #E3E8F2 „kosť“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+firefox-tlac-test-zvyraznenie-proza-pozadia.pdf strana 1: obrázkov 0, znakov textu 296, podkladov 7
+   podklad #E0EBE8 „červenomslnkunadobzorom.Nebodo“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E0EBE8 „mňapreniklosvojímpohľadom.“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo -0.000 em, výška 1.360 em
+   podklad #DBDBDB „život“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #E3E8F2 „mojaminulosť“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+   podklad #F3E3E0 „budúcnosť“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.300 em
+   podklad #F3E3E0 „ľah“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo -0.000 em, výška 1.360 em
+   podklad #E3E8F2 „kosť“ písmo 15.00 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.360 em
+firefox-tlac-test-diakritika.pdf strana 1: obrázkov 34, znakov textu 457, podkladov 0
+firefox-tlac-test-diakritika-pozadia.pdf strana 1: obrázkov 34, znakov textu 457, podkladov 0
+Firefox tlač: strán s obrázkami 4

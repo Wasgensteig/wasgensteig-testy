@@ -1,0 +1,2 @@
+firefox screen 58 textov, rozdiely: žiadne
+firefox print 58 textov, rozdiely: [(390, 'zabehnuty-system', 9096, 190), (1280, 'zabehnuty-system', 16514, 192)]
