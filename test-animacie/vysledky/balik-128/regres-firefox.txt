@@ -1,0 +1,2 @@
+firefox screen 57 textov, rozdiely: žiadne
+firefox print 57 textov, rozdiely: žiadne
