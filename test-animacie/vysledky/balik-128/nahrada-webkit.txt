@@ -1,0 +1,56 @@
+webkit 390 screen OK  'Skrom'    očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 198, 'modra': 0}
+webkit 390 screen OK  'Ne'       očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 94, 'modra': 0}
+webkit 390 screen OK  'a'        očakávaná modra   nameraná modra   --farba-skrtu #3A5AA1 {'cervena': 0, 'zelena': 0, 'modra': 63}
+webkit 390 screen OK  'u'        očakávaná cervena nameraná cervena --farba-skrtu #A73923 {'cervena': 38, 'zelena': 0, 'modra': 0}
+webkit 390 screen OK  '.'        očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 17, 'modra': 0}
+webkit 390 screen OK  '.'        očakávaná cervena nameraná cervena --farba-skrtu #A73923 {'cervena': 17, 'zelena': 0, 'modra': 0}
+webkit 390 screen OK  'í'        očakávaná cierna  nameraná cierna  --farba-skrtu #000000 {'cervena': 0, 'zelena': 0, 'modra': 0}
+webkit 390 screen OK  'n'        očakávaná modra   nameraná modra   --farba-skrtu #3A5AA1 {'cervena': 4, 'zelena': 0, 'modra': 40}
+webkit 390 screen OK  '?'        očakávaná cervena nameraná cervena --farba-skrtu #A73923 {'cervena': 42, 'zelena': 0, 'modra': 0}
+webkit 390 screen OK  'cudzie'   očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 196, 'modra': 0}
+webkit 390 screen OK  'u?'       očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 72, 'modra': 0}
+webkit 390 print  OK  'Skrom'    očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 119, 'modra': 0}
+webkit 390 print  OK  'Ne'       očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 64, 'modra': 0}
+webkit 390 print  OK  'a'        očakávaná modra   nameraná modra   --farba-skrtu #3A5AA1 {'cervena': 0, 'zelena': 1, 'modra': 39}
+webkit 390 print  OK  'u'        očakávaná cervena nameraná cervena --farba-skrtu #A73923 {'cervena': 42, 'zelena': 0, 'modra': 0}
+webkit 390 print  OK  '.'        očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 17, 'modra': 0}
+webkit 390 print  OK  '.'        očakávaná cervena nameraná cervena --farba-skrtu #A73923 {'cervena': 17, 'zelena': 0, 'modra': 0}
+webkit 390 print  OK  'í'        očakávaná cierna  nameraná cierna  --farba-skrtu #000000 {'cervena': 0, 'zelena': 0, 'modra': 0}
+webkit 390 print  OK  'n'        očakávaná modra   nameraná modra   --farba-skrtu #3A5AA1 {'cervena': 4, 'zelena': 2, 'modra': 42}
+webkit 390 print  OK  '?'        očakávaná cervena nameraná cervena --farba-skrtu #A73923 {'cervena': 46, 'zelena': 0, 'modra': 0}
+webkit 390 print  OK  'cudzie'   očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 136, 'modra': 0}
+webkit 390 print  OK  'u?'       očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 53, 'modra': 0}
+webkit 1280 screen OK  'Skrom'    očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 408, 'modra': 0}
+webkit 1280 screen OK  'Ne'       očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 195, 'modra': 0}
+webkit 1280 screen OK  'a'        očakávaná modra   nameraná modra   --farba-skrtu #3A5AA1 {'cervena': 0, 'zelena': 0, 'modra': 59}
+webkit 1280 screen OK  'u'        očakávaná cervena nameraná cervena --farba-skrtu #A73923 {'cervena': 111, 'zelena': 0, 'modra': 0}
+webkit 1280 screen OK  '.'        očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 42, 'modra': 0}
+webkit 1280 screen OK  '.'        očakávaná cervena nameraná cervena --farba-skrtu #A73923 {'cervena': 41, 'zelena': 0, 'modra': 0}
+webkit 1280 screen OK  'í'        očakávaná cierna  nameraná cierna  --farba-skrtu #000000 {'cervena': 0, 'zelena': 0, 'modra': 0}
+webkit 1280 screen OK  'n'        očakávaná modra   nameraná modra   --farba-skrtu #3A5AA1 {'cervena': 12, 'zelena': 0, 'modra': 111}
+webkit 1280 screen OK  '?'        očakávaná cervena nameraná cervena --farba-skrtu #A73923 {'cervena': 120, 'zelena': 0, 'modra': 0}
+webkit 1280 screen OK  'cudzie'   očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 405, 'modra': 0}
+webkit 1280 screen OK  'u?'       očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 150, 'modra': 0}
+webkit 1280 print  OK  'Skrom'    očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 257, 'modra': 0}
+webkit 1280 print  OK  'Ne'       očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 92, 'modra': 0}
+webkit 1280 print  OK  'a'        očakávaná modra   nameraná modra   --farba-skrtu #3A5AA1 {'cervena': 0, 'zelena': 0, 'modra': 81}
+webkit 1280 print  OK  'u'        očakávaná cervena nameraná cervena --farba-skrtu #A73923 {'cervena': 89, 'zelena': 0, 'modra': 0}
+webkit 1280 print  OK  '.'        očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 34, 'modra': 0}
+webkit 1280 print  OK  '.'        očakávaná cervena nameraná cervena --farba-skrtu #A73923 {'cervena': 34, 'zelena': 0, 'modra': 0}
+webkit 1280 print  OK  'í'        očakávaná cierna  nameraná cierna  --farba-skrtu #000000 {'cervena': 0, 'zelena': 0, 'modra': 0}
+webkit 1280 print  OK  'n'        očakávaná modra   nameraná modra   --farba-skrtu #3A5AA1 {'cervena': 12, 'zelena': 0, 'modra': 90}
+webkit 1280 print  OK  '?'        očakávaná cervena nameraná cervena --farba-skrtu #A73923 {'cervena': 88, 'zelena': 0, 'modra': 0}
+webkit 1280 print  OK  'cudzie'   očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 290, 'modra': 0}
+webkit 1280 print  OK  'u?'       očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 115, 'modra': 0}
+webkit animácia OK  'u'        t=3.40s očakávaná cervena nameraná cervena {'cervena': 111, 'zelena': 0, 'modra': 0}
+webkit animácia OK  '?'        t=7.37s očakávaná cervena nameraná cervena {'cervena': 120, 'zelena': 0, 'modra': 0}
+webkit animácia OK  'Skrom'    t=8.92s očakávaná zelena  nameraná zelena  {'cervena': 0, 'zelena': 405, 'modra': 0}
+webkit animácia OK  'Ne'       t=10.12s očakávaná zelena  nameraná zelena  {'cervena': 0, 'zelena': 195, 'modra': 0}
+webkit animácia OK  '.'        t=11.32s očakávaná zelena  nameraná zelena  {'cervena': 0, 'zelena': 39, 'modra': 0}
+webkit animácia OK  'í'        t=12.52s očakávaná cierna  nameraná cierna  {'cervena': 0, 'zelena': 0, 'modra': 0}
+webkit animácia OK  'u?'       t=13.72s očakávaná zelena  nameraná zelena  {'cervena': 0, 'zelena': 150, 'modra': 0}
+webkit animácia OK  'a'        t=15.27s očakávaná modra   nameraná modra   {'cervena': 0, 'zelena': 0, 'modra': 59}
+webkit animácia OK  '.'        t=16.47s očakávaná cervena nameraná cervena {'cervena': 41, 'zelena': 0, 'modra': 0}
+webkit animácia OK  'n'        t=17.67s očakávaná modra   nameraná modra   {'cervena': 12, 'zelena': 0, 'modra': 111}
+webkit animácia OK  'cudzie'   t=18.87s očakávaná zelena  nameraná zelena  {'cervena': 0, 'zelena': 402, 'modra': 0}
+webkit chýb: 0

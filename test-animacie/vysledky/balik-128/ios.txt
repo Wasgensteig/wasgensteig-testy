@@ -1,0 +1,23 @@
+ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPhone 17 Pro
+t22 NACITAVAM http://127.0.0.1:8983/sk/texty/test-sadzba-v-priestore/ obrazovka (402.0, 874.0)
+t22 MERANIE {"sirka":402,"pismo":20,"info":{"mierka":1,"odstup":1,"potreba":16.264,"sirka":18.1,"pole":18.1,"stlpce":true,"okraj":true,"doladenie":0},"okrajOdPravehoOkraja":[0.02,17.7,41.83,29.14],"scrollW":402,"zalomene":[]}
+t22 OBRAZOVKA1 (402.0, 874.0) x3.0
+t22 OBRAZOVKA2 (402.0, 874.0) x3.0
+t22 TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/7F81FA48-EEA2-44A5-AC62-55FB6DDF82EA/data/Containers/Data/Application/C7B89D5E-0D47-47C2-AEB2-145A43B6410E/Documents/tlac.pdf
+nahrada NACITAVAM http://127.0.0.1:8983/sk/texty/test-nahrada-farby/ obrazovka (402.0, 874.0)
+nahrada MERANIE {"sirka":402,"dely":[{"text":"Skrom","ocak":"zelena","skrt":"#1E7359","box":[20,202.1,69.39999389648438,214.25]},{"text":"Ne","ocak":"zelena","skrt":"#1E7359","box":[20,263.1,43.63999938964844,275.25]},{"text":"a","ocak":"modra","skrt":"#3A5AA1","box":[91.34937286376953,263.1,102.11062622070312,275.25]},{"text":"u","ocak":"cervena","skrt":"#A73923","box":[103.32937622070312,263.1,116.65062713623047,275.25]},{"text":".","ocak":"zelena","skrt":"#1E7359","box":[170.6893768310547,263.1,178.0706329345703,275.25]},{"text":".","ocak":"cervena","skrt":"#A73923","box":[166.58938598632812,294.1,173.97064208984375,306.25]},{"text":"í","ocak":"cierna","skrt":"#000000","box":[83.609375,325.1,91.2906265258789,337.25]},{"text":"n","ocak":"modra","skrt":"#3A5AA1","box":[191.76937866210938,325.1,205.11062622070312,337.25]},{"text":"?","ocak":"cervena","skrt":"#A73923","box":[243.42938232421875,325.1,253.7306365966797,337.25]},{"text":"cudzie","ocak":"zelena","skrt":"#1E7359","box":[99.43999481201172,356.1,148.47999572753906,368.25]},{"text":"u?","ocak":"zelena","skrt":"#1E7359","box":[197.51998901367188,356.1,215.57998657226562,368.25]}]}
+nahrada OBRAZOVKA1 (402.0, 874.0) x3.0
+nahrada OBRAZOVKA2 (402.0, 874.0) x3.0
+nahrada TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/7F81FA48-EEA2-44A5-AC62-55FB6DDF82EA/data/Containers/Data/Application/C7B89D5E-0D47-47C2-AEB2-145A43B6410E/Documents/tlac.pdf
+ios 402 OK  'Skrom'    očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 444, 'modra': 0}
+ios 402 OK  'Ne'       očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 213, 'modra': 0}
+ios 402 OK  'a'        očakávaná modra   nameraná modra   --farba-skrtu #3A5AA1 {'cervena': 0, 'zelena': 0, 'modra': 113}
+ios 402 OK  'u'        očakávaná cervena nameraná cervena --farba-skrtu #A73923 {'cervena': 125, 'zelena': 0, 'modra': 0}
+ios 402 OK  '.'        očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 56, 'modra': 0}
+ios 402 OK  '.'        očakávaná cervena nameraná cervena --farba-skrtu #A73923 {'cervena': 56, 'zelena': 0, 'modra': 0}
+ios 402 OK  'í'        očakávaná cierna  nameraná cierna  --farba-skrtu #000000 {'cervena': 0, 'zelena': 0, 'modra': 0}
+ios 402 OK  'n'        očakávaná modra   nameraná modra   --farba-skrtu #3A5AA1 {'cervena': 12, 'zelena': 0, 'modra': 131}
+ios 402 OK  '?'        očakávaná cervena nameraná cervena --farba-skrtu #A73923 {'cervena': 133, 'zelena': 0, 'modra': 0}
+ios 402 OK  'cudzie'   očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 441, 'modra': 0}
+ios 402 OK  'u?'       očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 162, 'modra': 0}
+ios náhrada na obrazovke, chýb: 0
