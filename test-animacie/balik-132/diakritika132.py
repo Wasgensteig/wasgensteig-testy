@@ -20,7 +20,7 @@ with sync_playwright() as p:
     def uloz(img, x, meno):   # do výsledkov len výrez s textom (písmená so znamienkom ± 60 px)
         p = x["pismena"]; r = [min(q[0] for q in p) - 60, min(q[1] for q in p) - 60, max(q[2] for q in p) + 60, max(q[3] for q in p) + 60]
         img.crop(tuple(int(v * SC) for v in r)).save(os.path.join(OUT, meno))
-    for s in ("test-diakritika", "test-diakritika-proza"):
+    for s in ("test-diakritika", "test-diakritika-proza", "test-diakritika-blok"):
         pg.goto(f"http://127.0.0.1:{PORT}/sk/texty/{s}/"); pg.wait_for_function("() => document.fonts.status === 'loaded'"); pg.wait_for_timeout(800)
         x = pg.evaluate(JS_BEZ, False); bez = snimka()
         pg.evaluate(JS_BEZ, True); s_triedou = snimka(); uloz(s_triedou, x, f"{ENG}-{s}-bez-znamienok.png")

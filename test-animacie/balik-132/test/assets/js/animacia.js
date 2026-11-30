@@ -1160,19 +1160,28 @@
           if (f >= 0 && zaciatok[f] === undefined) zaciatok[f] = k;
         }
         var poPero = function (k, f) { return sirka(pre(t.slice(zaciatok[f], k + 1))) - sirka(t.charAt(k)); };
-        var medzier = function (k, f) { return (pre(t.slice(zaciatok[f], k)).match(/ /g) || []).length; };
-        // roztiahnutie jednej medzery v úseku (zarovnanie do bloku): najmenšie štvorce cez začiatky slov
+        // medzery, ktoré sa pri zarovnaní do bloku rozťahujú: aj nezlomiteľná (web ju dáva za jednopísmenové predložky)
+        var medzier = function (k, f) { return (pre(t.slice(zaciatok[f], k)).match(/[ \u00a0]/g) || []).length; };
+        // roztiahnutie jednej medzery v úseku (zarovnanie do bloku): z presnej šírky úseku (Range celého uzla)
+        // a prirodzenej šírky jeho textu – s koncovou medzerou alebo bez nej, podľa toho, čo je bližšie odhadu
+        // najmenšími štvorcami cez začiatky slov (rámiky znakov, vo WebKite zaokrúhlené)
         var roztiahnutie = useky.map(function (x, f) {
           if (!blok || zaciatok[f] === undefined) return 0;
+          var koniec = t.length;
+          for (var g = f + 1; g < useky.length; g++) if (zaciatok[g] !== undefined) { koniec = zaciatok[g]; break; }
+          var text = pre(t.slice(zaciatok[f], koniec)), bez = text.replace(/ +$/, ""), m = (bez.match(/[ \u00a0]/g) || []).length;
+          if (!m) return 0;
           var su = 0, ss = 0;
-          for (var k = zaciatok[f] + 1; k < t.length; k++) {
+          for (var k = zaciatok[f] + 1; k < koniec; k++) {
             var u = usekZnaku[k];
             if (u.f !== f || !u.q || !/\s/.test(t.charAt(k - 1)) || /\s/.test(t.charAt(k))) continue;
-            var m = medzier(k, f);
-            if (!m) continue;
-            su += m * (u.q.left - x.left - poPero(k, f)); ss += m * m;
+            var n2 = medzier(k, f);
+            if (!n2) continue;
+            su += n2 * (u.q.left - x.left - poPero(k, f)); ss += n2 * n2;
           }
-          return ss ? su / ss : 0;
+          var odhad = ss ? su / ss : 0, W = x.right - x.left, e1 = (W - sirka(text)) / m, e2 = (W - sirka(bez)) / m;
+          var e = Math.abs(e1 - odhad) < Math.abs(e2 - odhad) ? e1 : e2;
+          return Math.abs(e - odhad) < 0.5 ? e : odhad;
         });
         potrebne.forEach(function (k) {
           var u = usekZnaku[k], znak = t.charAt(k);
