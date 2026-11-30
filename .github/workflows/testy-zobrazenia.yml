@@ -3,6 +3,7 @@
 # Hlavný repozitár (Wasgensteig/wasgensteig-web) testy zobrazenia nespúšťa.
 # Výsledky (PDF, PNG, TXT) sa uložia späť do test-animacie/vysledky v tomto repozitári.
 # Commit so slovami [len firefox] spustí len Firefox (Linux).
+# Kroky sa menia podľa skúšaného balíka; skripty starších skúšok ostávajú v test-animacie/balik-*.
 name: Testy zobrazenia
 on:
   push:
@@ -24,11 +25,7 @@ jobs:
           python-version: "3.12"
       - run: pip install playwright numpy pillow selenium pymupdf imageio-ffmpeg
       - run: python -m playwright install --with-deps firefox
-      - run: mkdir -p test-animacie/vysledky/balik-128 && python test-animacie/balik-128/nahrada-farby.py test-animacie/balik-128/test 8991 test-animacie/vysledky/balik-128 firefox | tee test-animacie/vysledky/balik-128/nahrada-firefox.txt
-      - run: python test-animacie/balik-128/tlac-firefox-strana.py test-animacie/balik-128/test 8993 test-animacie/vysledky/balik-128 test-nahrada-farby | tee test-animacie/vysledky/balik-128/tlac-firefox.txt
-      - run: python test-animacie/balik-1272/uzke.py test-animacie/balik-128/test 8992 firefox test-animacie/vysledky/balik-128 | tee test-animacie/vysledky/balik-128/uzke-firefox.txt
-      - run: python test-animacie/balik-128/regres.py firefox test-animacie/balik-128/old test-animacie/balik-128/new | tee test-animacie/vysledky/balik-128/regres-firefox.txt
-      - run: python test-animacie/balik-128/regres.py firefox test-animacie/balik-128/old test-animacie/balik-128/new print | tee -a test-animacie/vysledky/balik-128/regres-firefox.txt
+      - run: mkdir -p test-animacie/vysledky/balik-128/pokus && python test-animacie/balik-1272/uzke.py test-animacie/balik-128/pokus-rezerva 8992 firefox | tee test-animacie/vysledky/balik-128/pokus/uzke-firefox.txt
       - name: Výsledky do repozitára
         if: always()
         run: |
@@ -46,12 +43,9 @@ jobs:
           python-version: "3.12"
       - run: pip install playwright numpy pillow selenium pymupdf imageio-ffmpeg
       - run: python -m playwright install webkit
-      - run: mkdir -p test-animacie/vysledky/balik-128 && python test-animacie/balik-128/nahrada-farby.py test-animacie/balik-128/test 8981 test-animacie/vysledky/balik-128 webkit | tee test-animacie/vysledky/balik-128/nahrada-webkit.txt
-      - run: python test-animacie/balik-1272/uzke.py test-animacie/balik-128/test 8982 webkit test-animacie/vysledky/balik-128 | tee test-animacie/vysledky/balik-128/uzke-webkit.txt
-      - run: python test-animacie/balik-128/regres.py webkit test-animacie/balik-128/old test-animacie/balik-128/new | tee test-animacie/vysledky/balik-128/regres-webkit.txt
-      - run: python test-animacie/balik-128/regres.py webkit test-animacie/balik-128/old test-animacie/balik-128/new print | tee -a test-animacie/vysledky/balik-128/regres-webkit.txt
-      - run: python test-animacie/balik-128/safari-mac.py test-animacie/balik-128/test 8984 test-animacie/vysledky/balik-128 | tee test-animacie/vysledky/balik-128/safari-mac.txt
-      - run: python test-animacie/balik-128/ios/beh-ios.py test-animacie/balik-128/test 8983 test-animacie/vysledky/balik-128 | tee test-animacie/vysledky/balik-128/ios.txt
+      - run: mkdir -p test-animacie/vysledky/balik-128/pokus && python test-animacie/balik-1272/uzke.py test-animacie/balik-128/pokus-rezerva 8982 webkit | tee test-animacie/vysledky/balik-128/pokus/uzke-webkit.txt
+      - run: python test-animacie/balik-128/pokus-safari.py test-animacie/balik-128/test 8984 test-animacie/vysledky/balik-128/pokus skript-1.22 | tee test-animacie/vysledky/balik-128/pokus/safari-mac.txt
+      - run: python test-animacie/balik-128/pokus-safari.py test-animacie/balik-128/pokus-rezerva 8985 test-animacie/vysledky/balik-128/pokus rezerva | tee -a test-animacie/vysledky/balik-128/pokus/safari-mac.txt
       - name: Výsledky do repozitára
         if: always()
         run: |
