@@ -1,0 +1,6 @@
+Firefox 160.0.1
+PDF test-animacie/vysledky/balik-130/firefox-zabehnuty-system-tlac.pdf
+Firefox 160.0.1
+PDF test-animacie/vysledky/balik-130/firefox-test-zvyraznenie-nadpis-vsuvka-tlac.pdf
+Firefox 160.0.1
+PDF test-animacie/vysledky/balik-130/firefox-test-zvyraznenie-proza-tlac.pdf
