@@ -1,5 +1,5 @@
 ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPhone 17e
-  iPhone_17e t14: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/568EBD07-2DB6-488C-ACE7-B4B0641059A2/Documents/tlac.pdf
+  iPhone_17e t14: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/BF8EDAA8-C077-44B1-A8A2-24FB6C7C4D82/Documents/tlac.pdf
 ios iPhone_17e test-diakritika: udalostí vzor 19, web 19, druhy zhodné, najväčší rozdiel času 0.0002 s
     diakritika 3.400–3.750 cervena           | diakritika 3.400–3.750 znamienka: zaľúbi
     diakritika 4.200–5.866 cervena           | diakritika 4.200–5.866 znamienka: Keď démoni sa budú ľudí báť
@@ -20,30 +20,30 @@ ios iPhone_17e test-diakritika: udalostí vzor 19, web 19, druhy zhodné, najvä
     diakritika 19.142–19.491 zelena          | diakritika 19.142–19.492 znamienka: ŕ
     diakritika 20.291–20.642 modra           | diakritika 20.292–20.642 znamienka: môj
     diakritika 21.091–21.442 modra           | diakritika 21.092–21.442 znamienka: zaľúbi
-  iPhone_17e t15: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/568EBD07-2DB6-488C-ACE7-B4B0641059A2/Documents/tlac.pdf
+  iPhone_17e t15: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/BF8EDAA8-C077-44B1-A8A2-24FB6C7C4D82/Documents/tlac.pdf
 ios iPhone_17e test-diakritika-proza: udalostí vzor 3, web 3, druhy zhodné, najväčší rozdiel času 0.7562 s
     diakritika 4.200–4.550 cervena           | diakritika 4.200–4.550 znamienka: červenom slnku nad obzorom.
     diakritika 5.350–6.456 zelena            | diakritika 5.350–5.700 znamienka: Melanchólia sa vydala za ľahkosť a splo
-    diakritika 6.606–7.534 zelena            | diakritika 5.850–7.182 znamienka: Melanchólia sa vydala za ľahkosť a splo
-  iPhone_17e t14bez: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/568EBD07-2DB6-488C-ACE7-B4B0641059A2/Documents/tlac.pdf
+    diakritika 6.606–7.534 zelena            | diakritika 5.850–7.187 znamienka: Melanchólia sa vydala za ľahkosť a splo
+  iPhone_17e t14bez: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/BF8EDAA8-C077-44B1-A8A2-24FB6C7C4D82/Documents/tlac.pdf
 ios iPhone_17e test-diakritika trieda diakritika-bez-znamienok (mierka 3, na obrazovke 29 z 29 písmen): OK  font-palette True, maska True, textových úsekov 42, posun písmen s triedou 0.0000 px, písmen so znamienkom 29
     rumelka #A73923: farebných bodov bez triedy 1060 (priemer (178, 82, 63)), s triedou 0
     medenka #1E7359: farebných bodov bez triedy 160 (priemer (46, 125, 101)), s triedou 0
     lazurit #3A5AA1: farebných bodov bez triedy 147 (priemer (73, 102, 168)), s triedou 0
-  iPhone_17e t15bez: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/568EBD07-2DB6-488C-ACE7-B4B0641059A2/Documents/tlac.pdf
+  iPhone_17e t15bez: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/BF8EDAA8-C077-44B1-A8A2-24FB6C7C4D82/Documents/tlac.pdf
 ios iPhone_17e test-diakritika-proza trieda diakritika-bez-znamienok (mierka 3, na obrazovke 5 z 5 písmen): OK  font-palette True, maska True, textových úsekov 11, posun písmen s triedou 0.0000 px, písmen so znamienkom 5
     rumelka #A73923: farebných bodov bez triedy 59 (priemer (178, 83, 64)), s triedou 0
     medenka #1E7359: farebných bodov bez triedy 114 (priemer (45, 124, 100)), s triedou 0
     lazurit #3A5AA1: farebných bodov bez triedy 0 (priemer None), s triedou 0
-  iPhone_17e t14kopie2: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/568EBD07-2DB6-488C-ACE7-B4B0641059A2/Documents/tlac.pdf
+  iPhone_17e t14kopie2: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/BF8EDAA8-C077-44B1-A8A2-24FB6C7C4D82/Documents/tlac.pdf
 ios iPhone_17e test-diakritika kópie  5.033 s (mierka 3) OK  znamienka: Keď démoni sa budú ľudí báť: kópií 7, porovnaných 7, najväčší rozdiel bodu 5, písmená s bodmi nad 64 (znak, max, počet): []
-  iPhone_17e t14kopie4: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/568EBD07-2DB6-488C-ACE7-B4B0641059A2/Documents/tlac.pdf
+  iPhone_17e t14kopie4: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/BF8EDAA8-C077-44B1-A8A2-24FB6C7C4D82/Documents/tlac.pdf
 ios iPhone_17e test-diakritika kópie  7.685 s (mierka 3) OK  znamienka: ťĽ Ď Ť Ô Ä Á Í: kópií 8, porovnaných 8, najväčší rozdiel bodu 9, písmená s bodmi nad 64 (znak, max, počet): []
-  iPhone_17e t14kopie8: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/568EBD07-2DB6-488C-ACE7-B4B0641059A2/Documents/tlac.pdf
+  iPhone_17e t14kopie8: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/BF8EDAA8-C077-44B1-A8A2-24FB6C7C4D82/Documents/tlac.pdf
 ios iPhone_17e test-diakritika kópie 17.661 s (mierka 3) OK  znamienka: S ľahkosťou: kópií 2, porovnaných 2, najväčší rozdiel bodu 6, písmená s bodmi nad 64 (znak, max, počet): []
-  iPhone_17e t14anim: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/568EBD07-2DB6-488C-ACE7-B4B0641059A2/Documents/tlac.pdf
+  iPhone_17e t14anim: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/BF8EDAA8-C077-44B1-A8A2-24FB6C7C4D82/Documents/tlac.pdf
 ios iPhone_17e snímka uprostred animácie: znamienka: ťĽ Ď Ť Ô Ä Á Í
-  iPhone_17e 58tlac: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/568EBD07-2DB6-488C-ACE7-B4B0641059A2/Documents/tlac.pdf
+  iPhone_17e 58tlac: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/BF8EDAA8-C077-44B1-A8A2-24FB6C7C4D82/Documents/tlac.pdf
 ios-iPhone_17e-58tlac.pdf strana 1: obrázkov 0, znakov textu 386, podkladov 21
    podklad #F3E3E0 „k“ písmo 16.00 pt: presah vľavo -0.006 em, vpravo +0.003 em, výška 1.417 em
    podklad #E0EBE8 „t“ písmo 16.00 pt: presah vľavo +0.000 em, vpravo +0.002 em, výška 1.417 em
@@ -66,7 +66,7 @@ ios-iPhone_17e-58tlac.pdf strana 1: obrázkov 0, znakov textu 386, podkladov 21
    podklad #E3E8F2 „a“ písmo 16.00 pt: presah vľavo -0.001 em, vpravo +0.002 em, výška 1.417 em
    podklad #F3E3E0 „a“ písmo 16.00 pt: presah vľavo +0.005 em, vpravo -0.004 em, výška 1.417 em
    podklad #E0EBE8 „!“ písmo 16.00 pt: presah vľavo +0.005 em, vpravo -0.005 em, výška 1.417 em
-  iPhone_17e 26tlac: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/568EBD07-2DB6-488C-ACE7-B4B0641059A2/Documents/tlac.pdf
+  iPhone_17e 26tlac: TLAC_HOTOVO strany=1 /Users/runner/Library/Developer/CoreSimulator/Devices/53822F8D-E57D-4DE3-9681-FB3FD93CAC6A/data/Containers/Data/Application/BF8EDAA8-C077-44B1-A8A2-24FB6C7C4D82/Documents/tlac.pdf
 ios-iPhone_17e-26tlac.pdf strana 1: obrázkov 0, znakov textu 155, podkladov 10
    podklad #E0EBE8 „(Nane)“ písmo 16.00 pt: presah vľavo +0.000 em, vpravo +0.006 em, výška 1.417 em
    podklad #E3E8F2 „smú“ písmo 16.00 pt: presah vľavo -0.002 em, vpravo -0.222 em, výška 1.417 em
@@ -79,7 +79,7 @@ ios-iPhone_17e-26tlac.pdf strana 1: obrázkov 0, znakov textu 155, podkladov 10
    podklad #DBDBDB „do“ písmo 13.60 pt: presah vľavo +0.108 em, vpravo +0.107 em, výška 1.353 em
    podklad #E3E8F2 „?“ písmo 13.60 pt: presah vľavo +0.090 em, vpravo +0.102 em, výška 1.353 em
 ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPad Air 13-inch (M4)
-  iPad_Air_13-inch_(M4) t14: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/CAB68F6B-A518-4599-9BD0-5405C7EE1BC4/Documents/tlac.pdf
+  iPad_Air_13-inch_(M4) t14: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/4947EA02-4BBD-4377-9EBE-8639B9C49FDE/Documents/tlac.pdf
 ios iPad_Air_13-inch_(M4) test-diakritika: udalostí vzor 19, web 19, druhy zhodné, najväčší rozdiel času 0.0004 s
     diakritika 3.400–3.750 cervena           | diakritika 3.400–3.750 znamienka: zaľúbi
     diakritika 4.200–5.866 cervena           | diakritika 4.200–5.866 znamienka: Keď démoni sa budú ľudí báť
@@ -100,30 +100,30 @@ ios iPad_Air_13-inch_(M4) test-diakritika: udalostí vzor 19, web 19, druhy zhod
     diakritika 19.142–19.491 zelena          | diakritika 19.142–19.492 znamienka: ŕ
     diakritika 20.291–20.642 modra           | diakritika 20.292–20.642 znamienka: môj
     diakritika 21.091–21.442 modra           | diakritika 21.092–21.442 znamienka: zaľúbi
-  iPad_Air_13-inch_(M4) t15: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/CAB68F6B-A518-4599-9BD0-5405C7EE1BC4/Documents/tlac.pdf
+  iPad_Air_13-inch_(M4) t15: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/4947EA02-4BBD-4377-9EBE-8639B9C49FDE/Documents/tlac.pdf
 ios iPad_Air_13-inch_(M4) test-diakritika-proza: udalostí vzor 3, web 3, druhy zhodné, najväčší rozdiel času 0.7562 s
     diakritika 4.200–4.550 cervena           | diakritika 4.200–4.550 znamienka: červenom slnku nad obzorom.
     diakritika 5.350–6.456 zelena            | diakritika 5.350–5.700 znamienka: Melanchólia sa vydala za ľahkosť a splo
-    diakritika 6.606–7.534 zelena            | diakritika 5.850–7.185 znamienka: Melanchólia sa vydala za ľahkosť a splo
-  iPad_Air_13-inch_(M4) t14bez: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/CAB68F6B-A518-4599-9BD0-5405C7EE1BC4/Documents/tlac.pdf
+    diakritika 6.606–7.534 zelena            | diakritika 5.850–7.187 znamienka: Melanchólia sa vydala za ľahkosť a splo
+  iPad_Air_13-inch_(M4) t14bez: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/4947EA02-4BBD-4377-9EBE-8639B9C49FDE/Documents/tlac.pdf
 ios iPad_Air_13-inch_(M4) test-diakritika trieda diakritika-bez-znamienok (mierka 2, na obrazovke 29 z 29 písmen): OK  font-palette True, maska True, textových úsekov 42, posun písmen s triedou 0.0000 px, písmen so znamienkom 29
     rumelka #A73923: farebných bodov bez triedy 562 (priemer (181, 89, 70)), s triedou 0
     medenka #1E7359: farebných bodov bez triedy 76 (priemer (48, 126, 102)), s triedou 0
     lazurit #3A5AA1: farebných bodov bez triedy 76 (priemer (75, 104, 169)), s triedou 0
-  iPad_Air_13-inch_(M4) t15bez: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/CAB68F6B-A518-4599-9BD0-5405C7EE1BC4/Documents/tlac.pdf
+  iPad_Air_13-inch_(M4) t15bez: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/4947EA02-4BBD-4377-9EBE-8639B9C49FDE/Documents/tlac.pdf
 ios iPad_Air_13-inch_(M4) test-diakritika-proza trieda diakritika-bez-znamienok (mierka 2, na obrazovke 5 z 5 písmen): OK  font-palette True, maska True, textových úsekov 9, posun písmen s triedou 0.0000 px, písmen so znamienkom 5
     rumelka #A73923: farebných bodov bez triedy 33 (priemer (183, 94, 76)), s triedou 0
     medenka #1E7359: farebných bodov bez triedy 61 (priemer (51, 128, 104)), s triedou 0
     lazurit #3A5AA1: farebných bodov bez triedy 0 (priemer None), s triedou 0
-  iPad_Air_13-inch_(M4) t14kopie2: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/CAB68F6B-A518-4599-9BD0-5405C7EE1BC4/Documents/tlac.pdf
+  iPad_Air_13-inch_(M4) t14kopie2: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/4947EA02-4BBD-4377-9EBE-8639B9C49FDE/Documents/tlac.pdf
 ios iPad_Air_13-inch_(M4) test-diakritika kópie  5.033 s (mierka 2) OK  znamienka: Keď démoni sa budú ľudí báť: kópií 7, porovnaných 7, najväčší rozdiel bodu 27, písmená s bodmi nad 64 (znak, max, počet): []
-  iPad_Air_13-inch_(M4) t14kopie4: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/CAB68F6B-A518-4599-9BD0-5405C7EE1BC4/Documents/tlac.pdf
+  iPad_Air_13-inch_(M4) t14kopie4: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/4947EA02-4BBD-4377-9EBE-8639B9C49FDE/Documents/tlac.pdf
 ios iPad_Air_13-inch_(M4) test-diakritika kópie  7.685 s (mierka 2) OK  znamienka: ťĽ Ď Ť Ô Ä Á Í: kópií 8, porovnaných 8, najväčší rozdiel bodu 31, písmená s bodmi nad 64 (znak, max, počet): []
-  iPad_Air_13-inch_(M4) t14kopie8: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/CAB68F6B-A518-4599-9BD0-5405C7EE1BC4/Documents/tlac.pdf
+  iPad_Air_13-inch_(M4) t14kopie8: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/4947EA02-4BBD-4377-9EBE-8639B9C49FDE/Documents/tlac.pdf
 ios iPad_Air_13-inch_(M4) test-diakritika kópie 17.661 s (mierka 2) OK  znamienka: S ľahkosťou: kópií 2, porovnaných 2, najväčší rozdiel bodu 27, písmená s bodmi nad 64 (znak, max, počet): []
-  iPad_Air_13-inch_(M4) t14anim: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/CAB68F6B-A518-4599-9BD0-5405C7EE1BC4/Documents/tlac.pdf
+  iPad_Air_13-inch_(M4) t14anim: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/4947EA02-4BBD-4377-9EBE-8639B9C49FDE/Documents/tlac.pdf
 ios iPad_Air_13-inch_(M4) snímka uprostred animácie: znamienka: ťĽ Ď Ť Ô Ä Á Í
-  iPad_Air_13-inch_(M4) 58tlac: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/CAB68F6B-A518-4599-9BD0-5405C7EE1BC4/Documents/tlac.pdf
+  iPad_Air_13-inch_(M4) 58tlac: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/4947EA02-4BBD-4377-9EBE-8639B9C49FDE/Documents/tlac.pdf
 ios-iPad_Air_13-inch_(M4)-58tlac.pdf strana 1: obrázkov 0, znakov textu 347, podkladov 21
    podklad #F3E3E0 „k“ písmo 17.60 pt: presah vľavo +0.006 em, vpravo +0.002 em, výška 1.409 em
    podklad #E0EBE8 „t“ písmo 17.60 pt: presah vľavo -0.010 em, vpravo -0.008 em, výška 1.409 em
@@ -147,7 +147,7 @@ ios-iPad_Air_13-inch_(M4)-58tlac.pdf strana 1: obrázkov 0, znakov textu 347, po
    podklad #F3E3E0 „a“ písmo 17.60 pt: presah vľavo -0.003 em, vpravo -0.010 em, výška 1.409 em
    podklad #E0EBE8 „!“ písmo 17.60 pt: presah vľavo -0.003 em, vpravo +0.003 em, výška 1.409 em
 ios-iPad_Air_13-inch_(M4)-58tlac.pdf strana 2: obrázkov 0, znakov textu 39, podkladov 0
-  iPad_Air_13-inch_(M4) 26tlac: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/CAB68F6B-A518-4599-9BD0-5405C7EE1BC4/Documents/tlac.pdf
+  iPad_Air_13-inch_(M4) 26tlac: TLAC_HOTOVO strany=2 /Users/runner/Library/Developer/CoreSimulator/Devices/71564636-8268-408B-A1D9-26DDCFA02484/data/Containers/Data/Application/4947EA02-4BBD-4377-9EBE-8639B9C49FDE/Documents/tlac.pdf
 ios-iPad_Air_13-inch_(M4)-26tlac.pdf strana 1: obrázkov 0, znakov textu 118, podkladov 10
    podklad #E0EBE8 „(Nane)“ písmo 17.60 pt: presah vľavo +0.000 em, vpravo +0.000 em, výška 1.409 em
    podklad #E3E8F2 „smú“ písmo 17.60 pt: presah vľavo +0.003 em, vpravo -0.214 em, výška 1.409 em

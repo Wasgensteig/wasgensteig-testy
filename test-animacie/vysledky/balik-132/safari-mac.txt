@@ -28,7 +28,7 @@ safari-mac test-diakritika: udalostí vzor 19, web 19, druhy zhodné, najväčš
 safari-mac test-diakritika-proza: udalostí vzor 3, web 3, druhy zhodné, najväčší rozdiel času 0.7562 s
     diakritika 4.200–4.550 cervena           | diakritika 4.200–4.550 znamienka: červenom slnku nad obzorom.
     diakritika 5.350–6.456 zelena            | diakritika 5.350–5.700 znamienka: Melanchólia sa vydala za ľahkosť a splo
-    diakritika 6.606–7.534 zelena            | diakritika 5.850–7.186 znamienka: Melanchólia sa vydala za ľahkosť a splo
+    diakritika 6.606–7.534 zelena            | diakritika 5.850–7.187 znamienka: Melanchólia sa vydala za ľahkosť a splo
 safari-mac test-diakritika kópie  3.575 s (mierka 1) OK  znamienka: zaľúbi: kópií 2, porovnaných 2, najväčší rozdiel bodu 16, písmená s bodmi nad 64 (znak, max, počet): []
 safari-mac test-diakritika kópie  5.033 s (mierka 1) OK  znamienka: Keď démoni sa budú ľudí báť: kópií 7, porovnaných 7, najväčší rozdiel bodu 28, písmená s bodmi nad 64 (znak, max, počet): []
 safari-mac snímka uprostred kroku 2 test-diakritika: znamienka: Keď démoni sa budú ľudí báť
@@ -45,9 +45,16 @@ safari-mac test-diakritika kópie 19.317 s (mierka 1) OK  znamienka: ŕ: kópií
 safari-mac test-diakritika kópie 20.467 s (mierka 1) OK  znamienka: môj: kópií 1, porovnaných 1, najväčší rozdiel bodu 33, písmená s bodmi nad 64 (znak, max, počet): []
 safari-mac test-diakritika kópie 21.267 s (mierka 1) OK  znamienka: zaľúbi: kópií 2, porovnaných 2, najväčší rozdiel bodu 24, písmená s bodmi nad 64 (znak, max, počet): []
 safari-mac test-diakritika-proza kópie  4.375 s (mierka 1) OK  znamienka: červenom slnku nad obzorom.: kópií 1, porovnaných 1, najväčší rozdiel bodu 34, písmená s bodmi nad 64 (znak, max, počet): []
-safari-mac test-diakritika-proza kópie  5.525 s (mierka 1) ZLE znamienka: Melanchólia sa vydala za ľahkosť a splodili dieťa okamihu. (1): kópií 4, porovnaných 4, najväčší rozdiel bodu 113, písmená s bodmi nad 64 (znak, max, počet): [('ľ', 74, 4), ('ť', 69, 4), ('ť', 113, 8)]
+safari-mac test-diakritika-proza kópie  5.525 s (mierka 1) OK  znamienka: Melanchólia sa vydala za ľahkosť a splodili dieťa okamihu. (1): kópií 4, porovnaných 4, najväčší rozdiel bodu 29, písmená s bodmi nad 64 (znak, max, počet): []
 safari-mac snímka uprostred kroku 2 test-diakritika-proza: znamienka: Melanchólia sa vydala za ľahkosť a splodili dieťa okamihu. (1)
-safari-mac test-diakritika-proza kópie  6.518 s (mierka 1) ZLE znamienka: Melanchólia sa vydala za ľahkosť a splodili dieťa okamihu. (2): kópií 4, porovnaných 4, najväčší rozdiel bodu 113, písmená s bodmi nad 64 (znak, max, počet): [('ľ', 74, 4), ('ť', 69, 4), ('ť', 113, 8)]
+safari-mac test-diakritika-proza kópie  6.518 s (mierka 1) OK  znamienka: Melanchólia sa vydala za ľahkosť a splodili dieťa okamihu. (2): kópií 4, porovnaných 4, najväčší rozdiel bodu 29, písmená s bodmi nad 64 (znak, max, počet): []
+safari-mac test-diakritika-blok kópie  4.375 s (mierka 1) OK  znamienka: červenom slnku nad obzorom. Nebo do mňa preniklo svojím pohľadom. Zažil som život. Stretli sa vo mne moja minulosť a moja budúcnosť. Melanchólia sa vydala za ľahkosť a splodili dieťa okamihu. Keď démoni sa budú ľudí báť, ani tou okrasou sväteckých skulptúr. (1): kópií 23, porovnaných 23, najväčší rozdiel bodu 37, písmená s bodmi nad 64 (znak, max, počet): []
+safari-mac test-diakritika-blok kópie  6.143 s (mierka 1) OK  znamienka: červenom slnku nad obzorom. Nebo do mňa preniklo svojím pohľadom. Zažil som život. Stretli sa vo mne moja minulosť a moja budúcnosť. Melanchólia sa vydala za ľahkosť a splodili dieťa okamihu. Keď démoni sa budú ľudí báť, ani tou okrasou sväteckých skulptúr. (2): kópií 23, porovnaných 23, najväčší rozdiel bodu 37, písmená s bodmi nad 64 (znak, max, počet): []
+safari-mac test-diakritika-blok kópie  8.758 s (mierka 1) OK  znamienka: červenom slnku nad obzorom. Nebo do mňa preniklo svojím pohľadom. Zažil som život. Stretli sa vo mne moja minulosť a moja budúcnosť. Melanchólia sa vydala za ľahkosť a splodili dieťa okamihu. Keď démoni sa budú ľudí báť, ani tou okrasou sväteckých skulptúr. (3): kópií 23, porovnaných 23, najväčší rozdiel bodu 37, písmená s bodmi nad 64 (znak, max, počet): []
+safari-mac test-diakritika-blok kópie 11.320 s (mierka 1) OK  znamienka: červenom slnku nad obzorom. Nebo do mňa preniklo svojím pohľadom. Zažil som život. Stretli sa vo mne moja minulosť a moja budúcnosť. Melanchólia sa vydala za ľahkosť a splodili dieťa okamihu. Keď démoni sa budú ľudí báť, ani tou okrasou sväteckých skulptúr. (4): kópií 23, porovnaných 23, najväčší rozdiel bodu 37, písmená s bodmi nad 64 (znak, max, počet): []
+safari-mac test-diakritika-blok kópie 14.439 s (mierka 1) OK  znamienka: červenom slnku nad obzorom. Nebo do mňa preniklo svojím pohľadom. Zažil som život. Stretli sa vo mne moja minulosť a moja budúcnosť. Melanchólia sa vydala za ľahkosť a splodili dieťa okamihu. Keď démoni sa budú ľudí báť, ani tou okrasou sväteckých skulptúr. (5): kópií 23, porovnaných 23, najväčší rozdiel bodu 37, písmená s bodmi nad 64 (znak, max, počet): []
+safari-mac test-diakritika-blok kópie krok 6: krok nie je
+safari-mac test-diakritika-blok kópie krok 7: krok nie je
 safari-mac test-diakritika trieda diakritika-bez-znamienok (mierka 1): OK  font-palette True, maska True, textových úsekov 42, posun písmen s triedou 0.0000 px, písmen so znamienkom 29
     rumelka #A73923: farebných bodov bez triedy 232 (priemer (188, 106, 90)), s triedou 0
     medenka #1E7359: farebných bodov bez triedy 26 (priemer (58, 132, 110)), s triedou 0
@@ -56,7 +63,11 @@ safari-mac test-diakritika-proza trieda diakritika-bez-znamienok (mierka 1): OK 
     rumelka #A73923: farebných bodov bez triedy 13 (priemer (189, 107, 90)), s triedou 0
     medenka #1E7359: farebných bodov bez triedy 22 (priemer (60, 133, 111)), s triedou 0
     lazurit #3A5AA1: farebných bodov bez triedy 0 (priemer None), s triedou 0
-safari-mac: chýb 2
+safari-mac test-diakritika-blok trieda diakritika-bez-znamienok (mierka 1): OK  font-palette True, maska True, textových úsekov 11, posun písmen s triedou 0.0000 px, písmen so znamienkom 23
+    rumelka #A73923: farebných bodov bez triedy 0 (priemer None), s triedou 0
+    medenka #1E7359: farebných bodov bez triedy 171 (priemer (65, 137, 115)), s triedou 0
+    lazurit #3A5AA1: farebných bodov bez triedy 0 (priemer None), s triedou 0
+safari-mac: chýb 0
 safari-mac-tlac-zabehnuty-system.pdf strana 1: obrázkov 0, znakov textu 347, podkladov 21
    podklad #F3E3E0 „k“ písmo 17.62 pt: presah vľavo +0.006 em, vpravo -0.021 em, výška 1.409 em
    podklad #E0EBE8 „t“ písmo 17.62 pt: presah vľavo +0.012 em, vpravo -0.008 em, výška 1.409 em

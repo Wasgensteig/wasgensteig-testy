@@ -27,5 +27,5 @@ webkit test-diakritika: udalostí vzor 19, web 19, druhy zhodné, najväčší r
 webkit test-diakritika-proza: udalostí vzor 3, web 3, druhy zhodné, najväčší rozdiel času 0.7562 s
     diakritika 4.200–4.550 cervena           | diakritika 4.200–4.550 znamienka: červenom slnku nad obzorom.
     diakritika 5.350–6.456 zelena            | diakritika 5.350–5.700 znamienka: Melanchólia sa vydala za ľahkosť a splo
-    diakritika 6.606–7.534 zelena            | diakritika 5.850–7.186 znamienka: Melanchólia sa vydala za ľahkosť a splo
+    diakritika 6.606–7.534 zelena            | diakritika 5.850–7.187 znamienka: Melanchólia sa vydala za ľahkosť a splo
 webkit: animované zverejnené texty pred a po (15), zmena: žiadna
