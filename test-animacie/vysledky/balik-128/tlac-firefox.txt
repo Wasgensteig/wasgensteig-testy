@@ -1,0 +1,2 @@
+Firefox 160.0.1
+PDF test-animacie/vysledky/balik-128/firefox-test-nahrada-farby-tlac.pdf
