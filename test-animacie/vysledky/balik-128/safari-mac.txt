@@ -1,0 +1,32 @@
+ProductName:		macOS
+ProductVersion:		26.7.2
+BuildVersion:		25G332
+
+safari-mac t22 320 {"sirka":320,"pismo":17.761999,"info":{"mierka":0.8881,"odstup":0.5,"potreba":15.764,"sirka":14,"pole":15.764,"stlpce":true,"okraj":true,"doladenie":0},"okrajOdPravehoOkraja":[0.02,15.72,225.34,25.89],"scrollW":320,"zalomene":["Oddelené jemným závesom.a"]} SNIMKA 320x1400 pre 320x1400
+safari-mac t22 360 {"sirka":360,"pismo":20,"info":{"mierka":1,"odstup":0.736,"potreba":16,"sirka":16,"pole":16,"stlpce":true,"okraj":true,"doladenie":0},"okrajOdPravehoOkraja":[0.02,17.7,41.83,29.14],"scrollW":360,"zalomene":[]} SNIMKA 360x1400 pre 360x1400
+safari-mac t22 390 {"sirka":390,"pismo":20,"info":{"mierka":1,"odstup":1,"potreba":16.264,"sirka":17.5,"pole":17.5,"stlpce":true,"okraj":true,"doladenie":0},"okrajOdPravehoOkraja":[0,17.69,41.84,29.14],"scrollW":390,"zalomene":[]} SNIMKA 390x1400 pre 390x1400
+safari-mac 390 OK  'Skrom'    očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 49, 'modra': 0}
+safari-mac 390 OK  'Ne'       očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 24, 'modra': 0}
+safari-mac 390 OK  'a'        očakávaná modra   nameraná modra   --farba-skrtu #3A5AA1 {'cervena': 0, 'zelena': 0, 'modra': 8}
+safari-mac 390 OK  'u'        očakávaná cervena nameraná cervena --farba-skrtu #A73923 {'cervena': 16, 'zelena': 0, 'modra': 0}
+safari-mac 390 OK  '.'        očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 7, 'modra': 0}
+safari-mac 390 OK  '.'        očakávaná cervena nameraná cervena --farba-skrtu #A73923 {'cervena': 9, 'zelena': 0, 'modra': 0}
+safari-mac 390 OK  'í'        očakávaná cierna  nameraná cierna  --farba-skrtu #000000 {'cervena': 0, 'zelena': 0, 'modra': 0}
+safari-mac 390 OK  'n'        očakávaná modra   nameraná modra   --farba-skrtu #3A5AA1 {'cervena': 1, 'zelena': 0, 'modra': 14}
+safari-mac 390 OK  '?'        očakávaná cervena nameraná cervena --farba-skrtu #A73923 {'cervena': 17, 'zelena': 0, 'modra': 0}
+safari-mac 390 OK  'cudzie'   očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 49, 'modra': 0}
+safari-mac 390 OK  'u?'       očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 18, 'modra': 0}
+safari-mac 1280 OK  'Skrom'    očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 68, 'modra': 0}
+safari-mac 1280 OK  'Ne'       očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 33, 'modra': 0}
+safari-mac 1280 OK  'a'        očakávaná modra   nameraná modra   --farba-skrtu #3A5AA1 {'cervena': 0, 'zelena': 0, 'modra': 21}
+safari-mac 1280 OK  'u'        očakávaná cervena nameraná cervena --farba-skrtu #A73923 {'cervena': 26, 'zelena': 0, 'modra': 0}
+safari-mac 1280 OK  '.'        očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 7, 'modra': 0}
+safari-mac 1280 OK  '.'        očakávaná cervena nameraná cervena --farba-skrtu #A73923 {'cervena': 7, 'zelena': 0, 'modra': 0}
+safari-mac 1280 OK  'í'        očakávaná cierna  nameraná cierna  --farba-skrtu #000000 {'cervena': 0, 'zelena': 0, 'modra': 0}
+safari-mac 1280 OK  'n'        očakávaná modra   nameraná modra   --farba-skrtu #3A5AA1 {'cervena': 2, 'zelena': 0, 'modra': 30}
+safari-mac 1280 OK  '?'        očakávaná cervena nameraná cervena --farba-skrtu #A73923 {'cervena': 30, 'zelena': 0, 'modra': 0}
+safari-mac 1280 OK  'cudzie'   očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 68, 'modra': 0}
+safari-mac 1280 OK  'u?'       očakávaná zelena  nameraná zelena  --farba-skrtu #1E7359 {'cervena': 0, 'zelena': 25, 'modra': 0}
+safari-mac náhrada na obrazovke, chýb: 0
+stav pred tlačou: Optional(ok)
+TLAČ safari safari-mac-nahrada-tlac.pdf: hotovo
