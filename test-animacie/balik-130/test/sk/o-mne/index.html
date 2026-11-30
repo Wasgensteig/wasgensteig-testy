@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O mne – WASGENSTEIG</title>
+  <link rel="canonical" href="https://www.wasgensteig.com/sk/o-mne/">
+  
+  <link rel="alternate" hreflang="sk" href="https://www.wasgensteig.com/sk/o-mne/">
+  
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/wasgensteig-favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/wasgensteig-favicon-180.png">
+  <link rel="preload" href="/assets/fonts/eb-garamond-v33-latin_latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="/assets/css/styl.css?v=mx3a7twj">
+  <link rel="stylesheet" href="/assets/css/wasgensteig-vsuvka.css?v=mx3a7twj">
+  <script src="/assets/js/wasgensteig-vsuvka.js?v=mx3a7twj" defer></script>
+</head>
+<body>
+  <a class="preskocit" href="#obsah">Preskočiť na obsah</a>
+  <header class="hlavicka">
+  <div class="hlavicka-riadok">
+    <a class="logo" href="/sk/">
+      <img src="/assets/img/wasgensteig-napis.svg" alt="Wasgensteig" width="1000" height="88">
+    </a>
+    <nav class="menu" aria-label="Hlavné menu">
+      <ul>
+        <li><a href="/sk/texty/">Obsah</a></li>
+      </ul>
+    </nav>
+    
+<nav class="jazyky" aria-label="Jazyk">
+  <details>
+    <summary title="Slovenčina"><span lang="sk">SK</span><svg class="jazyky-sipka" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></summary>
+    <ul>
+      <li>
+        <span lang="sk" aria-current="true">Slovenčina</span>
+      </li>
+      <li>
+        <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+      </li>
+      <li>
+        <a href="/en/" lang="en" hreflang="en">English</a>
+      </li>
+    </ul>
+  </details>
+</nav>
+
+  </div>
+</header>
+
+  <main id="obsah">
+    
+<article class="stranka proza">
+  <h1>O mne</h1>
+  <p>Michael Hock. Slovák v Berlíne a Berlín v Slovákovi.</p>
+<p>Zaujímajú ma myšlienky, ktoré prichádzajú skôr než skúsenosť, a to, či v praxi (pre)žijú.</p>
+<p>Snažím sa zachytiť chvíle, z ktorých sa skladá moja cesta. Poézia ani úvaha ich neopisuje presne, opisuje však hranice, v ktorých sa pohybujú.</p>
+<p>Slovenčina je môj rodný jazyk, v ktorom píšem hlavne poéziu. Úvahy často píšem po nemecky, pretože slová ako <i lang="de">Muße</i> či <i lang="de">Ge­las­sen­heit</i>, na ktorých stojí moje pre­mýš­ľa­nie, sa do slovenčiny prekladajú len ťažko. Angličtina je most k tým, ktorí nečítajú ani po slovensky, ani po nemecky.</p>
+<p>Texty vychádzajú tu na webe. Popri nich pripravujem knihu.</p>
+<p>Kontakt: <a href="mailto:info@wasgensteig.com">info@wasgensteig.com</a></p>
+
+</article>
+
+  </main>
+  
+<footer class="paticka">
+  <ul>
+    <li><a href="/sk/o-mne/" aria-current="page">O mne</a></li>
+    <li><a href="/sk/impressum/">Impressum</a></li>
+    <li><a href="/sk/ochrana-udajov/">Ochrana osobných údajov</a></li>
+  </ul>
+</footer>
+
+  <script>
+    // Rozbalený výber jazyka sa zatvorí klikom mimo neho alebo klávesom Esc.
+    // (Bez JavaScriptu funguje tiež, len sa zatvára opätovným klikom na SK.)
+    document.addEventListener("click", function (e) {
+      var d = document.querySelector(".jazyky details[open]");
+      if (d && !d.contains(e.target)) d.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      var d = document.querySelector(".jazyky details[open]");
+      if (d && e.key === "Escape") {
+        d.open = false;
+        d.querySelector("summary").focus();
+      }
+    });
+  </script>
+</body>
+</html>

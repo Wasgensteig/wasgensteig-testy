@@ -1,0 +1,289 @@
+{
+ "video": "t24-test-zvyraznenie",
+ "pocetSnimok": 724,
+ "snimokZaSekundu": 30,
+ "nadpisPosledny": false,
+ "zvyraznenieSpolu": true,
+ "udalosti": [
+  {
+   "druh": "text",
+   "t0": 3.4,
+   "t1": 3.75,
+   "farba": "cervena"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 3.4,
+   "t1": 3.75,
+   "farba": "cervena",
+   "sTextom": true
+  },
+  {
+   "druh": "text",
+   "t0": 4.2,
+   "t1": 4.55,
+   "farba": "cervena"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 4.2,
+   "t1": 4.55,
+   "farba": "cervena",
+   "sTextom": true
+  },
+  {
+   "druh": "text",
+   "t0": 5.0,
+   "t1": 5.35,
+   "farba": "cervena"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 5.0,
+   "t1": 5.35,
+   "farba": "cervena",
+   "sTextom": true
+  },
+  {
+   "druh": "text",
+   "t0": 5.8,
+   "t1": 6.15,
+   "farba": "cervena"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 5.8,
+   "t1": 6.15,
+   "farba": "cervena",
+   "sTextom": true
+  },
+  {
+   "druh": "text",
+   "t0": 6.6,
+   "t1": 6.95,
+   "farba": "cervena"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 6.6,
+   "t1": 6.95,
+   "farba": "cervena",
+   "sTextom": true
+  },
+  {
+   "druh": "text",
+   "t0": 7.4,
+   "t1": 7.75,
+   "farba": "cervena"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 7.4,
+   "t1": 7.75,
+   "farba": "cervena",
+   "sTextom": true
+  },
+  {
+   "druh": "text",
+   "t0": 8.2,
+   "t1": 8.55,
+   "farba": "cervena"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 8.2,
+   "t1": 8.55,
+   "farba": "cervena",
+   "sTextom": true
+  },
+  {
+   "druh": "text",
+   "t0": 9.0,
+   "t1": 9.35,
+   "farba": "cervena"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 9.0,
+   "t1": 9.35,
+   "farba": "cervena",
+   "sTextom": true
+  },
+  {
+   "druh": "text",
+   "t0": 10.15,
+   "t1": 10.5,
+   "farba": "zelena"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 10.15,
+   "t1": 10.5,
+   "farba": "zelena",
+   "sTextom": true
+  },
+  {
+   "druh": "text",
+   "t0": 10.95,
+   "t1": 11.3,
+   "farba": "zelena"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 10.95,
+   "t1": 11.3,
+   "farba": "zelena",
+   "sTextom": true
+  },
+  {
+   "druh": "text",
+   "t0": 11.75,
+   "t1": 12.1,
+   "farba": "zelena"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 11.75,
+   "t1": 12.1,
+   "farba": "zelena",
+   "sTextom": true
+  },
+  {
+   "druh": "text",
+   "t0": 12.55,
+   "t1": 12.9,
+   "farba": "zelena"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 12.55,
+   "t1": 12.9,
+   "farba": "zelena",
+   "sTextom": true
+  },
+  {
+   "druh": "text",
+   "t0": 13.35,
+   "t1": 13.7,
+   "farba": "zelena"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 13.35,
+   "t1": 13.7,
+   "farba": "zelena",
+   "sTextom": true
+  },
+  {
+   "druh": "text",
+   "t0": 14.15,
+   "t1": 14.5,
+   "farba": "zelena"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 14.15,
+   "t1": 14.5,
+   "farba": "zelena",
+   "sTextom": true
+  },
+  {
+   "druh": "text",
+   "t0": 14.95,
+   "t1": 15.3,
+   "farba": "zelena"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 14.95,
+   "t1": 15.3,
+   "farba": "zelena",
+   "sTextom": true
+  },
+  {
+   "druh": "ciara",
+   "t0": 16.1,
+   "t1": 16.35,
+   "farba": "modra",
+   "nadpis": true
+  },
+  {
+   "druh": "text",
+   "t0": 16.8,
+   "t1": 17.15,
+   "farba": "modra"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 16.8,
+   "t1": 17.15,
+   "farba": "modra",
+   "sTextom": true
+  },
+  {
+   "druh": "text",
+   "t0": 17.6,
+   "t1": 17.95,
+   "farba": "modra"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 17.6,
+   "t1": 17.95,
+   "farba": "modra",
+   "sTextom": true
+  },
+  {
+   "druh": "text",
+   "t0": 18.4,
+   "t1": 18.75,
+   "farba": "modra"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 18.4,
+   "t1": 18.75,
+   "farba": "modra",
+   "sTextom": true
+  },
+  {
+   "druh": "text",
+   "t0": 19.2,
+   "t1": 19.55,
+   "farba": "modra"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 19.2,
+   "t1": 19.55,
+   "farba": "modra",
+   "sTextom": true
+  },
+  {
+   "druh": "text",
+   "t0": 20.0,
+   "t1": 20.35,
+   "farba": "modra"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 20.0,
+   "t1": 20.35,
+   "farba": "modra",
+   "sTextom": true
+  },
+  {
+   "druh": "text",
+   "t0": 20.8,
+   "t1": 21.15,
+   "farba": "modra"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 20.8,
+   "t1": 21.15,
+   "farba": "modra",
+   "sTextom": true
+  }
+ ]
+}
