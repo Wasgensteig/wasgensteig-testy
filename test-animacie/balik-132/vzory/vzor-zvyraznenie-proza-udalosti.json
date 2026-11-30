@@ -1,0 +1,51 @@
+{
+ "video": "t25-test-zvyraznenie-proza",
+ "pocetSnimok": 416,
+ "snimokZaSekundu": 30,
+ "nadpisPosledny": false,
+ "zvyraznenieSpolu": false,
+ "udalosti": [
+  {
+   "druh": "ciara",
+   "t0": 3.4,
+   "t1": 3.7439,
+   "farba": "cervena"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 4.5439,
+   "t1": 4.886,
+   "farba": "cervena"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 5.336,
+   "t1": 5.586,
+   "farba": "cervena"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 6.386,
+   "t1": 7.1601,
+   "farba": "zelena"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 7.3101,
+   "t1": 8.8759,
+   "farba": "zelena"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 9.6759,
+   "t1": 10.1606,
+   "farba": "modra"
+  },
+  {
+   "druh": "zvyraznenie",
+   "t0": 10.6106,
+   "t1": 10.8606,
+   "farba": "modra"
+  }
+ ]
+}

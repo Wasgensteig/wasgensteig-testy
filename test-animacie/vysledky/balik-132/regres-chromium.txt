@@ -1,0 +1,2 @@
+chromium screen 58 textov, rozdiely: žiadne
+chromium print 58 textov, rozdiely: [(390, 'zabehnuty-system', 8833, 191), (1280, 'zabehnuty-system', 17109, 255)]

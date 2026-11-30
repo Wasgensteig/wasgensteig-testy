@@ -1,0 +1,25 @@
+chromium 158.0.8127.36
+chromium test-diakritika trieda diakritika-bez-znamienok: OK  font-palette True, maska True, textových úsekov 42, posun písmen s triedou 0.0000 px, písmen so znamienkom 29
+    rumelka #A73923: farebných bodov bez triedy 895 (priemer (180, 87, 68)), s triedou 0
+    medenka #1E7359: farebných bodov bez triedy 118 (priemer (48, 126, 102)), s triedou 0
+    lazurit #3A5AA1: farebných bodov bez triedy 128 (priemer (75, 104, 169)), s triedou 0
+chromium test-diakritika kópie  3.575 s OK  znamienka: zaľúbi: kópií 2, porovnaných 2, najväčší rozdiel bodu 0, písmená s bodmi nad 64 (znak, max, počet): []
+chromium test-diakritika kópie  5.033 s OK  znamienka: Keď démoni sa budú ľudí báť: kópií 7, porovnaných 7, najväčší rozdiel bodu 8, písmená s bodmi nad 64 (znak, max, počet): []
+chromium test-diakritika kópie  6.517 s OK  znamienka: sväteckých: kópií 2, porovnaných 2, najväčší rozdiel bodu 0, písmená s bodmi nad 64 (znak, max, počet): []
+chromium test-diakritika kópie  7.685 s OK  znamienka: ťĽ Ď Ť Ô Ä Á Í: kópií 8, porovnaných 8, najväčší rozdiel bodu 34, písmená s bodmi nad 64 (znak, max, počet): []
+chromium test-diakritika kópie  9.195 s OK  znamienka: S ľahkosťou maľujú: kópií 4, porovnaných 4, najväčší rozdiel bodu 0, písmená s bodmi nad 64 (znak, max, počet): []
+chromium test-diakritika kópie 15.655 s OK  znamienka: láska: kópií 1, porovnaných 1, najväčší rozdiel bodu 0, písmená s bodmi nad 64 (znak, max, počet): []
+chromium test-diakritika kópie 16.805 s OK  znamienka: ublížili: kópií 2, porovnaných 2, najväčší rozdiel bodu 7, písmená s bodmi nad 64 (znak, max, počet): []
+chromium test-diakritika kópie 17.661 s OK  znamienka: S ľahkosťou: kópií 2, porovnaných 2, najväčší rozdiel bodu 8, písmená s bodmi nad 64 (znak, max, počet): []
+chromium test-diakritika kópie 18.517 s OK  znamienka: veľká: kópií 2, porovnaných 2, najväčší rozdiel bodu 0, písmená s bodmi nad 64 (znak, max, počet): []
+chromium test-diakritika kópie 19.317 s OK  znamienka: ŕ: kópií 1, porovnaných 1, najväčší rozdiel bodu 3, písmená s bodmi nad 64 (znak, max, počet): []
+chromium test-diakritika kópie 20.467 s OK  znamienka: môj: kópií 1, porovnaných 1, najväčší rozdiel bodu 0, písmená s bodmi nad 64 (znak, max, počet): []
+chromium test-diakritika kópie 21.267 s OK  znamienka: zaľúbi: kópií 2, porovnaných 2, najväčší rozdiel bodu 0, písmená s bodmi nad 64 (znak, max, počet): []
+chromium test-diakritika-proza trieda diakritika-bez-znamienok: OK  font-palette True, maska True, textových úsekov 9, posun písmen s triedou 0.0000 px, písmen so znamienkom 5
+    rumelka #A73923: farebných bodov bez triedy 50 (priemer (177, 81, 62)), s triedou 0
+    medenka #1E7359: farebných bodov bez triedy 101 (priemer (52, 128, 105)), s triedou 0
+    lazurit #3A5AA1: farebných bodov bez triedy 0 (priemer None), s triedou 0
+chromium test-diakritika-proza kópie  4.375 s OK  znamienka: červenom slnku nad obzorom.: kópií 1, porovnaných 1, najväčší rozdiel bodu 0, písmená s bodmi nad 64 (znak, max, počet): []
+chromium test-diakritika-proza kópie  5.525 s OK  znamienka: Melanchólia sa vydala za ľahkosť a splodili dieťa okamihu. (1): kópií 4, porovnaných 4, najväčší rozdiel bodu 75, písmená s bodmi nad 64 (znak, max, počet): [('ť', 75, 1), ('ť', 70, 1)]
+chromium test-diakritika-proza kópie  6.518 s OK  znamienka: Melanchólia sa vydala za ľahkosť a splodili dieťa okamihu. (2): kópií 4, porovnaných 4, najväčší rozdiel bodu 75, písmená s bodmi nad 64 (znak, max, počet): [('ť', 75, 1), ('ť', 70, 1)]
+chromium: chýb 0

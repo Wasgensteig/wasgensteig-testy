@@ -1,0 +1,125 @@
+{
+ "video": "t14-test-diakritika",
+ "pocetSnimok": 733,
+ "snimokZaSekundu": 30,
+ "nadpisPosledny": false,
+ "zvyraznenieSpolu": false,
+ "udalosti": [
+  {
+   "druh": "diakritika",
+   "t0": 3.4,
+   "t1": 3.75,
+   "farba": "cervena",
+   "nadpis": true
+  },
+  {
+   "druh": "diakritika",
+   "t0": 4.2,
+   "t1": 5.8663,
+   "farba": "cervena"
+  },
+  {
+   "druh": "diakritika",
+   "t0": 6.3163,
+   "t1": 6.7175,
+   "farba": "cervena"
+  },
+  {
+   "druh": "diakritika",
+   "t0": 7.1675,
+   "t1": 8.2023,
+   "farba": "cervena"
+  },
+  {
+   "druh": "diakritika",
+   "t0": 8.6523,
+   "t1": 9.7373,
+   "farba": "cervena"
+  },
+  {
+   "druh": "text",
+   "t0": 10.1873,
+   "t1": 10.93,
+   "farba": "cervena"
+  },
+  {
+   "druh": "ciara",
+   "t0": 11.38,
+   "t1": 11.63,
+   "farba": "cervena"
+  },
+  {
+   "druh": "ciara",
+   "t0": 12.08,
+   "t1": 12.33,
+   "znacka": "lomka",
+   "farba": "cervena"
+  },
+  {
+   "druh": "striska",
+   "t0": 12.78,
+   "t1": 13.18,
+   "farba": "cervena"
+  },
+  {
+   "druh": "text",
+   "t0": 13.33,
+   "t1": 13.68,
+   "farba": "cervena"
+  },
+  {
+   "druh": "striska",
+   "t0": 14.13,
+   "t1": 14.53,
+   "farba": "cervena"
+  },
+  {
+   "druh": "text",
+   "t0": 14.68,
+   "t1": 15.03,
+   "farba": "cervena"
+  },
+  {
+   "druh": "diakritika",
+   "t0": 15.48,
+   "t1": 15.83,
+   "farba": "cervena"
+  },
+  {
+   "druh": "diakritika",
+   "t0": 16.63,
+   "t1": 16.98,
+   "farba": "zelena"
+  },
+  {
+   "druh": "diakritika",
+   "t0": 17.43,
+   "t1": 17.8915,
+   "farba": "zelena"
+  },
+  {
+   "druh": "diakritika",
+   "t0": 18.3415,
+   "t1": 18.6915,
+   "farba": "zelena"
+  },
+  {
+   "druh": "diakritika",
+   "t0": 19.1415,
+   "t1": 19.4915,
+   "farba": "zelena"
+  },
+  {
+   "druh": "diakritika",
+   "t0": 20.2915,
+   "t1": 20.6415,
+   "farba": "modra"
+  },
+  {
+   "druh": "diakritika",
+   "t0": 21.0915,
+   "t1": 21.4415,
+   "farba": "modra"
+  }
+ ]
+}
