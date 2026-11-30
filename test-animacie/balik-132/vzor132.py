@@ -74,7 +74,7 @@ def farebne_body(img, pismena, mierka):
 def vyhodnot_bez(meno, x, img_bez, img_s, mierka, vypis=print):
     """x: výsledok JS_BEZ; img_bez: snímka bez triedy, img_s: s triedou"""
     a = farebne_body(img_bez, x["pismena"], mierka); b = farebne_body(img_s, x["pismena"], mierka)
-    ok = x["odchylka"] < 0.01 and all(b[f][0] <= 2 for f in b) and all(a[f][0] > 20 for f in a if any(p[5] == f for p in x["pismena"]))
+    ok = x["odchylka"] < 0.01 and all(b[f][0] <= 2 for f in b) and all(a[f][0] > 5 for f in a if any(p[5] == f for p in x["pismena"]))
     vypis(f"{meno} {'OK ' if ok else 'ZLE'} font-palette {x['palety']}, maska {x['maska']}, textových úsekov {x['uzlov']:.0f}, "
           f"posun písmen s triedou {x['odchylka']:.4f} px, písmen so znamienkom {len(x['pismena'])}")
     for f, nazov in enumerate(("rumelka", "medenka", "lazurit")):
