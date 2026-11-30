@@ -5,58 +5,58 @@ safari-mac test-zvyraznenie-nadpis-vsuvka: udalostí vzor 23, web 23, druhy zhod
 safari-mac test-zvyraznenie-nadpis-vsuvka-spolu: udalostí vzor 23, web 23, druhy zhodné, najväčší rozdiel času 0.0000 s
 safari-mac test-zvyraznenie-proza: udalostí vzor 7, web 7, druhy zhodné, najväčší rozdiel času 0.4203 s
 safari-mac test-poradie-farieb: udalostí vzor 21, web 21, druhy zhodné, najväčší rozdiel času 0.0000 s
-safari-mac test-diakritika: udalostí vzor 19, web 19, druhy zhodné, najväčší rozdiel času 0.0116 s
+safari-mac test-diakritika: udalostí vzor 19, web 19, druhy zhodné, najväčší rozdiel času 0.0003 s
     diakritika 3.400–3.750 cervena           | diakritika 3.400–3.750 znamienka: zaľúbi
-    diakritika 4.200–5.866 cervena           | diakritika 4.200–5.864 znamienka: Keď démoni sa budú ľudí báť
-    diakritika 6.316–6.718 cervena           | diakritika 6.314–6.715 znamienka: sväteckých
-    diakritika 7.168–8.202 cervena           | diakritika 7.165–8.194 znamienka: ťĽ Ď Ť Ô Ä Á Í
-    diakritika 8.652–9.737 cervena           | diakritika 8.644–9.729 znamienka: S ľahkosťou maľujú
-    text 10.187–10.930 cervena               | text 10.179–10.922 dopísaný text: S ľahkosťou
-    ciara 11.380–11.630 cervena              | ciara 11.372–11.622 výmaz: ľudstvo
-    ciara 12.080–12.330 cervena              | ciara 12.072–12.322 výmaz: ť
-    striska 12.780–13.180 cervena            | striska 12.772–13.172 stríška: veľká
-    text 13.330–13.680 cervena               | text 13.322–13.672 text: veľká
-    striska 14.130–14.530 cervena            | striska 14.122–14.522 stríška: ŕ
-    text 14.680–15.030 cervena               | text 14.672–15.022 text: ŕ
-    diakritika 15.480–15.830 cervena         | diakritika 15.472–15.822 znamienka: láska
-    diakritika 16.630–16.980 zelena          | diakritika 16.622–16.972 znamienka: ublížili
-    diakritika 17.430–17.892 zelena          | diakritika 17.422–17.880 znamienka: S ľahkosťou
-    diakritika 18.341–18.692 zelena          | diakritika 18.330–18.680 znamienka: veľká
-    diakritika 19.142–19.491 zelena          | diakritika 19.130–19.480 znamienka: ŕ
-    diakritika 20.291–20.642 modra           | diakritika 20.280–20.630 znamienka: môj
-    diakritika 21.091–21.442 modra           | diakritika 21.080–21.430 znamienka: zaľúbi
+    diakritika 4.200–5.866 cervena           | diakritika 4.200–5.866 znamienka: Keď démoni sa budú ľudí báť
+    diakritika 6.316–6.718 cervena           | diakritika 6.316–6.718 znamienka: sväteckých
+    diakritika 7.168–8.202 cervena           | diakritika 7.168–8.203 znamienka: ťĽ Ď Ť Ô Ä Á Í
+    diakritika 8.652–9.737 cervena           | diakritika 8.653–9.738 znamienka: S ľahkosťou maľujú
+    text 10.187–10.930 cervena               | text 10.188–10.930 dopísaný text: S ľahkosťou
+    ciara 11.380–11.630 cervena              | ciara 11.380–11.630 výmaz: ľudstvo
+    ciara 12.080–12.330 cervena              | ciara 12.080–12.330 výmaz: ť
+    striska 12.780–13.180 cervena            | striska 12.780–13.180 stríška: veľká
+    text 13.330–13.680 cervena               | text 13.330–13.680 text: veľká
+    striska 14.130–14.530 cervena            | striska 14.130–14.530 stríška: ŕ
+    text 14.680–15.030 cervena               | text 14.680–15.030 text: ŕ
+    diakritika 15.480–15.830 cervena         | diakritika 15.480–15.830 znamienka: láska
+    diakritika 16.630–16.980 zelena          | diakritika 16.630–16.980 znamienka: ublížili
+    diakritika 17.430–17.892 zelena          | diakritika 17.430–17.892 znamienka: S ľahkosťou
+    diakritika 18.341–18.692 zelena          | diakritika 18.342–18.692 znamienka: veľká
+    diakritika 19.142–19.491 zelena          | diakritika 19.142–19.492 znamienka: ŕ
+    diakritika 20.291–20.642 modra           | diakritika 20.292–20.642 znamienka: môj
+    diakritika 21.091–21.442 modra           | diakritika 21.092–21.442 znamienka: zaľúbi
 safari-mac test-diakritika-proza: udalostí vzor 3, web 3, druhy zhodné, najväčší rozdiel času 0.7562 s
     diakritika 4.200–4.550 cervena           | diakritika 4.200–4.550 znamienka: červenom slnku nad obzorom.
     diakritika 5.350–6.456 zelena            | diakritika 5.350–5.700 znamienka: Melanchólia sa vydala za ľahkosť a splo
-    diakritika 6.606–7.534 zelena            | diakritika 5.850–7.187 znamienka: Melanchólia sa vydala za ľahkosť a splo
+    diakritika 6.606–7.534 zelena            | diakritika 5.850–7.186 znamienka: Melanchólia sa vydala za ľahkosť a splo
 safari-mac test-diakritika kópie  3.575 s (mierka 1) OK  znamienka: zaľúbi: kópií 2, porovnaných 2, najväčší rozdiel bodu 16, písmená s bodmi nad 64 (znak, max, počet): []
-safari-mac test-diakritika kópie  5.032 s (mierka 1) ZLE znamienka: Keď démoni sa budú ľudí báť: kópií 7, porovnaných 7, najväčší rozdiel bodu 168, písmená s bodmi nad 64 (znak, max, počet): [('é', 168, 12), ('í', 143, 9), ('á', 112, 7), ('ť', 108, 8)]
+safari-mac test-diakritika kópie  5.033 s (mierka 1) OK  znamienka: Keď démoni sa budú ľudí báť: kópií 7, porovnaných 7, najväčší rozdiel bodu 28, písmená s bodmi nad 64 (znak, max, počet): []
 safari-mac snímka uprostred kroku 2 test-diakritika: znamienka: Keď démoni sa budú ľudí báť
-safari-mac test-diakritika kópie  6.515 s (mierka 1) ZLE znamienka: sväteckých: kópií 2, porovnaných 2, najväčší rozdiel bodu 82, písmená s bodmi nad 64 (znak, max, počet): [('ý', 82, 4)]
-safari-mac test-diakritika kópie  7.679 s (mierka 1) ZLE znamienka: ťĽ Ď Ť Ô Ä Á Í: kópií 8, porovnaných 8, najväčší rozdiel bodu 187, písmená s bodmi nad 64 (znak, max, počet): [('Ľ', 144, 10), ('Ť', 78, 4), ('Ä', 187, 15), ('Á', 84, 4), ('Í', 174, 9)]
+safari-mac test-diakritika kópie  6.517 s (mierka 1) OK  znamienka: sväteckých: kópií 2, porovnaných 2, najväčší rozdiel bodu 18, písmená s bodmi nad 64 (znak, max, počet): []
+safari-mac test-diakritika kópie  7.685 s (mierka 1) OK  znamienka: ťĽ Ď Ť Ô Ä Á Í: kópií 8, porovnaných 8, najväčší rozdiel bodu 44, písmená s bodmi nad 64 (znak, max, počet): []
 safari-mac snímka uprostred kroku 4 test-diakritika: znamienka: ťĽ Ď Ť Ô Ä Á Í
-safari-mac test-diakritika kópie  9.186 s (mierka 1) OK  znamienka: S ľahkosťou maľujú: kópií 4, porovnaných 4, najväčší rozdiel bodu 82, písmená s bodmi nad 64 (znak, max, počet): [('ú', 82, 2)]
-safari-mac test-diakritika kópie 15.647 s (mierka 1) OK  znamienka: láska: kópií 1, porovnaných 1, najväčší rozdiel bodu 16, písmená s bodmi nad 64 (znak, max, počet): []
-safari-mac test-diakritika kópie 16.797 s (mierka 1) ZLE znamienka: ublížili: kópií 2, porovnaných 2, najväčší rozdiel bodu 100, písmená s bodmi nad 64 (znak, max, počet): [('í', 100, 5)]
-safari-mac test-diakritika kópie 17.651 s (mierka 1) ZLE znamienka: S ľahkosťou: kópií 2, porovnaných 2, najväčší rozdiel bodu 179, písmená s bodmi nad 64 (znak, max, počet): [('ľ', 65, 1), ('ť', 179, 10)]
+safari-mac test-diakritika kópie  9.195 s (mierka 1) OK  znamienka: S ľahkosťou maľujú: kópií 4, porovnaných 4, najväčší rozdiel bodu 40, písmená s bodmi nad 64 (znak, max, počet): []
+safari-mac test-diakritika kópie 15.655 s (mierka 1) OK  znamienka: láska: kópií 1, porovnaných 1, najväčší rozdiel bodu 12, písmená s bodmi nad 64 (znak, max, počet): []
+safari-mac test-diakritika kópie 16.805 s (mierka 1) OK  znamienka: ublížili: kópií 2, porovnaných 2, najväčší rozdiel bodu 23, písmená s bodmi nad 64 (znak, max, počet): []
+safari-mac test-diakritika kópie 17.661 s (mierka 1) OK  znamienka: S ľahkosťou: kópií 2, porovnaných 2, najväčší rozdiel bodu 18, písmená s bodmi nad 64 (znak, max, počet): []
 safari-mac snímka uprostred kroku 8 test-diakritika: znamienka: S ľahkosťou
-safari-mac test-diakritika kópie 18.505 s (mierka 1) ZLE znamienka: veľká: kópií 2, porovnaných 2, najväčší rozdiel bodu 146, písmená s bodmi nad 64 (znak, max, počet): [('á', 146, 9)]
-safari-mac test-diakritika kópie 19.305 s (mierka 1) OK  znamienka: ŕ: kópií 1, porovnaných 1, najväčší rozdiel bodu 5, písmená s bodmi nad 64 (znak, max, počet): []
-safari-mac test-diakritika kópie 20.455 s (mierka 1) ZLE znamienka: môj: kópií 1, porovnaných 1, najväčší rozdiel bodu 157, písmená s bodmi nad 64 (znak, max, počet): [('ô', 157, 13)]
-safari-mac test-diakritika kópie 21.255 s (mierka 1) ZLE znamienka: zaľúbi: kópií 2, porovnaných 2, najväčší rozdiel bodu 196, písmená s bodmi nad 64 (znak, max, počet): [('ľ', 196, 5), ('ú', 178, 16)]
-safari-mac test-diakritika-proza kópie  4.375 s (mierka 1) OK  znamienka: červenom slnku nad obzorom.: kópií 1, porovnaných 1, najväčší rozdiel bodu 46, písmená s bodmi nad 64 (znak, max, počet): []
-safari-mac test-diakritika-proza kópie  5.525 s (mierka 1) ZLE znamienka: Melanchólia sa vydala za ľahkosť a splodili dieťa okamihu. (1): kópií 4, porovnaných 4, najväčší rozdiel bodu 126, písmená s bodmi nad 64 (znak, max, počet): [('ó', 111, 9), ('ľ', 126, 4), ('ť', 113, 8)]
+safari-mac test-diakritika kópie 18.517 s (mierka 1) OK  znamienka: veľká: kópií 2, porovnaných 2, najväčší rozdiel bodu 13, písmená s bodmi nad 64 (znak, max, počet): []
+safari-mac test-diakritika kópie 19.317 s (mierka 1) OK  znamienka: ŕ: kópií 1, porovnaných 1, najväčší rozdiel bodu 5, písmená s bodmi nad 64 (znak, max, počet): []
+safari-mac test-diakritika kópie 20.467 s (mierka 1) OK  znamienka: môj: kópií 1, porovnaných 1, najväčší rozdiel bodu 33, písmená s bodmi nad 64 (znak, max, počet): []
+safari-mac test-diakritika kópie 21.267 s (mierka 1) OK  znamienka: zaľúbi: kópií 2, porovnaných 2, najväčší rozdiel bodu 24, písmená s bodmi nad 64 (znak, max, počet): []
+safari-mac test-diakritika-proza kópie  4.375 s (mierka 1) OK  znamienka: červenom slnku nad obzorom.: kópií 1, porovnaných 1, najväčší rozdiel bodu 34, písmená s bodmi nad 64 (znak, max, počet): []
+safari-mac test-diakritika-proza kópie  5.525 s (mierka 1) ZLE znamienka: Melanchólia sa vydala za ľahkosť a splodili dieťa okamihu. (1): kópií 4, porovnaných 4, najväčší rozdiel bodu 113, písmená s bodmi nad 64 (znak, max, počet): [('ľ', 74, 4), ('ť', 69, 4), ('ť', 113, 8)]
 safari-mac snímka uprostred kroku 2 test-diakritika-proza: znamienka: Melanchólia sa vydala za ľahkosť a splodili dieťa okamihu. (1)
-safari-mac test-diakritika-proza kópie  6.519 s (mierka 1) ZLE znamienka: Melanchólia sa vydala za ľahkosť a splodili dieťa okamihu. (2): kópií 4, porovnaných 4, najväčší rozdiel bodu 126, písmená s bodmi nad 64 (znak, max, počet): [('ó', 111, 9), ('ľ', 126, 4), ('ť', 113, 8)]
+safari-mac test-diakritika-proza kópie  6.518 s (mierka 1) ZLE znamienka: Melanchólia sa vydala za ľahkosť a splodili dieťa okamihu. (2): kópií 4, porovnaných 4, najväčší rozdiel bodu 113, písmená s bodmi nad 64 (znak, max, počet): [('ľ', 74, 4), ('ť', 69, 4), ('ť', 113, 8)]
 safari-mac test-diakritika trieda diakritika-bez-znamienok (mierka 1): OK  font-palette True, maska True, textových úsekov 42, posun písmen s triedou 0.0000 px, písmen so znamienkom 29
     rumelka #A73923: farebných bodov bez triedy 232 (priemer (188, 106, 90)), s triedou 0
     medenka #1E7359: farebných bodov bez triedy 26 (priemer (58, 132, 110)), s triedou 0
     lazurit #3A5AA1: farebných bodov bez triedy 31 (priemer (94, 120, 178)), s triedou 0
-safari-mac test-diakritika-proza trieda diakritika-bez-znamienok (mierka 1): ZLE font-palette True, maska True, textových úsekov 9, posun písmen s triedou 0.0000 px, písmen so znamienkom 5
+safari-mac test-diakritika-proza trieda diakritika-bez-znamienok (mierka 1): OK  font-palette True, maska True, textových úsekov 9, posun písmen s triedou 0.0000 px, písmen so znamienkom 5
     rumelka #A73923: farebných bodov bez triedy 13 (priemer (189, 107, 90)), s triedou 0
     medenka #1E7359: farebných bodov bez triedy 22 (priemer (60, 133, 111)), s triedou 0
     lazurit #3A5AA1: farebných bodov bez triedy 0 (priemer None), s triedou 0
-safari-mac: chýb 12
+safari-mac: chýb 2
 safari-mac-tlac-zabehnuty-system.pdf strana 1: obrázkov 0, znakov textu 347, podkladov 21
    podklad #F3E3E0 „k“ písmo 17.62 pt: presah vľavo +0.006 em, vpravo -0.021 em, výška 1.409 em
    podklad #E0EBE8 „t“ písmo 17.62 pt: presah vľavo +0.012 em, vpravo -0.008 em, výška 1.409 em
