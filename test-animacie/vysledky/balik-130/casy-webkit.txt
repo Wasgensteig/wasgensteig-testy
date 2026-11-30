@@ -1,0 +1,8 @@
+webkit test-zvyraznenie: udalostí vzor 43, web 43, druhy zhodné, najväčší rozdiel času 0.0000 s
+webkit test-zvyraznenie-spolu: udalostí vzor 43, web 43, druhy zhodné, najväčší rozdiel času 0.0000 s
+webkit zabehnuty-system: udalostí vzor 43, web 43, druhy zhodné, najväčší rozdiel času 0.0000 s
+webkit test-zvyraznenie-nadpis-vsuvka: udalostí vzor 23, web 23, druhy zhodné, najväčší rozdiel času 0.0000 s
+webkit test-zvyraznenie-nadpis-vsuvka-spolu: udalostí vzor 23, web 23, druhy zhodné, najväčší rozdiel času 0.0000 s
+webkit test-zvyraznenie-proza: udalostí vzor 7, web 7, druhy zhodné, najväčší rozdiel času 0.4203 s
+webkit test-poradie-farieb: udalostí vzor 21, web 21, druhy zhodné, najväčší rozdiel času 0.0000 s
+webkit: animované zverejnené texty pred a po (15), zmena: ['zabehnuty-system']
