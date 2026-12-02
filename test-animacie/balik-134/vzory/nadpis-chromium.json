@@ -1,0 +1,1053 @@
+{
+ "poucenie": {
+  "em": 27.5,
+  "iw": 1280,
+  "rez_nadpisu": "italic",
+  "opravy": [
+   {
+    "druh": "vsuvka",
+    "text": "Po",
+    "rez": "italic",
+    "b": 0.739,
+    "x": 0,
+    "y": -0.5931818181818181,
+    "w": 0.8039772727272727
+   }
+  ],
+  "telo": [
+   "normal",
+   "normal",
+   "normal",
+   "normal",
+   "normal",
+   "normal",
+   "normal",
+   "normal"
+  ],
+  "kroky": [
+   [
+    3.4,
+    0.4,
+    "stríška: Po"
+   ],
+   [
+    3.95,
+    0.35,
+    "text: Po"
+   ],
+   [
+    4.75,
+    0.25,
+    "čiara náhrady: učiť"
+   ],
+   [
+    5.15,
+    0.3549242424242424,
+    "text: učiťpoučiť"
+   ],
+   [
+    5.954924242424242,
+    0.4368371212121212,
+    "čiara náhrady: ho motivovali"
+   ],
+   [
+    6.541761363636363,
+    0.9333333333333332,
+    "text: ho motivovalimu motív nevzali"
+   ],
+   [
+    7.925094696969696,
+    0.25,
+    "čiara náhrady: a hľadal"
+   ],
+   [
+    8.325094696969696,
+    0.35,
+    "text: a hľadalzbadal"
+   ],
+   [
+    9.125094696969697,
+    0.25,
+    "výmaz: by"
+   ],
+   [
+    9.825094696969696,
+    0.26387310606060604,
+    "čiara náhrady: nenazrel"
+   ],
+   [
+    10.238967803030302,
+    0.45804924242424244,
+    "text: nenazrelnedozrel"
+   ],
+   [
+    11.147017045454545,
+    0.26609848484848486,
+    "čiara náhrady: pramení"
+   ],
+   [
+    11.563115530303028,
+    0.4053977272727273,
+    "text: pramenísa mení"
+   ],
+   [
+    12.418513257575755,
+    0.4577651515151515,
+    "čiara náhrady: neobmedzenej"
+   ],
+   [
+    13.026278409090908,
+    0.6491477272727273,
+    "text: neobmedzenejobmedzenej"
+   ],
+   [
+    14.125426136363636,
+    0.25,
+    "čiara náhrady: preniká"
+   ],
+   [
+    14.525426136363636,
+    0.35,
+    "text: prenikázaniká vzniká (1)"
+   ],
+   [
+    15.675426136363637,
+    0.25,
+    "druhý prepis, čiara: zaniká"
+   ],
+   [
+    16.075426136363635,
+    0.35,
+    "text: prenikázaniká vzniká (2)"
+   ]
+  ],
+  "vyrez": [
+   301.75,
+   214.53125,
+   676.5,
+   75.4375
+  ]
+ },
+ "skromunosnost": {
+  "em": 27.5,
+  "iw": 1280,
+  "rez_nadpisu": "italic",
+  "opravy": [
+   {
+    "druh": "náhrada",
+    "text": "Únos",
+    "rez": "italic",
+    "b": 0.788,
+    "x": 0.43522727272727274,
+    "y": -0.6420454545454546,
+    "w": 1.6
+   }
+  ],
+  "telo": [
+   "normal",
+   "normal",
+   "normal",
+   "normal",
+   "normal",
+   "normal",
+   "normal",
+   "normal",
+   "normal",
+   "normal",
+   "normal"
+  ],
+  "kroky": [
+   [
+    3.4,
+    0.25,
+    "čiara náhrady: Skrom"
+   ],
+   [
+    3.8,
+    0.35,
+    "text: SkromÚnos"
+   ],
+   [
+    4.6,
+    0.25,
+    "čiara náhrady: Ne"
+   ],
+   [
+    5,
+    0.35,
+    "text: NePo"
+   ],
+   [
+    5.8,
+    0.25,
+    "čiara náhrady: a"
+   ],
+   [
+    6.2,
+    0.35,
+    "text: ai"
+   ],
+   [
+    7,
+    0.25,
+    "čiara náhrady: u"
+   ],
+   [
+    7.4,
+    0.35,
+    "text: udo"
+   ],
+   [
+    8.2,
+    0.25,
+    "čiara náhrady: ."
+   ],
+   [
+    8.6,
+    0.35,
+    "text: .?"
+   ],
+   [
+    9.4,
+    0.4,
+    "stríška: ob"
+   ],
+   [
+    9.95,
+    0.35,
+    "text: ob"
+   ],
+   [
+    10.75,
+    0.25,
+    "čiara náhrady: ."
+   ],
+   [
+    11.15,
+    0.35,
+    "text: .?"
+   ],
+   [
+    11.95,
+    0.25,
+    "výmaz: Us"
+   ],
+   [
+    12.65,
+    0.25,
+    "čiara náhrady: í"
+   ],
+   [
+    13.05,
+    0.35,
+    "text: ío"
+   ],
+   [
+    13.85,
+    0.2719223484848485,
+    "výmaz: len tak s"
+   ],
+   [
+    14.571922348484849,
+    0.25,
+    "čiara náhrady: n"
+   ],
+   [
+    14.971922348484847,
+    0.35,
+    "text: nl"
+   ],
+   [
+    15.771922348484848,
+    0.25,
+    "čiara náhrady: ?"
+   ],
+   [
+    16.17192234848485,
+    0.35,
+    "text: ?."
+   ],
+   [
+    16.97192234848485,
+    0.25,
+    "čiara náhrady: cudzie"
+   ],
+   [
+    17.371922348484848,
+    0.37263257575757575,
+    "text: cudzievlastné"
+   ],
+   [
+    18.194554924242425,
+    0.25,
+    "čiara náhrady: u?"
+   ],
+   [
+    18.594554924242424,
+    0.35,
+    "text: u?ia."
+   ]
+  ],
+  "vyrez": [
+   301.75,
+   213.1875,
+   676.5,
+   76.78125
+  ]
+ },
+ "ako-som-obisiel": {
+  "em": 27.5,
+  "iw": 1280,
+  "rez_nadpisu": "italic",
+  "opravy": [
+   {
+    "druh": "dopísaný",
+    "text": "?",
+    "rez": "italic",
+    "b": null,
+    "x": 5.593181818181818,
+    "y": 0,
+    "w": 0.3164772727272727
+   }
+  ],
+  "telo": [
+   "normal",
+   "normal",
+   "normal"
+  ],
+  "kroky": [
+   [
+    4.2,
+    0.25,
+    "výmaz: nie"
+   ],
+   [
+    4.9,
+    0.4,
+    "stríška: ne"
+   ],
+   [
+    5.45,
+    0.35,
+    "text: ne"
+   ],
+   [
+    6.25,
+    0.4,
+    "stríška: aj"
+   ],
+   [
+    6.8,
+    0.35,
+    "text: aj"
+   ],
+   [
+    7.6,
+    0.4,
+    "stríška: ne"
+   ],
+   [
+    8.15,
+    0.35,
+    "text: ne"
+   ],
+   [
+    9.3,
+    0.35,
+    "dopísaný text: ?"
+   ]
+  ],
+  "vyrez": [
+   301.75,
+   230.84375,
+   676.5,
+   50.875
+  ]
+ },
+ "jestvoje": {
+  "em": 27.5,
+  "iw": 1280,
+  "rez_nadpisu": "italic",
+  "opravy": [
+   {
+    "druh": "náhrada",
+    "text": "o",
+    "rez": "italic",
+    "b": 0.695,
+    "x": 1.7051136363636363,
+    "y": -0.5494318181818182,
+    "w": 0.32329545454545455
+   },
+   {
+    "druh": "dopísaný",
+    "text": "?",
+    "rez": "italic",
+    "b": null,
+    "x": 2.721590909090909,
+    "y": 0,
+    "w": 0.3164772727272727
+   }
+  ],
+  "telo": [],
+  "kroky": [
+   [
+    4.2,
+    0.25,
+    "výmaz: s"
+   ],
+   [
+    4.9,
+    0.25,
+    "čiara náhrady: u"
+   ],
+   [
+    5.3,
+    0.35,
+    "text: uo"
+   ],
+   [
+    6.1,
+    0.35,
+    "dopísaný text: ?"
+   ]
+  ],
+  "vyrez": [
+   301.75,
+   215.734375,
+   676.5,
+   74.234375
+  ]
+ },
+ "duchovne-skoly": {
+  "em": 27.5,
+  "iw": 1280,
+  "rez_nadpisu": "italic",
+  "opravy": [
+   {
+    "druh": "náhrada",
+    "text": "Š",
+    "rez": "italic",
+    "b": 0.79,
+    "x": 3.819318181818182,
+    "y": -0.6443181818181818,
+    "w": 0.3971590909090909
+   }
+  ],
+  "telo": [],
+  "kroky": [
+   [
+    4.2,
+    0.3066761363636364,
+    "výmaz: Duchovné"
+   ],
+   [
+    4.956676136363636,
+    0.25,
+    "čiara náhrady: š"
+   ],
+   [
+    5.356676136363636,
+    0.35,
+    "text: šŠ"
+   ]
+  ],
+  "vyrez": [
+   301.75,
+   213.125,
+   676.5,
+   76.84375
+  ]
+ },
+ "cap-zahradnikom": {
+  "em": 27.5,
+  "iw": 1280,
+  "rez_nadpisu": "italic",
+  "opravy": [
+   {
+    "druh": "dopísaný",
+    "text": "Cap ",
+    "rez": "italic",
+    "b": null,
+    "x": 0,
+    "y": 0,
+    "w": 1.7511363636363637
+   },
+   {
+    "druh": "dopísaný",
+    "text": "om",
+    "rez": "italic",
+    "b": null,
+    "x": 5.942613636363636,
+    "y": 0,
+    "w": 1.169318181818182
+   }
+  ],
+  "telo": [],
+  "kroky": [
+   [
+    4.2,
+    0.35,
+    "dopísaný text: Cap"
+   ],
+   [
+    5,
+    0.35,
+    "dopísaný text: om"
+   ]
+  ],
+  "vyrez": [
+   301.75,
+   230.84375,
+   676.5,
+   50.875
+  ]
+ },
+ "carodej": {
+  "em": 27.5,
+  "iw": 1280,
+  "rez_nadpisu": "italic",
+  "opravy": [
+   {
+    "druh": "dopísaný",
+    "text": "Čaro",
+    "rez": "italic",
+    "b": null,
+    "x": 0,
+    "y": 0,
+    "w": 1.8613636363636363
+   }
+  ],
+  "telo": [
+   "normal",
+   "normal"
+  ],
+  "kroky": [
+   [
+    4.2,
+    0.4,
+    "stríška: bez"
+   ],
+   [
+    4.75,
+    0.35,
+    "text: bez"
+   ],
+   [
+    5.55,
+    0.25,
+    "čiara náhrady: dobro"
+   ],
+   [
+    5.95,
+    0.35,
+    "text: dobrozlo"
+   ],
+   [
+    7.1,
+    0.35,
+    "dopísaný text: Čaro"
+   ]
+  ],
+  "vyrez": [
+   301.75,
+   230.84375,
+   676.5,
+   50.875
+  ]
+ },
+ "luby-pan": {
+  "em": 27.5,
+  "iw": 1280,
+  "rez_nadpisu": "italic",
+  "opravy": [
+   {
+    "druh": "náhrada",
+    "text": "Ľúby",
+    "rez": "italic",
+    "b": 0.79,
+    "x": 0.2431818181818182,
+    "y": -0.6443181818181818,
+    "w": 1.6318181818181818
+   }
+  ],
+  "telo": [
+   "normal",
+   "normal"
+  ],
+  "kroky": [
+   [
+    4.2,
+    0.6055397727272728,
+    "výmaz: Nazrel mi do huby,"
+   ],
+   [
+    5.255539772727273,
+    0.5286931818181817,
+    "výmaz: zrátal moje zuby."
+   ],
+   [
+    6.234232954545455,
+    1.006344696969697,
+    "dopísaný text: Nasypal otruby,"
+   ],
+   [
+    7.390577651515152,
+    1.003219696969697,
+    "dopísaný text: nerátal mi zuby."
+   ],
+   [
+    9.193797348484848,
+    0.25,
+    "čiara náhrady: Hrubý"
+   ],
+   [
+    9.593797348484848,
+    0.35,
+    "text: HrubýĽúby"
+   ]
+  ],
+  "vyrez": [
+   301.75,
+   213.125,
+   676.5,
+   76.84375
+  ]
+ },
+ "test-formatovany-nazov": {
+  "em": 27.5,
+  "iw": 1280,
+  "rez_nadpisu": "italic",
+  "opravy": [
+   {
+    "druh": "dopísaný",
+    "text": "šťastie",
+    "rez": "italic",
+    "b": null,
+    "x": 6.8545454545454545,
+    "y": 0,
+    "w": 2.215340909090909
+   }
+  ],
+  "telo": [],
+  "kroky": [
+   [
+    4.2,
+    0.25,
+    "výmaz: (ne)"
+   ],
+   [
+    5.25,
+    0.36922348484848483,
+    "dopísaný text: šťastie"
+   ]
+  ],
+  "vyrez": [
+   301.75,
+   285.84375,
+   676.5,
+   50.875
+  ]
+ },
+ "test-vsuvka": {
+  "em": 27.5,
+  "iw": 1280,
+  "rez_nadpisu": "italic",
+  "opravy": [
+   {
+    "druh": "vsuvka",
+    "text": "ť",
+    "rez": "italic",
+    "b": 0.739,
+    "x": 7.00625,
+    "y": -0.5931818181818181,
+    "w": 0.2255681818181818
+   }
+  ],
+  "telo": [
+   "normal",
+   "normal"
+  ],
+  "kroky": [
+   [
+    4.2,
+    0.4,
+    "stríška: ť"
+   ],
+   [
+    4.75,
+    0.35,
+    "text: ť"
+   ],
+   [
+    5.55,
+    0.4,
+    "stríška: mám"
+   ],
+   [
+    6.1,
+    0.35,
+    "text: mám"
+   ],
+   [
+    7.25,
+    0.4,
+    "stríška: ú"
+   ],
+   [
+    7.8,
+    0.35,
+    "text: ú"
+   ]
+  ],
+  "vyrez": [
+   301.75,
+   269.53125,
+   676.5,
+   75.4375
+  ]
+ },
+ "test-nahrada": {
+  "em": 27.5,
+  "iw": 1280,
+  "rez_nadpisu": "italic",
+  "opravy": [
+   {
+    "druh": "náhrada",
+    "text": "Únos",
+    "rez": "italic",
+    "b": 0.788,
+    "x": 0.43522727272727274,
+    "y": -0.6420454545454546,
+    "w": 1.6
+   }
+  ],
+  "telo": [
+   "normal",
+   "normal",
+   "normal"
+  ],
+  "kroky": [
+   [
+    4.2,
+    0.25,
+    "čiara náhrady: Skrom"
+   ],
+   [
+    4.6,
+    0.35,
+    "text: SkromÚnos"
+   ],
+   [
+    5.4,
+    0.25,
+    "čiara náhrady: Ne"
+   ],
+   [
+    5.8,
+    0.35,
+    "text: NePo"
+   ],
+   [
+    6.6,
+    0.25,
+    "čiara náhrady: a"
+   ],
+   [
+    7,
+    0.35,
+    "text: ai"
+   ],
+   [
+    7.8,
+    0.25,
+    "čiara náhrady: u"
+   ],
+   [
+    8.2,
+    0.35,
+    "text: udo"
+   ]
+  ],
+  "vyrez": [
+   301.75,
+   268.1875,
+   676.5,
+   76.78125
+  ]
+ },
+ "test-nahrada-okraje": {
+  "em": 27.5,
+  "iw": 1280,
+  "rez_nadpisu": "italic",
+  "opravy": [
+   {
+    "druh": "náhrada",
+    "text": "Skúška",
+    "rez": "italic",
+    "b": 0.788,
+    "x": 0,
+    "y": -0.6420454545454546,
+    "w": 2.2409090909090907
+   }
+  ],
+  "telo": [
+   "normal",
+   "normal",
+   "normal"
+  ],
+  "kroky": [
+   [
+    4.2,
+    0.25,
+    "čiara náhrady: Pokus"
+   ],
+   [
+    4.6,
+    0.3734848484848485,
+    "text: PokusSkúška"
+   ],
+   [
+    5.423484848484848,
+    0.25,
+    "čiara náhrady: A"
+   ],
+   [
+    5.823484848484848,
+    0.35,
+    "text: AAle"
+   ],
+   [
+    6.623484848484848,
+    0.4,
+    "stríška: ia"
+   ],
+   [
+    7.173484848484848,
+    0.35,
+    "text: ia"
+   ],
+   [
+    7.973484848484848,
+    0.25,
+    "čiara náhrady: x"
+   ],
+   [
+    8.373484848484848,
+    0.418844696969697,
+    "text: xtri slová"
+   ]
+  ],
+  "vyrez": [
+   301.75,
+   268.1875,
+   676.5,
+   76.78125
+  ]
+ },
+ "test-dopisany-text": {
+  "em": 27.5,
+  "iw": 1280,
+  "rez_nadpisu": "italic",
+  "opravy": [
+   {
+    "druh": "dopísaný",
+    "text": "text",
+    "rez": "italic",
+    "b": null,
+    "x": 3.7244318181818183,
+    "y": 0,
+    "w": 1.3630681818181818
+   }
+  ],
+  "telo": [
+   "normal",
+   "normal",
+   "normal"
+  ],
+  "kroky": [
+   [
+    3.4,
+    0.35,
+    "dopísaný text: text"
+   ],
+   [
+    4.2,
+    0.9396780303030302,
+    "výmaz: ale môžeš si kúpiť hamburger."
+   ],
+   [
+    5.5896780303030305,
+    1.024905303030303,
+    "dopísaný text: lebo je zadarmo."
+   ],
+   [
+    7.064583333333333,
+    0.3698390151515152,
+    "výmaz: Slovo bodá."
+   ],
+   [
+    8.234422348484848,
+    0.6442234848484848,
+    "dopísaný text: Sloboda –"
+   ],
+   [
+    9.678645833333333,
+    0.509375,
+    "dopísaný text: slovo dá"
+   ]
+  ],
+  "vyrez": [
+   301.75,
+   285.84375,
+   676.5,
+   50.875
+  ]
+ },
+ "test-zvyraznenie-nadpis-vsuvka": {
+  "em": 27.5,
+  "iw": 1280,
+  "rez_nadpisu": "italic",
+  "opravy": [
+   {
+    "druh": "vsuvka",
+    "text": "ť",
+    "rez": "italic",
+    "b": 0.739,
+    "x": 6.921590909090909,
+    "y": -0.602840909090909,
+    "w": 0.39488636363636365
+   }
+  ],
+  "telo": [
+   "normal",
+   "normal",
+   "normal",
+   "normal",
+   "normal",
+   "normal"
+  ],
+  "kroky": [
+   [
+    3.4,
+    0.4,
+    "stríška: ť"
+   ],
+   [
+    3.95,
+    0.35,
+    "text: ť"
+   ],
+   [
+    4.75,
+    0.4,
+    "stríška: mám"
+   ],
+   [
+    5.3,
+    0.35,
+    "text: mám"
+   ],
+   [
+    6.1,
+    0.25,
+    "čiara náhrady: Ne"
+   ],
+   [
+    6.5,
+    0.35,
+    "text: NePo"
+   ],
+   [
+    7.3,
+    0.25,
+    "čiara náhrady: a"
+   ],
+   [
+    7.7,
+    0.35,
+    "text: ai"
+   ],
+   [
+    8.5,
+    0.25,
+    "čiara náhrady: u"
+   ],
+   [
+    8.9,
+    0.35,
+    "text: udo"
+   ],
+   [
+    9.7,
+    0.25,
+    "čiara náhrady: ."
+   ],
+   [
+    10.1,
+    0.35,
+    "text: .?"
+   ],
+   [
+    11.25,
+    0.4,
+    "stríška: ú"
+   ],
+   [
+    11.8,
+    0.35,
+    "text: ú"
+   ],
+   [
+    12.95,
+    0.25,
+    "zvýraznenie: ť"
+   ],
+   [
+    13.65,
+    0.25,
+    "zvýraznenie: m"
+   ],
+   [
+    14.35,
+    0.25,
+    "zvýraznenie: Po"
+   ],
+   [
+    15.05,
+    0.25,
+    "zvýraznenie: do"
+   ],
+   [
+    16.1,
+    0.25,
+    "zvýraznenie: (Nane)"
+   ],
+   [
+    16.8,
+    0.25,
+    "zvýraznenie: ám"
+   ],
+   [
+    17.5,
+    0.25,
+    "zvýraznenie: ú"
+   ],
+   [
+    18.55,
+    0.25,
+    "zvýraznenie: smtku"
+   ],
+   [
+    19.25,
+    0.25,
+    "zvýraznenie: ?"
+   ]
+  ],
+  "vyrez": [
+   301.75,
+   269.265625,
+   676.5,
+   75.703125
+  ]
+ }
+}
