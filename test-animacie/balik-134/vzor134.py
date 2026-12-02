@@ -16,10 +16,13 @@ JS_NADPIS = """() => { const a = document.querySelector('article'); if (a.wasgSl
   // zvislá poloha od vrchu prvého písmena nadpisu mimo vsuviek (rámik písma nezávisí od výšky riadku)
   const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let n0 = tw.nextNode(); while (n0 && (n0.parentNode.closest('ins.vsuvka') || !n0.nodeValue.trim())) n0 = tw.nextNode();
   r.setStart(n0, 0); r.setEnd(n0, 1); const y0 = r.getBoundingClientRect().top;
+  // účiarie: zondy nulovej veľkosti (inline-block, vertical-align: baseline) – nezávisí od zaokrúhlenia rámikov písma
+  const zonda = rodic => { const z = document.createElement('span'); z.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; rodic.prepend(z); const b = z.getBoundingClientRect().bottom; z.remove(); return b; };
+  const bh = zonda(h);
   const druh = e => e.matches('ins.vsuvka') ? (e.closest('.nahrada') ? 'náhrada' : 'vsuvka') : 'dopísaný';
   const opravy = [...h.querySelectorAll('OPRAVY')].map(e => { r.selectNodeContents(e); const q = r.getBoundingClientRect();
     return { druh: druh(e), text: e.textContent, rez: getComputedStyle(e).fontStyle, b: e.matches('ins.vsuvka') ? parseFloat(getComputedStyle(e).getPropertyValue('--b')) : null,
-             x: (q.left - hb.left) / em, y: (q.top - y0) / em, w: q.width / em }; });
+             x: (q.left - hb.left) / em, y: (q.top - y0) / em, w: q.width / em, yb: (zonda(e) - bh) / em }; });
   const telo = [...a.querySelectorAll('.text-telo ins.vsuvka, .text-telo .farba-cervena, .text-telo .farba-zelena, .text-telo .farba-modra')].map(e => getComputedStyle(e).fontStyle);
   const kroky = a.hasAttribute('data-animacia') ? WasgensteigAnimacia.plan(a).kroky.filter(k => k.d && !/zmazanie/.test(k.popis)).map(k => [k.t / 1000, k.d / 1000, k.popis]) : [];
   const rh = Math.min(hb.top, ...opravy.map(o => hb.top + o.y * em));
@@ -35,7 +38,7 @@ def js_obsah(): return "() => (" + JS_OBSAH + ")(" + json.dumps(STRANKY) + ")"
 def vzor(): return json.load(open(os.path.join(D, "vzory", "nadpis-chromium.json")))
 def vyhodnot_nadpis(meno, s, x, out, vz=None, tol_b=0.005, tol_xy=0.02, cas=True):
     """chyby: oprava v nadpise nie je kurzívou, oprava v texte nie je obyčajným rezom, --b mimo modulu alebo vzoru z Chromia,
-       poloha vsuvky ďalej ako tol_xy em od Chromia, trvanie kroku mimo modulu o viac ako 0,002 s"""
+       poloha vsuvky (vodorovne od ľavého okraja nadpisu, zvislo účiarie vsuvky od účiaria nadpisu) ďalej ako tol_xy em od Chromia, trvanie kroku mimo modulu o viac ako 0,002 s"""
     zle = 0
     if not x or not x.get("opravy"): out(f"{meno} {s}: nadpis bez opráv / bez merania"); return 1
     rez = {o["rez"] for o in x["opravy"]}; zle += rez != {"italic"}
@@ -52,17 +55,19 @@ def vyhodnot_nadpis(meno, s, x, out, vz=None, tol_b=0.005, tol_xy=0.02, cas=True
         else:
             for o, c in zip(x["opravy"], r):
                 if o["b"] is None: continue
-                db, dx, dy = o["b"] - c["b"], o["x"] - c["x"], o["y"] - c["y"]
-                ok = abs(db) <= tol_b and abs(dx) <= tol_xy and abs(dy) <= tol_xy; zle += not ok
-                riadok.append(f"{o['druh']} „{o['text']}“ --b {o['b']:.3f} oproti Chromiu {db:+.4f} em, poloha {dx:+.4f} / {dy:+.4f} em {'OK' if ok else 'ODCHÝLKA'}")
+                db, dx, dy, dyb = o["b"] - c["b"], o["x"] - c["x"], o["y"] - c["y"], o["yb"] - c["yb"]
+                ok = abs(db) <= tol_b and abs(dx) <= tol_xy and abs(dyb) <= tol_xy; zle += not ok
+                riadok.append(f"{o['druh']} „{o['text']}“ --b {o['b']:.3f} oproti Chromiu {db:+.4f} em, poloha vodorovne {dx:+.4f} em, "
+                              f"účiarie {dyb:+.4f} em (vrch rámika {dy:+.4f} em) {'OK' if ok else 'ODCHÝLKA'}")
     if s in MODUL_KROK:
         po, d = MODUL_KROK[s]; k = [q for q in x["kroky"] if q[2] == po]
         ok = bool(k) and abs(k[0][1] - d) <= 0.002; zle += not ok
         riadok.append(f"krok „{po}“ {k[0][1]:.4f} s (modul {d}) {'OK' if ok else 'ODCHÝLKA'}" if k else f"krok „{po}“ CHÝBA")
     if cas and vz and s in vz:
         a = [[round(q[0], 3), round(q[1], 3), q[2]] for q in x["kroky"]]; c = [[round(q[0], 3), round(q[1], 3), q[2]] for q in vz[s]["kroky"]]
-        mx = max([abs(p[0] - q[0]) + abs(p[1] - q[1]) for p, q in zip(a, c)] or [0])
-        ok = len(a) == len(c) and all(p[2] == q[2] for p, q in zip(a, c)) and mx <= 0.002; zle += not ok
+        # ako pri vzoroch: začiatok a koniec kroku, každý najviac 0,002 s (+1e-9 za zaokrúhlenie)
+        mx = max([max(abs(p[0] - q[0]), abs(p[0] + p[1] - q[0] - q[1])) for p, q in zip(a, c)] or [0])
+        ok = len(a) == len(c) and all(p[2] == q[2] for p, q in zip(a, c)) and mx <= 0.002 + 1e-9; zle += not ok
         riadok.append(f"časová os {'ako v Chromiu' if ok else 'INÁ ako v Chromiu'} ({len(a)} krokov, najviac {mx:.4f} s)")
     out(("; ".join(riadok)) + ("" if not zle else f"  ← chýb {zle}"))
     return zle
