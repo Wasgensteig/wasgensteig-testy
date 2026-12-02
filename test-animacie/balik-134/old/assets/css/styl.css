@@ -1,0 +1,995 @@
+/* =========================================================
+   WASGENSTEIG – vzhľad webu
+   Písmo: EB Garamond, SIL Open Font License 1.1 (pozri fonts/OFL.txt)
+   Farby: čierna na bielom podklade (dokument „Wasgensteig – identita“)
+   Texty v reze Regular; nadpisy a zvýraznenie kurzívou.
+   Postup: najprv mobil, na konci úpravy pre širšie obrazovky
+   ========================================================= */
+
+
+/* ---------- Písmo ---------- */
+/* Regular a Italic sú základ. SemiBold slúži len na hrubé písmo v texte
+   (**slovo**); prehliadač ho stiahne iba na stránke, kde sa naozaj použije. */
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/eb-garamond-v33-latin_latin-ext-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/eb-garamond-v33-latin_latin-ext-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/eb-garamond-v33-latin_latin-ext-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* ---------- Základné hodnoty ---------- */
+
+:root {
+  --text: #000000;        /* čierna */
+  --podklad: #ffffff;     /* biela */
+  --sirka-textu: 33rem;   /* šírka stĺpca s textom */
+  --okraj: 1.25rem;       /* bočný okraj na mobile */
+  --hlavicka: 5rem;       /* výška záhlavia (nápis, menu, čiara) */
+
+  /* Farby v textoch (palimpsesty) podľa dokumentu „Wasgensteig – identita“.
+     Len funkčne: farebný text a svetlý podklad, nikdy veľké plochy.
+     Kontrast na bielom: červená 6,5 : 1, zelená 5,8 : 1, modrá 6,7 : 1. */
+  --cervena: #A73923;     /* rumelka */
+  --zelena: #1E7359;      /* medenka */
+  --modra: #3A5AA1;       /* lazurit */
+
+  /* Svetlé podklady na zvýraznenie (ako zvýrazňovač) */
+  --cervena-svetla: #F3E3E0;
+  --zelena-svetla: #E0EBE8;
+  --modra-svetla: #E3E8F2;
+  --seda-svetla: #DBDBDB;   /* zvýraznenie bez farby: čierna na 14 % (Grafika, balík 1.30; do 30. 11. 2026 #e2e2e2) */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--podklad);
+  color: var(--text);
+  font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+  font-size: 1.25rem;     /* 20 px */
+  line-height: 1.55;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+
+  /* Stránka je vždy aspoň taká vysoká ako okno,
+     aby pätička pri krátkom obsahu stála na spodku. */
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+/* Odkaz „Preskočiť na obsah“ – objaví sa len pri ovládaní klávesnicou */
+.preskocit {
+  position: absolute;
+  left: -100vw;
+  top: 0;
+}
+
+.preskocit:focus {
+  left: var(--okraj);
+  top: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--podklad);
+}
+
+/* Text len pre čítačky obrazovky (na obrazovke ho nevidno) */
+.skryte {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* ---------- Rozloženie ---------- */
+
+.hlavicka,
+main,
+.paticka {
+  width: 100%;
+  max-width: calc(var(--sirka-textu) + 2 * var(--okraj));
+  margin-inline: auto;
+  padding-inline: var(--okraj);
+}
+
+.menu ul,
+.paticka ul,
+.vyber-jazyka {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+
+/* ---------- Hlavička (záhlavie ako v knihe) ---------- */
+
+/* Nápis WASGENSTEIG vľavo, menu a výber jazyka vpravo, pod nimi tenká čiara.
+   Záhlavie je na každej stránke rovnaké; obsah začína pod čiarou. */
+.hlavicka {
+  min-height: var(--hlavicka);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;   /* riadok s čiarou stojí na spodku záhlavia */
+}
+
+.hlavicka-riadok {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--text);
+}
+
+/* Nápis WASGENSTEIG – malý, na okraji (dokument „identita“) */
+.logo {
+  display: block;
+  width: 9.5rem;
+  margin: 0 auto 0 0;   /* odsunie menu a výber jazyka doprava */
+  line-height: 0;
+}
+
+.logo img {
+  display: block;
+  width: 100%;
+}
+
+/* Hlavné menu */
+.menu ul {
+  gap: 0.25em 1.25em;
+}
+
+.menu a {
+  text-decoration: none;
+}
+
+/* Podčiarknutie len pri prejdení myšou (nie ako označenie aktuálnej stránky) */
+.menu a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+/* Výber jazyka: vidno len aktuálny jazyk (SK ▾),
+   po kliknutí sa pod ním rozbalí zoznam jazykov.
+   Menším písmom ako druh textu a pätička; bez prestrkania –
+   prestrkanie patrí len k nápisu značky (dokument „identita“). */
+.jazyky {
+  position: relative;
+  font-size: 0.8em;
+}
+
+.jazyky summary {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.4em 0 0.4em 0.4em;
+  list-style: none;
+  cursor: pointer;
+}
+
+.jazyky summary::-webkit-details-marker {
+  display: none;
+}
+
+.jazyky-sipka {
+  width: 0.7em;
+  height: 0.7em;
+  transition: transform 0.15s;
+}
+
+.jazyky details[open] .jazyky-sipka {
+  transform: rotate(180deg);
+}
+
+.jazyky ul {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 10;
+  margin: 0.25rem 0 0;
+  padding: 0.6em 1em;
+  list-style: none;
+  background: var(--podklad);
+  border: 1px solid var(--text);
+  white-space: nowrap;
+}
+
+.jazyky li + li {
+  margin-top: 0.3em;
+}
+
+.jazyky a {
+  text-decoration: none;
+}
+
+.jazyky a:hover,
+.jazyky [aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+
+/* ---------- Hlavná časť stránky ---------- */
+
+main {
+  flex: 1 0 auto;         /* obsah zaberie voľné miesto, pätička ide dole */
+  padding-top: 3rem;
+  padding-bottom: 5rem;
+}
+
+/* Nadpisy kurzívou v reze Regular (dokument „identita“) */
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.25;
+}
+
+/* Zvýraznenie v nadpise sa sádza opačným rezom ako nadpis
+   (dokument „identita“): v kurzívnom nadpise teda obyčajným rezom.
+   V obsahu je názov obyčajným rezom, zvýraznenie ostáva kurzívou. */
+h1 em,
+h2 em,
+h3 em {
+  font-style: normal;
+}
+
+h1 {
+  font-size: 1.25em;
+  margin: 0 0 1.5rem;
+}
+
+h2 {
+  font-size: 1.1em;
+  margin: 2.5rem 0 1rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+/* Bežné zvýraznenie je kurzíva (*slovo*). Hrubé písmo (**slovo**)
+   je autorský prostriedok v texte, nie bežné zvýraznenie. */
+strong,
+b {
+  font-weight: 600;
+}
+
+/* ---------- Značky v textoch (nastroje/znacky.js) ---------- */
+
+/* Farba písma: [červená: …] [modrá: …] [zelená: …]
+   Farebný text v riadku je oprava (dopísaný text); obyčajný rez mu dáva
+   wasgensteig-vsuvka.css (od 1.12), aj v nadpise a s kurzívou vo vnútri. */
+.farba-cervena { color: var(--cervena); }
+.farba-modra   { color: var(--modra); }
+.farba-zelena  { color: var(--zelena); }
+
+/* Podčiarknuté: [podčiarknuté: …]
+   Čiara v pozadí prvku (od 22. 11. 2026; predtým text-decoration na tom istom mieste): tú istú čiaru
+   odkrýva animácia opráv bez písmen a všetky prehliadače ju kreslia rovnako. Horný okraj 0,15 em pod
+   základnou líniou (EB Garamond: základná línia 1,007 em pod vrchom prvku), hrúbka 1 px; čiara ide aj
+   cez dolné ťahy a medzery, ako perom (rovnako v príspevkoch), pri zalomení pokračuje na ďalšom riadku
+   a tlačí sa aj bez tlače pozadí. Vo vsuvke kreslí podčiarknutie wasgensteig-vsuvka.css (Grafika). */
+:where(.podciarknute) { --farba-podciarknutia: currentColor; }   /* nulová váha: farbu prebije znacka-… */
+.podciarknute:not(ins.vsuvka *) {
+  background-image: linear-gradient(var(--farba-podciarknutia), var(--farba-podciarknutia));
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: 0 calc(1.007em + 0.15em);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Prečiarknuté: [prečiarknuté: …], ~~…~~
+   Čiara ide stredom malých písmen – v polohe, ktorú pre prečiarknutie
+   určil autor písma EB Garamond (stred 0,215 nad základnou líniou,
+   hrúbka 0,05 výšky písma), rovnako ako v príspevkoch (projekt Grafika).
+   Prehliadač by ju inak kreslil vyššie, takmer na horný okraj malých písmen.
+   Výška čiary sa meria od horného okraja riadku písma. Ten prehliadače
+   počítajú rôzne, preto sú tu dve hodnoty (pozri nižšie).
+   Každé prečiarknutie je oprava, preto je čiara predvolene v rumelke
+   (dokument „identita“, 19. 11. 2026; wasgensteig-vsuvka.css 1.11).
+   Inú farbu dáva [prečiarknuté zelenou/modrou: …], čiernu len výnimočne
+   [prečiarknuté čiernou: …] (trieda znacka-cierna).
+   Od 21. 11. 2026 ide čiara cez písmená (ťah pera korektora) a kreslí ju
+   wasgensteig-vsuvka.css (Grafika, od 1.13) pre všetky prečiarknutia; vlastné
+   pravidlo čiary tu už nie je, web nastavuje len farbu čiary. Výšku čiary
+   (0,767 em, na zariadeniach Apple 0,8 em) určuje od 1.15 CSS Grafiky. */
+.preciarknute,
+s,
+del {
+  --farba-ciary: var(--cervena);
+}
+
+/* Zvýraznené ako zvýrazňovačom: [zvýraznené: …]
+   Tvar podkladu (výška 1,365 em, presah 0,1 em, ktorý nezaberá miesto, zlom riadku bez presahu,
+   mix-blend-mode: multiply; aj vo vsuvke a v texte náhrady) dáva od 30. 11. 2026 wasgensteig-vsuvka.css
+   1.32 (Grafika, balík 1.30), rovnako ako v príspevku; vlastný padding, margin, border-radius,
+   box-decoration-break ani display tu preto nie sú. Web určuje len farbu podkladu (rovnaké farby ako balík). */
+.zvyraznene {
+  background-color: var(--seda-svetla);
+}
+
+/* Zakrúžkované: [zakrúžkované: …]
+   Krúžok (elipsu okolo písmen slova, aj jej farbu podľa znacka-…) kreslí od 22. 11. 2026
+   wasgensteig-vsuvka.css 1.24 (Grafika) cez .zakruzkovane::before, stred nastaví wasgensteig-vsuvka.js
+   1.15 (--kr-stred); vlastné pravidlo s rámikom tu už nie je. Slovo v krúžku sa nezalamuje. */
+
+/* Farba čiary a zvýraznenia: [podčiarknuté červenou: …] atď. */
+.podciarknute.znacka-cervena { --farba-podciarknutia: var(--cervena); }
+.preciarknute.znacka-cervena  { --farba-ciary: var(--cervena); }
+.zvyraznene.znacka-cervena   { background-color: var(--cervena-svetla); }
+
+.podciarknute.znacka-modra   { --farba-podciarknutia: var(--modra); }
+.preciarknute.znacka-modra    { --farba-ciary: var(--modra); }
+.zvyraznene.znacka-modra     { background-color: var(--modra-svetla); }
+
+.podciarknute.znacka-zelena  { --farba-podciarknutia: var(--zelena); }
+.preciarknute.znacka-zelena   { --farba-ciary: var(--zelena); }
+.preciarknute.znacka-cierna,
+s.znacka-cierna,
+del.znacka-cierna             { --farba-ciary: #000000; }   /* výnimka: čierna čiara */
+.zvyraznene.znacka-zelena    { background-color: var(--zelena-svetla); }
+
+/* Symboly: [háčik] [krížik] [políčko] [políčko s háčikom] */
+.symbol {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  vertical-align: -0.05em;
+  overflow: visible;
+}
+
+
+/* ---------- Text (báseň, báseň v próze, lyrická próza, aforizmus, epigram, palimpsest, príslovie, oživená fráza, úvaha) ---------- */
+
+/* Nad názvom je menším písmom druh textu (báseň, epigram …).
+   Názov má rovnakú veľkosť ako text, ako v príspevkoch podľa dokumentu „identita“.
+   Básne aj prózy sú zarovnané doľava, na rovnakú os ako nápis a úvod. */
+.text-hlavicka {
+  margin-bottom: 1.5em;
+}
+
+/* Druh textu stojí hneď pod čiarou záhlavia, potom je medzera
+   a až po nej názov a text. */
+.text-hlavicka .druh {
+  margin: 0 0 2.5rem;
+  font-size: 0.8em;
+}
+
+.text-hlavicka h1:first-child {
+  margin-top: 2.5rem;     /* text bez druhu: názov nestojí nalepený na čiare */
+}
+
+.text h1 {
+  font-size: 1em;
+  margin: 0;
+}
+
+/* Text bez názvu (bezNazvu: true): miesto jednoriadkového názvu ostane prázdne,
+   text začína tam, kde by začal pod názvom. Názov je len pre čítačku obrazovky. */
+.text h1.bez-nazvu {
+  min-height: 1.25em;     /* jeden riadok nadpisu (line-height 1.25) */
+}
+
+/* Próza (odsek v jednom riadku v súbore: úvaha, báseň v próze, lyrická próza, aforizmus, oživená fráza)
+   je zarovnaná do bloku. Slová sa automaticky nedelia – prehliadače
+   delia slovenské slová často chybne (napr. „pret-várky“). Ak treba
+   dlhé slovo rozdeliť, dá sa to v texte ručne znakom &shy;
+   (napr. pre&shy;tvár&shy;ky) – prehliadač ho rozdelí len tam a len vtedy,
+   keď sa nezmestí do riadku.
+   Verše (odsek s viacerými riadkami) sú vždy zarovnané doľava –
+   v básni, epigrame, palimpseste aj vo veršovanom aforizme. */
+.text-telo p:not(.strofa) {
+  text-align: justify;
+  text-wrap: pretty;      /* vyhnúť sa jednému slovu na poslednom riadku */
+}
+
+/* Strofa; prázdny riadok v súbore = medzera medzi strofami */
+.strofa {
+  margin: 0 0 1.4em;
+}
+
+/* Jednoriadkový odsek v básni (napr. samostatná otázka medzi strofami)
+   má pod sebou rovnakú medzeru ako strofa. */
+.text-telo:has(.strofa) > p:not(.strofa) {
+  margin-bottom: 1.4em;
+}
+
+.text-telo > :last-child {
+  margin-bottom: 0;
+}
+
+/* Poznámka pod čiarou [poznámka: …] (nastroje/poznamky.js): za slovom malá hviezdička,
+   pod textom krátka čiara a poznámka drobným písmom – ako v knihe. Hviezdička nemení
+   riadkovanie (line-height: 0) a je odkazom na poznámku. */
+.poznamka-znacka {
+  font-size: 0.7em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+.poznamka-znacka a {
+  color: inherit;
+  text-decoration: none;
+  margin-left: 0.05em;
+}
+
+.poznamky {
+  margin-top: 2.5em;
+  font-size: 0.8em;
+}
+
+.poznamky::before {
+  content: "";
+  display: block;
+  width: 2.5em;
+  border-top: 1px solid currentColor;
+  margin-bottom: 0.9em;
+}
+
+.poznamky p {
+  margin: 0 0 0.4em;
+  text-align: left;
+}
+
+.poznamka-hviezdicka {
+  margin-right: 0.2em;
+}
+
+/* Každý verš je samostatný riadok. Ak sa na úzkej obrazovke
+   nezmestí, pokračovanie začne na začiatku nového riadku (bez odsadenia). */
+.vers {
+  display: block;
+}
+
+/* Sadzba v priestore (od 29. 11. 2026; nastroje/sadzba.js, wasgensteig-vsuvka.css 1.29+ a .js 1.21+):
+   odsadenie, [schod], [stĺpec] a [okraj: …] kreslí balík Grafiky (pole 18,684 em ako príspevok).
+   Na užšej obrazovke (skript 1.21, variant C, rozhodol Michael 29. 11. 2026): pole je široké ako text,
+   okraj stojí pri jeho pravom okraji, odstup pred okrajom sa skráti najviac na 0,5 em a až potom skript
+   zapíše na článok mierku písma --sadzba-mierka (len o toľko, koľko chýba; pri okraji najmenej 0,85).
+   Písmo zmenší toto pravidlo; šírka .text-telo nezávisí od jeho písma (je to šírka článku).
+   Bez mierky je písmo rovnaké ako doteraz (1em). Pri tlači skript počíta s plným písmom.
+   Skript 1.22 (30. 11. 2026) po zmenšení text zmeria znova a mierku prípadne doladí (sadzbaInfo: doladenie). */
+.text-telo {
+  font-size: calc(var(--sadzba-mierka, 1) * 1em);
+}
+
+/* Listovanie pod textom: ← 27 →
+   Šípky vedú na predchádzajúci a nasledujúci text, číslo do obsahu.
+   Stojí vždy dole na strane, ako číslo strany v knihe –
+   pri krátkom aj dlhom texte na rovnakom mieste nad pätičkou. */
+main:has(.listovanie) {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1rem;
+  padding-bottom: 2.5rem;
+}
+
+.listovanie {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 4rem;
+  font-size: 0.8em;       /* rovnako malé ako druh textu a pätička */
+}
+
+.listovanie a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem;
+  margin: -0.6rem;        /* väčšia plocha na ťuknutie, šípka ostane na okraji */
+  text-decoration: none;
+}
+
+.listovanie-spat {
+  justify-self: start;
+}
+
+.listovanie-dalej {
+  justify-self: end;
+}
+
+.listovanie-cislo:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.sipka {
+  width: 2em;
+  height: 0.75em;
+  overflow: visible;
+}
+
+
+/* ---------- Úvodná stránka ---------- */
+
+.uvod > :last-child {
+  margin-bottom: 0;
+}
+
+/* Úvod ako samostatná strana (site.json: „uvodCelaStrana“: true):
+   úvod a krátka čiara vyplnia presne prvú obrazovku. Úvod stojí
+   v jej strede (opticky trochu vyššie), čiara pri spodnom okraji.
+   Obsah začína až pod ňou – po posunutí nadol, ako ďalšia strana. */
+main:has(.uvodna-strana) {
+  padding-top: 0;
+}
+
+.uvodna-strana {
+  min-height: calc(100vh - var(--hlavicka));
+  min-height: calc(100svh - var(--hlavicka));
+  display: flex;
+  flex-direction: column;
+}
+
+.uvodna-strana .uvod {
+  margin-block: auto;
+  padding-block: 2rem 4rem;
+}
+
+.uvodna-strana .predel {
+  margin: 0 auto 1.75rem;
+}
+
+.uvodna-strana + .vynatok {
+  padding-top: 3rem;
+}
+
+/* Krátka čiara medzi úvodom a obsahom */
+.predel {
+  width: 2.5rem;
+  margin: 2.5rem auto;
+  border: 0;
+  border-top: 1px solid var(--text);
+}
+
+.vynatok h2 {
+  margin-top: 0;
+}
+
+.cely-obsah {
+  margin: 1.5rem 0 0;
+}
+
+/* Heslo pod čiarou hlavičky (úvodná stránka /sk/, pole „heslo“ v index.md):
+   na ľavom okraji, v jednom riadku, EB Garamond Regular, čierne. Prečiarknutie
+   je rovnaké ako v textoch (wasgensteig-vsuvka.css: rumelka, 0,05 em).
+   Veľkosť: pri --heslo-zvacsenie: 1 by boli veľké písmená hesla vysoké ako písmená nápisu
+   (E, N, I majú 0,0804 šírky nápisu, merané v wasgensteig-napis.svg s presahom pätiek;
+   rovnako merané E v EB Garamond má 0,658 em). Od 21. 11. 2026 je heslo o 10,75 % väčšie
+   (variant B, vybral Michael Hock): veľkosť = výška celého nápisu (0,08796 šírky) / 0,65,
+   na mobile 20,6 px, od 768 px 23,8 px, od 1200 px 29,8 px.
+   Odstup: vrch písmena k je pod čiarou rovnako ďaleko, ako je spodok písmen nápisu
+   nad čiarou. Nápis stojí na stred riadku hlavičky; riadok je vysoký ako výber jazyka
+   (0,8 písma × (1,55 + 0,8)), pod ním je 0,75rem a čiara. Spodok písmen je 0,00196 šírky
+   nápisu nad spodkom obrázka. Pri riadkovaní 1 je vrch k 0,15 em pod horným okrajom
+   riadku (EB Garamond: (1 + 1,007 − 0,298) / 2 − 0,705). Na mobile je odstup 24,4 px.
+   Pri zmene hlavičky (šírka nápisu, písmo, výber jazyka) treba upraviť --heslo-napis
+   a --heslo-riadok (aj pre širšie obrazovky nižšie). */
+:root {
+  --heslo-napis: 9.5rem;                         /* šírka nápisu (.logo) */
+  --heslo-riadok: calc(1.25rem * 0.8 * 2.35);    /* výška riadku hlavičky (výber jazyka) */
+  --heslo-zvacsenie: 1.1075;                     /* variant B; 1 = veľké písmená ako písmená nápisu */
+  --heslo-pismo: calc(var(--heslo-napis) * 0.0804 / 0.658 * var(--heslo-zvacsenie));
+  --heslo-odstup: calc((var(--heslo-riadok) - var(--heslo-napis) * 0.08796) / 2 + 0.75rem + var(--heslo-napis) * 0.00196);
+  --heslo-vyska: calc(var(--heslo-odstup) + 0.85 * var(--heslo-pismo));   /* heslo s medzerou nad ním */
+}
+
+.heslo {
+  margin: calc(var(--heslo-odstup) - 0.15em) 0 0;
+  font-size: var(--heslo-pismo);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Úvod stojí na stred medzi čiarou hlavičky a krátkou čiarou dole, akoby heslo nebolo:
+   pod úvod pribudne rovnaká výška, akú heslo zaberá nad ním. Na nízkej obrazovke ostane
+   medzi heslom a úvodom aspoň 2rem (horná výplň úvodu). */
+.uvodna-strana .heslo + .uvod {
+  padding-bottom: calc(4rem + var(--heslo-vyska));
+}
+
+/* Ťuknutie na heslo prehrá animáciu znova (animacia.js); bez sivého zábleska na mobile */
+.heslo [data-animacia-tuknutim] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Bez úvodu ako samostatnej strany (site.json) stojí heslo na začiatku obsahu */
+main:has(.heslo) {
+  padding-top: 0;
+}
+
+main > .heslo {
+  margin-bottom: 3rem;
+}
+
+
+/* ---------- Právne texty (Datenschutz) ---------- */
+
+/* Menšie písmo, delenie dlhých nemeckých slov na mobile */
+.pravne {
+  font-size: 0.9em;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.pravne h1 {
+  font-size: 1.4em;
+}
+
+.pravne h2 {
+  font-size: 1.15em;
+}
+
+.pravne h3 {
+  font-size: 1em;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.pravne ul {
+  padding-left: 1.2em;
+  margin: 0 0 1em;
+}
+
+.pravne li {
+  margin-bottom: 0.4em;
+}
+
+/* Poznámka nad nemeckým textom na slovenskej a anglickej stránke */
+.poznamka {
+  font-style: italic;
+  margin-bottom: 2.5rem;
+}
+
+/* Povinný odkaz na generátor na konci */
+.seal {
+  margin-top: 3rem;
+  font-size: 0.85em;
+}
+
+
+/* ---------- Impressum ---------- */
+
+/* Riadok „Quelle“ pod Impressom: menší, dlhá adresa sa zalomí aj na mobile */
+.zdroj {
+  margin-top: 3rem;
+  font-size: 0.8em;
+  overflow-wrap: anywhere;
+}
+
+
+/* ---------- Obsah (zoznam textov ako v knihe) ---------- */
+
+/* Názov ........ číslo */
+.obsah {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.obsah li {
+  margin: 0 0 0.4em;
+}
+
+.obsah a {
+  display: flex;
+  align-items: flex-end;
+  align-items: last baseline;   /* bodky a číslo pri poslednom riadku názvu */
+  gap: 0.35em;
+  text-decoration: none;
+}
+
+.obsah a:hover .obsah-nazov {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+/* Bodky medzi názvom a číslom */
+.obsah-bodky {
+  flex: 1 1 1.5em;
+  min-width: 1.5em;
+  height: 0.16em;
+  background-image: radial-gradient(circle, currentColor 0.045em, transparent 0.06em);
+  background-size: 0.4em 0.16em;
+  background-repeat: repeat-x;
+  background-position: left bottom;
+}
+
+.obsah-cislo {
+  flex: none;
+}
+
+/* „…“ na úvodnej stránke: pred výňatkom sú ďalšie texty */
+.obsah-vynechane {
+  margin-bottom: 0.4em;
+}
+
+.zoznam-prazdny {
+  font-style: italic;
+}
+
+
+/* ---------- Pätička ---------- */
+
+/* Zrkadlí záhlavie: tenká čiara, pod ňou O mne vľavo,
+   Impressum a ochrana údajov vpravo. Medzi čiarou záhlavia
+   a čiarou pätičky je „strana“; nad a pod nimi to, čo patrí webu. */
+.paticka {
+  padding-bottom: 2rem;
+  font-size: 0.8em;
+}
+
+.paticka ul {
+  justify-content: flex-end;
+  gap: 0.25em 1.5em;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--text);
+}
+
+.paticka li:first-child {
+  margin-right: auto;
+}
+
+.paticka a {
+  text-decoration: none;
+}
+
+.paticka a:hover,
+.paticka a[aria-current] {
+  text-decoration: underline;
+}
+
+
+/* ---------- Vstupná stránka wasgensteig.com (výber jazyka) ---------- */
+
+.vstup main {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 0;
+}
+
+.vstup main {
+  padding-top: 0;
+}
+
+.vstup .logo {
+  width: 13.5rem;
+  margin: 0;
+}
+
+.vyber-jazyka {
+  justify-content: center;
+  gap: 0.5em 1.5em;
+  margin-top: 2rem;
+  font-style: italic;
+}
+
+.vyber-jazyka a {
+  text-decoration: none;
+}
+
+.vyber-jazyka a:hover {
+  text-decoration: underline;
+}
+
+
+/* ---------- Širšie obrazovky (od 768 px) ---------- */
+
+@media (min-width: 48em) {
+  :root {
+    --okraj: 2rem;
+  }
+
+  body {
+    font-size: 1.375rem;  /* 22 px */
+  }
+
+  :root {
+    --hlavicka: 6rem;
+  }
+
+  .logo {
+    width: 11rem;
+  }
+
+  :root {
+    --heslo-napis: 11rem;
+    --heslo-riadok: calc(1.375rem * 0.8 * 2.35);
+  }
+
+  main {
+    padding-top: 4rem;
+  }
+
+  main:has(.listovanie) {
+    padding-top: 1.25rem;
+  }
+
+  .text-hlavicka .druh,
+  .text-hlavicka .druh-riadok {   /* silnejší výber: pravidlo riadku stojí v súbore nižšie */
+    margin-bottom: 3rem;
+  }
+}
+
+
+/* ---------- Veľké obrazovky (od 1200 px) ---------- */
+
+/* Celá stránka o štvrtinu väčšia – písmo, stĺpec, nápis aj medzery.
+   Tvar ostáva rovnaký, len lepšie vyplní veľkú obrazovku
+   (zodpovedá zväčšeniu prehliadača na 125 %). */
+@media (min-width: 75em) {
+  html {
+    font-size: 125%;
+  }
+}
+
+/* Úvod a stránky s „trieda: proza“ (O mne) sú zarovnané do bloku. */
+.uvod p,
+.proza p {
+  text-align: justify;
+  text-wrap: pretty;
+}
+
+
+/* ---------- Vsuvka ---------- */
+
+/* Vzhľad vsuvky je v súbore wasgensteig-vsuvka.css z projektu Grafika
+   (dokument „identita“, bod Vsuvka); tu sú len doplnky pre web. */
+
+/* Slovo so vsuvkou písmena sa na konci riadku nerozdelí. */
+.vsuvka-slovo {
+  white-space: nowrap;
+}
+
+/* Vsuvka siaha najviac asi 1,23 em nad základnú líniu (wasgensteig-vsuvka.css 1.3)
+   a potrebuje riadkovanie aspoň 1,55. Nadpis má riadkovanie 1,25,
+   takže v zalomenom nadpise by sa vsuvka dotýkala dolných ťahov (g, j, p, y)
+   riadku nad ňou. Nadpis so vsuvkou preto dostane riadkovanie textu (1,55).
+   V texte a v obsahu to netreba – medzera je tam aspoň 0,09 em. */
+h1:has(ins.vsuvka),
+h2:has(ins.vsuvka),
+h3:has(ins.vsuvka) {
+  line-height: 1.55;
+}
+
+/* ---------- Animácia opráv (texty s „animacia: true“) ----------
+   Stránka je hneď hotová; nijaký prvok vo farbe podkladu nič nezakrýva. Skript
+   /assets/js/animacia.js dáva každej oprave masku na nej samej, a to len kým sa kreslí
+   alebo maže (cez style a triedy nižšie); celá oprava je bez zásahu, skrytá úplne vypnutá.
+   Pri maske dostane vsuvka širší rámik (výplň so záporným okrajom, nič sa neposunie);
+   stríška by sa s rámikom posunula, preto ju vráti okraj o rovnakú hodnotu. */
+ins.vsuvka.animacia-ramik::after {
+  margin-left: var(--anim-pl, 0px);
+  margin-top: var(--anim-pt, 0px);
+}
+
+/* Lomka (v texte aj vo vsuvke) a čiara vo vsuvke počas kreslenia a mazania: kreslí ich ::after
+   Grafiky (wasgensteig-vsuvka.css 1.14 a novšie) a maska ide priamo naň; hranu masky nastaví skript
+   (--anim-a, --anim-b). Skrytá čiara má triedu bez-ciary (Grafika). Vodorovnú čiaru v texte kreslí
+   skript priamo vo vrstvách Grafiky. */
+.animacia-ciara::after {
+  -webkit-mask-image: linear-gradient(to right, #000 var(--anim-a, 0px), transparent var(--anim-b, 0px));
+  mask-image: linear-gradient(to right, #000 var(--anim-a, 0px), transparent var(--anim-b, 0px));
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Druh textu a vpravo tlačidlo „prehrať opravy znova“ (tenká šípka v kruhu,
+   rovnaká hrúbka čiary ako šípky listovania). Tlačidlo ukáže až skript animácie. */
+.druh-riadok {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;      /* symbol na strede riadku s druhom */
+  gap: 1rem;
+  margin: 0 0 2.5rem;       /* medzera pod druhom patrí celému riadku */
+}
+.text-hlavicka .druh-riadok .druh {
+  margin: 0;
+}
+.animacia-znova {
+  /* šípka wasgensteig-sipka-znova.svg (24 × 24 px, farba textu) na stred plochy
+     44 × 44 px; záporný okraj: plocha presahuje, riadok s druhom sa nezväčší */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -10px -10px -10px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  line-height: 0;
+  box-shadow: none;
+  transition: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.animacia-znova[hidden] { display: none; }
+
+/* Tlač: tlačidlo „prehrať znova“ na papieri nemá zmysel (animácia sa pred tlačou zastaví, skript).
+   Masky animácie sa pri tlači vypnú aj pre istotu: Safari tlačí masku ako plnú plochu s čiernym tvarom
+   (wasgensteig-vsuvka.css 1.21); masky na vsuvke a dopísanom texte dáva skript priamo do style. */
+@media print {
+  .animacia-znova { display: none; }
+  /* Firefox presunie celý text na ďalšiu stranu, keď sa text na prvú zmestí, ale spodný okraj
+     pod ním už nie (Meditácia, Slobodná; zistené 29. 11. 2026). Pri tlači ho netreba. */
+  main { padding-bottom: 0; }
+  .animacia-ciara::after,
+  [data-animacia] .zakruzkovane::before,
+  [data-animacia] ins.vsuvka,
+  [data-animacia] :is(.farba-cervena, .farba-zelena, .farba-modra) {
+    -webkit-mask: none !important;
+    mask: none !important;
+  }
+}
