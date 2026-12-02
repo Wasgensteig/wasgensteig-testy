@@ -1,4 +1,4 @@
-Firefox 161.0
+Firefox 160.0.1
 firefox-tlac-poucenie.pdf: rez opráv v nadpise: „Po“ EBGaramond-Italic 12.8 pt OK
 firefox-tlac-skromunosnost.pdf: rez opráv v nadpise: „Únos“ EBGaramond-Italic 12.8 pt OK
 firefox-tlac-cap-zahradnikom.pdf: rez opráv v nadpise: „Cap“ EBGaramond-Italic 15.0 pt OK; „om“ EBGaramond-Italic 15.0 pt OK
