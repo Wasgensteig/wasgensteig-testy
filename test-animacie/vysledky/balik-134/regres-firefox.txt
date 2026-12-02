@@ -1,0 +1,34 @@
+firefox screen 65 stránok, rozdiely: 16
+   390 sk/texty/ako-som-obisiel/ 140 220 riadky 87–100 px
+   390 sk/texty/cap-zahradnikom/ 4064 255 riadky 86–106 px
+   390 sk/texty/carodej/ 1675 255 riadky 83–106 px
+   390 sk/texty/duchovne-skoly/ 247 220 riadky 73–87 px
+   390 sk/texty/jestvoje/ 284 220 riadky 82–103 px
+   390 sk/texty/luby-pan/ 893 220 riadky 76–92 px
+   390 sk/texty/poucenie/ 375 220 riadky 78–88 px
+   390 sk/texty/skromunosnost/ 783 220 riadky 73–87 px
+   1280 sk/texty/ako-som-obisiel/ 233 220 riadky 128–146 px
+   1280 sk/texty/cap-zahradnikom/ 7163 255 riadky 127–154 px
+   1280 sk/texty/carodej/ 2926 255 riadky 124–154 px
+   1280 sk/texty/duchovne-skoly/ 428 220 riadky 109–128 px
+   1280 sk/texty/jestvoje/ 477 220 riadky 122–150 px
+   1280 sk/texty/luby-pan/ 1538 220 riadky 112–134 px
+   1280 sk/texty/poucenie/ 633 220 riadky 115–130 px
+   1280 sk/texty/skromunosnost/ 1367 220 riadky 108–128 px
+firefox print 65 stránok, rozdiely: 16
+   390 sk/texty/ako-som-obisiel/ 140 220 riadky 87–100 px
+   390 sk/texty/cap-zahradnikom/ 4064 255 riadky 86–106 px
+   390 sk/texty/carodej/ 1675 255 riadky 83–106 px
+   390 sk/texty/duchovne-skoly/ 247 220 riadky 73–87 px
+   390 sk/texty/jestvoje/ 284 220 riadky 82–103 px
+   390 sk/texty/luby-pan/ 893 220 riadky 76–92 px
+   390 sk/texty/poucenie/ 375 220 riadky 78–88 px
+   390 sk/texty/skromunosnost/ 783 220 riadky 73–87 px
+   1280 sk/texty/ako-som-obisiel/ 233 220 riadky 128–146 px
+   1280 sk/texty/cap-zahradnikom/ 7163 255 riadky 127–154 px
+   1280 sk/texty/carodej/ 2926 255 riadky 124–154 px
+   1280 sk/texty/duchovne-skoly/ 428 220 riadky 109–128 px
+   1280 sk/texty/jestvoje/ 477 220 riadky 122–150 px
+   1280 sk/texty/luby-pan/ 1538 220 riadky 112–134 px
+   1280 sk/texty/poucenie/ 633 220 riadky 115–130 px
+   1280 sk/texty/skromunosnost/ 1367 220 riadky 108–128 px
