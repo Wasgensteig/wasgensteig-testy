@@ -1,0 +1,58 @@
+webkit 27.2
+webkit poucenie: nadpis italic, opravy kurzívou, v texte obyčajným rezom (8); --b [0.739] (modul [0.739]) OK; vsuvka „Po“ --b 0.739 oproti Chromiu +0.0000 em, poloha +0.0000 / +0.0056 em OK; časová os INÁ ako v Chromiu (19 krokov, najviac 0.0020 s)  ← chýb 1
+webkit skromunosnost: nadpis italic, opravy kurzívou, v texte obyčajným rezom (11); --b [0.788] (modul [0.788]) OK; náhrada „Únos“ --b 0.788 oproti Chromiu +0.0000 em, poloha -0.0011 / +0.0056 em OK; časová os ako v Chromiu (26 krokov, najviac 0.0000 s)
+webkit ako-som-obisiel: nadpis italic, opravy kurzívou, v texte obyčajným rezom (3); časová os ako v Chromiu (8 krokov, najviac 0.0000 s)
+webkit jestvoje: nadpis italic, opravy kurzívou; náhrada „o“ --b 0.695 oproti Chromiu +0.0000 em, poloha -0.0006 / +0.0056 em OK; časová os ako v Chromiu (4 krokov, najviac 0.0000 s)
+webkit duchovne-skoly: nadpis italic, opravy kurzívou; náhrada „Š“ --b 0.790 oproti Chromiu +0.0000 em, poloha +0.0000 / +0.0056 em OK; časová os ako v Chromiu (3 krokov, najviac 0.0000 s)
+webkit cap-zahradnikom: nadpis italic, opravy kurzívou; časová os ako v Chromiu (2 krokov, najviac 0.0000 s)
+webkit carodej: nadpis italic, opravy kurzívou, v texte obyčajným rezom (2); časová os ako v Chromiu (5 krokov, najviac 0.0000 s)
+webkit luby-pan: nadpis italic, opravy kurzívou, v texte obyčajným rezom (2); náhrada „Ľúby“ --b 0.790 oproti Chromiu +0.0000 em, poloha -0.0006 / +0.0056 em OK; časová os ako v Chromiu (6 krokov, najviac 0.0000 s)
+webkit test-formatovany-nazov: nadpis italic, opravy kurzívou; krok „dopísaný text: šťastie“ 0.3692 s (modul 0.369) OK; časová os ako v Chromiu (2 krokov, najviac 0.0000 s)
+webkit test-vsuvka: nadpis italic, opravy kurzívou, v texte obyčajným rezom (2); --b [0.739] (modul [0.739]) OK; vsuvka „ť“ --b 0.739 oproti Chromiu +0.0000 em, poloha -0.0011 / +0.0056 em OK; časová os ako v Chromiu (6 krokov, najviac 0.0000 s)
+webkit test-nahrada: nadpis italic, opravy kurzívou, v texte obyčajným rezom (3); --b [0.788] (modul [0.788]) OK; náhrada „Únos“ --b 0.788 oproti Chromiu +0.0000 em, poloha -0.0011 / +0.0056 em OK; časová os ako v Chromiu (8 krokov, najviac 0.0000 s)
+webkit test-nahrada-okraje: nadpis italic, opravy kurzívou, v texte obyčajným rezom (3); --b [0.788] (modul [0.788]) OK; náhrada „Skúška“ --b 0.788 oproti Chromiu +0.0000 em, poloha +0.0000 / +0.0056 em OK; krok „text: PokusSkúška“ 0.3737 s (modul 0.374) OK; časová os ako v Chromiu (8 krokov, najviac 0.0010 s)
+webkit test-dopisany-text: nadpis italic, opravy kurzívou, v texte obyčajným rezom (3); časová os ako v Chromiu (6 krokov, najviac 0.0010 s)
+webkit test-zvyraznenie-nadpis-vsuvka: nadpis italic, opravy kurzívou, v texte obyčajným rezom (6); vsuvka „ť“ --b 0.739 oproti Chromiu +0.0000 em, poloha -0.0011 / -0.0102 em OK; časová os ako v Chromiu (23 krokov, najviac 0.0000 s)
+webkit 1280 px obsah poucenie: názov normal, opravy ['Po normal --b 0.730'] OK
+webkit 1280 px obsah skromunosnost: názov normal, opravy ['Únos normal --b 0.787'] OK
+webkit 1280 px obsah ako-som-obisiel: názov normal, opravy ['? normal'] OK
+webkit 1280 px obsah jestvoje: názov normal, opravy ['o normal --b 0.568', '? normal'] OK
+webkit 1280 px obsah duchovne-skoly: názov normal, opravy ['Š normal --b 0.790'] OK
+webkit 1280 px obsah cap-zahradnikom: názov normal, opravy ['Cap  normal', 'om normal'] OK
+webkit 1280 px obsah carodej: názov normal, opravy ['Čaro normal'] OK
+webkit 1280 px obsah luby-pan: názov normal, opravy ['Ľúby normal --b 0.790'] OK
+webkit 1280 px obsah test-formatovany-nazov: názov normal, opravy ['šťastie normal'] OK
+webkit 1280 px obsah test-vsuvka: názov normal, opravy ['ť normal --b 0.730'] OK
+webkit 1280 px obsah test-nahrada: názov normal, opravy ['Únos normal --b 0.787'] OK
+webkit 1280 px obsah test-nahrada-okraje: názov normal, opravy ['Skúška normal --b 0.790'] OK
+webkit 1280 px obsah test-dopisany-text: názov normal, opravy ['text normal'] OK
+webkit 1280 px obsah test-zvyraznenie-nadpis-vsuvka: názov normal, opravy ['ť normal --b 0.730'] OK
+webkit 390 px poucenie: nadpis italic, opravy kurzívou, v texte obyčajným rezom (8); --b [0.739] (modul [0.739]) OK
+webkit 390 px skromunosnost: nadpis italic, opravy kurzívou, v texte obyčajným rezom (11); --b [0.788] (modul [0.788]) OK
+webkit 390 px ako-som-obisiel: nadpis italic, opravy kurzívou, v texte obyčajným rezom (3)
+webkit 390 px jestvoje: nadpis italic, opravy kurzívou
+webkit 390 px duchovne-skoly: nadpis italic, opravy kurzívou
+webkit 390 px cap-zahradnikom: nadpis italic, opravy kurzívou
+webkit 390 px carodej: nadpis italic, opravy kurzívou, v texte obyčajným rezom (2)
+webkit 390 px luby-pan: nadpis italic, opravy kurzívou, v texte obyčajným rezom (2)
+webkit 390 px test-formatovany-nazov: nadpis italic, opravy kurzívou; krok „dopísaný text: šťastie“ 0.3692 s (modul 0.369) OK
+webkit 390 px test-vsuvka: nadpis italic, opravy kurzívou, v texte obyčajným rezom (2); --b [0.739] (modul [0.739]) OK
+webkit 390 px test-nahrada: nadpis italic, opravy kurzívou, v texte obyčajným rezom (3); --b [0.788] (modul [0.788]) OK
+webkit 390 px test-nahrada-okraje: nadpis italic, opravy kurzívou, v texte obyčajným rezom (3); --b [0.788] (modul [0.788]) OK; krok „text: PokusSkúška“ 0.3737 s (modul 0.374) OK
+webkit 390 px test-dopisany-text: nadpis italic, opravy kurzívou, v texte obyčajným rezom (3)
+webkit 390 px test-zvyraznenie-nadpis-vsuvka: nadpis italic, opravy kurzívou, v texte obyčajným rezom (6)
+webkit 390 px obsah poucenie: názov normal, opravy ['Po normal --b 0.730'] OK
+webkit 390 px obsah skromunosnost: názov normal, opravy ['Únos normal --b 0.787'] OK
+webkit 390 px obsah ako-som-obisiel: názov normal, opravy ['? normal'] OK
+webkit 390 px obsah jestvoje: názov normal, opravy ['o normal --b 0.569', '? normal'] OK
+webkit 390 px obsah duchovne-skoly: názov normal, opravy ['Š normal --b 0.790'] OK
+webkit 390 px obsah cap-zahradnikom: názov normal, opravy ['Cap  normal', 'om normal'] OK
+webkit 390 px obsah carodej: názov normal, opravy ['Čaro normal'] OK
+webkit 390 px obsah luby-pan: názov normal, opravy ['Ľúby normal --b 0.790'] OK
+webkit 390 px obsah test-formatovany-nazov: názov normal, opravy ['šťastie normal'] OK
+webkit 390 px obsah test-vsuvka: názov normal, opravy ['ť normal --b 0.730'] OK
+webkit 390 px obsah test-nahrada: názov normal, opravy ['Únos normal --b 0.787'] OK
+webkit 390 px obsah test-nahrada-okraje: názov normal, opravy ['Skúška normal --b 0.790'] OK
+webkit 390 px obsah test-dopisany-text: názov normal, opravy ['text normal'] OK
+webkit 390 px obsah test-zvyraznenie-nadpis-vsuvka: názov normal, opravy ['ť normal --b 0.730'] OK
+webkit nadpisy a obsah: chýb 1

@@ -1,0 +1,71 @@
+ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPhone 17e
+ios iPhone_17e poucenie: nadpis italic, opravy kurzívou, v texte obyčajným rezom (8); --b [0.739] (modul [0.739]) OK; vsuvka „Po“ --b 0.739 oproti Chromiu +0.0000 em, poloha +0.0000 / +0.0049 em OK
+ios-iPhone_17e-tlac-poucenie.pdf: rez opráv v nadpise: „Po“ EBGaramond-Italic 13.6 pt OK
+ios iPhone_17e skromunosnost: nadpis italic, opravy kurzívou, v texte obyčajným rezom (11); --b [0.788] (modul [0.788]) OK; náhrada „Únos“ --b 0.788 oproti Chromiu +0.0000 em, poloha -0.0009 / +0.0045 em OK
+ios-iPhone_17e-tlac-skromunosnost.pdf: rez opráv v nadpise: „Únos“ EBGaramond-Italic 13.6 pt OK
+ios iPhone_17e ako-som-obisiel: nadpis italic, opravy kurzívou, v texte obyčajným rezom (3)
+ios iPhone_17e jestvoje: nadpis italic, opravy kurzívou; náhrada „o“ --b 0.695 oproti Chromiu +0.0000 em, poloha +0.0004 / +0.0049 em OK
+ios iPhone_17e duchovne-skoly: nadpis italic, opravy kurzívou; náhrada „Š“ --b 0.790 oproti Chromiu +0.0000 em, poloha +0.0002 / +0.0045 em OK
+ios iPhone_17e cap-zahradnikom: nadpis italic, opravy kurzívou
+ios-iPhone_17e-tlac-cap-zahradnikom.pdf: rez opráv v nadpise: „Cap“ EBGaramond-Italic 16.0 pt OK; „om“ EBGaramond-Italic 16.0 pt OK
+ios iPhone_17e carodej: nadpis italic, opravy kurzívou, v texte obyčajným rezom (2)
+ios iPhone_17e luby-pan: nadpis italic, opravy kurzívou, v texte obyčajným rezom (2); náhrada „Ľúby“ --b 0.790 oproti Chromiu +0.0000 em, poloha -0.0010 / +0.0045 em OK
+ios iPhone_17e test-formatovany-nazov: nadpis italic, opravy kurzívou; krok „dopísaný text: šťastie“ 0.3692 s (modul 0.369) OK
+ios iPhone_17e test-vsuvka: nadpis italic, opravy kurzívou, v texte obyčajným rezom (2); --b [0.739] (modul [0.739]) OK; vsuvka „ť“ --b 0.739 oproti Chromiu +0.0000 em, poloha -0.0008 / +0.0049 em OK
+ios-iPhone_17e-tlac-test-vsuvka.pdf: rez opráv v nadpise: „ť“ EBGaramond-Italic 13.6 pt OK
+ios iPhone_17e test-nahrada: nadpis italic, opravy kurzívou, v texte obyčajným rezom (3); --b [0.788] (modul [0.788]) OK; náhrada „Únos“ --b 0.788 oproti Chromiu +0.0000 em, poloha -0.0009 / +0.0045 em OK
+ios iPhone_17e test-nahrada-okraje: nadpis italic, opravy kurzívou, v texte obyčajným rezom (3); --b [0.788] (modul [0.788]) OK; náhrada „Skúška“ --b 0.788 oproti Chromiu +0.0000 em, poloha +0.0000 / +0.0045 em OK; krok „text: PokusSkúška“ 0.3737 s (modul 0.374) OK
+ios-iPhone_17e-tlac-test-nahrada-okraje.pdf: rez opráv v nadpise: „Skúška“ EBGaramond-Italic 13.6 pt OK
+ios iPhone_17e test-dopisany-text: nadpis italic, opravy kurzívou, v texte obyčajným rezom (3)
+ios-iPhone_17e-tlac-test-dopisany-text.pdf: rez opráv v nadpise: „text“ EBGaramond-Italic 16.0 pt OK
+ios iPhone_17e test-zvyraznenie-nadpis-vsuvka: nadpis italic, opravy kurzívou, v texte obyčajným rezom (6); vsuvka „ť“ --b 0.739 oproti Chromiu +0.0000 em, poloha -0.0005 / +0.0646 em ODCHÝLKA  ← chýb 1
+ios iPhone_17e obsah poucenie: názov normal, opravy ['Po normal --b 0.730'] OK
+ios iPhone_17e obsah skromunosnost: názov normal, opravy ['Únos normal --b 0.787'] OK
+ios iPhone_17e obsah ako-som-obisiel: názov normal, opravy ['? normal'] OK
+ios iPhone_17e obsah jestvoje: názov normal, opravy ['o normal --b 0.569', '? normal'] OK
+ios iPhone_17e obsah duchovne-skoly: názov normal, opravy ['Š normal --b 0.790'] OK
+ios iPhone_17e obsah cap-zahradnikom: názov normal, opravy ['Cap  normal', 'om normal'] OK
+ios iPhone_17e obsah carodej: názov normal, opravy ['Čaro normal'] OK
+ios iPhone_17e obsah luby-pan: názov normal, opravy ['Ľúby normal --b 0.790'] OK
+ios iPhone_17e obsah test-formatovany-nazov: názov normal, opravy ['šťastie normal'] OK
+ios iPhone_17e obsah test-vsuvka: názov normal, opravy ['ť normal --b 0.730'] OK
+ios iPhone_17e obsah test-nahrada: názov normal, opravy ['Únos normal --b 0.787'] OK
+ios iPhone_17e obsah test-nahrada-okraje: názov normal, opravy ['Skúška normal --b 0.790'] OK
+ios iPhone_17e obsah test-dopisany-text: názov normal, opravy ['text normal'] OK
+ios iPhone_17e obsah test-zvyraznenie-nadpis-vsuvka: názov normal, opravy ['ť normal --b 0.730'] OK
+ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPad Air 13-inch (M4)
+ios iPad_Air_13-inch_(M4) poucenie: nadpis italic, opravy kurzívou, v texte obyčajným rezom (8); --b [0.739] (modul [0.739]) OK; vsuvka „Po“ --b 0.739 oproti Chromiu +0.0000 em, poloha -0.0007 / +0.0364 em ODCHÝLKA  ← chýb 1
+ios-iPad_Air_13-inch_(M4)-tlac-poucenie.pdf: rez opráv v nadpise: „Po“ EBGaramond-Italic 15.0 pt OK
+ios iPad_Air_13-inch_(M4) skromunosnost: nadpis italic, opravy kurzívou, v texte obyčajným rezom (11); --b [0.788] (modul [0.788]) OK; náhrada „Únos“ --b 0.788 oproti Chromiu +0.0000 em, poloha -0.0006 / +0.0362 em ODCHÝLKA  ← chýb 1
+ios-iPad_Air_13-inch_(M4)-tlac-skromunosnost.pdf: rez opráv v nadpise: „Únos“ EBGaramond-Italic 15.0 pt OK
+ios iPad_Air_13-inch_(M4) ako-som-obisiel: nadpis italic, opravy kurzívou, v texte obyčajným rezom (3)
+ios iPad_Air_13-inch_(M4) jestvoje: nadpis italic, opravy kurzívou; náhrada „o“ --b 0.695 oproti Chromiu +0.0000 em, poloha -0.0006 / +0.0366 em ODCHÝLKA  ← chýb 1
+ios iPad_Air_13-inch_(M4) duchovne-skoly: nadpis italic, opravy kurzívou; náhrada „Š“ --b 0.790 oproti Chromiu +0.0000 em, poloha +0.0003 / +0.0364 em ODCHÝLKA  ← chýb 1
+ios iPad_Air_13-inch_(M4) cap-zahradnikom: nadpis italic, opravy kurzívou
+ios-iPad_Air_13-inch_(M4)-tlac-cap-zahradnikom.pdf: rez opráv v nadpise: „Cap“ EBGaramond-Italic 17.6 pt OK; „om“ EBGaramond-Italic 17.6 pt OK
+ios iPad_Air_13-inch_(M4) carodej: nadpis italic, opravy kurzívou, v texte obyčajným rezom (2)
+ios iPad_Air_13-inch_(M4) luby-pan: nadpis italic, opravy kurzívou, v texte obyčajným rezom (2); náhrada „Ľúby“ --b 0.790 oproti Chromiu +0.0000 em, poloha -0.0010 / +0.0364 em ODCHÝLKA  ← chýb 1
+ios iPad_Air_13-inch_(M4) test-formatovany-nazov: nadpis italic, opravy kurzívou; krok „dopísaný text: šťastie“ 0.3692 s (modul 0.369) OK
+ios iPad_Air_13-inch_(M4) test-vsuvka: nadpis italic, opravy kurzívou, v texte obyčajným rezom (2); --b [0.739] (modul [0.739]) OK; vsuvka „ť“ --b 0.739 oproti Chromiu +0.0000 em, poloha -0.0013 / +0.0364 em ODCHÝLKA  ← chýb 1
+ios-iPad_Air_13-inch_(M4)-tlac-test-vsuvka.pdf: rez opráv v nadpise: „ť“ EBGaramond-Italic 15.0 pt OK
+ios iPad_Air_13-inch_(M4) test-nahrada: nadpis italic, opravy kurzívou, v texte obyčajným rezom (3); --b [0.788] (modul [0.788]) OK; náhrada „Únos“ --b 0.788 oproti Chromiu +0.0000 em, poloha -0.0006 / +0.0362 em ODCHÝLKA  ← chýb 1
+ios iPad_Air_13-inch_(M4) test-nahrada-okraje: nadpis italic, opravy kurzívou, v texte obyčajným rezom (3); --b [0.788] (modul [0.788]) OK; náhrada „Skúška“ --b 0.788 oproti Chromiu +0.0000 em, poloha +0.0000 / +0.0362 em ODCHÝLKA; krok „text: PokusSkúška“ 0.3737 s (modul 0.374) OK  ← chýb 1
+ios-iPad_Air_13-inch_(M4)-tlac-test-nahrada-okraje.pdf: rez opráv v nadpise: „Skúška“ EBGaramond-Italic 15.0 pt OK
+ios iPad_Air_13-inch_(M4) test-dopisany-text: nadpis italic, opravy kurzívou, v texte obyčajným rezom (3)
+ios-iPad_Air_13-inch_(M4)-tlac-test-dopisany-text.pdf: rez opráv v nadpise: „text“ EBGaramond-Italic 17.6 pt OK
+ios iPad_Air_13-inch_(M4) test-zvyraznenie-nadpis-vsuvka: nadpis italic, opravy kurzívou, v texte obyčajným rezom (6); vsuvka „ť“ --b 0.739 oproti Chromiu +0.0000 em, poloha -0.0011 / +0.0915 em ODCHÝLKA  ← chýb 1
+ios iPad_Air_13-inch_(M4) obsah poucenie: názov normal, opravy ['Po normal --b 0.730'] OK
+ios iPad_Air_13-inch_(M4) obsah skromunosnost: názov normal, opravy ['Únos normal --b 0.787'] OK
+ios iPad_Air_13-inch_(M4) obsah ako-som-obisiel: názov normal, opravy ['? normal'] OK
+ios iPad_Air_13-inch_(M4) obsah jestvoje: názov normal, opravy ['o normal --b 0.570', '? normal'] OK
+ios iPad_Air_13-inch_(M4) obsah duchovne-skoly: názov normal, opravy ['Š normal --b 0.790'] OK
+ios iPad_Air_13-inch_(M4) obsah cap-zahradnikom: názov normal, opravy ['Cap  normal', 'om normal'] OK
+ios iPad_Air_13-inch_(M4) obsah carodej: názov normal, opravy ['Čaro normal'] OK
+ios iPad_Air_13-inch_(M4) obsah luby-pan: názov normal, opravy ['Ľúby normal --b 0.790'] OK
+ios iPad_Air_13-inch_(M4) obsah test-formatovany-nazov: názov normal, opravy ['šťastie normal'] OK
+ios iPad_Air_13-inch_(M4) obsah test-vsuvka: názov normal, opravy ['ť normal --b 0.730'] OK
+ios iPad_Air_13-inch_(M4) obsah test-nahrada: názov normal, opravy ['Únos normal --b 0.787'] OK
+ios iPad_Air_13-inch_(M4) obsah test-nahrada-okraje: názov normal, opravy ['Skúška normal --b 0.790'] OK
+ios iPad_Air_13-inch_(M4) obsah test-dopisany-text: názov normal, opravy ['text normal'] OK
+ios iPad_Air_13-inch_(M4) obsah test-zvyraznenie-nadpis-vsuvka: názov normal, opravy ['ť normal --b 0.730'] OK
+ios: chýb 10, tlač nadpisov: chýb 0
