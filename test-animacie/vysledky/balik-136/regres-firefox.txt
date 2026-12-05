@@ -1,0 +1,8 @@
+firefox screen 67 stránok × 2 šírky; bez rozdielu 115
+  rozdiely v rámiku prečiarknutia (zámerné): 19 390 sk/ (456 b.); 390 sk/texty/jestvoje/ (15 b.); 390 sk/texty/odporucanie/ (44 b.); 390 sk/texty/skromunosnost/ (38 b.); 1280 sk/ (193 b.); 1280 sk/texty/ (1444 b.); 1280 sk/texty/ako-som-obisiel/ (128 b.); 1280 sk/texty/duchovne-skoly/ (212 b.); 1280 sk/texty/jestvoje/ (35 b.); 1280 sk/texty/letak/ (992 b.); 1280 sk/texty/luby-pan/ (1285 b.); 1280 sk/texty/marketing/ (620 b.); 1280 sk/texty/nevsednost/ (340 b.); 1280 sk/texty/ochrana/ (391 b.); 1280 sk/texty/poucenie/ (1809 b.); 1280 sk/texty/skromunosnost/ (1077 b.); 1280 sk/texty/sloboda/ (488 b.); 1280 sk/texty/svedectvo/ (530 b.); 1280 sk/texty/svet/ (71 b.)
+  rozdiely vo vsuvke mimo prečiarknutia: 0 
+  rozdiely inde: 0
+firefox print 67 stránok × 2 šírky; bez rozdielu 117
+  rozdiely v rámiku prečiarknutia (zámerné): 17 390 sk/ (392 b.); 390 sk/texty/odporucanie/ (44 b.); 390 sk/texty/skromunosnost/ (232 b.); 1280 sk/ (162 b.); 1280 sk/texty/ (1310 b.); 1280 sk/texty/ako-som-obisiel/ (107 b.); 1280 sk/texty/duchovne-skoly/ (168 b.); 1280 sk/texty/letak/ (815 b.); 1280 sk/texty/luby-pan/ (1067 b.); 1280 sk/texty/marketing/ (505 b.); 1280 sk/texty/nevsednost/ (274 b.); 1280 sk/texty/ochrana/ (650 b.); 1280 sk/texty/poucenie/ (1466 b.); 1280 sk/texty/skromunosnost/ (668 b.); 1280 sk/texty/sloboda/ (399 b.); 1280 sk/texty/svedectvo/ (643 b.); 1280 sk/texty/svet/ (60 b.)
+  rozdiely vo vsuvke mimo prečiarknutia: 0 
+  rozdiely inde: 0
