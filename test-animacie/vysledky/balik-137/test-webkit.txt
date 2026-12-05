@@ -1,0 +1,69 @@
+webkit 27.2
+webkit 1280 test-spolu za|ľúbi: 28 px cervena nadpis; dĺžka 0.706 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.24/-0.05/+0.10/-0.18 px; dno +0.09 px od stredu
+webkit 1280 test-spolu hviez|dam: 28 px cervena; dĺžka 0.647 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.04/-0.21/-0.15/+0.07 px; dno -0.12 px od stredu
+webkit 1280 test-spolu prí|ťažlivosťou.: 28 px cervena; dĺžka 0.479 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.21/+0.16/+0.22/-0.05 px; dno +0.19 px od stredu
+webkit 1280 test-spolu dé|moni: 28 px zelena; dĺžka 0.782 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.11/+0.01/+0.10/-0.18 px; dno -0.05 px od stredu
+webkit 1280 test-spolu an|jeli: 28 px modra; dĺžka 0.537 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.03/-0.17/-0.03/+0.20 px; dno -0.10 px od stredu
+webkit 1280 test-spolu člo|veka: 28 px cervena podčiarknuté; dĺžka 0.672 em, konce 0.275 em pod účiarím; rámik zo snímky − spoluInfo -0.13/+0.03/-0.14/+0.08 px; dno -0.05 px od stredu
+webkit 1280 test-spolu zaľú|bi: 28 px cervena; dĺžka 0.706 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.00/+0.21/+0.22/-0.05 px; dno +0.10 px od stredu
+webkit 1280 test-spolu kaž|dého: 28 px cervena; dĺžka 0.647 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.09/-0.26/+0.22/-0.05 px; dno +0.08 px od stredu
+webkit 1280 test-spolu časová os (8 krokov): ako vzor modulu: 3.40–3.65 spolu: za|ľúbi; 4.10–4.35 spolu: hviez|dam; 4.80–5.05 spolu: prí|ťažlivosťou.; 5.50–5.75 spolu: člo|veka; 6.20–6.45 spolu: zaľú|bi; 6.90–7.15 spolu: kaž|dého; 7.95–8.20 spolu: dé|moni; 9.00–9.25 spolu: an|jeli
+webkit 1280 test-spolu-proza čer|venom: 28 px cervena; dĺžka 0.624 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.24/+0.19/-0.15/+0.07 px; dno +0.21 px od stredu
+webkit 1280 test-spolu-proza bu|dúcnosť.: 28 px cervena; dĺžka 0.962 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.13/+0.04/+0.10/-0.18 px; dno -0.05 px od stredu
+webkit 1280 test-spolu-proza oka|mihu.: 28 px cervena; dĺžka 0.771 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.00/-0.08/-0.03/+0.20 px; dno -0.04 px od stredu
+webkit 1280 test-spolu-proza časová os: 4.20–4.45 spolu: čer|venom; 4.90–5.15 spolu: bu|dúcnosť.; 5.60–5.85 spolu: oka|mihu.
+webkit 390 test-spolu za|ľúbi: 20 px cervena nadpis; dĺžka 0.706 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.01/-0.13/+0.03/-0.17 px; dno -0.07 px od stredu
+webkit 390 test-spolu hviez|dam: 20 px cervena; dĺžka 0.647 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.03/+0.03/+0.02/-0.18 px; dno -0.00 px od stredu
+webkit 390 test-spolu prí|ťažlivosťou.: 20 px cervena; dĺžka 0.479 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.21/+0.13/+0.02/-0.18 px; dno +0.17 px od stredu
+webkit 390 test-spolu dé|moni: 20 px zelena; dĺžka 0.782 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.17/-0.31/+0.02/-0.18 px; dno +0.01 px od stredu
+webkit 390 test-spolu an|jeli: 20 px modra; dĺžka 0.537 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.25/+0.01/+0.02/-0.18 px; dno +0.13 px od stredu
+webkit 390 test-spolu člo|veka: 20 px cervena podčiarknuté; dĺžka 0.671 em, konce 0.275 em pod účiarím; rámik zo snímky − spoluInfo -0.05/+0.02/+0.12/-0.07 px; dno -0.02 px od stredu
+webkit 390 test-spolu zaľú|bi: 20 px cervena; dĺžka 0.706 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.09/-0.03/+0.02/-0.18 px; dno +0.03 px od stredu
+webkit 390 test-spolu kaž|dého: 20 px cervena; dĺžka 0.647 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.07/+0.13/+0.02/-0.18 px; dno +0.10 px od stredu
+webkit 390 test-spolu časová os (8 krokov): ako vzor modulu: 3.40–3.65 spolu: za|ľúbi; 4.10–4.35 spolu: hviez|dam; 4.80–5.05 spolu: prí|ťažlivosťou.; 5.50–5.75 spolu: člo|veka; 6.20–6.45 spolu: zaľú|bi; 6.90–7.15 spolu: kaž|dého; 7.95–8.20 spolu: dé|moni; 9.00–9.25 spolu: an|jeli
+webkit 390 test-spolu-proza čer|venom: 20 px cervena; dĺžka 1.181 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.22/+0.10/+0.02/-0.18 px; dno +0.16 px od stredu
+webkit 390 test-spolu-proza bu|dúcnosť.: 20 px cervena; dĺžka 1.024 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.23/-0.22/+0.02/-0.18 px; dno -0.23 px od stredu
+webkit 390 test-spolu-proza oka|mihu.: 20 px cervena; dĺžka 0.771 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.25/-0.17/+0.02/-0.18 px; dno +0.04 px od stredu
+webkit 390 test-spolu-proza časová os: 4.20–4.45 spolu: čer|venom; 4.90–5.15 spolu: bu|dúcnosť.; 5.60–5.85 spolu: oka|mihu.
+webkit pozorovateľ DOM (skript 1.28): uprav() zavolaný 2-krát, zmien 4, pridané ['script', 'span[merac]'], meracích prvkov 1  OK
+webkit hustota 2 (skript 1.28) obyčajný rez: stred podľa rozloženia najviac 0.0005 em od 0,215
+webkit hustota 2 (skript 1.28) obyčajný rez: stred čiary nad účiarím (em) 16: 0.198, 18: 0.201, 20: 0.204, 22: 0.207, 24: 0.229, 28: 0.220, 32: 0.222, 38: 0.216, 48: 0.214, 60: 0.213, 80: 0.217, 100: 0.214; --vyska-ciary 0.7669em – 0.7669em
+webkit hustota 2 (skript 1.28) kurzíva: stred podľa rozloženia najviac 0.0005 em od 0,215
+webkit hustota 2 (skript 1.28) kurzíva: stred čiary nad účiarím (em) 16: 0.198, 18: 0.201, 20: 0.204, 22: 0.207, 24: 0.229, 28: 0.220, 32: 0.222, 38: 0.216, 48: 0.214, 60: 0.213, 80: 0.217, 100: 0.214; --vyska-ciary 0.7669em – 0.7669em
+webkit hustota 2 (skript 1.28): hrúbka čiary 0.042 – 0.062 em
+webkit hustota 2 (skript 1.28) výška čiary: OK
+webkit logo oproti súboru (200 px) (mierka 2.00): škrt „po“ súbor 0.000–1.012, text 0.000–1.015 em (najviac 0.0025); škrt „tex“ súbor 3.430–4.548, text 3.430–4.548 em (najviac 0.0000); zvislo súbor -0.240–-0.190, text -0.240–-0.190 em (najviac 0.0000); ťažisko písmen rozdiel +0.0023 / -0.0011 em  OK
+webkit 1280 /sk/: šírka okna 1280; písmo loga 29.77 px (očakávané 29.77); účiarie logo − menu +0.00 px; šírka 5.300 em; škrty 2; heslo pod čiarou nie; úvod: hore 286.8, dole 286.8 px; časová os loga ako vzor (5,15 s)  OK
+webkit 1280 /sk/texty/poucenie/: šírka okna 1280; písmo loga 29.77 px (očakávané 29.77); účiarie logo − menu +0.00 px; šírka 5.300 em; škrty 2; heslo pod čiarou nie; časová os loga ako vzor (5,15 s)  OK
+webkit 1280 test-oddelene Zrkadlo|lásky: 28 px cervena nadpis; čiara 0.946 nad / 0.254 pod; stred obr. − info -0.15 px; --oddelenie-x -0.0035 em
+webkit 1280 test-oddelene k|sebe.: 28 px cervena; čiara 0.955 nad / 0.245 pod; stred obr. − info -0.10 px; --oddelenie-x +0.0195 em (modul +0.0195)
+webkit 1280 test-oddelene V|sebe: 28 px zelena; čiara 0.941 nad / 0.259 pod; stred obr. − info -0.21 px; --oddelenie-x +0.0175 em
+webkit 1280 test-oddelene k|iným.: 28 px modra; čiara 0.941 nad / 0.259 pod; stred obr. − info -0.17 px; --oddelenie-x +0.0170 em
+webkit 1280 test-oddelene nie|je: 28 px cervena; čiara 0.946 nad / 0.254 pod; stred obr. − info +0.15 px; --oddelenie-x -0.0225 em (modul -0.0225)
+webkit 1280 test-oddelene len|byť.: 28 px cervena; čiara 0.951 nad / 0.249 pod; stred obr. − info -0.01 px; --oddelenie-x -0.0035 em
+webkit 1280 test-oddelene úloh|a: 28 px cervena; čiara 0.955 nad / 0.245 pod; stred obr. − info +0.00 px; --oddelenie-x +0.0070 em
+webkit 1280 test-oddelene a|btedaudúcnosť.: 28 px cervena; čiara 0.941 nad / 0.259 pod; stred obr. − info -0.22 px; --oddelenie-x +0.0075 em
+webkit 1280 test-oddelene v|okamihu,: 28 px cervena; čiara 0.946 nad / 0.254 pod; stred obr. − info +0.09 px; --oddelenie-x +0.0020 em
+webkit 1280 test-oddelene pre|nás: 28 px cervena; čiara 0.946 nad / 0.254 pod; stred obr. − info -0.11 px; --oddelenie-x -0.0005 em
+webkit 1280 test-oddelene hviez|dy.: 28 px cervena; čiara 0.946 nad / 0.254 pod; stred obr. − info +0.02 px; --oddelenie-x +0.0160 em
+webkit 1280 test-oddelene časová os (14 krokov): ako vzor modulu: 3.40–3.65 oddelené: Zrkadlo|lásky; 4.10–4.35 oddelené: k|sebe.; 4.80–5.05 oddelené: nie|je; 5.50–5.75 oddelené: len|byť.; 6.20–6.45 výmaz: úloha; 6.90–7.15 oddelené: úloh|a; 7.60–7.85 oddelené: a|btedaudúcnosť.; 8.30–8.70 stríška: teda; 8.85–9.20 text: teda; 9.65–9.90 oddelené: v|okamihu,; 10.35–10.60 oddelené: pre|nás; 11.05–11.30 oddelené: hviez|dy.; 12.10–12.35 oddelené: V|sebe; 13.15–13.40 oddelené: k|iným.
+webkit 1280 test-oddelene-proza nie|je: 28 px cervena; čiara 0.955 nad / 0.245 pod; stred obr. − info -0.06 px; --oddelenie-x -0.0225 em (modul -0.0225)
+webkit 1280 test-oddelene-proza v|okamihu,: 28 px zelena; čiara 0.946 nad / 0.254 pod; stred obr. − info +0.20 px; --oddelenie-x +0.0200 em
+webkit 1280 test-oddelene-proza pre|nás: 28 px cervena; čiara 0.946 nad / 0.254 pod; stred obr. − info +0.02 px; --oddelenie-x -0.0005 em
+webkit 390 /sk/: šírka okna 390; písmo loga 20.57 px (očakávané 20.57); účiarie logo − menu +0.02 px; šírka 5.300 em; škrty 2; heslo pod čiarou nie; úvod: hore 290.0, dole 290.0 px; časová os loga ako vzor (5,15 s)  OK
+webkit 390 /sk/texty/poucenie/: šírka okna 390; písmo loga 20.57 px (očakávané 20.57); účiarie logo − menu +0.02 px; šírka 5.300 em; škrty 2; heslo pod čiarou nie; časová os loga ako vzor (5,15 s)  OK
+webkit 390 test-oddelene Zrkadlo|lásky: 20 px cervena nadpis; čiara 0.944 nad / 0.256 pod; stred obr. − info +0.03 px; --oddelenie-x -0.0035 em
+webkit 390 test-oddelene k|sebe.: 20 px cervena; čiara 0.944 nad / 0.256 pod; stred obr. − info +0.11 px; --oddelenie-x +0.0195 em (modul +0.0195)
+webkit 390 test-oddelene V|sebe: 20 px zelena; čiara 0.944 nad / 0.256 pod; stred obr. − info +0.21 px; --oddelenie-x +0.0175 em
+webkit 390 test-oddelene k|iným.: 20 px modra; čiara 0.944 nad / 0.256 pod; stred obr. − info +0.24 px; --oddelenie-x +0.0170 em
+webkit 390 test-oddelene nie|je: 20 px cervena; čiara 0.944 nad / 0.256 pod; stred obr. − info -0.07 px; --oddelenie-x -0.0225 em (modul -0.0225)
+webkit 390 test-oddelene len|byť.: 20 px cervena; čiara 0.944 nad / 0.256 pod; stred obr. − info -0.19 px; --oddelenie-x -0.0035 em
+webkit 390 test-oddelene úloh|a: 20 px cervena; čiara 0.944 nad / 0.256 pod; stred obr. − info +0.16 px; --oddelenie-x +0.0070 em
+webkit 390 test-oddelene a|btedaudúcnosť.: 20 px cervena; čiara 0.944 nad / 0.256 pod; stred obr. − info -0.07 px; --oddelenie-x +0.0075 em
+webkit 390 test-oddelene v|okamihu,: 20 px cervena; čiara 0.944 nad / 0.256 pod; stred obr. − info -0.12 px; --oddelenie-x +0.0020 em
+webkit 390 test-oddelene pre|nás: 20 px cervena; čiara 0.944 nad / 0.256 pod; stred obr. − info +0.15 px; --oddelenie-x -0.0005 em
+webkit 390 test-oddelene hviez|dy.: 20 px cervena; čiara 0.944 nad / 0.256 pod; stred obr. − info +0.06 px; --oddelenie-x +0.0160 em
+webkit 390 test-oddelene-proza nie|je: 20 px cervena; čiara 0.944 nad / 0.256 pod; stred obr. − info +0.18 px; --oddelenie-x -0.0225 em (modul -0.0225)
+webkit 390 test-oddelene-proza v|okamihu,: 20 px zelena; čiara 0.944 nad / 0.256 pod; stred obr. − info -0.16 px; --oddelenie-x +0.0200 em
+webkit 390 test-oddelene-proza pre|nás: 20 px cervena; čiara 0.944 nad / 0.256 pod; stred obr. − info +0.03 px; --oddelenie-x -0.0005 em
+webkit balík 1.37.1: chýb 0

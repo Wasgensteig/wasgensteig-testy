@@ -1,0 +1,79 @@
+ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPhone 17e
+ios iPhone_17e logo 60 px: --vyska-ciary 0.7767em, nad líniou 61
+ios iPhone_17e sk: šírka okna 390; písmo loga 20.57 px (očakávané 20.57); účiarie logo − menu -0.69 px; šírka 5.300 em; škrty 2; heslo pod čiarou nie; úvod: hore 290.0, dole 290.0 px; časová os loga ako vzor (5,15 s)  OK
+ios iPhone_17e sk-texty-poucenie: šírka okna 390; písmo loga 20.57 px (očakávané 20.57); účiarie logo − menu -0.69 px; šírka 5.300 em; škrty 2; heslo pod čiarou nie; časová os loga ako vzor (5,15 s)  OK
+ios iPhone_17e test-oddelene Zrkadlo|lásky: 20 px cervena nadpis; čiara 0.950 nad / 0.250 pod; stred obr. − info +0.03 px; --oddelenie-x -0.0035 em
+ios iPhone_17e test-oddelene k|sebe.: 20 px cervena; čiara 0.950 nad / 0.250 pod; stred obr. − info -0.06 px; --oddelenie-x +0.0195 em (modul +0.0195)
+ios iPhone_17e test-oddelene V|sebe: 20 px zelena; čiara 0.950 nad / 0.250 pod; stred obr. − info +0.04 px; --oddelenie-x +0.0175 em
+ios iPhone_17e test-oddelene k|iným.: 20 px modra; čiara 0.950 nad / 0.250 pod; stred obr. − info +0.07 px; --oddelenie-x +0.0170 em
+ios iPhone_17e test-oddelene nie|je: 20 px cervena; čiara 0.950 nad / 0.250 pod; stred obr. − info +0.10 px; --oddelenie-x -0.0225 em (modul -0.0225)
+ios iPhone_17e test-oddelene len|byť.: 20 px cervena; čiara 0.950 nad / 0.250 pod; stred obr. − info -0.02 px; --oddelenie-x -0.0035 em
+ios iPhone_17e test-oddelene úloh|a: 20 px cervena; čiara 0.950 nad / 0.250 pod; stred obr. − info +0.09 px; --oddelenie-x +0.0070 em
+ios iPhone_17e test-oddelene a|btedaudúcnosť.: 20 px cervena; čiara 0.950 nad / 0.250 pod; stred obr. − info +0.10 px; --oddelenie-x +0.0075 em
+ios iPhone_17e test-oddelene v|okamihu,: 20 px cervena; čiara 0.950 nad / 0.250 pod; stred obr. − info +0.05 px; --oddelenie-x +0.0020 em
+ios iPhone_17e test-oddelene pre|nás: 20 px cervena; čiara 0.950 nad / 0.250 pod; stred obr. − info +0.15 px; --oddelenie-x -0.0005 em
+ios iPhone_17e test-oddelene hviez|dy.: 20 px cervena; čiara 0.950 nad / 0.250 pod; stred obr. − info +0.06 px; --oddelenie-x +0.0160 em
+ios iPhone_17e test-oddelene časová os (14 krokov): ako vzor modulu: 3.40–3.65 oddelené: Zrkadlo|lásky; 4.10–4.35 oddelené: k|sebe.; 4.80–5.05 oddelené: nie|je; 5.50–5.75 oddelené: len|byť.; 6.20–6.45 výmaz: úloha; 6.90–7.15 oddelené: úloh|a; 7.60–7.85 oddelené: a|btedaudúcnosť.; 8.30–8.70 stríška: teda; 8.85–9.20 text: teda; 9.65–9.90 oddelené: v|okamihu,; 10.35–10.60 oddelené: pre|nás; 11.05–11.30 oddelené: hviez|dy.; 12.10–12.35 oddelené: V|sebe; 13.15–13.40 oddelené: k|iným.
+ios iPhone_17e test-oddelene-proza nie|je: 20 px cervena; čiara 0.950 nad / 0.250 pod; stred obr. − info +0.02 px; --oddelenie-x -0.0225 em (modul -0.0225)
+ios iPhone_17e test-oddelene-proza v|okamihu,: 20 px zelena; čiara 0.950 nad / 0.250 pod; stred obr. − info +0.01 px; --oddelenie-x +0.0200 em
+ios iPhone_17e test-oddelene-proza pre|nás: 20 px cervena; čiara 0.950 nad / 0.250 pod; stred obr. − info +0.03 px; --oddelenie-x -0.0005 em
+ios iPhone_17e test-spolu za|ľúbi: 20 px cervena nadpis; dĺžka 0.706 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.01/-0.13/-0.10/+0.03 px; dno -0.07 px od stredu
+ios iPhone_17e test-spolu hviez|dam: 20 px cervena; dĺžka 0.647 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.03/+0.03/-0.10/+0.03 px; dno -0.00 px od stredu
+ios iPhone_17e test-spolu prí|ťažlivosťou.: 20 px cervena; dĺžka 0.479 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.04/+0.13/-0.10/+0.03 px; dno +0.09 px od stredu
+ios iPhone_17e test-spolu dé|moni: 20 px zelena; dĺžka 0.782 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.16/-0.14/-0.10/+0.03 px; dno +0.01 px od stredu
+ios iPhone_17e test-spolu an|jeli: 20 px modra; dĺžka 0.537 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.08/-0.16/-0.10/+0.03 px; dno -0.12 px od stredu
+ios iPhone_17e test-spolu člo|veka: 20 px cervena podčiarknuté; dĺžka 0.671 em, konce 0.275 em pod účiarím; rámik zo snímky − spoluInfo +0.12/+0.02/+0.00/+0.13 px; dno +0.07 px od stredu
+ios iPhone_17e test-spolu zaľú|bi: 20 px cervena; dĺžka 0.706 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.09/-0.03/-0.10/+0.03 px; dno +0.03 px od stredu
+ios iPhone_17e test-spolu kaž|dého: 20 px cervena; dĺžka 0.647 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.10/-0.04/-0.10/+0.03 px; dno -0.07 px od stredu
+ios iPhone_17e test-spolu časová os (8 krokov): ako vzor modulu: 3.40–3.65 spolu: za|ľúbi; 4.10–4.35 spolu: hviez|dam; 4.80–5.05 spolu: prí|ťažlivosťou.; 5.50–5.75 spolu: člo|veka; 6.20–6.45 spolu: zaľú|bi; 6.90–7.15 spolu: kaž|dého; 7.95–8.20 spolu: dé|moni; 9.00–9.25 spolu: an|jeli
+ios iPhone_17e test-spolu-proza čer|venom: 20 px cervena; dĺžka 1.181 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.06/+0.10/-0.10/+0.03 px; dno +0.08 px od stredu
+ios iPhone_17e test-spolu-proza bu|dúcnosť.: 20 px cervena; dĺžka 1.024 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.10/-0.05/-0.10/+0.03 px; dno +0.02 px od stredu
+ios iPhone_17e test-spolu-proza oka|mihu.: 20 px cervena; dĺžka 0.771 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.08/-0.17/-0.10/+0.03 px; dno -0.13 px od stredu
+ios iPhone_17e pozorovateľ DOM (skript 1.28): uprav() zavolaný 2-krát, zmien 4, pridané ['script', 'span[merac]'], meracích prvkov 1  OK
+ios iPhone_17e (skript 1.28) obyčajný rez: stred podľa rozloženia najviac 0.0000 em od 0,215
+ios iPhone_17e (skript 1.28) obyčajný rez: stred čiary nad účiarím (em) 16: 0.229, 18: 0.213, 20: 0.208, 22: 0.220, 24: 0.208, 28: 0.214, 32: 0.214, 38: 0.211, 48: 0.219, 60: 0.214, 80: 0.217, 100: 0.215; --vyska-ciary 0.8225em – 0.7700em
+ios iPhone_17e (skript 1.28) kurzíva: stred podľa rozloženia najviac 0.0000 em od 0,215
+ios iPhone_17e (skript 1.28) kurzíva: stred čiary nad účiarím (em) 16: 0.229, 18: 0.213, 20: 0.208, 22: 0.220, 24: 0.208, 28: 0.214, 32: 0.214, 38: 0.211, 48: 0.219, 60: 0.214, 80: 0.217, 100: 0.216; --vyska-ciary 0.8225em – 0.7700em
+ios iPhone_17e (skript 1.28): hrúbka čiary 0.042 – 0.056 em
+ios iPhone_17e (skript 1.28) výška čiary: OK
+ios iPhone_17e logo oproti súboru (60 px) (mierka 3.00): škrt „po“ súbor 0.017–1.022, text 0.000–1.011 em (najviac 0.0167); škrt „tex“ súbor 3.428–4.539, text 3.428–4.550 em (najviac 0.0111); zvislo súbor -0.238–-0.188, text -0.238–-0.188 em (najviac 0.0000); ťažisko písmen rozdiel -0.0027 / +0.0014 em  ← chýb 2
+ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPad Air 13-inch (M4)
+ios iPad_Air_13-inch_(M4) logo 60 px: --vyska-ciary 0.7767em, nad líniou 61
+ios iPad_Air_13-inch_(M4) sk: šírka okna 1024; písmo loga 23.82 px (očakávané 23.82); účiarie logo − menu -1.14 px; šírka 5.300 em; škrty 2; heslo pod čiarou nie; úvod: hore 552.5, dole 552.5 px; časová os loga ako vzor (5,15 s)  OK
+ios iPad_Air_13-inch_(M4) sk-texty-poucenie: šírka okna 1024; písmo loga 23.82 px (očakávané 23.82); účiarie logo − menu -1.14 px; šírka 5.300 em; škrty 2; heslo pod čiarou nie; časová os loga ako vzor (5,15 s)  OK
+ios iPad_Air_13-inch_(M4) test-oddelene Zrkadlo|lásky: 22 px cervena nadpis; čiara 0.955 nad / 0.250 pod; stred obr. − info -0.22 px; --oddelenie-x -0.0035 em
+ios iPad_Air_13-inch_(M4) test-oddelene k|sebe.: 22 px cervena; čiara 0.955 nad / 0.250 pod; stred obr. − info +0.12 px; --oddelenie-x +0.0195 em (modul +0.0195)
+ios iPad_Air_13-inch_(M4) test-oddelene V|sebe: 22 px zelena; čiara 0.955 nad / 0.250 pod; stred obr. − info -0.17 px; --oddelenie-x +0.0175 em
+ios iPad_Air_13-inch_(M4) test-oddelene k|iným.: 22 px modra; čiara 0.955 nad / 0.250 pod; stred obr. − info -0.14 px; --oddelenie-x +0.0170 em
+ios iPad_Air_13-inch_(M4) test-oddelene nie|je: 22 px cervena; čiara 0.945 nad / 0.259 pod; stred obr. − info +0.02 px; --oddelenie-x -0.0225 em (modul -0.0225)
+ios iPad_Air_13-inch_(M4) test-oddelene len|byť.: 22 px cervena; čiara 0.945 nad / 0.259 pod; stred obr. − info +0.10 px; --oddelenie-x -0.0035 em
+ios iPad_Air_13-inch_(M4) test-oddelene úloh|a: 22 px cervena; čiara 0.945 nad / 0.259 pod; stred obr. − info +0.12 px; --oddelenie-x +0.0070 em
+ios iPad_Air_13-inch_(M4) test-oddelene a|btedaudúcnosť.: 22 px cervena; čiara 0.945 nad / 0.259 pod; stred obr. − info -0.08 px; --oddelenie-x +0.0075 em
+ios iPad_Air_13-inch_(M4) test-oddelene v|okamihu,: 22 px cervena; čiara 0.945 nad / 0.259 pod; stred obr. − info -0.23 px; --oddelenie-x +0.0020 em
+ios iPad_Air_13-inch_(M4) test-oddelene pre|nás: 22 px cervena; čiara 0.945 nad / 0.259 pod; stred obr. − info +0.02 px; --oddelenie-x -0.0005 em
+ios iPad_Air_13-inch_(M4) test-oddelene hviez|dy.: 22 px cervena; čiara 0.945 nad / 0.259 pod; stred obr. − info +0.22 px; --oddelenie-x +0.0160 em
+ios iPad_Air_13-inch_(M4) test-oddelene časová os (14 krokov): ako vzor modulu: 3.40–3.65 oddelené: Zrkadlo|lásky; 4.10–4.35 oddelené: k|sebe.; 4.80–5.05 oddelené: nie|je; 5.50–5.75 oddelené: len|byť.; 6.20–6.45 výmaz: úloha; 6.90–7.15 oddelené: úloh|a; 7.60–7.85 oddelené: a|btedaudúcnosť.; 8.30–8.70 stríška: teda; 8.85–9.20 text: teda; 9.65–9.90 oddelené: v|okamihu,; 10.35–10.60 oddelené: pre|nás; 11.05–11.30 oddelené: hviez|dy.; 12.10–12.35 oddelené: V|sebe; 13.15–13.40 oddelené: k|iným.
+ios iPad_Air_13-inch_(M4) test-oddelene-proza nie|je: 22 px cervena; čiara 0.955 nad / 0.250 pod; stred obr. − info -0.05 px; --oddelenie-x -0.0225 em (modul -0.0225)
+ios iPad_Air_13-inch_(M4) test-oddelene-proza v|okamihu,: 22 px zelena; čiara 0.955 nad / 0.250 pod; stred obr. − info -0.04 px; --oddelenie-x +0.0200 em
+ios iPad_Air_13-inch_(M4) test-oddelene-proza pre|nás: 22 px cervena; čiara 0.955 nad / 0.250 pod; stred obr. − info +0.02 px; --oddelenie-x -0.0005 em
+ios iPad_Air_13-inch_(M4) test-spolu za|ľúbi: 22 px cervena nadpis; dĺžka 0.706 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.01/-0.14/+0.19/+0.07 px; dno -0.08 px od stredu
+ios iPad_Air_13-inch_(M4) test-spolu hviez|dam: 22 px cervena; dĺžka 0.647 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.13/+0.03/+0.19/+0.07 px; dno -0.05 px od stredu
+ios iPad_Air_13-inch_(M4) test-spolu prí|ťažlivosťou.: 22 px cervena; dĺžka 0.479 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.07/-0.07/+0.19/+0.07 px; dno +0.00 px od stredu
+ios iPad_Air_13-inch_(M4) test-spolu dé|moni: 22 px zelena; dĺžka 0.782 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.09/+0.11/+0.19/+0.07 px; dno +0.01 px od stredu
+ios iPad_Air_13-inch_(M4) test-spolu an|jeli: 22 px modra; dĺžka 0.537 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.22/-0.14/+0.19/+0.07 px; dno -0.18 px od stredu
+ios iPad_Air_13-inch_(M4) test-spolu člo|veka: 22 px cervena podčiarknuté; dĺžka 0.672 em, konce 0.275 em pod účiarím; rámik zo snímky − spoluInfo +0.09/+0.22/+0.20/+0.08 px; dno +0.16 px od stredu
+ios iPad_Air_13-inch_(M4) test-spolu zaľú|bi: 22 px cervena; dĺžka 0.706 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.20/+0.07/-0.11/-0.23 px; dno +0.13 px od stredu
+ios iPad_Air_13-inch_(M4) test-spolu kaž|dého: 22 px cervena; dĺžka 0.647 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.03/+0.20/-0.11/-0.23 px; dno +0.12 px od stredu
+ios iPad_Air_13-inch_(M4) test-spolu časová os (8 krokov): ako vzor modulu: 3.40–3.65 spolu: za|ľúbi; 4.10–4.35 spolu: hviez|dam; 4.80–5.05 spolu: prí|ťažlivosťou.; 5.50–5.75 spolu: člo|veka; 6.20–6.45 spolu: zaľú|bi; 6.90–7.15 spolu: kaž|dého; 7.95–8.20 spolu: dé|moni; 9.00–9.25 spolu: an|jeli
+ios iPad_Air_13-inch_(M4) test-spolu-proza čer|venom: 22 px cervena; dĺžka 0.624 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.11/+0.05/+0.19/+0.07 px; dno -0.03 px od stredu
+ios iPad_Air_13-inch_(M4) test-spolu-proza bu|dúcnosť.: 22 px cervena; dĺžka 0.962 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.20/+0.03/+0.19/+0.07 px; dno -0.09 px od stredu
+ios iPad_Air_13-inch_(M4) test-spolu-proza oka|mihu.: 22 px cervena; dĺžka 0.771 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.10/-0.16/+0.19/+0.07 px; dno -0.13 px od stredu
+ios iPad_Air_13-inch_(M4) pozorovateľ DOM (skript 1.28): uprav() zavolaný 2-krát, zmien 4, pridané ['script', 'span[merac]'], meracích prvkov 1  OK
+ios iPad_Air_13-inch_(M4) (skript 1.28) obyčajný rez: stred podľa rozloženia najviac 0.0000 em od 0,215
+ios iPad_Air_13-inch_(M4) (skript 1.28) obyčajný rez: stred čiary nad účiarím (em) 16: 0.219, 18: 0.222, 20: 0.225, 22: 0.227, 24: 0.229, 28: 0.205, 32: 0.211, 38: 0.211, 48: 0.214, 60: 0.217, 80: 0.212, 100: 0.215; --vyska-ciary 0.8225em – 0.7700em
+ios iPad_Air_13-inch_(M4) (skript 1.28) kurzíva: stred podľa rozloženia najviac 0.0000 em od 0,215
+ios iPad_Air_13-inch_(M4) (skript 1.28) kurzíva: stred čiary nad účiarím (em) 16: 0.219, 18: 0.222, 20: 0.225, 22: 0.227, 24: 0.229, 28: 0.205, 32: 0.211, 38: 0.211, 48: 0.214, 60: 0.217, 80: 0.213, 100: 0.215; --vyska-ciary 0.8225em – 0.7700em
+ios iPad_Air_13-inch_(M4) (skript 1.28): hrúbka čiary 0.042 – 0.062 em
+ios iPad_Air_13-inch_(M4) (skript 1.28) výška čiary: OK
+ios iPad_Air_13-inch_(M4) logo oproti súboru (60 px) (mierka 2.00): škrt „po“ súbor 0.017–1.025, text 0.000–1.017 em (najviac 0.0167); škrt „tex“ súbor 3.425–4.542, text 3.425–4.550 em (najviac 0.0083); zvislo súbor -0.238–-0.188, text -0.238–-0.188 em (najviac 0.0000); ťažisko písmen rozdiel -0.0036 / +0.0029 em  ← chýb 1
+ios balík 1.37.1: chýb 3
