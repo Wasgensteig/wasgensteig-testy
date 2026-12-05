@@ -1,0 +1,4 @@
+ProductName:		macOS, ProductVersion:		26.7.2, BuildVersion:		25G332
+safari-mac variant A: OBDĹŽNIK (vrch farby v strede -0.030 em od koncov, rámik 0.825 × 0.200 em); svg <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0.821 0.21" preserveAspectRatio="none"><path d="M0.025 0.025C0.025 0.2383 0.796 0.2383 0.796 0.025" fill="n
+safari-mac variant B: OBLÚČIK (vrch farby v strede +0.145 em od koncov, rámik 0.825 × 0.200 em); svg <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 821 210" preserveAspectRatio="none"><g transform="scale(1000)"><path d="M0.025 0.025C0.025 0.2383 0.796 0.2
+safari-mac variant C: OBLÚČIK (vrch farby v strede +0.145 em od koncov, rámik 0.825 × 0.200 em); svg <svg width="821" height="210" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0.821 0.21" preserveAspectRatio="none"><path d="M0.025 0.025C0.025 0.2383 0.796 0.
