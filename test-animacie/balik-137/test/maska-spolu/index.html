@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maska oblúčika „spolu“ – varianty (balík 1.37.1)</title>
+<link rel="stylesheet" href="/assets/css/styl.css">
+<link rel="stylesheet" href="/assets/css/wasgensteig-vsuvka.css">
+<style> body { margin: 0; padding: 10px 20px; background: #fff; } p { font-size: 40px; margin: 0 0 18px; line-height: 1.4; } small { font: 14px sans-serif; color: #555; } </style>
+</head>
+<body>
+<!-- Oblúčik „spolu“ kreslí ::before s maskou SVG (--sp-tvar zo skriptu 1.28) a gradientom (--sp-maska). Varianty masky tvaru:
+     A = zo skriptu bez zmeny (viewBox v em, bez width/height); B = ten istý tvar vo viewBoxe ×1000 (g transform scale);
+     C = ako A, ale s width a height ×1000 (px). varianty() ich nastaví po uprav(). -->
+<main>
+<p data-v="A">oka<span class="spolu"></span>&nbsp;mih <small>A skript</small></p>
+<p data-v="B">oka<span class="spolu"></span>&nbsp;mih <small>B viewBox ×1000</small></p>
+<p data-v="C">oka<span class="spolu"></span>&nbsp;mih <small>C width/height ×1000</small></p>
+</main>
+<script>
+window.varianty = function () {
+  var out = { iw: innerWidth, dpr: devicePixelRatio, znaky: [] };
+  Array.prototype.forEach.call(document.querySelectorAll('p[data-v]'), function (p) {
+    var el = p.querySelector('.spolu'), v = p.getAttribute('data-v'), t = el.style.getPropertyValue('--sp-tvar');
+    var m = /^url\("data:image\/svg\+xml,(.*)"\)$/.exec(t.trim()), svg = m ? decodeURIComponent(m[1]) : '';
+    var vb = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg), W = vb ? +vb[1] : 0, H = vb ? +vb[2] : 0;
+    if (v === 'B' && vb) svg = svg.replace(vb[0], 'viewBox="0 0 ' + (W * 1000) + ' ' + (H * 1000) + '"').replace('<path', '<g transform="scale(1000)"><path').replace('</svg>', '</g></svg>');
+    if (v === 'C' && vb) svg = svg.replace('<svg ', '<svg width="' + (W * 1000) + '" height="' + (H * 1000) + '" ');
+    if (v !== 'A') el.style.setProperty('--sp-tvar', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+    out.znaky.push({ v: v, svg: svg.slice(0, 400), info: WasgensteigVsuvka.spoluInfo(el), f: parseFloat(getComputedStyle(el).fontSize), farba: 'cervena' });
+  });
+  return out;
+};
+</script>
+<script src="/assets/js/wasgensteig-vsuvka.js"></script>
+</body>
+</html>

@@ -54,7 +54,11 @@ def rozbor_spolu(cesta, m):
         ys, xs = np.nonzero(A)
         l, r, t, b = (xa + xs.min()) / sc, (xa + xs.max() + 1) / sc, (ya + ys.min()) / sc, (ya + ys.max() + 1) / sc
         spodok = ys == ys.max(); xdno = (xa + xs[spodok].mean() + 0.5) / sc
-        out.append(dict(z, l=l, r=r, t=t, b=b, xdno=xdno))
+        # tvar: v strednej tretine je oblúčik len dole (vrch farby pod koncami aspoň o hĺbku − hrúbku); obdĺžnik je farebný od vrchu
+        xm0, xm1 = round(((i["x0"] * 2 + i["x1"]) / 3) * sc) - xa, round(((i["x0"] + i["x1"] * 2) / 3) * sc) - xa
+        stred = A[:, max(xm0, 0):max(xm1, xm0 + 1)]
+        vrch_stredu = (ya + np.nonzero(stred.any(1))[0].min()) / sc if stred.any() else None
+        out.append(dict(z, l=l, r=r, t=t, b=b, xdno=xdno, vrch_stredu=vrch_stredu))
     return out
 
 def vyhodnot_spolu(meno, vys, out):
@@ -71,11 +75,13 @@ def vyhodnot_spolu(meno, vys, out):
         d = [z["l"] - exp[0], z["r"] - exp[1], z["t"] - exp[2], z["b"] - exp[3]]
         ok_o = max(abs(x) for x in d) <= 1.0
         ok_d = abs(z["xdno"] - (i["x0"] + i["x1"]) / 2) <= 1.0
-        zle += (not ok_i) + (not ok_o) + (not ok_d)
+        vs = z.get("vrch_stredu"); ok_t = vs is not None and vs - i["y0"] >= 0.6 * i["h"] - 1.0
+        zle += (not ok_i) + (not ok_o) + (not ok_d) + (not ok_t)
         r.append(f"{f:.0f} px {z['farba']}{' nadpis' if z['nadpis'] else ''}{' podčiarknuté' if z['podc'] else ''}")
         r.append(f"dĺžka {(i['x1'] - i['x0']) / f:.3f} em, konce {(i['y0'] - z['base']) / f:.3f} em pod účiarím{'' if ok_i else ' ←'}")
         r.append("rámik zo snímky − spoluInfo " + "/".join(f"{x:+.2f}" for x in d) + f" px{'' if ok_o else ' ←'}")
         r.append(f"dno {z['xdno'] - (i['x0'] + i['x1']) / 2:+.2f} px od stredu{'' if ok_d else ' ←'}")
+        r.append("tvar oblúčika" if ok_t else "← NIE JE OBLÚČIK (farba aj hore v strede, maska tvaru sa nepoužila)")
         out(f"{meno} {z['popis']}: " + "; ".join(r))
     return zle
 
