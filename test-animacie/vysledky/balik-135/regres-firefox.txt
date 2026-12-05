@@ -1,0 +1,6 @@
+firefox screen 66 stránok, rozdiely: 2
+   390 sk/ 57730 255 riadky 24–470 px
+   1280 sk/ 102348 255 riadky 31–446 px
+firefox print 66 stránok, rozdiely: 2
+   390 sk/ 57730 255 riadky 24–470 px
+   1280 sk/ 102348 255 riadky 31–446 px
