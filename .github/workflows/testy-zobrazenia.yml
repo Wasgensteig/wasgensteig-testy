@@ -25,7 +25,7 @@ jobs:
           python-version: "3.12"
       - run: pip install playwright numpy pillow selenium pymupdf imageio-ffmpeg
       - run: python -m playwright install --with-deps firefox
-      - run: mkdir -p test-animacie/vysledky/balik-136 && python test-animacie/balik-136/test136.py firefox test-animacie/balik-136/test 8990 test-animacie/vysledky/balik-136 | tee test-animacie/vysledky/balik-136/test-firefox.txt
+      - run: mkdir -p test-animacie/vysledky/balik-136 && python test-animacie/balik-136/test136.py firefox test-animacie/balik-136/test 8990 test-animacie/vysledky/balik-136 test-animacie/balik-136/old | tee test-animacie/vysledky/balik-136/test-firefox.txt
       - run: python test-animacie/balik-136/regres136.py firefox test-animacie/balik-136/old test-animacie/balik-136/new | tee test-animacie/vysledky/balik-136/regres-firefox.txt
       - run: python test-animacie/balik-136/regres136.py firefox test-animacie/balik-136/old test-animacie/balik-136/new print | tee -a test-animacie/vysledky/balik-136/regres-firefox.txt
       - name: Výsledky do repozitára
@@ -45,7 +45,7 @@ jobs:
           python-version: "3.12"
       - run: pip install playwright numpy pillow selenium pymupdf imageio-ffmpeg
       - run: python -m playwright install webkit
-      - run: mkdir -p test-animacie/vysledky/balik-136 && python test-animacie/balik-136/test136.py webkit test-animacie/balik-136/test 8980 test-animacie/vysledky/balik-136 | tee test-animacie/vysledky/balik-136/test-webkit.txt
+      - run: mkdir -p test-animacie/vysledky/balik-136 && python test-animacie/balik-136/test136.py webkit test-animacie/balik-136/test 8980 test-animacie/vysledky/balik-136 test-animacie/balik-136/old | tee test-animacie/vysledky/balik-136/test-webkit.txt
       - run: python test-animacie/balik-136/regres136.py webkit test-animacie/balik-136/old test-animacie/balik-136/new | tee test-animacie/vysledky/balik-136/regres-webkit.txt
       - run: python test-animacie/balik-136/safari136.py test-animacie/balik-136/test 8987 test-animacie/vysledky/balik-136 | tee test-animacie/vysledky/balik-136/safari-mac.txt
       - run: python test-animacie/balik-136/ios/beh-ios136.py test-animacie/balik-136/test 8988 test-animacie/vysledky/balik-136 | tee test-animacie/vysledky/balik-136/ios.txt

@@ -1,6 +1,7 @@
 """Balík 1.36 v Playwrighte (chromium, firefox, webkit): výška čiary prečiarknutia (16 – 100 px, hustota 1, 2, 3),
    logo oproti súboru Grafiky a hlavička, znak „píše sa oddelene“ (t29, t30) a časová os animácie t29.
-   python test136.py <engine> <skúšobný web> <port> <výstup>"""
+   python test136.py <engine> <skúšobný web> <port> <výstup> [<starý web>]
+   So starým webom (CSS 1.35, skript 1.25) zmeria výšku čiary aj pred zmenou – len na porovnanie, chyby sa nerátajú."""
 import functools, http.server, os, sys, threading
 from playwright.sync_api import sync_playwright
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); sys.path.insert(0, os.path.join(D, "..", "balik-135"))
@@ -10,9 +11,12 @@ ENG, ROOT, PORT, OUT = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]; 
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), functools.partial(Q, directory=ROOT)); threading.Thread(target=srv.serve_forever, daemon=True).start()
+STARY = sys.argv[5] if len(sys.argv) > 5 else None
+if STARY:
+    srv2 = http.server.ThreadingHTTPServer(("127.0.0.1", PORT + 100), functools.partial(Q, directory=STARY)); threading.Thread(target=srv2.serve_forever, daemon=True).start()
 out = lambda x: print(x, flush=True); zle = 0
-def nacitaj(pg, url):
-    pg.goto(f"http://127.0.0.1:{PORT}{url}"); pg.wait_for_function("document.fonts.status==='loaded'"); pg.wait_for_timeout(500)
+def nacitaj(pg, url, port=None):
+    pg.goto(f"http://127.0.0.1:{port or PORT}{url}"); pg.wait_for_function("document.fonts.status==='loaded'"); pg.wait_for_timeout(500)
 with sync_playwright() as p:
     b = getattr(p, ENG).launch(); out(f"{ENG} {b.version}")
     # (1) výška čiary
@@ -23,6 +27,12 @@ with sync_playwright() as p:
             nacitaj(pg, s); m = pg.evaluate(JS_SKRT); f = os.path.join(OUT, f"{ENG}-skrt-{dpr}x-{i + 1}.png"); pg.screenshot(path=f)
             vys += rozbor_skrtu(f, m)
         zle += vyhodnot_skrt(f"{ENG} hustota {dpr} (skript {m['verzia']})", vys, out)
+        if STARY:   # pred zmenou: CSS 1.35 (0,767 em, na zariadeniach Apple 0,8 em), skript 1.25 – len na porovnanie
+            vys = []
+            for i, s in enumerate(SADY):
+                nacitaj(pg, s, PORT + 100); m = pg.evaluate(JS_SKRT); f = os.path.join(OUT, f"{ENG}-skrt-135-{dpr}x-{i + 1}.png"); pg.screenshot(path=f)
+                vys += rozbor_skrtu(f, m)
+            vyhodnot_skrt(f"{ENG} hustota {dpr} PRED ZMENOU (CSS 1.35, len porovnanie)", vys, lambda x: out("  " + x))
         pg.close()
     # (2) logo oproti súboru a hlavička
     pg = b.new_page(viewport={"width": 1280, "height": 400}, device_scale_factor=2)
