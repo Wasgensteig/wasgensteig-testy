@@ -22,11 +22,11 @@ for f in VELKOSTI:
     for skry in ("txt", "svg"):
         uloha(("porovnanie", f, skry), f"http://127.0.0.1:{PORT}/porovnanie-loga/?f={f}&skry={skry}", 1280, JS_POROVNANIE,
               os.path.join(OUT, f"safari-mac-porovnanie-{f}-{'subor' if skry == 'txt' else 'text'}.png"))
-for w in (1280, 390, 360):
+for w in (() if os.environ.get("LEN_POROVNANIE") else (1280, 390, 360)):
     for s in STRANKY:
         if STARY: uloha(("stary", w, s), f"http://127.0.0.1:{PORT + 100}{s}", w, JS_STARY)
         uloha(("hlavicka", w, s), f"http://127.0.0.1:{PORT}{s}", w, JS_HLAVICKA, os.path.join(OUT, f"safari-mac-{w}-{s.strip('/').replace('/', '-')}.png"))
-for w in (1280, 390):
+for w in (() if os.environ.get("LEN_POROVNANIE") else (1280, 390)):
     for tau in CASY:
         uloha(("animacia", w, tau), f"http://127.0.0.1:{PORT}/sk/", w, js_animacia(tau), os.path.join(OUT, f"safari-mac-{w}-animacia-{tau}.png"))
 json.dump(ulohy, open("/tmp/safari138-ulohy.json", "w"))

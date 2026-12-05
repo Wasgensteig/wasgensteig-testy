@@ -28,7 +28,7 @@ with sync_playwright() as p:
                 vys[skry] = rozbor(fn, m)
             zle += vyhodnot_logo(f"{ENG} hustota {dpr} logo oproti súboru", vys["txt"], vys["svg"], out)
         pg.close()
-    for w, h in ((1280, 800), (390, 844), (360, 740)):
+    for w, h in (() if os.environ.get("LEN_POROVNANIE") else ((1280, 800), (390, 844), (360, 740))):
         pg = b.new_page(viewport={"width": w, "height": h}, device_scale_factor=2, reduced_motion="reduce")
         for s in STRANKY:
             stary = None

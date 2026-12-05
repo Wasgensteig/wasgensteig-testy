@@ -45,10 +45,10 @@ for d in zariadenia:
     sh("xcrun", "simctl", "install", U, APP)
     ulohy = [(("porovnanie", f, s), f"http://127.0.0.1:{PORT}/porovnanie-loga/?f={f}&skry={s}", JS_POROVNANIE)
              for f in ((29.51, 42.72, 100) if ipad else (29.51, 42.72)) for s in ("txt", "svg")]
-    for s in STRANKY:
+    for s in ([] if os.environ.get("LEN_POROVNANIE") else STRANKY):
         if STARY: ulohy.append((("stary", s), f"http://127.0.0.1:{PORT + 100}{s}", JS_STARY))
         ulohy.append((("hlavicka", s), f"http://127.0.0.1:{PORT}{s}", JS_HLAVICKA))
-    ulohy += [(("animacia", tau), f"http://127.0.0.1:{PORT}/sk/", js_animacia(tau)) for tau in CASY]
+    if not os.environ.get("LEN_POROVNANIE"): ulohy += [(("animacia", tau), f"http://127.0.0.1:{PORT}/sk/", js_animacia(tau)) for tau in CASY]
     por, stare, anim = {}, {}, []
     for kl, url, js in ulohy:
         args = ["xcrun", "simctl", "launch", "--console-pty", "--terminate-running-process", U, BID, url, js, HORE, HORE]
