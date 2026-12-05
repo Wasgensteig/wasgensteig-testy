@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WASGENSTEIG</title>
+  <link rel="canonical" href="https://www.wasgensteig.com/en/">
+  
+  <link rel="alternate" hreflang="sk" href="https://www.wasgensteig.com/sk/">
+  <link rel="alternate" hreflang="de" href="https://www.wasgensteig.com/de/">
+  <link rel="alternate" hreflang="en" href="https://www.wasgensteig.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.wasgensteig.com/">
+  
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/wasgensteig-favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/wasgensteig-favicon-180.png">
+  <link rel="preload" href="/assets/fonts/eb-garamond-v33-latin_latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="/assets/css/styl.css?v=mx9i54hg">
+  <link rel="stylesheet" href="/assets/css/wasgensteig-vsuvka.css?v=mx9i54hg">
+  <script src="/assets/js/wasgensteig-vsuvka.js?v=mx9i54hg" defer></script>
+</head>
+<body>
+  <a class="preskocit" href="#obsah">Skip to content</a>
+  <header class="hlavicka">
+  <div class="hlavicka-riadok">
+    <h1 class="logo">
+      <img src="/assets/img/wasgensteig-napis.svg" alt="Wasgensteig" width="1000" height="88">
+    </h1>
+    <nav class="menu" aria-label="Main menu">
+      <ul>
+        <li><a href="/en/texts/">Contents</a></li>
+      </ul>
+    </nav>
+    
+<nav class="jazyky" aria-label="Language">
+  <details>
+    <summary title="English"><span lang="en">EN</span><svg class="jazyky-sipka" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></summary>
+    <ul>
+      <li>
+        <a href="/sk/" lang="sk" hreflang="sk">Slovenčina</a>
+      </li>
+      <li>
+        <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+      </li>
+      <li>
+        <span lang="en" aria-current="true">English</span>
+      </li>
+    </ul>
+  </details>
+</nav>
+
+  </div>
+</header>
+
+  <main id="obsah">
+    
+<div class="uvod stranka">
+  <p>For now, the texts are available only in the original Slovak.</p>
+<p><a href="/sk/texty/">Read the Slovak originals</a></p>
+
+</div>
+
+  </main>
+  
+<footer class="paticka">
+  <ul>
+    <li><a href="/en/legal-notice/">Legal notice</a></li>
+    <li><a href="/en/privacy/">Privacy</a></li>
+  </ul>
+</footer>
+
+  <script>
+    // Rozbalený výber jazyka sa zatvorí klikom mimo neho alebo klávesom Esc.
+    // (Bez JavaScriptu funguje tiež, len sa zatvára opätovným klikom na SK.)
+    document.addEventListener("click", function (e) {
+      var d = document.querySelector(".jazyky details[open]");
+      if (d && !d.contains(e.target)) d.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      var d = document.querySelector(".jazyky details[open]");
+      if (d && e.key === "Escape") {
+        d.open = false;
+        d.querySelector("summary").focus();
+      }
+    });
+  </script>
+</body>
+</html>
