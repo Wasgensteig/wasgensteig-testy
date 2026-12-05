@@ -1,29 +1,29 @@
 firefox 159.0
-firefox 1280 test-spolu za|ľúbi: 28 px cervena nadpis; dĺžka 0.706 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.24/-0.05/-0.19/+0.04 px; dno +0.10 px od stredu
-firefox 1280 test-spolu hviez|dam: 28 px cervena; dĺžka 0.647 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.02/-0.18/+0.06/-0.21 px; dno -0.10 px od stredu
-firefox 1280 test-spolu prí|ťažlivosťou.: 28 px cervena; dĺžka 0.479 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.22/+0.17/-0.07/+0.15 px; dno +0.20 px od stredu
-firefox 1280 test-spolu dé|moni: 28 px zelena; dĺžka 0.782 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.11/+0.02/-0.20/+0.02 px; dno -0.05 px od stredu
-firefox 1280 test-spolu an|jeli: 28 px modra; dĺžka 0.537 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.02/-0.16/+0.16/-0.11 px; dno -0.09 px od stredu
-firefox 1280 test-spolu člo|veka: 28 px cervena podčiarknuté; dĺžka 0.672 em, konce 0.275 em pod účiarím; rámik zo snímky − spoluInfo -0.14/+0.02/+0.04/-0.23 px; dno -0.06 px od stredu
-firefox 1280 test-spolu zaľú|bi: 28 px cervena; dĺžka 0.706 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.01/+0.22/-0.10/+0.12 px; dno +0.11 px od stredu
-firefox 1280 test-spolu kaž|dého: 28 px cervena; dĺžka 0.647 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.08/+0.25/-0.10/+0.12 px; dno +0.08 px od stredu
+firefox 1280 test-spolu za|ľúbi: 28 px cervena nadpis; dĺžka 0.706 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.24/-0.05/-0.19/+0.04 px; dno +0.10 px od stredu; tvar oblúčika
+firefox 1280 test-spolu hviez|dam: 28 px cervena; dĺžka 0.647 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.02/-0.18/+0.06/-0.21 px; dno -0.10 px od stredu; tvar oblúčika
+firefox 1280 test-spolu prí|ťažlivosťou.: 28 px cervena; dĺžka 0.479 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.22/+0.17/-0.07/+0.15 px; dno +0.20 px od stredu; tvar oblúčika
+firefox 1280 test-spolu dé|moni: 28 px zelena; dĺžka 0.782 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.11/+0.02/-0.20/+0.02 px; dno -0.05 px od stredu; tvar oblúčika
+firefox 1280 test-spolu an|jeli: 28 px modra; dĺžka 0.537 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.02/-0.16/+0.16/-0.11 px; dno -0.09 px od stredu; tvar oblúčika
+firefox 1280 test-spolu člo|veka: 28 px cervena podčiarknuté; dĺžka 0.672 em, konce 0.275 em pod účiarím; rámik zo snímky − spoluInfo -0.14/+0.02/+0.04/-0.23 px; dno -0.06 px od stredu; tvar oblúčika
+firefox 1280 test-spolu zaľú|bi: 28 px cervena; dĺžka 0.706 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.01/+0.22/-0.10/+0.12 px; dno +0.11 px od stredu; tvar oblúčika
+firefox 1280 test-spolu kaž|dého: 28 px cervena; dĺžka 0.647 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.08/+0.25/-0.10/+0.12 px; dno +0.08 px od stredu; tvar oblúčika
 firefox 1280 test-spolu časová os (8 krokov): ako vzor modulu: 3.40–3.65 spolu: za|ľúbi; 4.10–4.35 spolu: hviez|dam; 4.80–5.05 spolu: prí|ťažlivosťou.; 5.50–5.75 spolu: člo|veka; 6.20–6.45 spolu: zaľú|bi; 6.90–7.15 spolu: kaž|dého; 7.95–8.20 spolu: dé|moni; 9.00–9.25 spolu: an|jeli
-firefox 1280 test-spolu-proza čer|venom: 28 px cervena; dĺžka 0.627 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.07/-0.04/+0.06/-0.21 px; dno +0.01 px od stredu
-firefox 1280 test-spolu-proza bu|dúcnosť.: 28 px cervena; dĺžka 0.988 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.14/-0.17/-0.20/+0.02 px; dno -0.15 px od stredu
-firefox 1280 test-spolu-proza oka|mihu.: 28 px cervena; dĺžka 0.771 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.11/-0.18/+0.16/-0.11 px; dno -0.15 px od stredu
+firefox 1280 test-spolu-proza čer|venom: 28 px cervena; dĺžka 0.627 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.07/-0.04/+0.06/-0.21 px; dno +0.01 px od stredu; tvar oblúčika
+firefox 1280 test-spolu-proza bu|dúcnosť.: 28 px cervena; dĺžka 0.988 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.14/-0.17/-0.20/+0.02 px; dno -0.15 px od stredu; tvar oblúčika
+firefox 1280 test-spolu-proza oka|mihu.: 28 px cervena; dĺžka 0.771 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.11/-0.18/+0.16/-0.11 px; dno -0.15 px od stredu; tvar oblúčika
 firefox 1280 test-spolu-proza časová os: 4.20–4.45 spolu: čer|venom; 4.90–5.15 spolu: bu|dúcnosť.; 5.60–5.85 spolu: oka|mihu.
-firefox 390 test-spolu za|ľúbi: 20 px cervena nadpis; dĺžka 0.706 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.01/-0.11/+0.10/-0.10 px; dno -0.05 px od stredu
-firefox 390 test-spolu hviez|dam: 20 px cervena; dĺžka 0.647 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.04/+0.03/+0.10/-0.10 px; dno -0.01 px od stredu
-firefox 390 test-spolu prí|ťažlivosťou.: 20 px cervena; dĺžka 0.479 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.20/+0.12/+0.10/-0.10 px; dno +0.16 px od stredu
-firefox 390 test-spolu dé|moni: 20 px zelena; dĺžka 0.782 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.17/+0.19/+0.10/-0.10 px; dno +0.01 px od stredu
-firefox 390 test-spolu an|jeli: 20 px modra; dĺžka 0.537 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.24/-0.00/+0.10/-0.10 px; dno +0.12 px od stredu
-firefox 390 test-spolu člo|veka: 20 px cervena podčiarknuté; dĺžka 0.671 em, konce 0.275 em pod účiarím; rámik zo snímky − spoluInfo -0.07/+0.00/+0.20/+0.00 px; dno -0.03 px od stredu
-firefox 390 test-spolu zaľú|bi: 20 px cervena; dĺžka 0.706 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.08/-0.05/+0.10/-0.10 px; dno +0.01 px od stredu
-firefox 390 test-spolu kaž|dého: 20 px cervena; dĺžka 0.647 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.04/+0.11/+0.10/-0.10 px; dno +0.08 px od stredu
+firefox 390 test-spolu za|ľúbi: 20 px cervena nadpis; dĺžka 0.706 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.01/-0.11/+0.10/-0.10 px; dno -0.05 px od stredu; tvar oblúčika
+firefox 390 test-spolu hviez|dam: 20 px cervena; dĺžka 0.647 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.04/+0.03/+0.10/-0.10 px; dno -0.01 px od stredu; tvar oblúčika
+firefox 390 test-spolu prí|ťažlivosťou.: 20 px cervena; dĺžka 0.479 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.20/+0.12/+0.10/-0.10 px; dno +0.16 px od stredu; tvar oblúčika
+firefox 390 test-spolu dé|moni: 20 px zelena; dĺžka 0.782 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.17/+0.19/+0.10/-0.10 px; dno +0.01 px od stredu; tvar oblúčika
+firefox 390 test-spolu an|jeli: 20 px modra; dĺžka 0.537 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.24/-0.00/+0.10/-0.10 px; dno +0.12 px od stredu; tvar oblúčika
+firefox 390 test-spolu člo|veka: 20 px cervena podčiarknuté; dĺžka 0.671 em, konce 0.275 em pod účiarím; rámik zo snímky − spoluInfo -0.07/+0.00/+0.20/+0.00 px; dno -0.03 px od stredu; tvar oblúčika
+firefox 390 test-spolu zaľú|bi: 20 px cervena; dĺžka 0.706 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.08/-0.05/+0.10/-0.10 px; dno +0.01 px od stredu; tvar oblúčika
+firefox 390 test-spolu kaž|dého: 20 px cervena; dĺžka 0.647 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.04/+0.11/+0.10/-0.10 px; dno +0.08 px od stredu; tvar oblúčika
 firefox 390 test-spolu časová os (8 krokov): ako vzor modulu: 3.40–3.65 spolu: za|ľúbi; 4.10–4.35 spolu: hviez|dam; 4.80–5.05 spolu: prí|ťažlivosťou.; 5.50–5.75 spolu: člo|veka; 6.20–6.45 spolu: zaľú|bi; 6.90–7.15 spolu: kaž|dého; 7.95–8.20 spolu: dé|moni; 9.00–9.25 spolu: an|jeli
-firefox 390 test-spolu-proza čer|venom: 20 px cervena; dĺžka 0.615 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.23/-0.03/+0.10/-0.10 px; dno -0.13 px od stredu
-firefox 390 test-spolu-proza bu|dúcnosť.: 20 px cervena; dĺžka 1.950 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.09/-0.09/+0.10/-0.10 px; dno -0.09 px od stredu
-firefox 390 test-spolu-proza oka|mihu.: 20 px cervena; dĺžka 0.771 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.08/+0.16/+0.10/-0.10 px; dno +0.12 px od stredu
+firefox 390 test-spolu-proza čer|venom: 20 px cervena; dĺžka 0.615 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.23/-0.03/+0.10/-0.10 px; dno -0.13 px od stredu; tvar oblúčika
+firefox 390 test-spolu-proza bu|dúcnosť.: 20 px cervena; dĺžka 1.950 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo -0.09/-0.09/+0.10/-0.10 px; dno -0.09 px od stredu; tvar oblúčika
+firefox 390 test-spolu-proza oka|mihu.: 20 px cervena; dĺžka 0.771 em, konce 0.130 em pod účiarím; rámik zo snímky − spoluInfo +0.08/+0.16/+0.10/-0.10 px; dno +0.12 px od stredu; tvar oblúčika
 firefox 390 test-spolu-proza časová os: 4.20–4.45 spolu: čer|venom; 4.90–5.24 spolu: bu|dúcnosť.; 5.69–5.94 spolu: oka|mihu.
 firefox pozorovateľ DOM (skript 1.28): uprav() zavolaný 2-krát, zmien 4, pridané ['script', 'span[merac]'], meracích prvkov 1  OK
 firefox hustota 2 (skript 1.28) obyčajný rez: stred podľa rozloženia najviac 0.0000 em od 0,215
