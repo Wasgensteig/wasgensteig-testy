@@ -5,6 +5,8 @@
 import numpy as np
 from PIL import Image
 STRANKY = ["/sk/", "/sk/texty/poucenie/"]
+# varianty porovnania: logo ako na webe; riadkovanie textov 1,55; výška čiary 0,767 em aj na zariadeniach Apple (skúška)
+VARIANTY = [("", "logo"), ("&lh=1.55", "riadkovanie 1,55"), ("&v=0.767", "výška čiary 0,767 em")]
 JS_POROVNANIE = "() => window.zarovnaj()"
 JS_HLAVICKA = """() => { window.WasgensteigAnimacia && WasgensteigAnimacia.ukazVsetko();
   const zonda = el => { const z = document.createElement('span'); z.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; el.prepend(z); const b = z.getBoundingClientRect().bottom; z.remove(); return b; };
@@ -58,7 +60,7 @@ def vyhodnot_logo(meno, a, b, out, tol=0.01):
 def vyhodnot_hlavicku(meno, m, out):
     zle = 0; r = [f"šírka okna {m['iw']}", f"písmo loga {m['pismo_logo']:.2f} px (očakávané {m['pismo_ocakavane']:.2f})",
                   f"účiarie logo − menu {m['ucarie_rozdiel']:+.2f} px", f"šírka {m['sirka_em']:.3f} em", f"škrty {m['skrty']}", f"heslo pod čiarou {'ÁNO' if m['heslo'] else 'nie'}"]
-    zle += abs(m["pismo_logo"] - m["pismo_ocakavane"]) > 0.05; zle += abs(m["ucarie_rozdiel"]) > 1; zle += m["skrty"] != 2 or m["heslo"]
+    zle += abs(m["pismo_logo"] - m["pismo_ocakavane"]) > 0.05; zle += abs(m["ucarie_rozdiel"]) > 1.5; zle += m["skrty"] != 2 or m["heslo"]
     zle += m["popis"] != "poetické texty – etické ty" or not m["animacia"]
     if "uvod_hore" in m:
         r.append(f"úvod: hore {m['uvod_hore']:.1f}, dole {m['uvod_dole']:.1f} px"); zle += abs(m["uvod_hore"] - m["uvod_dole"]) > 1

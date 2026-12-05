@@ -14,15 +14,17 @@
 <body>
 <!-- Hore súbor Grafiky (poeticke-texty-logo.svg, 5305 × 990 jednotiek = 5,305 × 0,99 em, účiarie 705),
      dole logo vysádzané ako v hlavičke webu. ?f=veľkosť písma v px, ?skry=svg|txt skryje jedno z nich;
-     zarovnaj() položí počiatok p a účiarie textu presne na počiatok a účiarie súboru. -->
+     ?lh= riadkovanie textu (predvolene 1, v textoch 1,55), ?v= výška čiary v em namiesto hodnoty z CSS Grafiky
+     (skúška: 0.767 aj na zariadeniach Apple). zarovnaj() položí počiatok p a účiarie textu presne na počiatok a účiarie súboru. -->
 <img id="svg" src="poeticke-texty-logo.svg" alt="">
 <p id="txt"><span class="zonda"></span><s>po</s>etické <s>tex</s>ty</p>
 <script>
 window.zarovnaj = function () {
-  var q = new URLSearchParams(location.search), f = +(q.get("f") || 100), skry = q.get("skry") || "";
+  var q = new URLSearchParams(location.search), f = +(q.get("f") || 100), skry = q.get("skry") || "", lh = q.get("lh") || "1", v = q.get("v");
   var svg = document.getElementById("svg"), t = document.getElementById("txt");
   svg.style.cssText = "position:absolute;left:20px;top:20px;width:" + (5.305 * f) + "px;height:" + (0.99 * f) + "px";
-  t.style.cssText = "position:absolute;left:20px;top:" + (40 + f) + "px;font-size:" + f + "px;line-height:1;white-space:nowrap;margin:0";
+  t.style.cssText = "position:absolute;left:20px;top:" + (40 + f) + "px;font-size:" + f + "px;line-height:" + lh + ";white-space:nowrap;margin:0";
+  if (v) Array.prototype.forEach.call(t.querySelectorAll("s"), function (s) { s.style.setProperty("--vyska-ciary", v + "em"); });
   var z = t.querySelector(".zonda").getBoundingClientRect();
   t.style.top = (40 + f + (20 + 0.705 * f - z.bottom)) + "px";
   t.style.left = (20 + (20 - z.left)) + "px";

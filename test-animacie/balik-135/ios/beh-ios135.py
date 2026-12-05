@@ -3,7 +3,7 @@
    python beh-ios135.py <koreň> <port> <výstup>"""
 import functools, http.server, json, os, subprocess, sys, threading, time
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(D))
-from vzor135 import STRANKY, JS_POROVNANIE, JS_HLAVICKA, rozbor, vyhodnot_logo, vyhodnot_hlavicku
+from vzor135 import STRANKY, VARIANTY, JS_POROVNANIE, JS_HLAVICKA, rozbor, vyhodnot_logo, vyhodnot_hlavicku
 A132 = os.path.join(os.path.dirname(D), "..", "balik-132", "ios")
 ROOT, PORT, OUT = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); os.makedirs(OUT, exist_ok=True)
 BID = "sk.wasgensteig.balik"
@@ -16,7 +16,7 @@ def sh(*a, timeout=900, check=True):
     if check and r.returncode: out(f"CHYBA {a} {r.stdout[-1500:]} {r.stderr[-1500:]}"); raise SystemExit(1)
     return r.stdout
 HORE = "window.scrollTo(0, 0); 'ok'"
-ULOHY = [("porovnanie-subor", "/porovnanie-loga/?f=60&skry=txt", JS_POROVNANIE), ("porovnanie-text", "/porovnanie-loga/?f=60&skry=svg", JS_POROVNANIE)] + \
+ULOHY = [(f"porovnanie-{k}{par.replace('&', '-').replace('=', '')}", f"/porovnanie-loga/?f=60&skry={s}{par}", JS_POROVNANIE) for par, _ in VARIANTY for k, s in (("subor", "txt"), ("text", "svg"))] + \
         [(s.strip("/").replace("/", "-"), s, JS_HLAVICKA) for s in STRANKY]
 APP = "/tmp/BalikIOS.app"; os.makedirs(APP, exist_ok=True)
 sdk = sh("xcrun", "--sdk", "iphonesimulator", "--show-sdk-path").strip()
@@ -57,8 +57,12 @@ for d in zariadenia:
         if os.path.exists(f): sh("cp", f, ciel)
         if kl.startswith("porovnanie"): por[kl] = rozbor(ciel, meranie)
         else: zle += vyhodnot_hlavicku(f"ios {meno} {kl}", meranie, out)
-    if len(por) == 2: zle += vyhodnot_logo(f"ios {meno} logo oproti súboru (60 px)", por["porovnanie-subor"], por["porovnanie-text"], out)
-    else: zle += 1
+    for par, nazov in VARIANTY:
+        k = par.replace('&', '-').replace('=', '')
+        if f"porovnanie-subor{k}" in por and f"porovnanie-text{k}" in por:
+            z = vyhodnot_logo(f"ios {meno} {nazov} oproti súboru (60 px)", por[f"porovnanie-subor{k}"], por[f"porovnanie-text{k}"], out)
+            if not par: zle += z
+        elif not par: zle += 1
     sh("xcrun", "simctl", "shutdown", U, check=False)
 out(f"ios logo a hlavička: chýb {zle}")
 srv.shutdown()
