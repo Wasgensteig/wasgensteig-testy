@@ -5,18 +5,36 @@ firefox hustota 1 (skript 1.26) kurzíva: stred podľa rozloženia najviac 0.000
 firefox hustota 1 (skript 1.26) kurzíva: stred čiary nad účiarím (em) 16 px čiara nenájdená, 18: 0.208, 20: 0.200, 22: 0.216, 24: 0.208, 28: 0.214, 32: 0.219, 38: 0.204, 48: 0.219, 60: 0.217, 80: 0.219, 100: 0.215; --vyska-ciary 0.7600em – 0.7700em
 firefox hustota 1 (skript 1.26): hrúbka čiary 0.036 – 0.091 em
 firefox hustota 1 (skript 1.26) výška čiary: chýb 2
+  firefox hustota 1 PRED ZMENOU (CSS 1.35, len porovnanie) obyčajný rez: stred podľa rozloženia najviac 0.0070 em od 0,215 ←
+  firefox hustota 1 PRED ZMENOU (CSS 1.35, len porovnanie) obyčajný rez: stred čiary nad účiarím (em) 16: 0.188, 18 px čiara nenájdená, 20: 0.200, 22: 0.216, 24: 0.208, 28: 0.214, 32: 0.203, 38: 0.217, 48: 0.208, 60: 0.200 ←, 80: 0.219, 100: 0.215; bez skriptu (--vyska-ciary z CSS)
+  firefox hustota 1 PRED ZMENOU (CSS 1.35, len porovnanie) kurzíva: stred podľa rozloženia najviac 0.0070 em od 0,215 ←
+  firefox hustota 1 PRED ZMENOU (CSS 1.35, len porovnanie) kurzíva: stred čiary nad účiarím (em) 16: 0.188, 18: 0.208, 20: 0.200, 22: 0.193, 24: 0.208, 28: 0.214, 32: 0.203, 38: 0.204, 48: 0.208, 60: 0.200 ←, 80: 0.219, 100: 0.215; bez skriptu (--vyska-ciary z CSS)
+  firefox hustota 1 PRED ZMENOU (CSS 1.35, len porovnanie): hrúbka čiary 0.031 – 0.062 em
+  firefox hustota 1 PRED ZMENOU (CSS 1.35, len porovnanie) výška čiary: chýb 26
 firefox hustota 2 (skript 1.26) obyčajný rez: stred podľa rozloženia najviac 0.0000 em od 0,215
 firefox hustota 2 (skript 1.26) obyčajný rez: stred čiary nad účiarím (em) 16: 0.219, 18: 0.208, 20: 0.225, 22: 0.216, 24: 0.219, 28: 0.214, 32: 0.211, 38: 0.217, 48: 0.214, 60: 0.217, 80: 0.212, 100: 0.215; --vyska-ciary 0.7600em – 0.7700em
 firefox hustota 2 (skript 1.26) kurzíva: stred podľa rozloženia najviac 0.0000 em od 0,215
 firefox hustota 2 (skript 1.26) kurzíva: stred čiary nad účiarím (em) 16: 0.219, 18: 0.208, 20: 0.225, 22: 0.216, 24: 0.219, 28: 0.214, 32: 0.211, 38: 0.217, 48: 0.214, 60: 0.217, 80: 0.213, 100: 0.215; --vyska-ciary 0.7600em – 0.7700em
 firefox hustota 2 (skript 1.26): hrúbka čiary 0.036 – 0.062 em
 firefox hustota 2 (skript 1.26) výška čiary: OK
+  firefox hustota 2 PRED ZMENOU (CSS 1.35, len porovnanie) obyčajný rez: stred podľa rozloženia najviac 0.0070 em od 0,215 ←
+  firefox hustota 2 PRED ZMENOU (CSS 1.35, len porovnanie) obyčajný rez: stred čiary nad účiarím (em) 16: 0.203, 18: 0.208, 20: 0.200, 22: 0.216, 24: 0.208, 28: 0.205, 32: 0.211, 38: 0.204, 48: 0.208, 60: 0.208, 80: 0.219, 100: 0.220; bez skriptu (--vyska-ciary z CSS)
+  firefox hustota 2 PRED ZMENOU (CSS 1.35, len porovnanie) kurzíva: stred podľa rozloženia najviac 0.0070 em od 0,215 ←
+  firefox hustota 2 PRED ZMENOU (CSS 1.35, len porovnanie) kurzíva: stred čiary nad účiarím (em) 16: 0.203, 18: 0.208, 20: 0.200, 22: 0.216, 24: 0.208, 28: 0.205, 32: 0.211, 38: 0.204, 48: 0.208, 60: 0.208, 80: 0.219, 100: 0.220; bez skriptu (--vyska-ciary z CSS)
+  firefox hustota 2 PRED ZMENOU (CSS 1.35, len porovnanie): hrúbka čiary 0.031 – 0.056 em
+  firefox hustota 2 PRED ZMENOU (CSS 1.35, len porovnanie) výška čiary: chýb 24
 firefox hustota 3 (skript 1.26) obyčajný rez: stred podľa rozloženia najviac 0.0000 em od 0,215
 firefox hustota 3 (skript 1.26) obyčajný rez: stred čiary nad účiarím (em) 16: 0.219, 18: 0.218, 20: 0.217, 22: 0.216, 24: 0.215, 28: 0.214, 32: 0.214, 38: 0.217, 48: 0.215, 60: 0.217, 80: 0.215, 100: 0.215; --vyska-ciary 0.7600em – 0.7700em
 firefox hustota 3 (skript 1.26) kurzíva: stred podľa rozloženia najviac 0.0000 em od 0,215
 firefox hustota 3 (skript 1.26) kurzíva: stred čiary nad účiarím (em) 16: 0.219, 18: 0.208, 20: 0.217, 22: 0.216, 24: 0.215, 28: 0.214, 32: 0.214, 38: 0.213, 48: 0.215, 60: 0.217, 80: 0.215, 100: 0.216; --vyska-ciary 0.7600em – 0.7700em
 firefox hustota 3 (skript 1.26): hrúbka čiary 0.042 – 0.061 em
 firefox hustota 3 (skript 1.26) výška čiary: OK
+  firefox hustota 3 PRED ZMENOU (CSS 1.35, len porovnanie) obyčajný rez: stred podľa rozloženia najviac 0.0070 em od 0,215 ←
+  firefox hustota 3 PRED ZMENOU (CSS 1.35, len porovnanie) obyčajný rez: stred čiary nad účiarím (em) 16: 0.208, 18: 0.208, 20: 0.200, 22: 0.208, 24: 0.208, 28: 0.208, 32: 0.208, 38: 0.208, 48: 0.208, 60: 0.206, 80: 0.219, 100: 0.218; bez skriptu (--vyska-ciary z CSS)
+  firefox hustota 3 PRED ZMENOU (CSS 1.35, len porovnanie) kurzíva: stred podľa rozloženia najviac 0.0070 em od 0,215 ←
+  firefox hustota 3 PRED ZMENOU (CSS 1.35, len porovnanie) kurzíva: stred čiary nad účiarím (em) 16: 0.208, 18: 0.208, 20: 0.200, 22: 0.208, 24: 0.208, 28: 0.208, 32: 0.208, 38: 0.208, 48: 0.208, 60: 0.206, 80: 0.219, 100: 0.219; bez skriptu (--vyska-ciary z CSS)
+  firefox hustota 3 PRED ZMENOU (CSS 1.35, len porovnanie): hrúbka čiary 0.037 – 0.062 em
+  firefox hustota 3 PRED ZMENOU (CSS 1.35, len porovnanie) výška čiary: chýb 24
 firefox logo 200 px: --vyska-ciary 0.7650em, nad líniou 201
 firefox logo oproti súboru (200 px) (mierka 2.00): škrt „po“ súbor 0.000–1.012, text 0.000–1.015 em (najviac 0.0025); škrt „tex“ súbor 3.430–4.548, text 3.430–4.548 em (najviac 0.0000); zvislo súbor -0.240–-0.190, text -0.240–-0.190 em (najviac 0.0000); ťažisko písmen rozdiel +0.0011 / +0.0001 em  OK
 firefox 1280 /sk/: šírka okna 1280; písmo loga 29.77 px (očakávané 29.77); účiarie logo − menu -0.30 px; šírka 5.301 em; škrty 2; heslo pod čiarou nie; úvod: hore 236.7, dole 236.7 px; časová os loga ako vzor (5,15 s)  OK
