@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pozorovateľ DOM a uprav() (balík 1.37.1)</title>
+<link rel="stylesheet" href="/assets/css/styl.css">
+<link rel="stylesheet" href="/assets/css/wasgensteig-vsuvka.css">
+<style> body { margin: 0; padding: 10px; background: #fff; } p { font-size: 24px; } </style>
+</head>
+<body>
+<!-- Stránka ako editor, ktorý pri každej zmene DOM (MutationObserver na body, childList, subtree) volá uprav().
+     Skript 1.28 vloží raz merací prvok data-wasgensteig-merac a potom stránku nemení: čakáme najviac 2 volania. -->
+<main>
+<p>Bez otázok, <s>úloh<span class="oddelene"></span>a</s> očakávaní.</p>
+<p>Melanchólia a ľahkosť splodili dieťa oka<span class="spolu"></span>&nbsp;mihu.</p>
+<p>V túto krásnu chvíľu nie<span class="oddelene znacka-zelena"></span>je dôležité nič.</p>
+</main>
+<script>
+window.pocetUprav = 0; window.pocetMutacii = 0; window.pridane = [];
+new MutationObserver(function (zoznam) {
+  window.pocetMutacii += zoznam.length;
+  zoznam.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) window.pridane.push(n.tagName.toLowerCase() + (n.hasAttribute('data-wasgensteig-merac') ? '[merac]' : '')); }); });
+  if (window.WasgensteigVsuvka) { window.pocetUprav++; WasgensteigVsuvka.uprav(document); }
+}).observe(document.body, { childList: true, subtree: true });
+window.stavPozorovatela = function () {
+  return { verzia: window.WasgensteigVsuvka && WasgensteigVsuvka.verzia, volania: window.pocetUprav, mutacie: window.pocetMutacii,
+           pridane: window.pridane.slice(0, 10), meracov: document.querySelectorAll('[data-wasgensteig-merac]').length };
+};
+</script>
+<script src="/assets/js/wasgensteig-vsuvka.js"></script>
+</body>
+</html>

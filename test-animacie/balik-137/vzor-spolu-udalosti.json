@@ -1,0 +1,66 @@
+{
+ "video": "t31-test-spolu",
+ "pocetSnimok": 368,
+ "snimokZaSekundu": 30,
+ "nadpisPosledny": false,
+ "zvyraznenieSpolu": false,
+ "udalosti": [
+  {
+   "druh": "obluciky",
+   "t0": 3.4,
+   "t1": 3.65,
+   "znacka": "spolu",
+   "farba": "cervena",
+   "nadpis": true
+  },
+  {
+   "druh": "obluciky",
+   "t0": 4.1,
+   "t1": 4.35,
+   "znacka": "spolu",
+   "farba": "cervena"
+  },
+  {
+   "druh": "obluciky",
+   "t0": 4.8,
+   "t1": 5.05,
+   "znacka": "spolu",
+   "farba": "cervena"
+  },
+  {
+   "druh": "obluciky",
+   "t0": 5.5,
+   "t1": 5.75,
+   "znacka": "spolu",
+   "farba": "cervena"
+  },
+  {
+   "druh": "obluciky",
+   "t0": 6.2,
+   "t1": 6.45,
+   "znacka": "spolu",
+   "farba": "cervena"
+  },
+  {
+   "druh": "obluciky",
+   "t0": 6.9,
+   "t1": 7.15,
+   "znacka": "spolu",
+   "farba": "cervena"
+  },
+  {
+   "druh": "obluciky",
+   "t0": 7.95,
+   "t1": 8.2,
+   "znacka": "spolu",
+   "farba": "zelena"
+  },
+  {
+   "druh": "obluciky",
+   "t0": 9.0,
+   "t1": 9.25,
+   "znacka": "spolu",
+   "farba": "modra"
+  }
+ ]
+}

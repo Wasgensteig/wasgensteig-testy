@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meranie výšky čiary prečiarknutia (balík 1.36)</title>
+<link rel="stylesheet" href="/assets/css/styl.css">
+<link rel="stylesheet" href="/assets/css/wasgensteig-vsuvka.css">
+<style>
+  body { margin: 0; padding: 6px 10px; background: #fff; }
+  .r { margin: 0; line-height: 1.25; white-space: nowrap; color: #000; }
+</style>
+</head>
+<body>
+<!-- Čiara prečiarknutia cez nezlomiteľné medzery (bez písmen pod ňou), obyčajný rez a kurzíva, pri veľkostiach
+     16 – 100 px (?sada=1: 16 – 38 px, ?sada=2: 48 a 60 px, ?sada=3: 80 a 100 px; každá sada sa zmestí na obrazovku
+     iPhonu). zmeraj() vráti pre každú čiaru jej rámik, účiarie (nulový prvok inline-block), --vyska-ciary zo skriptu
+     Grafiky 1.26 a vyskaNadLiniou. -->
+<main id="m"></main>
+<script>
+(function () {
+  var SADY = { 1: [16, 18, 20, 22, 24, 28, 32, 38], 2: [48, 60], 3: [80, 100] };
+  var s = SADY[new URLSearchParams(location.search).get("sada") || "1"] || SADY[1], m = document.getElementById("m");
+  var NB = "     ";
+  s.forEach(function (f) {
+    ["r", "i"].forEach(function (rez) {
+      var p = document.createElement("p"); p.className = "r"; p.style.fontSize = f + "px";
+      var c = 'x<s data-rez="' + rez + '">' + NB + '</s>x';
+      p.innerHTML = rez === "i" ? "<i>" + c + "</i>" : c;
+      m.appendChild(p);
+    });
+  });
+  window.zmeraj = function () {
+    var V = window.WasgensteigVsuvka, out = { iw: innerWidth, ih: innerHeight, dpr: devicePixelRatio, verzia: V && V.verzia, ciary: [] };
+    Array.prototype.forEach.call(document.querySelectorAll("s"), function (el) {
+      var z = document.createElement("span");
+      z.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+      el.parentNode.insertBefore(z, el);
+      var b = z.getBoundingClientRect().bottom; z.remove();
+      var r = el.getBoundingClientRect(), fs = parseFloat(getComputedStyle(el).fontSize);
+      out.ciary.push({ rez: el.dataset.rez, f: fs, base: b, x0: r.left, x1: r.right, top: r.top, bottom: r.bottom,
+        vyska_ciary: el.style.getPropertyValue("--vyska-ciary") || getComputedStyle(el).getPropertyValue("--vyska-ciary").trim(),
+        nad_liniou: V && V.vyskaNadLiniou ? V.vyskaNadLiniou(el) : null });
+    });
+    return out;
+  };
+})();
+</script>
+<script src="/assets/js/wasgensteig-vsuvka.js"></script>
+</body>
+</html>
