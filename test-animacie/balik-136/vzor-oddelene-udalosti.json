@@ -1,0 +1,105 @@
+{
+ "video": "t29-test-oddelene",
+ "pocetSnimok": 492,
+ "snimokZaSekundu": 30,
+ "nadpisPosledny": false,
+ "zvyraznenieSpolu": false,
+ "udalosti": [
+  {
+   "druh": "ciara",
+   "t0": 3.4,
+   "t1": 3.65,
+   "znacka": "oddelenie",
+   "farba": "cervena",
+   "nadpis": true
+  },
+  {
+   "druh": "ciara",
+   "t0": 4.1,
+   "t1": 4.35,
+   "znacka": "oddelenie",
+   "farba": "cervena"
+  },
+  {
+   "druh": "ciara",
+   "t0": 4.8,
+   "t1": 5.05,
+   "znacka": "oddelenie",
+   "farba": "cervena"
+  },
+  {
+   "druh": "ciara",
+   "t0": 5.5,
+   "t1": 5.75,
+   "znacka": "oddelenie",
+   "farba": "cervena"
+  },
+  {
+   "druh": "ciara",
+   "t0": 6.2,
+   "t1": 6.45,
+   "farba": "cervena"
+  },
+  {
+   "druh": "ciara",
+   "t0": 6.9,
+   "t1": 7.15,
+   "znacka": "oddelenie",
+   "farba": "cervena"
+  },
+  {
+   "druh": "ciara",
+   "t0": 7.6,
+   "t1": 7.85,
+   "znacka": "oddelenie",
+   "farba": "cervena"
+  },
+  {
+   "druh": "striska",
+   "t0": 8.3,
+   "t1": 8.7,
+   "farba": "cervena"
+  },
+  {
+   "druh": "text",
+   "t0": 8.85,
+   "t1": 9.2,
+   "farba": "cervena"
+  },
+  {
+   "druh": "ciara",
+   "t0": 9.65,
+   "t1": 9.9,
+   "znacka": "oddelenie",
+   "farba": "cervena"
+  },
+  {
+   "druh": "ciara",
+   "t0": 10.35,
+   "t1": 10.6,
+   "znacka": "oddelenie",
+   "farba": "cervena"
+  },
+  {
+   "druh": "ciara",
+   "t0": 11.05,
+   "t1": 11.3,
+   "znacka": "oddelenie",
+   "farba": "cervena"
+  },
+  {
+   "druh": "ciara",
+   "t0": 12.1,
+   "t1": 12.35,
+   "znacka": "oddelenie",
+   "farba": "zelena"
+  },
+  {
+   "druh": "ciara",
+   "t0": 13.15,
+   "t1": 13.4,
+   "znacka": "oddelenie",
+   "farba": "modra"
+  }
+ ]
+}
