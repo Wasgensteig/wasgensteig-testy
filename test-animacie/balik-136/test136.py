@@ -1,7 +1,7 @@
 """Balík 1.36 v Playwrighte (chromium, firefox, webkit): výška čiary prečiarknutia (16 – 100 px, hustota 1, 2, 3),
    logo oproti súboru Grafiky a hlavička, znak „píše sa oddelene“ (t29, t30) a časová os animácie t29.
    python test136.py <engine> <skúšobný web> <port> <výstup> [<starý web>]
-   So starým webom (CSS 1.35, skript 1.25) zmeria výšku čiary aj pred zmenou – len na porovnanie, chyby sa nerátajú."""
+   So starým webom (predchádzajúci balík) zmeria výšku čiary aj pred zmenou – len na porovnanie, chyby sa nerátajú."""
 import functools, http.server, os, sys, threading
 from playwright.sync_api import sync_playwright
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); sys.path.insert(0, os.path.join(D, "..", "balik-135"))
@@ -32,7 +32,7 @@ with sync_playwright() as p:
             for i, s in enumerate(SADY):
                 nacitaj(pg, s, PORT + 100); m = pg.evaluate(JS_SKRT); f = os.path.join(OUT, f"{ENG}-skrt-135-{dpr}x-{i + 1}.png"); pg.screenshot(path=f)
                 vys += rozbor_skrtu(f, m)
-            vyhodnot_skrt(f"{ENG} hustota {dpr} PRED ZMENOU (CSS 1.35, len porovnanie)", vys, lambda x: out("  " + x))
+            vyhodnot_skrt(f"{ENG} hustota {dpr} PRED ZMENOU (starý web, len porovnanie)", vys, lambda x: out("  " + x))
         pg.close()
     # (2) logo oproti súboru a hlavička
     pg = b.new_page(viewport={"width": 1280, "height": 400}, device_scale_factor=2)

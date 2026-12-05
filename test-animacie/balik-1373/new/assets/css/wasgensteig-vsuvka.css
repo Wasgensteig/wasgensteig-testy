@@ -1,0 +1,831 @@
+/*
+ * Wasgensteig – vsuvka (stríška A, výška B, značky D), lomka, oblúčiky, farba diakritiky, náhrada, dopísaný text
+ * a čiara prečiarknutia, krúžok v texte, prečiarknuté znamienko, sadzba v priestore, zvýraznenie, znak „píše sa oddelene“,
+ * znak „píše sa spolu“, verzia 1.38, 5. 12. 2026
+ * Chýbajúce písmeno alebo slovo dopísané nad riadok. Stríška (∧) tesne pod základnou líniou ukazuje do miesta vsuvky.
+ * 1.38: hrúbka čiary prečiarknutia, prečiarknutého znamienka a znaku oddelene sa pri hustote displeja pod 2
+ *      zaokrúhli na celé px (aspoň 1 px) vo všetkých prehliadačoch, nielen na zariadeniach Apple (1.17). Firefox pri
+ *      hustote 1 a písme pod 20 px čiaru niekedy vôbec nenakreslil (hlásenie webu 5. 12. 2026). Pri hustote 2 a viac
+ *      sa mimo zariadení Apple nič nemení.
+ * 1.37: znak „píše sa spolu“ (Michael Hock 5. 12. 2026, variant A; modul príspevkov 1.36): prázdny prvok
+ *      <span class="spolu"></span> na mieste medzery, ktorá má zmiznúť; oblúčik od stredu posledného písmena pred ním po
+ *      stred prvého písmena za ním, tvarom ako oblúčik pod slabikou. Polohu a tvar nastaví skript 1.27.
+ * 1.36: (1) výška čiary prečiarknutia meraním (Michael Hock 5. 12. 2026, variant B): výnimka 0,8 em pre zariadenia Apple
+ *      odpadá. Skript 1.26 zmeria, kde prehliadač naozaj kreslí základnú líniu pod horným okrajom písma (WebKit v iOS
+ *      a iPadOS zaokrúhľuje výšku písma nahor na celé px, Chromium na najbližšie, Safari na Macu nie), a nastaví
+ *      --vyska-ciary tak, aby vrch čiary ležal 0,24 em nad základnou líniou (stred 0,215 em) pri každej veľkosti písma
+ *      a v každom prehliadači. Bez skriptu platí 0,767 em ako doteraz (aj na zariadeniach Apple). Lomka a prečiarknuté
+ *      znamienko používajú tú istú premennú. Hrúbka na zariadeniach Apple (1.17) sa nemení.
+ *      (2) znak „píše sa oddelene“ (Michael Hock 5. 12. 2026, variant A; modul príspevkov 1.35): prázdny prvok
+ *      <span class="oddelene"></span> medzi písmenami, bez medzier okolo; zvislá čiara od 0,25 em pod po 0,95 em nad
+ *      základnou líniou, hrúbka ako čiara prečiarknutia (0,05 em), rovné konce, stred v strede medzery medzi obrysmi
+ *      susedných písmen (--oddelenie-x nastaví skript, bez neho na hranici písmen), nad písmenami;
+ *      predvolene rumelka, triedy znacka-zelena a znacka-modra. Nezaberá miesto a nie je miestom zlomu.
+ * 1.35: opravy v nadpise kurzívou (Michael Hock 2. 12. 2026; modul príspevkov 1.33): vsuvka, náhrada a dopísaný
+ *      (farebný) text majú rez z premennej --rez-opravy, predvolene normal (v texte bez zmeny). Web ju nastaví na prvku
+ *      nadpisu – na stránke textu aj pri názve v obsahu – napríklad  h1.nazov-textu, .obsah .nazov { --rez-opravy: italic; }
+ *      (toto CSS nevie, ktorý prvok je na webe nadpis). Skript meria podľa vypočítaného rezu, nemení sa.
+ * 1.34: tlač zvýraznenia: Firefox tlačí prvok s mix-blend-mode ako obrázok v nízkom rozlíšení (písmená rozmazané,
+ *      v PDF sa nedajú označiť; nahlásil web 30. 11. 2026). Pri tlači má preto podklad v texte (mimo vsuvky)
+ *      presah 0 a nenásobí sa – nič neprekrýva, susedné písmená ostanú celé. Podklad vo vsuvke a v texte náhrady
+ *      sa násobí aj pri tlači (siaha do susedných riadkov). Na obrazovke sa nič nemení.
+ * 1.33: farba diakritiky v animácii (oprava „doplnené znamienko“, Michael Hock 30. 11. 2026): trieda
+ *      .diakritika-bez-znamienok (na úseku .diakritika alebo na jeho predkovi) skryje farebné znamienka, písmená ostanú
+ *      na mieste (paleta písma s priehľadnou farbou znamienka) – pôvodný text animácie; znamienka web odkryje sám.
+ * 1.32: zvýraznenie aj vo vsuvke a v texte náhrady (modul 1.30, Michael Hock 30. 11. 2026): to isté pravidlo v mierke
+ *      vsuvky. Priamy potomok vsuvky je položka flexu s riadkom vysokým 1 em vsuvky, preto má podklad zvislo
+ *      padding .1825em (spolu 1,365 em vsuvky: 1,037 em nad jej základnou líniou a 0,328 em pod ňou) a rovnaký záporný
+ *      margin, aby sa vsuvka neposunula; hlbšie vnorený <mark> vo vsuvke má pravidlo textu. V nadpise platí pravidlo
+ *      textu bez zmeny. V prečiarknutom texte ostáva podklad ako doteraz.
+ * 1.31: zvýraznenie (svetlý podklad, <mark> alebo .zvyraznene) má jednotný tvar ako v príspevku (modul 1.29, variant B,
+ *      Michael Hock 30. 11. 2026): podklad siaha 0,03 em nad a pod rámik písma a po stranách presahuje o 0,1 em, ale
+ *      miesto v riadku nezaberá – písmená ostanú, kde by stáli bez zvýraznenia (padding a záporný margin); na zlome
+ *      riadku vnútri zvýraznenia presah nie je (box-decoration-break: slice). Aby presah
+ *      neprekryl susedné písmená, podklad sa s tým, čo je pod ním, násobí (mix-blend-mode: multiply); farbu určuje web
+ *      ako doteraz, predvolené farby sú len pre prípad, že ich web nemá. Keď stoja dva podklady hneď vedľa seba, skript
+ *      1.24 im dá triedy zvyraznene-pred a zvyraznene-za a hranica je medzi písmenami. V prečiarknutom texte a vo
+ *      vsuvke ostáva podklad ako doteraz (bez presahu). Vlastné pravidlá webu pre padding a margin zvýraznenia odpadajú.
+ * 1.30: čiara náhrady má predvolene farbu prepisu (ako modul príspevkov 1.28; „identita“, Farby: čiara má farbu
+ *      prepisu, ku ktorému škrt patrí): <del> v .nahrada bez triedy znacka-… má pri <ins class="vsuvka zelena">
+ *      medenku a pri <ins class="vsuvka modra"> lazurit, inak rumelku. Trieda znacka-cervena, -zelena, -modra alebo
+ *      -cierna na <del> (výnimka autora) má prednosť. HTML sa nemení. Potrebuje :has(); bez neho ostane rumelka.
+ * 1.29: sadzba v priestore (ako modul príspevkov 1.27; skript 1.20): .vers (verš ako blok; --odsadenie = počet medzier,
+ *      každá 0,2 em; zalomený verš pokračuje od odsadenia), .vers.schod (--schod), .stlpec (--stlpec), .okraj (70 %,
+ *      --okraj-l, --okraj-r; verš s okrajom --vers-max). Hodnoty schodu, stĺpcov a okraja počíta skript.
+ * 1.28: len popis – lomka pri ľ, Ľ a ď (ĺ a Ĺ vodorovne), pri vysokom písmene za ľ a ď vyššia lomka; pravidlá
+ *      sa nemenia, polohu a uhol počíta skript 1.19. Ako modul príspevkov 1.26.
+ * 1.27: pri ľ, ĺ, Ľ, Ĺ a ď opačná lomka: čiara znamienka sa otáča o --pz-u okolo svojho stredu (--pz-x = stred,
+ *      --pz-w = dĺžka; skript 1.18). Ako modul príspevkov 1.25.
+ * 1.26: prečiarknuté znamienko (.preciarknute-znamienko): vodorovná čiara cez mäkčeň, dĺžeň, vokáň alebo dve bodky
+ *      nad a (č → c, ä → a), ::after nad znamienkom; polohu nastaví skript 1.17 (--pz-x, --pz-w, --pz-y),
+ *      farba rumelka alebo trieda znacka-zelena, znacka-modra. Animácia: --pz-maska. Ako modul príspevkov 1.24.
+ * 1.25: pri tlači sa oblúčiky kreslia vždy celé, bez stavu animácie: obrázok --obluciky-cele (nastaví skript 1.16);
+ *      bez neho ostáva --obluciky-obr ako doteraz (návrh webu z 22. 11. 2026). Na obrazovke sa nič nemení.
+ * 1.24: krúžok v texte (.zakruzkovane mimo vsuvky) kreslí tento súbor: rovnako veľký ako doteraz (rámik vysoký
+ *      1,305 em, o 0,35 em širší na každú stranu, čiara 0,075 em), ale stred leží v strede písmen slova
+ *      (--kr-stred, nastaví skript 1.15; „identita“, 22. 11. 2026). Web svoje pravidlo s rámikom (border,
+ *      border-radius, padding) pre .zakruzkovane nepotrebuje. Farba: farba písma, alebo trieda znacka-cervena,
+ *      znacka-zelena, znacka-modra. Animácia: --kr-maska (maska len na čiare krúžku, text ostáva).
+ * 1.23: Firefox: zvýraznený text (.zvyraznene, mark) v prečiarknutí kreslil Firefox ako čierny obdĺžnik (nahlásil web
+ *      21. 11. 2026); vo Firefoxe sa tam preto písmená kreslia obyčajne a čiara leží pod nimi (ako pri tlači).
+ *      Ostatné prehliadače sa nemenia. Patrí k skriptu 1.13 (--lomka-x a --lomka-s v em).
+ * 1.22: (1) podčiarknutie vo vsuvke bolo od 1.4 neviditeľné: pás ležal tesne pod prvkom vysokým 1 em a orezal sa
+ *      (nahlásil web 21. 11. 2026); prvok má teraz odsadenie dole s rovnakým záporným okrajom, sadzba sa nemení.
+ *      (2) lomka pri tlači: vo Firefoxe bola posunutá doprava (rozdiel s hypot() v calc(); oprava podľa webu:
+ *      left na stred rámika a margin-left − polovica uhlopriečky) a vo WebKite mala lomka vo vsuvke dvojnásobnú
+ *      hrúbku (prichytenie tenkého obdĺžnika k bodom); teraz je obdĺžnik vysoký 1 em a zúži sa transformáciou
+ *      scaleY(.05), hrúbka je tak všade presne 0,05 em textu.
+ * 1.21: tlač zo Safari (iOS, macOS): lomka sa pri tlači kreslí plnou otočenou čiarou a stríška obrázkom SVG
+ *      vo farbe vsuvky, bez gradientu s priehľadnými časťami a bez masky. Safari ich tlačilo ako čierny štvorec
+ *      s červenou čiarou a červený štvorček s čiernou stríškou (nahlásil web 21. 11. 2026). Pri tlači sa vypnú masky
+ *      lomky a stríšky. Na obrazovke sa nič nemení.
+ * 1.20: tlač: značky sa tlačia vždy (print-color-adjust: exact), aj keď je v dialógu tlače vypnutá tlač pozadia
+ *      (predvolené nastavenie prehliadačov). Bez toho od 1.13 pri tlači zmizli prečiarknuté slová (Chromium) alebo
+ *      sa vytlačili bez čiary (WebKit) a od 1.14 biely obdĺžnik prekryl písmeno pod lomkou. Pri tlači sa prečiarknuté
+ *      písmená tlačia ako obyčajný text a čiara leží pod nimi (@media print). Na obrazovke sa nič nemení.
+ * 1.19: vrstva 3 má rozmer 0 (nekreslí sa): od 1.18 ju celú prekrýva vrstva 1 a polopriehľadný okraj pásu (mimo
+ *      zariadení Apple) bol dvakrát cez seba, teda o niečo sýtejší (nahlásila aplikácia). Vrstva ostáva kvôli
+ *      poradiu vrstiev v animácii webu a kvôli podkladu zvýrazneného textu. Inak sa nič nemení.
+ * 1.18: vrstva 1 (pás čiary) sa nereže na tvar písmen, ale ide cez celý prvok (border-box): na okraji písmen
+ *      presvitala čierna z vrstvy 2 cez polopriehľadný pás a obrysy písmen v čiare tmavli (4–13 % bodov pásu,
+ *      nahlásil a navrhol web 21. 11. 2026). Čiara teraz písmená v páse úplne prekryje, ako v module príspevkov.
+ * 1.17: na zariadeniach Apple sa hrúbka čiary prečiarknutia (aj vo vsuvke) zaokrúhli na celé body displeja
+ *      (--hrubka-ciary, --hrubka-vsuvky): WebKit prichytáva pás k bodom displeja, takže čiara 0,05 em (pri 22 px
+ *      2,2 bodu) mala raz 2, raz 3 body podľa polohy riadku. Odchýlka od 0,05 em najviac pol bodu, aspoň 1 bod.
+ *      Inde (Chromium, Firefox) sa nič nemení. Lomka sa nemení (šikmá čiara sa vyhladzuje).
+ * 1.16: v prečiarknutom texte (aj vo vsuvke a pod lomkou) písmo EB Garamond namiesto Wasgensteig Diakritika: WebKit
+ *      (Safari, iPhone, iPad) kreslí farebné vrstvy písma aj pod priehľadnou výplňou, takže znamienka ostávali
+ *      v rumelke (nahlásil web 21. 11. 2026). Pravidlo z 1.13 platí: v škrte majú znamienka farbu písmen.
+ *      Písmo Wasgensteig Diakritika má tie isté šírky ako EB Garamond, sadzba sa neposunie.
+ * 1.15: výška čiary na zariadeniach Apple (Safari na Macu, všetky prehliadače na iPhone a iPade): WebKit tam meria
+ *      horný okraj písma vyššie, preto --vyska-ciary 0,8 em namiesto 0,767 em – oprava, ktorú mal web vo vlastnom
+ *      pravidle prečiarknutia (styl.css) a ktorá s ním v 1.13 odpadla; na iPade bola čiara asi o 0,04 em vyššie
+ *      (nahlásil Michael Hock, aplikácia na iPade). Platí aj pre lomku. Inde sa nič nemení. Skript ostáva 1.12.
+ * 1.14: opravy čiary nad písmenami z 1.13: (1) zvýraznený text (.zvyraznene, mark) v prečiarknutí bol neviditeľný –
+ *      podklad prekryl písmená kreslené prečiarknutým prvkom; teraz kreslí písmená aj čiaru sám, nad svojím podkladom;
+ *      (2) lomka v texte je ::after nad znakom (ako vo vsuvke), takže farebné písmeno a iné značky pod lomkou majú
+ *      svoju farbu (v 1.13 boli čierne). Tvar a poloha lomky sa nemenia. Patrí k skriptu 1.12.
+ * 1.13: čiara prečiarknutia (aj lomka) leží nad písmenami, cez ne, ako ťah pera korektora („identita“, 21. 11. 2026).
+ *      Kreslí ju toto CSS pre všetky prečiarknutia (.preciarknute, s, del – v texte, v nadpise, vo vsuvke aj pod
+ *      náhradou); vlastné pravidlo prečiarknutia webu (pozadie v styl.css) treba odstrániť. Poloha a hrúbka sa nemenia
+ *      (0,767 em od vrchu písma, 0,05 em). V prečiarknutom texte majú znamienka farbu písmen (farba diakritiky
+ *      sa neuplatní). Ako modul príspevkov 1.21. Skript ostáva 1.11.
+ * 1.12: farebný text v riadku (dopísaný text, triedy farba-cervena, farba-zelena, farba-modra) je vždy obyčajným rezom,
+ *      aj keď je označený kurzívou, aj v kurzívnom nadpise („identita“, Písmo, Dopísaný text). Ako modul príspevkov 1.20.
+ * 1.11: vsuvka a náhrada 85 % textu (--k: .85), bez skriptu 0,79 em nad riadkom; vsuvka vždy obyčajným rezom (trieda
+ *      kurziva sa už neuplatní); čiara každého prečiarknutia (.preciarknute, s, del – v texte, vo vsuvke aj pod
+ *      náhradou) je predvolene v rumelke, lebo každé prečiarknutie je oprava; čierna len výslovne triedou znacka-cierna.
+ *      Posun od dolných ťahov riadku nad textom (--posun) nastaví skript 1.8.
+ * 1.10: náhrada – prečiarknutý text a nový text nad ním bez stríšky:
+ *      <span class="nahrada"><del>pôvodné</del><ins class="vsuvka">nové</ins></span>. Nový text je vsuvka (písmo,
+ *      veľkosť, farba, triedy zelena, modra, kurziva a značky vo vnútri ako pri vsuvke), bez stríšky; na stred škrtu
+ *      a do jednej línie s ostatným textom nad riadkom ho postaví skript 1.7 (bez skriptu stojí na konci škrtu).
+ *      <del> v .nahrada sa kreslí ako prečiarknutie webu, farba čiary triedou znacka-cervena (zelena, modra).
+ * 1.9: farba len diakritiky (.diakritika): písmo Wasgensteig Diakritika (EB Garamond s farebnými znamienkami,
+ *      súbory wasgensteig-diakritika-regular.woff2 a -italic.woff2 v tom istom priečinku ako tento súbor);
+ *      bez skriptu. Kým sa písmo nenačíta, znamienka majú farbu písmen.
+ * 1.8: oblúčiky pod slabikami a ručné oblúčiky (.slabiky, .obluciky, .hranica-oblucika); kreslí ich skript 1.6
+ *      ako pozadie prvku, bez skriptu sa nezobrazia.
+ * 1.7: oprava výšky – vsuvka a stríška sa kreslili o 0,1 em vyššie, než je --b (prázdny ::before z verzie 1.5
+ *      určoval základnú líniu vsuvky); teraz align-items: baseline. Funguje so skriptom 1.3 aj novším.
+ * 1.6: lomka pri prečiarknutí jedného znaku (v celom texte aj vo vsuvke); tvar nastaví skript 1.3,
+ *      bez neho ostane vodorovná čiara.
+ *      Pridané .vsuvka-medzera (medzera za vsuvkou na začiatku riadku, nulovej šírky; zo styl.css webu).
+ * 1.5: vsuvka nevytŕča z textu – posun dovnútra (--posun) nastaví skript, stríška ostáva na mieste vsuvky.
+ * 1.4: značky vo vsuvke – farby písma, prečiarknutie, podčiarknutie a krúžok (aj farebné); podčiarknutie
+ *      a krúžok sa ukážu, len keď je nad nimi miesto (rozhodne skript wasgensteig-vsuvka.js 1.1).
+ * 1.3: vsuvka 70 % textu; výšku nad písmenami dopočíta skript wasgensteig-vsuvka.js (bez neho 0,74 em).
+ * 1.2: vsuvka všade obyčajným rezom (aj v kurzívnom nadpise); výnimka kurzívou triedou kurziva.
+ * 1.1: stríška pod riadkom namiesto obrátenej stríšky nad riadkom (tá sa krížila s diakritikou a hornými ťahmi).
+ * Pravidlá sú v dokumente „Wasgensteig – identita“. Pri rozpore platí dokument.
+ *
+ * Patrí k nemu skript wasgensteig-vsuvka.js, ktorý každej vsuvke nastaví výšku (--b) tesne nad písmenami,
+ * nad ktorými stojí. Bez skriptu stojí vsuvka 0,79 em nad riadkom. Vsuvka potrebuje riadkovanie aspoň 1,55.
+ *
+ * Použitie (HTML aj Markdown v Eleventy):
+ *   písmeno:  p<ins class="vsuvka">í</ins>smeno
+ *   slovo:    tu <ins class="vsuvka medzi">jedno</ins> slovo     (medzera pred aj za <ins>)
+ *   farba:    rumelka je predvolená; class="vsuvka zelena" = medenka, class="vsuvka modra" = lazurit
+ *   kurzíva:  od 1.11 sa nepoužíva (vsuvka a náhrada sú vždy obyčajným rezom; trieda kurziva nič nemení)
+ *   značky vo vsuvke (rovnaké triedy ako v texte webu):
+ *             <ins class="vsuvka"><span class="farba-zelena">jed</span>no</ins>
+ *             <ins class="vsuvka"><span class="preciarknute znacka-zelena">i</span><span class="farba-zelena">í</span></ins>
+ *             <ins class="vsuvka"><span class="podciarknute znacka-modra">jedno</span></ins>
+ *             <ins class="vsuvka"><span class="zakruzkovane">í</span></ins>
+ *             medzery vo vsuvke zapisuj ako &nbsp; (vsuvka sa nezalamuje)
+ *   náhrada (prečiarknutý text a nový text nad ním, bez stríšky; vsuvka len tam, kde sa nič neškrtá):
+ *             <span class="nahrada"><del>Skrom</del><ins class="vsuvka">Únos</ins></span>nosť
+ *             farba nového textu ako pri vsuvke: <ins class="vsuvka zelena">; čiara má od 1.30 predvolene farbu nového
+ *             textu; inú farbu čiary (výnimka autora) určí trieda na <del>: <del class="znacka-cervena">
+ *             výmaz (nad ním nič) je obyčajné prečiarknutie; keď sa na jednom mieste maže aj nahrádza, zapíšu sa zvlášť
+ *   oblúčiky (v texte, v nadpise aj vo vsuvke):
+ *             <span class="slabiky">Keď je myseľ v tichu,</span>            pod každou slabikou (delí skript)
+ *             <span class="obluciky">slovos<span class="hranica-oblucika"></span>led</span>   ručne: hranica = koniec oblúčika
+ *             farba: class="slabiky znacka-cervena" (znacka-zelena, znacka-modra), inak farba písma
+ *             s podčiarknutím ako dva prvky: <span class="podciarknute"><span class="slabiky">…</span></span>
+ *   farba diakritiky (v texte, v nadpise aj vo vsuvke; písmená si nechajú svoju farbu):
+ *             <span class="diakritika">byť</span>                         rumelka (predvolená)
+ *             <span class="diakritika znacka-zelena">byť</span>           medenka (znacka-modra = lazurit, znacka-cervena = rumelka)
+ *   prečiarknuté znamienko (v texte, v nadpise aj vo vsuvke; jedno písmeno v prvku, každé zvlášť; pri ľ, Ľ, ď lomka):
+ *             ve<span class="preciarknute-znamienko">ľ</span>ký                 čiara cez mäkčeň: číta sa „velký“
+ *             <span class="preciarknute-znamienko znacka-zelena">ä</span>     medenka (znacka-modra = lazurit)
+ *
+ * Vsuvka je zásah jednej ruky: v texte obyčajným rezom, v kurzívnom nadpise kurzívou (od 1.35, --rez-opravy);
+ * od textu ju odlišuje farba, veľkosť a poloha. Výnimku (inú farbu) určí autor pri konkrétnej vsuvke.
+ * Stríška má farbu vsuvky; písmená vo vsuvke môžu mať inú farbu (ďalší zásah do vsuvky).
+ * Značky okolitého textu na vsuvku neprechádzajú (prečiarknuté slovo neprečiarkne vsuvku).
+ * Čiary vo vsuvke sú hrubé ako v texte: prečiarknutie a podčiarknutie 0,05 em textu, krúžok 0,075 em textu.
+ * Vsuvka nezaberá miesto v riadku a riadkovanie sa nemení. Pri kopírovaní textu vznikne celé slovo.
+ * Hodnoty sú v em textu a platia pre EB Garamond (ascent 1,007, descent 0,298; medzera 0,2 em).
+ * V texte zarovnanom do bloku sa medzery naťahujú, stríška pri vsuvke slova potom nemusí byť presne v strede.
+ */
+
+ins.vsuvka {
+  --k: .85;   /* veľkosť vsuvky voči textu (do 1.10 .70) */
+  --b: .79;   /* základná línia vsuvky nad základnou líniou textu (em textu); skript ju nastaví
+                 na 0,48 – 0,79 em podľa písmen pod vsuvkou (do 1.10 0,74) */
+  position: relative;
+  display: inline-flex;
+  justify-content: center;   /* vsuvka je vycentrovaná na miesto vsuvky */
+  align-items: baseline;     /* základná línia vsuvky = základná línia jej písmen (nie prázdneho ::before) */
+  width: 0;                   /* nezaberá miesto v riadku */
+  top: calc(-1em * var(--b) / var(--k));
+  font-size: calc(1em * var(--k));
+  line-height: 1;
+  font-style: var(--rez-opravy, normal);   /* aj vo zvýraznení; v kurzívnom nadpise kurzívou, ak web nastaví --rez-opravy: italic (1.35) */
+  font-weight: 400;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--vsuvka, #A73923);
+}
+
+/* vsuvka celého slova: stríška v strede medzery */
+ins.vsuvka.medzi { margin: 0 calc(-.1em / var(--k)); }
+
+/* farby sady Rubrika */
+ins.vsuvka.cervena { --vsuvka: #A73923; }  /* rumelka */
+ins.vsuvka.zelena  { --vsuvka: #1E7359; }  /* medenka */
+ins.vsuvka.modra   { --vsuvka: #3A5AA1; }  /* lazurit */
+
+/* výnimka: vsuvka kurzívou */
+ins.vsuvka.kurziva { font-style: var(--rez-opravy, normal); }   /* od 1.11 ako ostatné vsuvky */
+
+/* stríška ∧: šírka 0,36 em, výška 0,24 em, hrot 0,015 em pod základnou líniou (spodok 0,255 em pod ňou),
+   čiara 0,05 em (hrúbka prečiarknutia) so zaoblenými koncami */
+ins.vsuvka::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: calc(.36em / var(--k));
+  height: calc(.24em / var(--k));
+  transform: translateX(-50%);
+  top: calc((var(--b) + .015) * 1em / var(--k) + .8545em);
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Cpath d='M3 21.5L18 2.5L33 21.5' fill='none' stroke='black' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Cpath d='M3 21.5L18 2.5L33 21.5' fill='none' stroke='black' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* ---------- Značky vo vsuvke (1.4) ----------
+   Každý prvok vo vsuvke má výšku 1 em vsuvky a základnú líniu 0,8545 em od vrchu (ako vsuvka sama),
+   preto sú polohy čiar rovnaké pri každom vnorení. */
+ins.vsuvka * { display: inline-block; line-height: 1; }
+ins.vsuvka .farba-cervena { color: #A73923; }
+ins.vsuvka .farba-zelena  { color: #1E7359; }
+ins.vsuvka .farba-modra   { color: #3A5AA1; }
+ins.vsuvka .preciarknute, ins.vsuvka s, ins.vsuvka del { --farba-ciary: #A73923; }   /* 1.11: rumelka */
+ins.vsuvka .podciarknute, ins.vsuvka .zakruzkovane { --farba-ciary: currentColor; }
+ins.vsuvka .znacka-cervena { --farba-ciary: #A73923; }
+ins.vsuvka .znacka-zelena  { --farba-ciary: #1E7359; }
+ins.vsuvka .znacka-modra   { --farba-ciary: #3A5AA1; }
+ins.vsuvka .znacka-cierna  { --farba-ciary: #000000; }
+/* prečiarknutie: stred 0,215 em vsuvky nad jej základnou líniou, hrúbka 0,05 em textu; od 1.13 nad písmenami
+   (prvky vo vsuvke sú inline-block a nezalamujú sa, preto stačí ::after nad textom) */
+ins.vsuvka .preciarknute, ins.vsuvka s, ins.vsuvka del { text-decoration: none; background: none; position: relative; }
+ins.vsuvka :is(.preciarknute, s, del):not(.lomka)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: 0;
+  width: var(--dlzka-ciary, 100%);
+  top: calc(.8545em - .215em - var(--hrubka-vsuvky, calc(.05em / var(--k))) / 2);
+  height: var(--hrubka-vsuvky, calc(.05em / var(--k)));
+  background: var(--farba-ciary);
+}
+/* podčiarknutie: horný okraj 0,15 em vsuvky pod jej základnou líniou, hrúbka 0,05 em textu */
+ins.vsuvka .podciarknute {
+  text-decoration: none;
+  padding-bottom: .3em;    /* 1.22: miesto pre pás pod prvkom vysokým 1 em (inak sa pás oreže); */
+  margin-bottom: -.3em;    /* záporný okraj ho vyrovná, sadzba a výška vsuvky sa nemenia */
+  background: linear-gradient(var(--farba-ciary), var(--farba-ciary))
+              no-repeat 0 calc(.8545em + .15em) / 100% calc(.05em / var(--k));
+}
+/* krúžok: elipsa okolo písmen vsuvky, čiara 0,075 em textu; tvar (--kr-a, --kr-b, --kr-y v em vsuvky)
+   nastaví skript podľa písmen, bez neho platí približný tvar */
+ins.vsuvka .zakruzkovane { position: relative; border: 0; padding: 0; border-radius: 0; }
+ins.vsuvka .zakruzkovane::before {
+  --pol: calc(.0375em / var(--k));
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  box-sizing: border-box;
+  left: calc(50% - var(--kr-a, .55em) - var(--pol));
+  width: calc(2 * (var(--kr-a, .55em) + var(--pol)));
+  top: calc(.8545em - var(--kr-y, .32em) - var(--kr-b, .48em) - var(--pol));
+  height: calc(2 * (var(--kr-b, .48em) + var(--pol)));
+  border: calc(.075em / var(--k)) solid var(--farba-ciary);
+  border-radius: 50%;
+}
+/* krúžok v texte (od 1.24): elipsa vpísaná do rámika vysokého 1,305 em a o 0,35 em širšieho na každú stranu ako slovo,
+   čiara 0,075 em zvonka rámika. Stred rámika --kr-stred (em nad základnou líniou) nastaví skript podľa písmen slova:
+   polovica medzi najvyšším a najnižším písmenom. Bez skriptu 0,2075 em (stred malých písmen s horným aj dolným ťahom).
+   Základná línia je 1,007 em pod horným okrajom prvku (EB Garamond). Slovo v krúžku sa nezalamuje. */
+.zakruzkovane:not(ins.vsuvka *) {
+  position: relative; border: 0; border-radius: 0; padding: 0 .425em; white-space: nowrap;
+  --farba-kruzku: currentColor;
+}
+.zakruzkovane.znacka-cervena:not(ins.vsuvka *) { --farba-kruzku: #A73923; }
+.zakruzkovane.znacka-zelena:not(ins.vsuvka *)  { --farba-kruzku: #1E7359; }
+.zakruzkovane.znacka-modra:not(ins.vsuvka *)   { --farba-kruzku: #3A5AA1; }
+.zakruzkovane.znacka-cierna:not(ins.vsuvka *)  { --farba-kruzku: #000000; }
+.zakruzkovane:not(ins.vsuvka *)::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  box-sizing: border-box;
+  left: 0; right: 0;
+  top: calc(1.007em - var(--kr-stred, .2075em) - .7275em);
+  height: 1.455em;
+  border: .075em solid var(--farba-kruzku);
+  border-radius: 50%;
+  /* animácia opráv: maska len na čiare krúžku (napr. conic-gradient), text ostáva viditeľný */
+  -webkit-mask-image: var(--kr-maska, none);
+  mask-image: var(--kr-maska, none);
+}
+ins.vsuvka .zakruzkovane::before { -webkit-mask-image: var(--kr-maska, none); mask-image: var(--kr-maska, none); }
+/* značka, pre ktorú nad vsuvkou nie je miesto (rozhodne skript) */
+ins.vsuvka .podciarknute.bez-znacky { background: none; }
+ins.vsuvka .zakruzkovane.bez-znacky::before { display: none; }
+
+/* ---------- Vsuvka nevytŕča z textu (1.5) ----------
+   Na začiatku alebo na konci riadku sa vsuvka posunie dovnútra o --posun (nastaví skript);
+   prázdny prvok pred textom vsuvky posunie text, stríška (::after) ostáva na mieste vsuvky. */
+ins.vsuvka::before { content: ""; margin-left: calc(2 * var(--posun, 0px)); }
+
+/* ---------- Lomka pri prečiarknutí jedného znaku (1.6) ----------
+   Skript pridá prvku prečiarknutia s jediným viditeľným znakom triedu „lomka“ a tvar podľa znaku:
+   --lomka-x a --lomka-s (poloha a šírka znaku v prvku), --lomka-y (vrch lomky nad základnou líniou)
+   a --lomka-v (výška lomky). Lomka vedie z ľavého dolného do pravého horného rohu rámika znaku
+   zväčšeného o 0,07 em na každú stranu, hrúbka 0,05 em, farba čiary. Okrúhle znaky (o, ó, ô, ö,
+   O, Ó, Ô, Ö, 0) lomku nedostanú. */
+.preciarknute.lomka, s.lomka, del.lomka {
+  text-decoration: none;
+  padding: 0 .07em;
+  margin: 0 -.07em;
+  position: relative;
+}
+/* od 1.14 v texte ::after nad znakom (do 1.12 pozadie pod znakom, v 1.13 pozadie cez písmená); rámik a tvar ako v 1.6 */
+:is(.preciarknute, s, del).lomka:not(ins.vsuvka *)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: calc(var(--lomka-x, .07em) - .07em);
+  top: calc(var(--vyska-ciary, .767em) + .24em - var(--lomka-y, .48em));
+  width: calc(var(--lomka-s, .5em) + .14em);
+  height: var(--lomka-v, .55em);
+  background: linear-gradient(to bottom right,
+                transparent calc(50% - .025em), var(--farba-skrtu, currentColor) calc(50% - .025em),
+                var(--farba-skrtu, currentColor) calc(50% + .025em), transparent calc(50% + .025em));
+}
+/* vo vsuvke: prvky majú výšku 1 em vsuvky a základnú líniu 0,8545 em od vrchu; čiara hrubá ako v texte;
+   od 1.13 lomka ako ::after nad znakom (rovnaký rámik a tvar ako predtým pozadie) */
+ins.vsuvka .preciarknute.lomka, ins.vsuvka s.lomka, ins.vsuvka del.lomka { background: none; }
+ins.vsuvka :is(.preciarknute, s, del).lomka::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: calc(var(--lomka-x, .07em) - .07em);
+  top: calc(.8545em - var(--lomka-y, .48em));
+  width: calc(var(--lomka-s, .5em) + .14em);
+  height: var(--lomka-v, .55em);
+  background: linear-gradient(to bottom right,
+                transparent calc(50% - .025em / var(--k)), var(--farba-ciary) calc(50% - .025em / var(--k)),
+                var(--farba-ciary) calc(50% + .025em / var(--k)), transparent calc(50% + .025em / var(--k)));
+}
+
+/* Medzera za vsuvkou na začiatku riadku: ostáva v texte (kopírovanie dá „Všetko k šťastiu“), ale nemá šírku,
+   takže prvé slovo začína na okraji. Web ju obalí do <span class="vsuvka-medzera"> (nastroje/znacky.js). */
+.vsuvka-medzera { font-size: 0; }
+
+/* ---------- oblúčiky (1.8) ----------
+ * Pod každou slabikou (.slabiky) alebo pod úsekom, ktorý určí autor (.obluciky, hranice .hranica-oblucika).
+ * Kreslí ich skript ako obrázok v pozadí prvku (--obluciky-obr, rozmer --obluciky-w a --obluciky-h): pozadie
+ * zalomeného prvku sa kladie, akoby jeho úseky ležali za sebou v jednom riadku. Odsadenie dole a do strán dá
+ * pozadiu miesto pod riadkom a pre zaoblené konce; záporný okraj ho v riadku vyrovná (sadzba sa nemení). */
+.slabiky, .obluciky {
+  padding: 0 .04em .3em;
+  margin: 0 -.04em;
+  background-image: var(--obluciky-obr, none);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: var(--obluciky-w, auto) var(--obluciky-h, auto);
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+}
+.hranica-oblucika, ins.vsuvka .hranica-oblucika { display: none; }
+
+/* ---------- farba diakritiky (1.9) ----------
+ * V úseku .diakritika majú znamienka nad písmenom a vedľa neho (mäkčeň, dĺžeň, vokáň, dve bodky, aj cudzie
+ * ako ö, é, à) farbu sady Rubrika; písmeno ostáva vo farbe textu (aj vo farbe vsuvky alebo farebných písmen).
+ * Pripojené znamienka (ç, ą) a bodky nad i a j sa nefarbia. Robí to písmo Wasgensteig Diakritika: EB Garamond,
+ * v ktorom má každé písmeno so znamienkom dve vrstvy (COLR): písmeno vo farbe textu a znamienko vo farbe
+ * palety 0 rumelka, 1 medenka, 2 lazurit. Tvary, šírky a vyrovnávanie (kerning) sú rovnaké ako v EB Garamond.
+ * Licencia: SIL Open Font License 1.1 (upravená verzia pod iným menom). */
+@font-face {
+  font-family: "Wasgensteig Diakritika";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("wasgensteig-diakritika-regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Wasgensteig Diakritika";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("wasgensteig-diakritika-italic.woff2") format("woff2");
+}
+@font-palette-values --wasgensteig-rumelka { font-family: "Wasgensteig Diakritika"; base-palette: 0; }
+@font-palette-values --wasgensteig-medenka { font-family: "Wasgensteig Diakritika"; base-palette: 1; }
+@font-palette-values --wasgensteig-lazurit { font-family: "Wasgensteig Diakritika"; base-palette: 2; }
+.diakritika { font-family: "Wasgensteig Diakritika", "EB Garamond", Georgia, serif; font-palette: --wasgensteig-rumelka; }
+.diakritika.znacka-cervena { font-palette: --wasgensteig-rumelka; }
+.diakritika.znacka-zelena  { font-palette: --wasgensteig-medenka; }
+.diakritika.znacka-modra   { font-palette: --wasgensteig-lazurit; }
+/* 1.33: pôvodný text animácie – farebné znamienka priehľadné, písmená (vrstva vo farbe textu) ostanú; váha aspoň ako
+   pravidlá farieb vyššie, preto aj varianty so znacka-… */
+@font-palette-values --wasgensteig-bez-znamienok { font-family: "Wasgensteig Diakritika"; base-palette: 0; override-colors: 0 transparent; }
+.diakritika.diakritika-bez-znamienok,
+.diakritika.diakritika-bez-znamienok:is(.znacka-cervena, .znacka-zelena, .znacka-modra),
+.diakritika-bez-znamienok .diakritika,
+.diakritika-bez-znamienok .diakritika:is(.znacka-cervena, .znacka-zelena, .znacka-modra) { font-palette: --wasgensteig-bez-znamienok; }
+/* vonkajšia farba diakritiky na vsuvku neprechádza (ako ostatné značky); vo vsuvke sa zapíše zvlášť:
+   <ins class="vsuvka"><span class="diakritika znacka-zelena">ŕ</span></ins> */
+.diakritika ins.vsuvka { font-family: "EB Garamond", Georgia, serif; }
+/* v prečiarknutom texte sa farba diakritiky neuplatní (1.13) – obyčajné písmo (1.16): WebKit kreslí farebné vrstvy
+   aj pod priehľadnou výplňou, Chromium nie; tak je to v oboch rovnako a zhodne s modulom príspevkov */
+:is(.preciarknute, s, del) .diakritika,
+.diakritika :is(.preciarknute, s, del) { font-family: "EB Garamond", Georgia, serif; }
+
+/* ---------- Náhrada (1.10) ----------
+ * Prečiarknutý text a nový text nad ním, bez stríšky (zadanie projektu Grafika, 19. 11. 2026):
+ *   <span class="nahrada"><del>pôvodné</del><ins class="vsuvka">nové</ins></span>
+ * Nový text je vsuvka bez stríšky: rovnaké písmo, veľkosť, farba a výška (--b). Skript 1.7 ho postaví na stred škrtu
+ * (--posun; pri jednom znaku na stred znaku pod lomkou), od susednej vsuvky alebo náhrady aspoň 0,15 em a v riadku
+ * s náhradou ho dá na jednu líniu so všetkým textom nad riadkom. Prečiarknutý text sa neposúva, riadkovanie sa nemení.
+ * Pôvodný text je všetko v .nahrada pred novým textom; <del> sa kreslí ako prečiarknutie webu (čiara 0,05 em,
+ * 0,767 em od vrchu písma), jeden znak lomkou (skript, trieda lomka). */
+.nahrada > del { text-decoration: none; --farba-ciary: #A73923; }   /* 1.11: predvolene rumelka */
+/* 1.30: predvolene farba prepisu (nového textu); :where drží váhu pravidla na úrovni predvoleného, takže triedy
+   znacka-… na <del> (nižšie) ju vždy prebijú */
+.nahrada:where(:has(> ins.vsuvka.zelena)) > del { --farba-ciary: #1E7359; }
+.nahrada:where(:has(> ins.vsuvka.modra)) > del  { --farba-ciary: #3A5AA1; }
+.nahrada > del.znacka-cervena { --farba-ciary: #A73923; }
+.nahrada > del.znacka-zelena  { --farba-ciary: #1E7359; }
+.nahrada > del.znacka-modra   { --farba-ciary: #3A5AA1; }
+.nahrada > del.znacka-cierna  { --farba-ciary: #000000; }
+
+/* ---------- Farba čiary prečiarknutia v texte (1.11) ----------
+   Každé prečiarknutie je oprava, preto je čiara predvolene v rumelke (dokument „identita“, 19. 11. 2026).
+   :where má nulovú váhu, triedy znacka-cervena, -zelena, -modra webu ju prebijú; čierna len výslovne. */
+:where(.preciarknute, s, del) { --farba-ciary: #A73923; }
+:where(.preciarknute, s, del).znacka-cierna { --farba-ciary: #000000; }
+.nahrada > ins.vsuvka::after { content: none; }   /* bez stríšky */
+
+/* 1.12: dopísaný text (farebný text v riadku) obyčajným rezom, aj keď je v ňom kurzíva;
+   1.35: v nadpise s --rez-opravy: italic kurzívou ako nadpis */
+.farba-cervena, .farba-zelena, .farba-modra,
+.farba-cervena *, .farba-zelena *, .farba-modra * { font-style: var(--rez-opravy, normal); }
+
+/* ---------- Čiara prečiarknutia nad písmenami (1.13) ----------
+ * Čiara ide cez písmená ako ťah pera korektora („identita“, Prečiarknutie, 21. 11. 2026). V texte sa prvok
+ * prečiarknutia môže zalomiť, preto sa čiara kreslí pozadím v troch vrstvách a písmená cez pozadie:
+ *   1. pás čiary v celom prvku, navrchu (od 1.18; v 1.13–1.17 orezaný na tvar písmen – na okrajoch písmen
+ *      presvitala čierna),
+ *   2. farba písmen (currentColor) orezaná na tvar písmen,
+ *   3. pás čiary s rozmerom 0, nekreslí sa (od 1.19; v 1.13–1.18 pás v celom prvku pod písmenami). Ostáva kvôli
+ *      animácii, ktorá vymieňa obrázok vrstiev 1 a 3 a rozmer necháva z CSS, a kvôli podkladu zvýrazneného textu,
+ *      ktorý sa riadi orezaním poslednej vrstvy (border-box).
+ * Vnorený farebný text má vlastnú vrstvu 1 nad pásom prečiarknutého prvku; okraj pásu je tam (mimo zariadení Apple)
+ * o niečo sýtejší – menšie zlo ako obrysy písmen v čiare.
+ * Písmená samy sa kreslia priehľadne (-webkit-text-fill-color), tvar, farba aj poloha sa nemenia. Vnorený farebný
+ * text (farba-cervena, -zelena, -modra) dostane vrstvy 1 a 2 so svojou farbou písmen a s farbou čiary prečiarknutého
+ * prvku (--farba-skrtu); zvýraznený text (.zvyraznene, mark) dostane od 1.14 všetky tri vrstvy nad svojím podkladom
+ * (inak by podklad písmená prekryl); ostatné vnorené prvky (kurzíva, podčiarknutie, krúžok, oblúčiky) si pozadie
+ * nechajú a ich písmená kreslí prečiarknutý prvok. Lomka je od 1.14 ::after nad znakom (vyššie, pri 1.6), písmená
+ * pod ňou sa kreslia obyčajne. Prvok so svojím podkladom, ktorý tu nie je, treba doplniť k .zvyraznene.
+ * Farba diakritiky sa v prečiarknutom texte neuplatní (od 1.16 tam platí obyčajné písmo, pozri farbu diakritiky): znamienka
+ * majú farbu písmen, rovnako ako v module 1.21. Vsuvka a náhrada nad riadkom sa kreslia
+ * samy (vo vsuvke ::after vyššie). Poloha a hrúbka: --vyska-ciary (0,767 em od vrchu písma), --hrubka-ciary (0,05 em;
+ * na zariadeniach Apple zaokrúhlená na celé body displeja, 1.17).
+ * Pre animáciu: --dlzka-ciary (predvolene 100 %) skráti vodorovnú čiaru zľava; trieda bez-ciary čiaru vypne. */
+:is(.preciarknute, s, del):not(ins.vsuvka *) { text-decoration: none; --farba-skrtu: var(--farba-ciary); }
+/* výška čiary (aj lomky): vrch čiary 0,767 em od horného okraja písma, stred 0,215 em nad základnou líniou.
+   1.36: skript 1.26 zapíše na prvok --vyska-ciary podľa merania (vrch čiary 0,24 em nad základnou líniou tak, ako ju
+   prehliadač naozaj kreslí); výnimka 0,8 em pre zariadenia Apple (1.15) odpadá. Bez skriptu 0,767 em. */
+:is(.preciarknute, s, del) { --vyska-ciary: .767em; }
+/* hrúbka čiary na zariadeniach Apple (1.17): WebKit prichytáva pás k bodom displeja a čiaru 0,05 em s neceločíselným
+   počtom bodov kreslí raz tenšiu, raz hrubšiu (podľa polohy riadku). Zaokrúhlená na celé body (krok 1 px pri hustote 1,
+   0,5 px pri hustote 2, 1/3 px pri hustote 3, aspoň jeden krok) má všade rovnako. Len kde WebKit pozná round(). */
+@supports (font: -apple-system-body) and (width: round(nearest, 1em, 1px)) {
+  :is(.preciarknute, s, del) {
+    --krok-ciary: 1px;
+    --hrubka-ciary: max(var(--krok-ciary), round(nearest, .05em, var(--krok-ciary)));
+    --hrubka-vsuvky: max(var(--krok-ciary), round(nearest, calc(.05em / var(--k, 1)), var(--krok-ciary)));
+  }
+  @media (min-resolution: 2dppx), (-webkit-min-device-pixel-ratio: 2) {
+    :is(.preciarknute, s, del) { --krok-ciary: .5px; }
+  }
+  @media (min-resolution: 3dppx), (-webkit-min-device-pixel-ratio: 3) {
+    :is(.preciarknute, s, del) { --krok-ciary: calc(1px / 3); }
+  }
+}
+:is(.preciarknute, s, del):not(.lomka):not(ins.vsuvka *),
+:is(.preciarknute, s, del):not(.lomka):not(ins.vsuvka *)
+  :is(.farba-cervena, .farba-zelena, .farba-modra):not(ins.vsuvka *) {
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(var(--farba-skrtu), var(--farba-skrtu)),
+                    linear-gradient(currentColor, currentColor),
+                    linear-gradient(var(--farba-skrtu), var(--farba-skrtu));
+  background-size: var(--dlzka-ciary, 100%) var(--hrubka-ciary, .05em), 100% 100%, 0 0;   /* vrstva 3 sa nekreslí (1.19) */
+  background-position: 0 var(--vyska-ciary, .767em), 0 0, 0 var(--vyska-ciary, .767em);
+  background-repeat: no-repeat;
+  -webkit-background-clip: border-box, text, border-box;
+  background-clip: border-box, text, border-box;
+}
+/* vnorený prvok: len vrstvy 1 a 2 (pás medzi písmenami kreslí prečiarknutý prvok) */
+:is(.preciarknute, s, del):not(.lomka):not(ins.vsuvka *)
+  :is(.farba-cervena, .farba-zelena, .farba-modra):not(ins.vsuvka *) {
+  background-image: linear-gradient(var(--farba-skrtu), var(--farba-skrtu)), linear-gradient(currentColor, currentColor);
+  background-size: var(--dlzka-ciary, 100%) var(--hrubka-ciary, .05em), 100% 100%;
+  background-position: 0 var(--vyska-ciary, .767em), 0 0;
+  -webkit-background-clip: border-box, text;
+  background-clip: border-box, text;
+}
+/* zvýraznený text v prečiarknutí (1.14): podklad (background-color) ostáva pod vrstvami, čiara ide aj cez neho */
+:is(.preciarknute, s, del):not(.lomka):not(ins.vsuvka *) :is(.zvyraznene, mark):not(ins.vsuvka *) {
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(var(--farba-skrtu), var(--farba-skrtu)),
+                    linear-gradient(currentColor, currentColor),
+                    linear-gradient(var(--farba-skrtu), var(--farba-skrtu));
+  background-size: var(--dlzka-ciary, 100%) var(--hrubka-ciary, .05em), 100% 100%, 0 0;   /* vrstva 3 sa nekreslí (1.19) */
+  background-position: 0 var(--vyska-ciary, .767em), 0 0, 0 var(--vyska-ciary, .767em);
+  background-repeat: no-repeat;
+  -webkit-background-clip: border-box, text, border-box;
+  background-clip: border-box, text, border-box;
+}
+/* vsuvka v prečiarknutom texte kreslí svoje písmená sama */
+:is(.preciarknute, s, del) ins.vsuvka { -webkit-text-fill-color: currentColor; }
+/* animácia: čiara vypnutá, písmená obyčajne */
+/* (trieda dvakrát, aby prebila pravidlá vyššie) */
+:is(.preciarknute, s, del).bez-ciary.bez-ciary:not(ins.vsuvka *),
+:is(.preciarknute, s, del).bez-ciary.bez-ciary:not(ins.vsuvka *) :is(.farba-cervena, .farba-zelena, .farba-modra, .zvyraznene, mark):not(ins.vsuvka *) {
+  -webkit-text-fill-color: currentColor; background-image: none;
+  -webkit-background-clip: border-box; background-clip: border-box;   /* podklad zvýrazneného textu celý */
+}
+ins.vsuvka :is(.preciarknute, s, del).bez-ciary::after,
+:is(.preciarknute, s, del).bez-ciary.lomka:not(ins.vsuvka *)::after { content: none; }
+
+/* Firefox (1.23): zvýraznený text v prečiarknutí kreslil ako čierny obdĺžnik (vrstva 2 currentColor sa neorezala na
+   písmená); tam sa preto písmená kreslia obyčajne a čiara leží pod nimi, ako pri tlači. @supports (-moz-appearance)
+   platí len vo Firefoxe. */
+@supports (-moz-appearance: none) {
+  :is(.preciarknute, s, del):not(.lomka):not(ins.vsuvka *) :is(.zvyraznene, mark):not(ins.vsuvka *) {
+    -webkit-text-fill-color: currentColor;
+    background-image: linear-gradient(var(--farba-skrtu), var(--farba-skrtu));
+    background-size: var(--dlzka-ciary, 100%) var(--hrubka-ciary, .05em);
+    background-position: 0 var(--vyska-ciary, .767em);
+    background-repeat: no-repeat;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+  }
+}
+
+/* ---------- Tlač (1.20) ----------
+ * Čiara prečiarknutia, lomka, stríška, podčiarknutie vo vsuvke a oblúčiky sa kreslia pozadím a od 1.13 aj písmená
+ * prečiarknutého textu (vrstva 2). Prehliadače pri tlači pozadia predvolene vynechávajú (Chromium a WebKit kreslia
+ * namiesto nich biely obdĺžnik): prečiarknuté slová by z papiera zmizli (Chromium) alebo ostali bez čiary (WebKit)
+ * a písmeno pod lomkou by prekryla biela plocha.
+ * 1. print-color-adjust: exact káže pozadia týchto prvkov tlačiť vždy; vlastnosť sa dedí, platí teda aj pre vnorené
+ *    prvky a pre ::before a ::after. Zvýraznený text je tu preto, aby sa značky tlačili rovnako v prečiarknutí
+ *    aj mimo neho. Na obrazovke nemá vlastnosť účinok.
+ * 2. Pri tlači sa prečiarknuté písmená tlačia obyčajne (ako text) a čiara leží pod nimi, ako na obrazovke do 1.12:
+ *    pozadie orezané na tvar písmen dáva v PDF tenké čiary na okraji prvku a písmená by záviseli od tlače pozadí.
+ *    Poloha, hrúbka a farba čiary sú rovnaké ako na obrazovke. Lomka a čiara vo vsuvke (::after) ostávajú nad písmenami.
+ * 3. Lomka a stríška (1.21): Safari (iOS, macOS) tlačí gradient s priehľadnými časťami na vnorenom alebo absolútne
+ *    umiestnenom prvku čierny tam, kde má byť priehľadný, a masku ako plnú plochu s čiernym tvarom (zistil web
+ *    21. 11. 2026; Chromium a Firefox tlačia správne). Pri tlači je preto lomka plná otočená čiara a stríška obrázok
+ *    SVG. Plné pásy (čiara prečiarknutia, podčiarknutie, podklad zvýraznenia) tlačí Safari správne. */
+:is(.preciarknute, s, del), ins.vsuvka, .slabiky, .obluciky, .zvyraznene, mark {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+@media print {
+  /* oblúčiky (1.25): pri tlači všetky, bez stavu animácie (obrázok nastaví skript 1.16) */
+  .slabiky, .obluciky { background-image: var(--obluciky-cele, var(--obluciky-obr, none)); }
+  :is(.preciarknute, s, del):not(.lomka):not(ins.vsuvka *),
+  :is(.preciarknute, s, del):not(.lomka):not(ins.vsuvka *) :is(.zvyraznene, mark):not(ins.vsuvka *) {
+    -webkit-text-fill-color: currentColor;
+    background-image: linear-gradient(var(--farba-skrtu), var(--farba-skrtu));
+    background-size: 100% var(--hrubka-ciary, .05em);
+    background-position: 0 var(--vyska-ciary, .767em);
+    background-repeat: no-repeat;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+  }
+  :is(.preciarknute, s, del):not(.lomka):not(ins.vsuvka *)
+    :is(.farba-cervena, .farba-zelena, .farba-modra):not(ins.vsuvka *) {
+    -webkit-text-fill-color: currentColor;
+    background-image: none;
+  }
+
+  /* lomka (1.21, 1.22): plná otočená čiara namiesto gradientu s priehľadnými časťami – Safari (iOS, macOS) tlačí
+     priehľadné časti gradientu na vnorenom prvku čierne. Rovnaký rámik ako na obrazovke (šírka --lomka-s + 0,14 em,
+     výška --lomka-v); čiara dĺžky uhlopriečky rámika so stredom v strede rámika, otočená z ľavého dolného do pravého
+     horného rohu, farba čiary. Obdĺžnik je vysoký 1 em textu a na hrúbku 0,05 em ho zúži scaleY(.05): tenký obdĺžnik
+     by WebKit prichytil k bodom a hrúbka by kolísala (1.22). Vodorovne: left na stred rámika, margin-left mínus
+     polovica uhlopriečky (1.22; Firefox chybne odčíta hypot() v calc()). Len kde prehliadač pozná hypot() a atan2(). */
+  @supports (width: hypot(3px, 4px)) and (transform: rotate(atan2(1px, 1px))) {
+    :is(.preciarknute, s, del).lomka:not(ins.vsuvka *)::after {
+      --lomka-w: calc(var(--lomka-s, .5em) + .14em);
+      --lomka-d: hypot(var(--lomka-w), var(--lomka-v, .55em));
+      left: calc(var(--lomka-x, .07em) - .07em + var(--lomka-w) / 2);
+      margin-left: calc(-.5 * var(--lomka-d));
+      top: calc(var(--vyska-ciary, .767em) + .24em - var(--lomka-y, .48em) + var(--lomka-v, .55em) / 2 - .5em);
+      width: var(--lomka-d);
+      height: 1em;
+      transform: rotate(calc(-1 * atan2(var(--lomka-v, .55em), var(--lomka-w)))) scaleY(.05);
+      background: var(--farba-skrtu, currentColor);
+      -webkit-mask: none;
+      mask: none;
+    }
+    ins.vsuvka :is(.preciarknute, s, del).lomka::after {
+      --lomka-w: calc(var(--lomka-s, .5em) + .14em);
+      --lomka-d: hypot(var(--lomka-w), var(--lomka-v, .55em));
+      left: calc(var(--lomka-x, .07em) - .07em + var(--lomka-w) / 2);
+      margin-left: calc(-.5 * var(--lomka-d));
+      top: calc(.8545em - var(--lomka-y, .48em) + var(--lomka-v, .55em) / 2 - .5em / var(--k));
+      width: var(--lomka-d);
+      height: calc(1em / var(--k));
+      transform: rotate(calc(-1 * atan2(var(--lomka-v, .55em), var(--lomka-w)))) scaleY(.05);
+      background: var(--farba-ciary);
+      -webkit-mask: none;
+      mask: none;
+    }
+  }
+  /* stríška (1.21): obrázok SVG vo farbe vsuvky namiesto masky – Safari tlačí masku ako plnú plochu s čiernym tvarom.
+     Tvar ako na obrazovke. Farba podľa tried sady Rubrika (cervena, zelena, modra; bez triedy rumelka). */
+  ins.vsuvka { --striska-obr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Cpath d='M3 21.5L18 2.5L33 21.5' fill='none' stroke='%23A73923' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  ins.vsuvka.zelena { --striska-obr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Cpath d='M3 21.5L18 2.5L33 21.5' fill='none' stroke='%231E7359' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  ins.vsuvka.modra { --striska-obr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Cpath d='M3 21.5L18 2.5L33 21.5' fill='none' stroke='%233A5AA1' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  ins.vsuvka::after {
+    background: var(--striska-obr) center / 100% 100% no-repeat;
+    -webkit-mask: none;
+    mask: none;
+  }
+}
+
+/* ---------- Prečiarknuté znamienko (1.26) ----------
+ * Pri písmene s mäkčeňom (aj v tvare apostrofu pri ď, ť, ľ, Ľ), dĺžňom, vokáňom a pri ä sa prečiarkne len znamienko:
+ * vodorovná čiara 0,05 em cez stred rámika znamienka, o 0,07 em dlhšia na každú stranu, od písmena a susedných
+ * znakov aspoň 0,04 em, nikdy kratšia ako znamienko; leží cez znamienko ako ťah pera („identita“, 25. 11. 2026).
+ * Pri ľ, Ľ a ď (znamienko vedľa písmena; v 1.27 aj ĺ, Ĺ) je to opačná lomka zľava zhora doprava dole (z rohu
+ * do rohu rámika znamienka zväčšeného o 0,07 em, od písmena a susedov aspoň 0,04 em); keď jej nadol prekáža vysoké
+ * písmeno za ľ alebo ď (k, h, l …), ide vyššie, o niečo strmšie a nad písmená (od písmen aspoň 0,02 em; 1.28).
+ * Prvok obsahuje jedno písmeno (pri viacerých platí čiara len pre prvé, ktoré znamienko má). Polohu nastaví
+ * skript 1.19: --pz-x (stred čiary od začiatku prvku), --pz-w (dĺžka), --pz-y (stred čiary nad základnou líniou), v em
+ * prvku, a --pz-u (uhol, 0deg = vodorovná); bez skriptu stojí vodorovná čiara ako nad mäkčeňom malého písmena. Farba: rumelka, trieda
+ * znacka-zelena (medenka) alebo znacka-modra (lazurit). Pre animáciu: --pz-maska (maska len na čiare, písmeno
+ * ostáva), napríklad linear-gradient(to right, #000 A, transparent B); znamienkoInfo(prvok) v skripte dá polohu. */
+.preciarknute-znamienko {
+  position: relative;
+  --farba-znamienka: #A73923;
+  --vyska-ciary: .767em;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.preciarknute-znamienko.znacka-zelena { --farba-znamienka: #1E7359; }
+.preciarknute-znamienko.znacka-modra  { --farba-znamienka: #3A5AA1; }
+@supports (font: -apple-system-body) and (width: round(nearest, 1em, 1px)) {
+  .preciarknute-znamienko {   /* hrúbka na celé body displeja, ako pri prečiarknutí (1.17) */
+    --krok-ciary: 1px;
+    --hrubka-ciary: max(var(--krok-ciary), round(nearest, .05em, var(--krok-ciary)));
+    --hrubka-vsuvky: max(var(--krok-ciary), round(nearest, calc(.05em / var(--k, 1)), var(--krok-ciary)));
+  }
+  @media (min-resolution: 2dppx), (-webkit-min-device-pixel-ratio: 2) {
+    .preciarknute-znamienko { --krok-ciary: .5px; }
+  }
+  @media (min-resolution: 3dppx), (-webkit-min-device-pixel-ratio: 3) {
+    .preciarknute-znamienko { --krok-ciary: calc(1px / 3); }
+  }
+}
+/* stred čiary: --pz-x od začiatku prvku a --pz-y nad základnou líniou; základná línia je 0,767 em + 0,24 em od vrchu
+   prvku (ako pri prečiarknutí: stred 0,215 em nad líniou leží na 0,767 em + 0,025 em) */
+.preciarknute-znamienko::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: calc(var(--pz-x, .24em) - var(--pz-w, .36em) / 2);
+  width: var(--pz-w, .36em);
+  top: calc(var(--vyska-ciary) + .215em - var(--pz-y, .551em));
+  height: var(--hrubka-ciary, .05em);
+  transform: rotate(var(--pz-u, 0deg));   /* 1.27: opačná lomka okolo stredu čiary */
+  background: var(--farba-znamienka);
+  -webkit-mask: var(--pz-maska, none);
+  mask: var(--pz-maska, none);
+}
+/* vo vsuvke: základná línia 0,8545 em vsuvky od vrchu prvku, čiara hrubá ako v texte */
+ins.vsuvka .preciarknute-znamienko::after {
+  top: calc(.8545em - var(--pz-y, .551em) - .025em / var(--k));
+  height: var(--hrubka-vsuvky, calc(.05em / var(--k)));
+}
+@media print {
+  .preciarknute-znamienko::after { -webkit-mask: none; mask: none; }   /* tlačí sa vždy celá čiara */
+}
+
+/* ---------- Sadzba v priestore (1.29, ako modul príspevkov 1.27; hodnoty nastaví skript 1.20) ----------
+ * Verše strofy, v ktorej je odsadenie, viac medzier, [schod], [stĺpec] alebo [okraj: …], sú prvky .vers (bez <br>).
+ * Odsadenie: style="--odsadenie: 13" = 13 medzier (medzera EB Garamond = 0,2 em); zalomený verš pokračuje od odsadenia.
+ * Schod: .vers.schod – verš začne pod koncom predchádzajúceho verša, o medzeru ďalej (--schod nastaví skript).
+ * Stĺpec: <span class="stlpec"></span> na mieste značky, bez medzier okolo (--stlpec = šírka, nastaví skript).
+ * Okraj: <span class="okraj">…</span> na konci verša, 70 % textu, stĺpec pri pravom okraji poľa (18,684 em od začiatku
+ * verša); --okraj-l, --okraj-r a --vers-max nastaví skript. Riadky veršov sa inak lámu ako doteraz. */
+.vers { display: block; box-sizing: border-box; max-width: var(--vers-max, none); padding-left: calc(var(--odsadenie, 0) * .2em); }
+.vers.schod { padding-left: var(--schod, 0em); }
+.stlpec { display: inline-block; width: var(--stlpec, .5em); }
+.okraj { display: inline-block; font-size: 70%; white-space: nowrap; text-indent: 0;
+         margin-left: var(--okraj-l, 1.4286em); margin-right: var(--okraj-r, 0em); }
+
+/* ---------- zvýraznenie: svetlý podklad pod textom (1.31, ako modul príspevkov 1.29) ----------
+ * HTML ako doteraz: <mark>…</mark> alebo <span class="zvyraznene">…</span>, farbu dáva web (napr. triedou znacka-cervena).
+ * Tvar: rámik písma + 0,03 em hore aj dole, po stranách presah 0,1 em, ktorý nezaberá miesto (text sa neposunie);
+ * na zlome riadku vnútri zvýraznenia podklad končí s textom.
+ * :not(.wg-0):not(.wg-1) len zvyšuje váhu pravidla, aby prebilo staršie vlastné pravidlo webu. */
+:is(.zvyraznene, mark):not(.wg-0):not(.wg-1):not(:is(.preciarknute, s, del) *) {
+  padding: .03em .1em;
+  margin: 0 -.1em;
+  -webkit-box-decoration-break: slice;   /* presah len na začiatku a na konci zvýraznenia; na zlome riadku končí s textom */
+  box-decoration-break: slice;           /* (clone by vo WebKite posunul text na pokračovacích riadkoch) */
+  mix-blend-mode: multiply;             /* presah nezakryje písmená vedľa (čierna ostane čierna) */
+}
+/* dva podklady hneď vedľa seba (triedy dáva skript): hranica medzi písmenami, bez presahu jedného cez druhý */
+:is(.zvyraznene, mark).zvyraznene-pred:not(.wg-0):not(.wg-1):not(:is(.preciarknute, s, del) *) { padding-right: 0; margin-right: 0; }
+:is(.zvyraznene, mark).zvyraznene-za:not(.wg-0):not(.wg-1):not(:is(.preciarknute, s, del) *) { padding-left: 0; margin-left: 0; }
+/* 1.32: priamy potomok vsuvky (aj textu náhrady) je položka flexu, riadok vysoký 1 em vsuvky: zvislo .1825em navyše
+   (1,365 em vsuvky spolu), bez vplyvu na rozloženie vsuvky */
+ins.vsuvka > :is(.zvyraznene, mark):not(.wg-0):not(.wg-1):not(:is(.preciarknute, s, del) *) { padding-top: .1825em; padding-bottom: .1825em; margin-top: -.1825em; margin-bottom: -.1825em; }
+/* predvolené farby s nulovou váhou (pravidlá webu ich prebijú): bez farby čierna zriedená na 14 %, inak podklady sady Rubrika */
+:where(.zvyraznene, mark) { background-color: #DBDBDB; color: inherit; }
+:where(.zvyraznene, mark):where(.znacka-cervena, .zvyraznene-cervena) { background-color: #F3E3E0; }
+:where(.zvyraznene, mark):where(.znacka-zelena, .zvyraznene-zelena) { background-color: #E0EBE8; }
+:where(.zvyraznene, mark):where(.znacka-modra, .zvyraznene-modra) { background-color: #E3E8F2; }
+:is(.zvyraznene, mark) { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@media print {
+  /* 1.34: pri tlači bez presahu a bez násobenia (Firefox by text s mix-blend-mode vytlačil ako obrázok); vo vsuvke nie */
+  :is(.zvyraznene, mark):not(.wg-0):not(.wg-1):not(ins.vsuvka *):not(:is(.preciarknute, s, del) *) {
+    padding-left: 0; padding-right: 0; margin-left: 0; margin-right: 0; mix-blend-mode: normal;
+  }
+}
+
+/* ---------- znak „píše sa oddelene“ (1.36, ako modul príspevkov 1.35) ----------
+ * HTML: <span class="oddelene"></span> medzi písmenami, bez medzier okolo (tri<span class="oddelene"></span>razy);
+ * farba: rumelka, trieda znacka-zelena (medenka) alebo znacka-modra (lazurit). Zvislá čiara od 0,25 em pod po 0,95 em
+ * nad základnou líniou (1,2 em), hrúbka 0,05 em (na zariadeniach Apple na celé body displeja ako čiara prečiarknutia),
+ * rovné konce, stred v strede medzery medzi obrysmi písmen (--oddelenie-x zo skriptu 1.26, bez neho na hranici
+ * písmen); nad písmenami. Základnú líniu určí --vyska-ciary (skript 1.26 ju zmeria,
+ * bez skriptu 0,767 em). Pre animáciu: --dlzka-oddelenia (predvolene 100 %) skráti čiaru odhora; oddelenieInfo(prvok)
+ * v skripte dá polohu. Vo vsuvke a v okraji sa nepoužíva. */
+.oddelene {
+  position: relative;
+  --farba-oddelenia: #A73923;
+  --vyska-ciary: .767em;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.oddelene.znacka-zelena { --farba-oddelenia: #1E7359; }
+.oddelene.znacka-modra  { --farba-oddelenia: #3A5AA1; }
+.oddelene::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: calc(var(--oddelenie-x, 0em) - var(--hrubka-ciary, .05em) / 2);   /* skript: stred medzery medzi obrysmi písmen */
+  top: calc(var(--vyska-ciary, .767em) + .24em - .95em);
+  width: var(--hrubka-ciary, .05em);
+  height: 1.2em;
+  background: linear-gradient(var(--farba-oddelenia), var(--farba-oddelenia)) 0 0 / 100% var(--dlzka-oddelenia, 100%) no-repeat;
+  z-index: 1;
+}
+@supports (font: -apple-system-body) and (width: round(nearest, 1em, 1px)) {
+  .oddelene {   /* hrúbka na celé body displeja, ako pri prečiarknutí (1.17) */
+    --krok-ciary: 1px;
+    --hrubka-ciary: max(var(--krok-ciary), round(nearest, .05em, var(--krok-ciary)));
+  }
+  @media (min-resolution: 2dppx), (-webkit-min-device-pixel-ratio: 2) {
+    .oddelene { --krok-ciary: .5px; }
+  }
+  @media (min-resolution: 3dppx), (-webkit-min-device-pixel-ratio: 3) {
+    .oddelene { --krok-ciary: calc(1px / 3); }
+  }
+}
+
+/* hrúbka čiary pri hustote pod 2 vo všetkých prehliadačoch (1.38, hlásenie webu 5. 12. 2026): Firefox pri hustote 1
+   nenakreslí pás tenší ako 1 px, keď mu po zaokrúhlení na body displeja vyjde 0 px (pri písme pod 20 px podľa polohy
+   riadku), takže čiara chýba. Preto aj mimo zariadení Apple: hrúbka zaokrúhlená na celé px, aspoň 1 px (ako na
+   zariadeniach Apple pri hustote 1, 1.17). Pri hustote 2 a viac sa mimo zariadení Apple nič nemení. */
+@supports (width: round(nearest, 1em, 1px)) {
+  @media not all and (min-resolution: 2dppx) {
+    :is(.preciarknute, s, del), .preciarknute-znamienko, .oddelene {
+      --krok-ciary: 1px;
+      --hrubka-ciary: max(var(--krok-ciary), round(nearest, .05em, var(--krok-ciary)));
+      --hrubka-vsuvky: max(var(--krok-ciary), round(nearest, calc(.05em / var(--k, 1)), var(--krok-ciary)));
+    }
+  }
+}
+
+/* ---------- znak „píše sa spolu“ (1.37, ako modul príspevkov 1.36) ----------
+ * HTML: <span class="spolu"></span> na mieste medzery, ktorá má zmiznúť, medzera pri ňom nezlomiteľná:
+ * oka<span class="spolu"></span>&nbsp;mih; farba: rumelka, trieda znacka-zelena (medenka) alebo znacka-modra (lazurit).
+ * Oblúčik ide od stredu obrysu posledného písmena pred prvkom po stred prvého písmena za ním: konce 0,13 em pod základnou
+ * líniou (pod podčiarknutím nižšie), hĺbka 0,16 em, čiara 0,05 em so zaoblenými koncami – ako oblúčik pod slabikou.
+ * Skript 1.27 nastaví --sp-x, --sp-w, --sp-y a --sp-tvar (maska SVG); bez skriptu sa nekreslí. Pre animáciu: --sp-maska
+ * (napríklad linear-gradient(to right, #000 A, transparent B)) odkryje oblúčik zľava; spoluInfo(prvok) v skripte dá polohu.
+ * Vo vsuvke a v okraji sa nepoužíva. */
+.spolu {
+  position: relative;
+  --farba-spolu: #A73923;
+  --vyska-ciary: .767em;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.spolu.znacka-zelena { --farba-spolu: #1E7359; }
+.spolu.znacka-modra  { --farba-spolu: #3A5AA1; }
+.spolu::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: calc(var(--sp-x, 0em) - .025em);
+  top: calc(var(--vyska-ciary, .767em) + .24em + var(--sp-y, .13em) - .025em);
+  width: calc(var(--sp-w, 0em) + .05em);
+  height: .21em;
+  background: var(--farba-spolu);
+  -webkit-mask-image: var(--sp-tvar, none), var(--sp-maska, linear-gradient(#000, #000));
+  mask-image: var(--sp-tvar, none), var(--sp-maska, linear-gradient(#000, #000));
+  -webkit-mask-size: 100% 100%, 100% 100%;
+  mask-size: 100% 100%, 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  z-index: 1;
+}
+.spolu:not([style*="--sp-tvar"])::before { display: none; }
