@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porovnanie loga „poetické texty“ (C2) so súborom Grafiky</title>
+<link rel="stylesheet" href="/assets/css/styl.css">
+<link rel="stylesheet" href="/assets/css/wasgensteig-vsuvka.css">
+<script src="/assets/js/wasgensteig-vsuvka.js"></script>
+<style>
+  body { margin: 0; background: #fff; }
+  .zonda { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+</style>
+</head>
+<body>
+<!-- Balík 1.38. Hore súbor Grafiky poeticke-texty-logo.svg (viewBox 7559 × 726 = 7,559 × 0,726 em, účiarie 712,
+     ľavý obrys „P“ na x = 0, teda 0,06 em za počiatkom pera), dole logo vysádzané ako v hlavičke webu
+     (trieda logo-tvorby, CSS 1.39, skript 1.30). ?f=veľkosť písma v px, ?skry=svg|txt skryje jedno z nich.
+     zarovnaj() položí počiatok pera a účiarie textu presne na počiatok a účiarie súboru a zavolá uprav(). -->
+<img id="svg" src="poeticke-texty-logo.svg" alt="">
+<p id="txt"><span class="zonda"></span><span class="logo-tvorby"><s>po</s>etické <s>tex</s>ty</span></p>
+<script>
+window.zarovnaj = function () {
+  var q = new URLSearchParams(location.search), f = +(q.get("f") || 100), skry = q.get("skry") || "";
+  var svg = document.getElementById("svg"), t = document.getElementById("txt");
+  svg.style.cssText = "position:absolute;left:" + (20 + 0.06 * f) + "px;top:20px;width:" + (7.559 * f) + "px;height:" + (0.726 * f) + "px";
+  t.style.cssText = "position:absolute;left:20px;top:" + (40 + f) + "px;font-size:" + f + "px;line-height:1;white-space:nowrap;margin:0";
+  var z = t.querySelector(".zonda").getBoundingClientRect();
+  t.style.top = (40 + f + (20 + 0.712 * f - z.bottom)) + "px";
+  t.style.left = (20 + (20 - z.left)) + "px";
+  if (skry === "svg") svg.style.visibility = "hidden";
+  if (skry === "txt") t.style.visibility = "hidden";
+  if (window.WasgensteigVsuvka) WasgensteigVsuvka.uprav();
+  var z2 = t.querySelector(".zonda").getBoundingClientRect(), s = t.querySelector("s"), cs = getComputedStyle(s);
+  return { f: f, base: z2.bottom, x0: z2.left, iw: innerWidth, dpr: devicePixelRatio, oblast: [10, 10, 7.62 * f + 20, 0.74 * f + 20],
+    zakladna: s.style.getPropertyValue("--zakladna-linia"), hrubka: cs.getPropertyValue("--hrubka-ciary").trim(),
+    sirka_em: t.querySelector(".logo-tvorby").getBoundingClientRect().width / f, pismo: cs.fontFamily,
+    verzia: window.WasgensteigVsuvka && WasgensteigVsuvka.verzia };
+};
+</script>
+</body>
+</html>
