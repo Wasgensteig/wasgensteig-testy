@@ -45,8 +45,10 @@ jobs:
           python-version: "3.12"
       - run: pip install playwright numpy pillow selenium pymupdf imageio-ffmpeg
       - run: python -m playwright install webkit
-      - run: mkdir -p test-animacie/vysledky/balik-137 && python test-animacie/balik-137/diag-maska.py mac test-animacie/balik-137/test 8986 test-animacie/vysledky/balik-137 | tee test-animacie/vysledky/balik-137/diag-maska-mac.txt
-      - run: python test-animacie/balik-137/diag-maska.py ios test-animacie/balik-137/test 8985 test-animacie/vysledky/balik-137 | tee test-animacie/vysledky/balik-137/diag-maska-ios.txt
+      - run: mkdir -p test-animacie/vysledky/balik-137 && python test-animacie/balik-137/test137.py webkit test-animacie/balik-137/test 8980 test-animacie/vysledky/balik-137 | tee test-animacie/vysledky/balik-137/test-webkit.txt
+      - run: python test-animacie/balik-136/regres136.py webkit test-animacie/balik-137/old test-animacie/balik-137/new | tee test-animacie/vysledky/balik-137/regres-webkit.txt
+      - run: python test-animacie/balik-137/safari137.py test-animacie/balik-137/test 8987 test-animacie/vysledky/balik-137 | tee test-animacie/vysledky/balik-137/safari-mac.txt
+      - run: python test-animacie/balik-137/ios/beh-ios137.py test-animacie/balik-137/test 8988 test-animacie/vysledky/balik-137 | tee test-animacie/vysledky/balik-137/ios.txt
       - name: Výsledky do repozitára
         if: always()
         run: |
