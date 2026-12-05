@@ -1,0 +1,12 @@
+firefox screen hustota 1, 67 stránok × 2 šírky; bez rozdielu 124
+  rozdiely v rámiku prečiarknutia (zámerné): 10 1280 sk/ (131 b.); 1280 sk/texty/ (176 b.); 1280 sk/texty/ako-som-obisiel/ (32 b.); 1280 sk/texty/letak/ (379 b.); 1280 sk/texty/nevsednost/ (85 b.); 1280 sk/texty/ochrana/ (86 b.); 1280 sk/texty/poucenie/ (352 b.); 1280 sk/texty/skromunosnost/ (119 b.); 1280 sk/texty/sloboda/ (122 b.); 1280 sk/texty/svedectvo/ (70 b.)
+  rozdiely vo vsuvke mimo prečiarknutia: 0 
+  rozdiely inde: 0
+firefox screen hustota 2, 67 stránok × 2 šírky; bez rozdielu 134
+  rozdiely v rámiku prečiarknutia (zámerné): 0 
+  rozdiely vo vsuvke mimo prečiarknutia: 0 
+  rozdiely inde: 0
+firefox print hustota 1, 67 stránok × 2 šírky; bez rozdielu 124
+  rozdiely v rámiku prečiarknutia (zámerné): 10 1280 sk/ (118 b.); 1280 sk/texty/ (158 b.); 1280 sk/texty/ako-som-obisiel/ (28 b.); 1280 sk/texty/letak/ (335 b.); 1280 sk/texty/nevsednost/ (77 b.); 1280 sk/texty/ochrana/ (76 b.); 1280 sk/texty/poucenie/ (317 b.); 1280 sk/texty/skromunosnost/ (107 b.); 1280 sk/texty/sloboda/ (108 b.); 1280 sk/texty/svedectvo/ (65 b.)
+  rozdiely vo vsuvke mimo prečiarknutia: 0 
+  rozdiely inde: 0
