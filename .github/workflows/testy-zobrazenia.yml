@@ -25,10 +25,9 @@ jobs:
           python-version: "3.12"
       - run: pip install playwright numpy pillow selenium pymupdf imageio-ffmpeg
       - run: python -m playwright install --with-deps firefox
-      - run: mkdir -p test-animacie/vysledky/balik-139 && python test-animacie/balik-139/logo139.py firefox test-animacie/balik-139/test 8990 test-animacie/vysledky/balik-139 test-animacie/balik-139/old | tee test-animacie/vysledky/balik-139/logo-firefox.txt
-      - run: REGRES_VYSKA=300 REGRES_DPR=1 python test-animacie/balik-139/regres139.py firefox test-animacie/balik-139/old test-animacie/balik-139/new | tee test-animacie/vysledky/balik-139/regres-firefox.txt
-      - run: REGRES_VYSKA=300 REGRES_DPR=2 python test-animacie/balik-139/regres139.py firefox test-animacie/balik-139/old test-animacie/balik-139/new | tee -a test-animacie/vysledky/balik-139/regres-firefox.txt
-      - run: REGRES_VYSKA=300 REGRES_DPR=1 python test-animacie/balik-139/regres139.py firefox test-animacie/balik-139/old test-animacie/balik-139/new print | tee -a test-animacie/vysledky/balik-139/regres-firefox.txt
+      - run: mkdir -p test-animacie/vysledky/balik-140 && python test-animacie/balik-140/logo140.py firefox test-animacie/balik-140/test 8990 test-animacie/vysledky/balik-140 test-animacie/balik-140/old | tee test-animacie/vysledky/balik-140/logo-firefox.txt
+      - run: REGRES_VYSKA=300 REGRES_DPR=1 python test-animacie/balik-140/regres140.py firefox test-animacie/balik-140/old test-animacie/balik-140/new | tee test-animacie/vysledky/balik-140/regres-firefox.txt
+      - run: REGRES_VYSKA=300 REGRES_DPR=2 python test-animacie/balik-140/regres140.py firefox test-animacie/balik-140/old test-animacie/balik-140/new | tee -a test-animacie/vysledky/balik-140/regres-firefox.txt
       - name: Výsledky do repozitára
         if: always()
         run: |
@@ -46,11 +45,11 @@ jobs:
           python-version: "3.12"
       - run: pip install playwright numpy pillow selenium pymupdf imageio-ffmpeg
       - run: python -m playwright install webkit
-      - run: mkdir -p test-animacie/vysledky/balik-139 && python test-animacie/balik-139/logo139.py webkit test-animacie/balik-139/test 8980 test-animacie/vysledky/balik-139 test-animacie/balik-139/old | tee test-animacie/vysledky/balik-139/logo-webkit.txt
-      - run: REGRES_VYSKA=300 REGRES_DPR=1 python test-animacie/balik-139/regres139.py webkit test-animacie/balik-139/old test-animacie/balik-139/new | tee test-animacie/vysledky/balik-139/regres-webkit.txt
-      - run: REGRES_VYSKA=300 REGRES_DPR=2 python test-animacie/balik-139/regres139.py webkit test-animacie/balik-139/old test-animacie/balik-139/new | tee -a test-animacie/vysledky/balik-139/regres-webkit.txt
-      - run: python test-animacie/balik-139/safari139.py test-animacie/balik-139/test 8987 test-animacie/vysledky/balik-139 test-animacie/balik-139/old | tee test-animacie/vysledky/balik-139/safari-mac.txt
-      - run: python test-animacie/balik-139/ios/beh-ios139.py test-animacie/balik-139/test 8988 test-animacie/vysledky/balik-139 test-animacie/balik-139/old | tee test-animacie/vysledky/balik-139/ios.txt
+      - run: mkdir -p test-animacie/vysledky/balik-140 && python test-animacie/balik-140/logo140.py webkit test-animacie/balik-140/test 8980 test-animacie/vysledky/balik-140 test-animacie/balik-140/old | tee test-animacie/vysledky/balik-140/logo-webkit.txt
+      - run: REGRES_VYSKA=300 REGRES_DPR=1 python test-animacie/balik-140/regres140.py webkit test-animacie/balik-140/old test-animacie/balik-140/new | tee test-animacie/vysledky/balik-140/regres-webkit.txt
+      - run: REGRES_VYSKA=300 REGRES_DPR=2 python test-animacie/balik-140/regres140.py webkit test-animacie/balik-140/old test-animacie/balik-140/new | tee -a test-animacie/vysledky/balik-140/regres-webkit.txt
+      - run: python test-animacie/balik-140/safari140.py test-animacie/balik-140/test 8987 test-animacie/vysledky/balik-140 test-animacie/balik-140/old | tee test-animacie/vysledky/balik-140/safari-mac.txt
+      - run: python test-animacie/balik-140/ios/beh-ios140.py test-animacie/balik-140/test 8988 test-animacie/vysledky/balik-140 test-animacie/balik-140/old | tee test-animacie/vysledky/balik-140/ios.txt
       - name: Výsledky do repozitára
         if: always()
         run: |
