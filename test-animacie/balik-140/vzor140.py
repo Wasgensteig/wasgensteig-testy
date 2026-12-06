@@ -12,7 +12,7 @@
 import numpy as np
 from PIL import Image
 
-STRANKY = ["/sk/", "/sk/texty/poucenie/", "/de/impressum/"]
+STRANKY = ["/sk/", "/sk/texty/poucenie/"]  # /de/impressum/ odstránené 6. 12. 2026 (adresa; nemčina vypnutá)
 VELKOSTI = [29.51, 34.18, 42.72, 100]
 ZAKLAD = (0.712, 1.437)                        # základné línie súboru v em od vrchu
 DELENIE = 0.85                                 # hranica riadkov v em od vrchu (medzi líniou 1. riadku a vrchom kapitálok 2.)

@@ -1,1 +1,13 @@
 __pycache__/
+
+# Právne stránky (Impressum, ochrana údajov) obsahujú adresu a telefón – do verejného repozitára nepatria.
+**/impressum/
+**/datenschutz/
+**/legal-notice/
+**/privacy/
+**/ochrana-udajov/
+*impressum*
+*datenschutz*
+*legal-notice*
+*privacy*
+*ochrana-udajov*

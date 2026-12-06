@@ -11,6 +11,8 @@ a tieto testy nespúšťa.
 - skripty testov a ich výsledky (`test-animacie/vysledky`).
 
 Nepatria sem poznámky, pokyny, špecifikácia, nezverejnené texty ani žiadne prístupové údaje.
+Nepatria sem ani právne stránky (Impressum, ochrana údajov) a ich snímky, lebo obsahujú adresu
+a telefón; `.gitignore` ich nepustí. Staré kópie boli 6. 12. 2026 odstránené aj z histórie.
 
 ## Ako to beží
 
