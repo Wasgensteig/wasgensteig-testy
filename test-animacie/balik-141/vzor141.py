@@ -35,7 +35,7 @@ JS_STRED = """() => { window.WasgensteigAnimacia && WasgensteigAnimacia.ukazVset
   const info = window.WasgensteigVsuvka && WasgensteigVsuvka.sadzbaInfo ? WasgensteigVsuvka.sadzbaInfo(a) : null;
   return { iw: innerWidth, dpr: devicePixelRatio, em: em, sirka_em: r.width / em, stlpec_em: (mr - ml) / em, posun_px: (r.left + r.right) / 2 - (ml + mr) / 2,
     text_vlavo_px: L - r.left, text_vpravo_px: r.right - R, potreba_em: (R - r.left) / em, blok: a.classList.contains('blok-sadzby'),
-    blok_sirka: a.style.getPropertyValue('--blok-sirka'), info: info, vsuvky: vs, ua: navigator.userAgent }; }"""
+    blok_sirka: a.style.getPropertyValue('--blok-sirka'), info: info, vsuvky: vs, ua: navigator.userAgent, dbg: window.__blokDbg || null, pisma: document.fonts && document.fonts.status, stav: document.readyState, cas: Math.round(performance.now()) }; }"""
 
 
 def kluc(url):
@@ -68,4 +68,5 @@ def vyhodnot(meno, url, m, out):
     out(f"{meno} {k}: šírka {S:.3f} em{pr}, stĺpec {C:.2f} em, stred {m['posun_px']:+.2f} px, text vľavo {m['text_vlavo_px']:.1f} px "
         f"vpravo {m['text_vpravo_px']:.1f} px, pravý okraj textu {m['potreba_em']:.3f} em{sad}"
         + (f", vsuvky/náhrady/okraj {len(m['vsuvky'])}" if m["vsuvky"] else "") + (" – OK" if not p else " – CHYBA: " + "; ".join(p)))
+    if p and m.get("dbg") is not None or (p and "stav" in m): out(f"   ladenie: dbg={json.dumps(m.get('dbg'), ensure_ascii=False)} písma={m.get('pisma')} stav={m.get('stav')} čas={m.get('cas')}")
     return 1 if p else 0

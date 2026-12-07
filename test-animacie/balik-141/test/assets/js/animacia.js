@@ -2005,10 +2005,11 @@
 
   // štart až po rozložení vsuviek (skript Grafiky ich prepočíta pri load a po načítaní písma)
   function start() {
+    (window.__blokDbg = window.__blokDbg || {}).start = Math.round(performance.now());
     var pisma = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     // blokSadzby bez čakania na snímku: Safari na Macu v zakrytom okne snímky (requestAnimationFrame) neposiela
     // a text so stĺpcami by ostal cez celú šírku (skúška 1.41, 7. 12. 2026)
-    pisma.then(function () { blokSadzby(); requestAnimationFrame(pripravStranku); });
+    pisma.then(function () { window.__blokDbg.pismaHotove = Math.round(performance.now()); blokSadzby(); requestAnimationFrame(function () { window.__blokDbg.snimka = Math.round(performance.now()); pripravStranku(); }); });
   }
   // Text so stĺpcami na stred (Grafika 1.41, rovnako ako príspevok): blok je široký ako najdlhší riadok (názov
   // alebo verš so stĺpcami, schodom aj odsadením). Samo CSS to nevie – skript Grafiky meria dostupnú šírku podľa
@@ -2017,11 +2018,11 @@
   // rezerva skriptu (0,2 %) a 0,02 em, aby pri ďalšom behu písmo nezmenšil. Keď skript písmo zmenšil (úzka
   // obrazovka), text ostane cez celú šírku. Text s okrajom má pevné pole v CSS, ostatné texty fit-content.
   function blokSadzby() {
-    var V = window.WasgensteigVsuvka;
+    var V = window.WasgensteigVsuvka; var D = window.__blokDbg = window.__blokDbg || {}; D.volania = (D.volania || 0) + 1; D.dovody = [];
     Array.prototype.forEach.call(document.querySelectorAll("article.text"), function (c) {
-      if (c.classList.contains("blok-sadzby") || !c.querySelector(".stlpec") || c.querySelector(".okraj")) return;
+      if (c.classList.contains("blok-sadzby") || !c.querySelector(".stlpec") || c.querySelector(".okraj")) { D.dovody.push("trieda/stlpec/okraj"); return; }
       var info = V && V.sadzbaInfo ? V.sadzbaInfo(c) : null;
-      if (!info || info.mierka < 1) return;
+      if (!info || info.mierka < 1) { D.dovody.push("info " + JSON.stringify(info)); return; }
       var r0 = c.getBoundingClientRect(), prava = r0.left;
       Array.prototype.forEach.call(c.querySelectorAll("h1, .druh, .text-telo"), function (o) {
         var tw = document.createTreeWalker(o, NodeFilter.SHOW_TEXT, null), n;
@@ -2036,7 +2037,8 @@
         }
       });
       var em = parseFloat(getComputedStyle(c).fontSize), w = prava - r0.left;
-      if (!(w > 0) || w / (1 - 0.002) + 0.02 * em >= r0.width) return;
+      D.w = w; D.em = em; D.sirka = r0.width; D.pisma = document.fonts && document.fonts.status;
+      if (!(w > 0) || w / (1 - 0.002) + 0.02 * em >= r0.width) { D.dovody.push("šírka"); return; }
       c.style.setProperty("--blok-sirka", (w / em / (1 - 0.002) + 0.02).toFixed(4) + "em");
       c.classList.add("blok-sadzby");
     });
