@@ -1,0 +1,42 @@
+{
+  "id": "/",
+  "name": "Poetické texty",
+  "short_name": "Poetické texty",
+  "description": "poetické texty",
+  "lang": "sk",
+  "dir": "ltr",
+  "start_url": "/sk/dnes/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "categories": [
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "/poeticke-texty-ikona-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/poeticke-texty-ikona-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/poeticke-texty-ikona-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/poeticke-texty-ikona-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

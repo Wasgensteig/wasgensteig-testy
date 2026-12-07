@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ako som obišiel? – Michael Hock</title>
+  <link rel="canonical" href="https://michaelhock.net/sk/texty/ako-som-obisiel/">
+  
+  <link rel="alternate" hreflang="sk" href="https://michaelhock.net/sk/texty/ako-som-obisiel/">
+  
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/michaelhock-favicon.svg" type="image/svg+xml">
+  
+  <link rel="icon" href="/michaelhock-favicon-180.png" type="image/png" sizes="180x180">
+  
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Poetické texty">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="/poeticke-texty-ikona-180.png">
+  <link rel="preload" href="/assets/fonts/eb-garamond-v33-latin_latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="preload" href="/assets/css/wasgensteig-logo.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="/assets/css/styl.css?v=mxd20osf">
+  <link rel="stylesheet" href="/assets/css/wasgensteig-vsuvka.css?v=mxd20osf">
+  <script src="/assets/js/wasgensteig-vsuvka.js?v=mxd20osf" defer></script>
+  
+  <script src="/assets/js/animacia.js?v=mxd20osf" defer></script>
+  
+  <script src="/assets/js/aplikacia.js?v=mxd20osf" data-offline="aplikacia" data-kalendar-od="2026-12-03" data-kalendar-do="2027-04-06" data-dozadu="3" defer></script>
+</head>
+<body>
+  <a class="preskocit" href="#obsah">Preskočiť na obsah</a>
+  
+<header class="hlavicka">
+  <div class="hlavicka-riadok">
+    <a class="logo" href="/sk/">
+<span class="skryte">poetické texty – etické ty</span><span class="logo-text logo-tvorby" lang="sk" aria-hidden="true" data-animacia data-animacia-pri-navrate><s>po</s>etické <br><s>tex</s>ty</span></a>
+    <nav class="menu" aria-label="Hlavné menu">
+      <ul>
+        <li class="len-aplikacia"><a href="/sk/dnes/">Dnes</a></li>
+        <li><a href="/sk/texty/" aria-current="true"><span class="len-web">Obsah</span><span class="len-aplikacia">Archív</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+  <main id="obsah">
+    
+<article class="text text--vers" data-animacia data-nadpis-posledny>
+  <header class="text-hlavicka">
+    
+    <div class="druh-riadok">
+      <p class="druh">palimpsest</p>
+      <button type="button" class="animacia-znova" aria-label="Prehrať znova" title="Prehrať znova" hidden><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13.237 A7 7 0 1 0 12 6.237 L9.525 6.237 M12 3.763 L9.525 6.237 L12 8.712"/></svg></button>
+    </div>
+    <h1>Ako som obišiel<span class="farba-cervena">?</span></h1>
+  </header>
+  <div class="text-telo">
+    <p class="strofa"><span class="vers">Ja <s>nie</s> som ten, čo <span class="vsuvka-slovo"><ins class="vsuvka">ne</ins>odišiel,</span></span><span class="vers">ale som <ins class="vsuvka medzi">aj</ins> ten, čo <span class="vsuvka-slovo"><ins class="vsuvka">ne</ins>obišiel.</span></span></p>
+
+  </div>
+  
+</article>
+<nav class="listovanie" aria-label="Listovanie">
+  <a class="listovanie-spat" href="/sk/texty/19-11-2026/" rel="prev" aria-label="Predchádzajúci text: 19. 11. 2026"><svg class="sipka" viewBox="0 0 32 12" aria-hidden="true" focusable="false"><path d="M31 6H1M6 1 1 6l5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
+  <a class="listovanie-cislo" href="/sk/texty/#t36" aria-label="Obsah, text číslo 36">36</a>
+  <a class="listovanie-dalej" href="/sk/texty/okienko/" rel="next" aria-label="Nasledujúci text: Okienko"><svg class="sipka" viewBox="0 0 32 12" aria-hidden="true" focusable="false"><path d="M1 6h30M26 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
+</nav>
+<script>
+  // Listovanie prstom a klávesnicou:
+  // potiahnutie doľava = nasledujúci text, doprava = predchádzajúci;
+  // na počítači klávesy ← a →.
+  (function () {
+    var spat = document.querySelector('.listovanie a[rel="prev"]');
+    var dalej = document.querySelector('.listovanie a[rel="next"]');
+    var x0 = null, y0, t0;
+
+    document.addEventListener("touchstart", function (e) {
+      x0 = null;
+      if (e.touches.length !== 1) return;                         // dva prsty = zväčšovanie
+      if (window.visualViewport && visualViewport.scale > 1.05) return; // zväčšená stránka
+      var x = e.touches[0].clientX;
+      if (x < 25 || x > window.innerWidth - 25) return;           // okraj patrí prehliadaču („späť“)
+      x0 = x; y0 = e.touches[0].clientY; t0 = Date.now();
+    }, { passive: true });
+
+    document.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      var dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Date.now() - t0 > 700) return;                          // pomalý pohyb, napr. označovanie textu
+      if (Math.abs(dx) < 70 || Math.abs(dx) < 2 * Math.abs(dy)) return; // krátky alebo šikmý pohyb
+      var odkaz = dx < 0 ? dalej : spat;
+      if (odkaz) window.location.href = odkaz.href;
+    }, { passive: true });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      var odkaz = e.key === "ArrowLeft" ? spat : e.key === "ArrowRight" ? dalej : null;
+      if (odkaz) window.location.href = odkaz.href;
+    });
+  })();
+</script>
+
+  </main>
+  
+<footer class="paticka">
+  <div class="paticka-stlpce">
+    <ul class="paticka-vlavo">
+      <li class="len-web"><a href="/sk/na-plochu/">Pridať na plochu</a></li>
+      <li class="len-aplikacia"><a href="/sk/upozornenia/">Pripomienka</a></li>
+      <li class="paticka-autor"><a href="/sk/autor/" title="Autor">© Michael Hock</a></li>
+    </ul>
+    <ul class="paticka-vpravo">
+      <li><a href="/sk/impressum/">Impressum</a></li>
+      <li><a href="/sk/ochrana-udajov/">Ochrana údajov</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
