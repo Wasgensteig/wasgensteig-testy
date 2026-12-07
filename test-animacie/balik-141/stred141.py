@@ -15,13 +15,13 @@ async def main():
         b = await getattr(p, PR).launch()
         out(f"{PR} {b.version}")
         for w in SIRKY:
-            for dpr in (1, 2):
+            for dpr, pohyb in ((1, "no-preference"), (2, "no-preference"), (1, "reduce")):   # reduce: obmedziť pohyb (animácia neprebehne)
                 for s in STRANKY:
-                    ctx = await b.new_context(viewport={"width": w, "height": 900}, device_scale_factor=dpr)
+                    ctx = await b.new_context(viewport={"width": w, "height": 900}, device_scale_factor=dpr, reduced_motion=pohyb)
                     pg = await ctx.new_page()
                     await pg.goto(f"http://127.0.0.1:{PORT}{s}", wait_until="load"); await pg.wait_for_timeout(2500)
                     m = await pg.evaluate(JS_STRED)
-                    zle += vyhodnot(f"{PR} {w} dpr{dpr}", s, m, out)
+                    zle += vyhodnot(f"{PR} {w} dpr{dpr}" + (" bez pohybu" if pohyb == "reduce" else ""), s, m, out)
                     if dpr == 2 and w in (1280, 390) and kluc(s).startswith("test-"):
                         await pg.screenshot(path=os.path.join(OUT, f"{PR}-{w}-{kluc(s)}.png"), full_page=True)
                     await ctx.close()

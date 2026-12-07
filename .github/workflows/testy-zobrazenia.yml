@@ -16,7 +16,6 @@ permissions:
   contents: write
 jobs:
   firefox:
-    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -44,7 +43,9 @@ jobs:
           python-version: "3.12"
       - run: pip install playwright numpy pillow selenium pymupdf imageio-ffmpeg
       - run: python -m playwright install webkit
-      - run: mkdir -p test-animacie/vysledky/balik-141 && python test-animacie/balik-141/safari141.py test-animacie/balik-141/test 8987 test-animacie/vysledky/balik-141 | tee test-animacie/vysledky/balik-141/safari-mac-ladenie.txt
+      - run: mkdir -p test-animacie/vysledky/balik-141 && python test-animacie/balik-141/stred141.py webkit test-animacie/balik-141/test 8980 test-animacie/vysledky/balik-141 | tee test-animacie/vysledky/balik-141/stred-webkit.txt
+      - run: python test-animacie/balik-141/safari141.py test-animacie/balik-141/test 8987 test-animacie/vysledky/balik-141 | tee test-animacie/vysledky/balik-141/safari-mac.txt
+      - run: python test-animacie/balik-141/ios/beh-ios141.py test-animacie/balik-141/test 8988 test-animacie/vysledky/balik-141 | tee test-animacie/vysledky/balik-141/ios.txt
       - name: Výsledky do repozitára
         if: always()
         run: |
