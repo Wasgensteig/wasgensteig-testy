@@ -1,0 +1,47 @@
+ProductName:		macOS, ProductVersion:		26.7.2, BuildVersion:		25G332
+safari-mac 1280 test-sadzba-v-priestore: šírka 18.688 em (príspevok 18.684 em), stĺpec 24.00 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.1 px, pravý okraj textu 18.684 em mierka 1 odstup 1, vsuvky/náhrady/okraj 4 – OK
+safari-mac 1280 test-stlpce: šírka 24.000 em (príspevok 7.836 em), stĺpec 24.00 em, stred +0.00 px, text vľavo 0.0 px vpravo 444.5 px, pravý okraj textu 7.836 em mierka 1 odstup 1 – CHYBA: blok-sadzby nenastavený
+safari-mac 1280 test-vsuvka-na-konci-riadku: šírka 18.018 em (príspevok 18.018 em), stĺpec 24.00 em, stred +0.00 px, text vľavo 0.0 px vpravo -0.0 px, pravý okraj textu 18.018 em, vsuvky/náhrady/okraj 1 – OK
+safari-mac 1280 test-nahrada-okraje: šírka 17.721 em (príspevok 17.721 em), stĺpec 24.00 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 17.721 em, vsuvky/náhrady/okraj 13 – OK
+safari-mac 1280 inspiracia: šírka 8.472 em, stĺpec 24.00 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 8.472 em – OK
+safari-mac 1280 spro-100ty: šírka 8.774 em, stĺpec 24.00 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 8.774 em – OK
+safari-mac 1280 okienko: šírka 24.000 em, stĺpec 24.00 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 24.000 em – OK
+safari-mac 1280 luby-pan: šírka 7.924 em, stĺpec 24.00 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 7.924 em, vsuvky/náhrady/okraj 2 – OK
+safari-mac 1280 sila: šírka 11.271 em, stĺpec 24.00 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 11.271 em – OK
+safari-mac 1180 test-sadzba-v-priestore: šírka 18.688 em (príspevok 18.684 em), stĺpec 24.00 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.1 px, pravý okraj textu 18.684 em mierka 1 odstup 1, vsuvky/náhrady/okraj 4 – OK
+safari-mac 1180 test-stlpce: šírka 24.000 em (príspevok 7.836 em), stĺpec 24.00 em, stred +0.00 px, text vľavo 0.0 px vpravo 355.6 px, pravý okraj textu 7.836 em mierka 1 odstup 1 – CHYBA: blok-sadzby nenastavený
+safari-mac 1180 test-vsuvka-na-konci-riadku: šírka 18.018 em (príspevok 18.018 em), stĺpec 24.00 em, stred +0.00 px, text vľavo 0.0 px vpravo -0.0 px, pravý okraj textu 18.019 em, vsuvky/náhrady/okraj 1 – OK
+safari-mac 1180 test-nahrada-okraje: šírka 17.722 em (príspevok 17.721 em), stĺpec 24.00 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 17.721 em, vsuvky/náhrady/okraj 13 – OK
+safari-mac 1180 inspiracia: šírka 8.472 em, stĺpec 24.00 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 8.472 em – OK
+safari-mac 1180 spro-100ty: šírka 8.774 em, stĺpec 24.00 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 8.774 em – OK
+safari-mac 1180 okienko: šírka 24.000 em, stĺpec 24.00 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 24.000 em – OK
+safari-mac 1180 luby-pan: šírka 7.924 em, stĺpec 24.00 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 7.924 em, vsuvky/náhrady/okraj 2 – OK
+safari-mac 1180 sila: šírka 11.271 em, stĺpec 24.00 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 11.271 em – OK
+safari-mac 768 test-sadzba-v-priestore: šírka 18.688 em (príspevok 18.684 em), stĺpec 24.00 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.1 px, pravý okraj textu 18.684 em mierka 1 odstup 1, vsuvky/náhrady/okraj 4 – OK
+safari-mac 768 test-stlpce: šírka 24.000 em (príspevok 7.836 em), stĺpec 24.00 em, stred +0.00 px, text vľavo 0.0 px vpravo 355.6 px, pravý okraj textu 7.836 em mierka 1 odstup 1 – CHYBA: blok-sadzby nenastavený
+safari-mac 768 test-vsuvka-na-konci-riadku: šírka 18.018 em (príspevok 18.018 em), stĺpec 24.00 em, stred +0.00 px, text vľavo 0.0 px vpravo -0.0 px, pravý okraj textu 18.019 em, vsuvky/náhrady/okraj 1 – OK
+safari-mac 768 test-nahrada-okraje: šírka 17.722 em (príspevok 17.721 em), stĺpec 24.00 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 17.721 em, vsuvky/náhrady/okraj 13 – OK
+safari-mac 768 inspiracia: šírka 8.472 em, stĺpec 24.00 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 8.472 em – OK
+safari-mac 768 spro-100ty: šírka 8.774 em, stĺpec 24.00 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 8.774 em – OK
+safari-mac 768 okienko: šírka 24.000 em, stĺpec 24.00 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 24.000 em – OK
+safari-mac 768 luby-pan: šírka 7.924 em, stĺpec 24.00 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 7.924 em, vsuvky/náhrady/okraj 2 – OK
+safari-mac 768 sila: šírka 11.271 em, stĺpec 24.00 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 11.271 em – OK
+safari-mac 390 test-sadzba-v-priestore: šírka 17.500 em (príspevok 18.684 em), stĺpec 17.50 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 17.500 em mierka 1 odstup 1, vsuvky/náhrady/okraj 4 – OK
+safari-mac 390 test-stlpce: šírka 17.500 em (príspevok 7.836 em), stĺpec 17.50 em, stred +0.00 px, text vľavo 0.0 px vpravo 193.3 px, pravý okraj textu 7.836 em mierka 1 odstup 1 – CHYBA: blok-sadzby nenastavený
+safari-mac 390 test-vsuvka-na-konci-riadku: šírka 17.500 em (príspevok 18.018 em), stĺpec 17.50 em, stred +0.00 px, text vľavo -0.0 px vpravo 0.0 px, pravý okraj textu 17.500 em, vsuvky/náhrady/okraj 1 – OK
+safari-mac 390 test-nahrada-okraje: šírka 17.500 em (príspevok 17.721 em), stĺpec 17.50 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 17.500 em, vsuvky/náhrady/okraj 13 – OK
+safari-mac 390 inspiracia: šírka 8.473 em, stĺpec 17.50 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 8.472 em – OK
+safari-mac 390 spro-100ty: šírka 8.774 em, stĺpec 17.50 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 8.774 em – OK
+safari-mac 390 okienko: šírka 17.500 em, stĺpec 17.50 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 17.500 em – OK
+safari-mac 390 luby-pan: šírka 7.924 em, stĺpec 17.50 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 7.924 em, vsuvky/náhrady/okraj 2 – OK
+safari-mac 390 sila: šírka 11.271 em, stĺpec 17.50 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 11.271 em – OK
+safari-mac 360 test-sadzba-v-priestore: šírka 16.000 em (príspevok 18.684 em), stĺpec 16.00 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 15.999 em mierka 1 odstup 0.704, vsuvky/náhrady/okraj 4 – OK
+safari-mac 360 test-stlpce: šírka 16.000 em (príspevok 7.836 em), stĺpec 16.00 em, stred +0.00 px, text vľavo 0.0 px vpravo 163.3 px, pravý okraj textu 7.836 em mierka 1 odstup 1 – CHYBA: blok-sadzby nenastavený
+safari-mac 360 test-vsuvka-na-konci-riadku: šírka 16.000 em (príspevok 18.018 em), stĺpec 16.00 em, stred +0.00 px, text vľavo -0.0 px vpravo 0.0 px, pravý okraj textu 16.000 em, vsuvky/náhrady/okraj 1 – OK
+safari-mac 360 test-nahrada-okraje: šírka 16.000 em (príspevok 17.721 em), stĺpec 16.00 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 16.000 em, vsuvky/náhrady/okraj 13 – OK
+safari-mac 360 inspiracia: šírka 8.473 em, stĺpec 16.00 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 8.472 em – OK
+safari-mac 360 spro-100ty: šírka 8.774 em, stĺpec 16.00 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 8.774 em – OK
+safari-mac 360 okienko: šírka 16.000 em, stĺpec 16.00 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 16.000 em – OK
+safari-mac 360 luby-pan: šírka 7.924 em, stĺpec 16.00 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 7.924 em, vsuvky/náhrady/okraj 2 – OK
+safari-mac 360 sila: šírka 11.271 em, stĺpec 16.00 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 11.271 em – OK
+safari-mac balík 1.41: chýb 5

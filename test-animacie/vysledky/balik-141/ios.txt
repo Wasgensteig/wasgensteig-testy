@@ -1,0 +1,21 @@
+ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPhone 17e
+ios iPhone_17e test-sadzba-v-priestore: šírka 17.500 em (príspevok 18.684 em), stĺpec 17.50 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 17.500 em mierka 1 odstup 1, vsuvky/náhrady/okraj 4 – OK
+ios iPhone_17e test-stlpce: šírka 7.871 em (príspevok 7.836 em), stĺpec 17.50 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.7 px, pravý okraj textu 7.836 em mierka 1 odstup 1 – OK
+ios iPhone_17e test-vsuvka-na-konci-riadku: šírka 17.500 em (príspevok 18.018 em), stĺpec 17.50 em, stred +0.00 px, text vľavo -0.0 px vpravo 0.0 px, pravý okraj textu 17.500 em, vsuvky/náhrady/okraj 1 – OK
+ios iPhone_17e test-nahrada-okraje: šírka 17.500 em (príspevok 17.721 em), stĺpec 17.50 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 17.500 em, vsuvky/náhrady/okraj 13 – OK
+ios iPhone_17e inspiracia: šírka 8.473 em, stĺpec 17.50 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 8.472 em – OK
+ios iPhone_17e spro-100ty: šírka 8.774 em, stĺpec 17.50 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 8.774 em – OK
+ios iPhone_17e okienko: šírka 17.500 em, stĺpec 17.50 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 17.500 em – OK
+ios iPhone_17e luby-pan: šírka 7.924 em, stĺpec 17.50 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 7.924 em, vsuvky/náhrady/okraj 2 – OK
+ios iPhone_17e sila: šírka 11.271 em, stĺpec 17.50 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 11.271 em – OK
+ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPad Air 13-inch (M4)
+ios iPad_Air_13-inch_(M4) test-sadzba-v-priestore: šírka 18.688 em (príspevok 18.684 em), stĺpec 24.00 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.1 px, pravý okraj textu 18.684 em mierka 1 odstup 1, vsuvky/náhrady/okraj 4 – OK
+ios iPad_Air_13-inch_(M4) test-stlpce: šírka 7.871 em (príspevok 7.836 em), stĺpec 24.00 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.8 px, pravý okraj textu 7.836 em mierka 1 odstup 1 – OK
+ios iPad_Air_13-inch_(M4) test-vsuvka-na-konci-riadku: šírka 18.018 em (príspevok 18.018 em), stĺpec 24.00 em, stred +0.00 px, text vľavo 0.0 px vpravo -0.0 px, pravý okraj textu 18.019 em, vsuvky/náhrady/okraj 1 – OK
+ios iPad_Air_13-inch_(M4) test-nahrada-okraje: šírka 17.722 em (príspevok 17.721 em), stĺpec 24.00 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 17.721 em, vsuvky/náhrady/okraj 13 – OK
+ios iPad_Air_13-inch_(M4) inspiracia: šírka 8.472 em, stĺpec 24.00 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 8.472 em – OK
+ios iPad_Air_13-inch_(M4) spro-100ty: šírka 8.774 em, stĺpec 24.00 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 8.774 em – OK
+ios iPad_Air_13-inch_(M4) okienko: šírka 24.000 em, stĺpec 24.00 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 24.000 em – OK
+ios iPad_Air_13-inch_(M4) luby-pan: šírka 7.924 em, stĺpec 24.00 em, stred -0.01 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 7.924 em, vsuvky/náhrady/okraj 2 – OK
+ios iPad_Air_13-inch_(M4) sila: šírka 11.271 em, stĺpec 24.00 em, stred +0.00 px, text vľavo 0.0 px vpravo 0.0 px, pravý okraj textu 11.271 em – OK
+ios balík 1.41: chýb 0
