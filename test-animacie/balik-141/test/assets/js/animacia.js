@@ -2006,7 +2006,9 @@
   // štart až po rozložení vsuviek (skript Grafiky ich prepočíta pri load a po načítaní písma)
   function start() {
     var pisma = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    pisma.then(function () { requestAnimationFrame(function () { blokSadzby(); pripravStranku(); }); });
+    // blokSadzby bez čakania na snímku: Safari na Macu v zakrytom okne snímky (requestAnimationFrame) neposiela
+    // a text so stĺpcami by ostal cez celú šírku (skúška 1.41, 7. 12. 2026)
+    pisma.then(function () { blokSadzby(); requestAnimationFrame(pripravStranku); });
   }
   // Text so stĺpcami na stred (Grafika 1.41, rovnako ako príspevok): blok je široký ako najdlhší riadok (názov
   // alebo verš so stĺpcami, schodom aj odsadením). Samo CSS to nevie – skript Grafiky meria dostupnú šírku podľa
