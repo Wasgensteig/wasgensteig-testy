@@ -1,0 +1,57 @@
+ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPhone 17
+  iPhone_17 Safari: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1
+  iPhone_17 /sk/texty/usne/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [615, 714, 714] (hore, dole, výška okna), okno 714
+OK    ios-safari iPhone_17 /sk/texty/usne/: strana 91.2–714 (svh 714, okno 714), pätička 714, v strede 147.4/147.4; druh „aforizmus“ 5.263 em pri 18 px (loaded)
+  iPhone_17 /sk/texty/zlost/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [615, 714, 714] (hore, dole, výška okna), okno 714
+OK    ios-safari iPhone_17 /sk/texty/zlost/: strana 91.2–714 (svh 714, okno 714), pätička 714, v strede 116.4/116.4; druh „epigram“ 4.07 em pri 18 px (loaded)
+  iPhone_17 /sk/texty/sloboda/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [615, 714, 714] (hore, dole, výška okna), okno 714
+OK    ios-safari iPhone_17 /sk/texty/sloboda/: strana 91.2–714 (svh 714, okno 714), pätička 714, v strede 131.9/131.9; druh „palimpsest“ 5.466 em pri 18 px (loaded)
+  iPhone_17 /sk/texty/slnko-zhaslo/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [615, 714, 714] (hore, dole, výška okna), okno 714
+OK    ios-safari iPhone_17 /sk/texty/slnko-zhaslo/: strana 91.2–714 (svh 714, okno 714), pätička 714, v strede 147.4/147.4; druh „oživená fráza“ 7.189 em pri 18 px (loaded)
+  iPhone_17 /sk/texty/meditacia/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [614, 714, 714] (hore, dole, výška okna), okno 714
+OK    ios-safari iPhone_17 /sk/texty/meditacia/: strana 91.2–1049.2 (svh 714, okno 714), pätička 1049.2, dlhý text 0/0; druh „báseň“ 2.883 em pri 18 px (loaded)
+  iPhone_17 /sk/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [615, 714, 714] (hore, dole, výška okna), okno 714
+OK    ios-safari iPhone_17 /sk/: bez zmeny rozloženia (min-height auto, main 91.2–1361)
+  iPhone_17 /sk/den/2026-12-09/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [615, 714, 714] (hore, dole, výška okna), okno 714
+OK    ios-safari iPhone_17 /sk/den/2026-12-09/: bez zmeny rozloženia (min-height auto, main 91.2–853); druh „aforizmus“ 5.263 em pri 18 px (loaded)
+OK    ios-app iPhone_17 /sk/texty/usne/: strana 91.2–874 (svh 874, okno 874), pätička 874, v strede 227.4/227.4; druh „aforizmus“ 5.263 em pri 18 px (loaded)
+OK    ios-app tlač iPhone_17 /sk/texty/usne/: strán 1 (má byť 1)
+OK    ios-app iPhone_17 /sk/texty/zlost/: strana 91.2–874 (svh 874, okno 874), pätička 874, v strede 196.4/196.4; druh „epigram“ 4.07 em pri 18 px (loaded)
+OK    ios-app tlač iPhone_17 /sk/texty/zlost/: strán 1 (má byť 1)
+OK    ios-app iPhone_17 /sk/texty/sloboda/: strana 91.2–874 (svh 874, okno 874), pätička 874, v strede 211.9/211.9; druh „palimpsest“ 5.466 em pri 18 px (loaded)
+OK    ios-app tlač iPhone_17 /sk/texty/sloboda/: strán 1 (má byť 1)
+OK    ios-app iPhone_17 /sk/texty/slnko-zhaslo/: strana 91.2–874 (svh 874, okno 874), pätička 874, v strede 227.4/227.4; druh „oživená fráza“ 7.189 em pri 18 px (loaded)
+OK    ios-app tlač iPhone_17 /sk/texty/slnko-zhaslo/: strán 1 (má byť 1)
+OK    ios-app iPhone_17 /sk/texty/meditacia/: strana 91.2–1049.2 (svh 874, okno 874), pätička 1049.2, dlhý text 0/0; druh „báseň“ 2.883 em pri 18 px (loaded)
+OK    ios-app tlač iPhone_17 /sk/texty/meditacia/: strán 2
+OK    ios-app iPhone_17 /sk/: bez zmeny rozloženia (min-height auto, main 91.2–1521)
+OK    ios-app iPhone_17 /sk/den/2026-12-09/: bez zmeny rozloženia (min-height auto, main 91.2–853); druh „aforizmus“ 5.263 em pri 18 px (loaded)
+ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPad (A16)
+  iPad_A16 Safari: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15
+  iPad_A16 /sk/texty/usne/: okno 1094 × 820, svh 1094, lvh 1123, dvh 1094, visualViewport [820, 1094]; po posunutí pätička [988, 1094, 1094] (hore, dole, výška okna), okno 1094
+OK    ios-safari iPad_A16 /sk/texty/usne/: strana 111–1094 (svh 1094, okno 1094), pätička 1094, v strede 313/313; druh „aforizmus“ 5.263 em pri 19.799999 px (loaded)
+  iPad_A16 /sk/texty/zlost/: okno 1048 × 820, svh 1048, lvh 1123, dvh 1048, visualViewport [820, 1048]; po posunutí pätička [942, 1048, 1048] (hore, dole, výška okna), okno 1048
+OK    ios-safari iPad_A16 /sk/texty/zlost/: strana 111–1048 (svh 1048, okno 1048), pätička 1048, v strede 256/256; druh „epigram“ 4.07 em pri 19.799999 px (loaded)
+  iPad_A16 /sk/texty/sloboda/: okno 1048 × 820, svh 1048, lvh 1123, dvh 1048, visualViewport [820, 1048]; po posunutí pätička [942, 1048, 1048] (hore, dole, výška okna), okno 1048
+OK    ios-safari iPad_A16 /sk/texty/sloboda/: strana 111–1048 (svh 1048, okno 1048), pätička 1048, v strede 273/273; druh „palimpsest“ 5.466 em pri 19.799999 px (loaded)
+  iPad_A16 /sk/texty/slnko-zhaslo/: okno 1048 × 820, svh 1048, lvh 1123, dvh 1048, visualViewport [820, 1048]; po posunutí pätička [942, 1048, 1048] (hore, dole, výška okna), okno 1048
+OK    ios-safari iPad_A16 /sk/texty/slnko-zhaslo/: strana 111–1048 (svh 1048, okno 1048), pätička 1048, v strede 289.7/289.8; druh „oživená fráza“ 7.189 em pri 19.799999 px (loaded)
+  iPad_A16 /sk/texty/meditacia/: okno 1048 × 820, svh 1048, lvh 1123, dvh 1048, visualViewport [820, 1048]; po posunutí pätička [943, 1048, 1048] (hore, dole, výška okna), okno 1048
+OK    ios-safari iPad_A16 /sk/texty/meditacia/: strana 111–1159.5 (svh 1048, okno 1048), pätička 1159.5, dlhý text 0/0; druh „báseň“ 2.883 em pri 19.799999 px (loaded)
+  iPad_A16 /sk/: okno 1048 × 820, svh 1048, lvh 1123, dvh 1048, visualViewport [820, 1048]; po posunutí pätička [942, 1048, 1048] (hore, dole, výška okna), okno 1048
+OK    ios-safari iPad_A16 /sk/: bez zmeny rozloženia (min-height auto, main 111–1742)
+  iPad_A16 /sk/den/2026-12-09/: okno 1048 × 820, svh 1048, lvh 1123, dvh 1048, visualViewport [820, 1048]; po posunutí pätička [942, 1048, 1048] (hore, dole, výška okna), okno 1048
+OK    ios-safari iPad_A16 /sk/den/2026-12-09/: bez zmeny rozloženia (min-height auto, main 111–942.2); druh „aforizmus“ 5.263 em pri 19.799999 px (loaded)
+OK    ios-app iPad_A16 /sk/texty/usne/: strana 111–1180 (svh 1180, okno 1180), pätička 1180, v strede 356/356; druh „aforizmus“ 5.263 em pri 19.799999 px (loaded)
+CHYBA ios-app tlač iPad_A16 /sk/texty/usne/: strán 2 (má byť 1)
+OK    ios-app iPad_A16 /sk/texty/zlost/: strana 111–1180 (svh 1180, okno 1180), pätička 1180, v strede 322/322; druh „epigram“ 4.07 em pri 19.799999 px (loaded)
+CHYBA ios-app tlač iPad_A16 /sk/texty/zlost/: strán 2 (má byť 1)
+OK    ios-app iPad_A16 /sk/texty/sloboda/: strana 111–1180 (svh 1180, okno 1180), pätička 1180, v strede 339/339; druh „palimpsest“ 5.466 em pri 19.799999 px (loaded)
+CHYBA ios-app tlač iPad_A16 /sk/texty/sloboda/: strán 2 (má byť 1)
+OK    ios-app iPad_A16 /sk/texty/slnko-zhaslo/: strana 111–1180 (svh 1180, okno 1180), pätička 1180, v strede 355.7/355.8; druh „oživená fráza“ 7.189 em pri 19.799999 px (loaded)
+CHYBA ios-app tlač iPad_A16 /sk/texty/slnko-zhaslo/: strán 2 (má byť 1)
+OK    ios-app iPad_A16 /sk/texty/meditacia/: strana 111–1180 (svh 1180, okno 1180), pätička 1180, v strede 10.2/10.2; druh „báseň“ 2.883 em pri 19.799999 px (loaded)
+OK    ios-app tlač iPad_A16 /sk/texty/meditacia/: strán 2
+OK    ios-app iPad_A16 /sk/: bez zmeny rozloženia (min-height auto, main 111–1874)
+OK    ios-app iPad_A16 /sk/den/2026-12-09/: bez zmeny rozloženia (min-height auto, main 111–1074.2); druh „aforizmus“ 5.263 em pri 19.799999 px (loaded)
+ios: chýb 4
