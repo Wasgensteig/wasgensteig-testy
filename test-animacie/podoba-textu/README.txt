@@ -1,0 +1,10 @@
+Podoba stránky textu (Grafika 8. 12. 2026, návrh „Výber“ – vybral Michael): druh textu kapitálkami písmom Wasgensteig Kapitalky
+(0,9 em), krátky text v strede medzi čiarou záhlavia a listovaním, strana s textom cez celú obrazovku (100svh) a pätička pod ňou.
+Úvod, obsah, Autor, stránky druhov a stránka dňa sa nemenia. Pri tlači sa strana na celú obrazovku vypne (pätička ostane na liste).
+test = web 9. 12. 2026 (po zmene, pred zverejnením), len zverejnené texty, bez právnych stránok.
+vzor.py: meranie a vyhodnotenie (spodok strany = 100svh, pätička hneď pod ňou, medzera nad a pod textom rovnaká, druh
+         v Kapitalkách 0,9 em so šírkou slova podľa písma, stránky bez listovania bez min-height).
+podoba.py (Playwright: chromium, firefox, webkit + iPhone 15 v WebKite; Firefox aj tlač), safari-mac.py (Safari na Macu, okno
+s výškou, safari-davka-vyska.swift; tlač ../tlac-safari.swift), ios.py (iPhone a iPad: skutočné Safari s lištami cez simctl openurl,
+meranie pošle stránka serveru, snímky hore a dole; WKWebView cez celú obrazovku ako aplikácia na ploche a tlač).
+Chromium lokálne 9. 12. 2026: chýb 0; tlač krátkeho textu 1 strana (bez vypnutia by pätička odišla na 2. list).
