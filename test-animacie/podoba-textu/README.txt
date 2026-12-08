@@ -7,4 +7,6 @@ vzor.py: meranie a vyhodnotenie (spodok strany = 100svh, pätička hneď pod ňo
 podoba.py (Playwright: chromium, firefox, webkit + iPhone 15 v WebKite; Firefox aj tlač), safari-mac.py (Safari na Macu, okno
 s výškou, safari-davka-vyska.swift; tlač ../tlac-safari.swift), ios.py (iPhone a iPad: skutočné Safari s lištami cez simctl openurl,
 meranie pošle stránka serveru, snímky hore a dole; WKWebView cez celú obrazovku ako aplikácia na ploche a tlač).
-Chromium lokálne 9. 12. 2026: chýb 0; tlač krátkeho textu 1 strana (bez vypnutia by pätička odišla na 2. list).
+Tlač má ostať ako pred zmenou: porovnáva sa s tlačou so štýlom pred zmenou (styl-pred.css, adresy /__pred/…, vzor.py).
+Prvý beh 9. 12.: obrazovka bez chýb všade; tlač so stredom a bez min-height: Firefox dlhý text na 3 listy, Safari krátky na 2 →
+na webe sa tlač vrátila k doterajšej podobe (text hore, listovanie dole).

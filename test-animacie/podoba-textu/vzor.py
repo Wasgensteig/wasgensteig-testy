@@ -92,3 +92,33 @@ def vyhodnot(meno, s, m, out, tol=0.75):
         info.append(f"druh „{d}“ {m['druhEm']} em pri {m['druhPx']} px ({m['kapitalky']})")
     out(("CHYBA " if chyby else "OK    ") + f"{meno} {s}: " + "; ".join(chyby + info))
     return 1 if chyby else 0
+
+
+# Tlač: má ostať ako pred zmenou (Grafika rieši len obrazovku). Na porovnanie sa tie isté stránky vytlačia aj so štýlom
+# webu pred zmenou (styl-pred.css = styl.css z 8. 12. 2026, commit 2120912), adresy /__pred/sk/texty/<text>/.
+TLAC = [("usne", "Ušné"), ("zlost", "Zlosť"), ("sloboda", "Sloboda"), ("meditacia", "Meditácia")]
+
+
+def pridaj_pred(W):
+    """Do kópie skúšobného webu W pridá stránky na tlač so starým štýlom."""
+    import os, shutil
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "styl-pred.css"), os.path.join(W, "assets/css/styl-pred.css"))
+    for s, _ in TLAC:
+        h = open(f"{W}/sk/texty/{s}/index.html", encoding="utf-8").read()
+        h2 = h.replace('href="/assets/css/styl.css', 'href="/assets/css/styl-pred.css')
+        assert h2 != h
+        os.makedirs(f"{W}/__pred/sk/texty/{s}", exist_ok=True)
+        open(f"{W}/__pred/sk/texty/{s}/index.html", "w", encoding="utf-8").write(h2)
+
+
+def vyhodnot_tlac(meno, s, nazov, pdf_po, pdf_pred, out):
+    """Porovná tlač po zmene s tlačou pred zmenou: rovnaký počet listov, názov na 1. liste, pätička na poslednom."""
+    import pymupdf
+    po, pred = pymupdf.open(pdf_po), pymupdf.open(pdf_pred)
+    po[0].get_pixmap(dpi=60).save(pdf_po[:-4] + ".png")
+    chyby = []
+    if len(po) != len(pred): chyby.append(f"listov {len(po)}, pred zmenou {len(pred)}")
+    if nazov not in po[0].get_text(): chyby.append("na 1. liste nie je text")
+    if "Impressum" not in po[-1].get_text(): chyby.append("pätička nie je na poslednom liste")
+    out(("CHYBA " if chyby else "OK    ") + f"{meno} tlač {s}: listov {len(po)} (pred zmenou {len(pred)})" + ("; " + "; ".join(chyby) if chyby else ""))
+    return 1 if chyby else 0

@@ -5,14 +5,14 @@
    python ios.py <skúšobný web> <port> <výstup>"""
 import functools, http.server, json, os, shutil, subprocess, sys, tempfile, threading, time
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
-from vzor import JS, STRANKY_IOS, vyhodnot, kluc
+from vzor import JS, STRANKY_IOS, TLAC, vyhodnot, pridaj_pred, kluc
 from PIL import Image
 A132 = os.path.join(D, "..", "balik-132", "ios")
 ROOT, PORT, OUT = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); os.makedirs(OUT, exist_ok=True)
 out = lambda x: print(x, flush=True)
 
 # Kópia skúšobného webu so skriptom, ktorý pošle meranie (len v tejto dočasnej kópii; bez sw.js, aby nič nebolo z vyrovnávacej pamäte).
-W = os.path.join(tempfile.mkdtemp(), "web"); shutil.copytree(ROOT, W)
+W = os.path.join(tempfile.mkdtemp(), "web"); shutil.copytree(ROOT, W); pridaj_pred(W)
 if os.path.exists(f"{W}/sw.js"): os.remove(f"{W}/sw.js")
 open(f"{W}/__meranie.js", "w").write("""(function () {
   var meraj = %s;
@@ -124,8 +124,8 @@ for d in zariadenia:
     # B) WKWebView cez celú obrazovku a tlač (skript merania v stránke tu len čaká, stránku neposúva)
     stav["posun"] = False
     sh("xcrun", "simctl", "install", U, APP)
-    for s in STRANKY_IOS:
-        args = ["xcrun", "simctl", "launch", "--console-pty", "--terminate-running-process", U, BID, f"http://127.0.0.1:{PORT}{s}", JS,
+    def spust(cesta):
+        args = ["xcrun", "simctl", "launch", "--console-pty", "--terminate-running-process", U, BID, f"http://127.0.0.1:{PORT}{cesta}", JS,
                 "window.scrollTo(0, 0); 'ok'", "window.scrollTo(0, document.documentElement.scrollHeight); 'ok'"]
         p = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         t0 = time.time(); meranie = None; strany = None
@@ -133,11 +133,14 @@ for d in zariadenia:
             riadok = riadok.strip()
             if riadok.startswith("MERANIE "): meranie = json.loads(riadok[8:])
             elif riadok.startswith("TLAC_HOTOVO"): strany = int(riadok.split("strany=")[1].split()[0])
-            elif riadok and not riadok.startswith(("OBRAZOVKA", "NACITAVAM")): out(f"  {meno} {s}: {riadok[:300]}")
+            elif riadok and not riadok.startswith(("OBRAZOVKA", "NACITAVAM")): out(f"  {meno} {cesta}: {riadok[:300]}")
             if riadok.startswith("TLAC_HOTOVO") or time.time() - t0 > 200: break
         try: p.wait(timeout=20)
         except subprocess.TimeoutExpired: p.kill()
-        kont = sh("xcrun", "simctl", "get_app_container", U, BID, "data").strip()
+        return meranie, strany, sh("xcrun", "simctl", "get_app_container", U, BID, "data").strip()
+    tlacene = {f"/sk/texty/{t}/": t for t, _ in TLAC}
+    for s in STRANKY_IOS:
+        meranie, strany, kont = spust(s)
         for n in (1, 2):
             f = f"{kont}/Documents/obrazovka{n}.png"
             if os.path.exists(f) and s.startswith("/sk/texty/"):
@@ -145,13 +148,11 @@ for d in zariadenia:
                 im = Image.open(ciel); im.thumbnail((im.width // 2, im.height // 2)); im.save(ciel, optimize=True)
         if meranie is None: out(f"CHYBA ios-app {meno} {s}: bez merania"); zle += 1; continue
         zle += vyhodnot(f"ios-app {meno}", s, meranie, out)
-        if s.startswith("/sk/texty/"):
-            pdf = f"{kont}/Documents/tlac.pdf"
-            if os.path.exists(pdf) and s != "/sk/texty/meditacia/": shutil.copy(pdf, f"{OUT}/ios-tlac-{meno}-{kluc(s)}.pdf")
-            kratky = s != "/sk/texty/meditacia/"
-            ok = strany is not None and (not kratky or strany == 1)
+        if s in tlacene:   # tlač (UIPrintPageRenderer, A4) po zmene a so štýlom pred zmenou: rovnaký počet listov
+            _, pred, _ = spust(f"/__pred{s}")
+            ok = strany is not None and strany == pred
             zle += 0 if ok else 1
-            out(("OK    " if ok else "CHYBA ") + f"ios-app tlač {meno} {s}: strán {strany}" + (" (má byť 1)" if kratky else ""))
+            out(("OK    " if ok else "CHYBA ") + f"ios-app {meno} tlač {tlacene[s]}: listov {strany} (pred zmenou {pred})")
     sh("xcrun", "simctl", "shutdown", U, check=False)
 out(f"ios: chýb {zle}")
 srv.shutdown()

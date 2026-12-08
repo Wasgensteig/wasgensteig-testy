@@ -1,12 +1,13 @@
 """Safari na Macu (systémový WebKit, WKWebView): podoba stránky textu v štyroch oknách (safari-davka-vyska.swift) a tlač
    krátkeho a dlhého textu (../tlac-safari.swift). python safari-mac.py <skúšobný web> <port> <výstup>"""
-import functools, http.server, json, os, subprocess, sys, threading
+import functools, http.server, json, os, shutil, subprocess, sys, tempfile, threading
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
-from vzor import JS, STRANKY, OKNA, vyhodnot, kluc
+from vzor import JS, STRANKY, OKNA, TLAC, vyhodnot, vyhodnot_tlac, pridaj_pred, kluc
 ROOT, PORT, OUT = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); os.makedirs(OUT, exist_ok=True)
+W = os.path.join(tempfile.mkdtemp(), "web"); shutil.copytree(ROOT, W); pridaj_pred(W)
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
-srv = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), functools.partial(Q, directory=ROOT)); threading.Thread(target=srv.serve_forever, daemon=True).start()
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), functools.partial(Q, directory=W)); threading.Thread(target=srv.serve_forever, daemon=True).start()
 out = lambda x: print(x, flush=True)
 out(subprocess.run(["sw_vers"], capture_output=True, text=True).stdout.strip().replace("\n", ", "))
 SNIMKY = ("/sk/texty/usne/", "/sk/texty/sloboda/", "/sk/texty/meditacia/", "/sk/")
@@ -27,19 +28,18 @@ for i, (okno, s) in enumerate(mena):
     if i not in vys: out(f"CHYBA safari-mac {okno} {s}: bez výsledku"); zle += 1; continue
     zle += vyhodnot(f"safari-mac {okno}", s, vys[i], out)
 
-# Tlač (A4, okraje 36 pt): krátky text na jednu stranu, pätička nesmie odísť na ďalší list.
-import pymupdf
-for s, strany in (("usne", 1), ("zlost", 1), ("sloboda", 1), ("meditacia", None)):
-    pdf = os.path.join(OUT, f"safari-mac-tlac-{s}.pdf")
+# Tlač (A4, okraje 36 pt) po zmene a so štýlom pred zmenou: má byť rovnaká.
+def tlac(cesta, pdf):
     try:
-        t = subprocess.run(["swift", os.path.join(D, "..", "tlac-safari.swift"), f"http://127.0.0.1:{PORT}/sk/texty/{s}/", pdf, "1", "2.5", "0"],
+        t = subprocess.run(["swift", os.path.join(D, "..", "tlac-safari.swift"), f"http://127.0.0.1:{PORT}{cesta}", pdf, "1", "2.5", "0"],
                            capture_output=True, text=True, timeout=240)
     except subprocess.TimeoutExpired:
-        out(f"CHYBA safari-mac tlač {s}: čas vypršal"); zle += 1; continue
-    if not os.path.exists(pdf): out(f"CHYBA safari-mac tlač {s}: bez PDF {t.stdout[-300:]} {t.stderr[-300:]}"); zle += 1; continue
-    doc = pymupdf.open(pdf); doc[0].get_pixmap(dpi=60).save(pdf[:-4] + ".png")
-    n = len(doc); ok = (strany is None or n == strany) and "Impressum" in doc[-1].get_text()
-    zle += 0 if ok else 1
-    out(("OK    " if ok else "CHYBA ") + f"safari-mac tlač {s}: strán {n}" + ("" if strany is None else f" (má byť {strany})"))
+        return "čas vypršal"
+    return None if os.path.exists(pdf) else f"bez PDF {t.stdout[-300:]} {t.stderr[-300:]}"
+for s, nazov in TLAC:
+    po, pred = os.path.join(OUT, f"safari-mac-tlac-{s}.pdf"), os.path.join(OUT, f"safari-mac-tlac-pred-{s}.pdf")
+    chyba = tlac(f"/sk/texty/{s}/", po) or tlac(f"/__pred/sk/texty/{s}/", pred)
+    if chyba: out(f"CHYBA safari-mac tlač {s}: {chyba}"); zle += 1; continue
+    zle += vyhodnot_tlac("safari-mac", s, nazov, po, pred, out)
 out(f"safari-mac: chýb {zle}")
 srv.shutdown()

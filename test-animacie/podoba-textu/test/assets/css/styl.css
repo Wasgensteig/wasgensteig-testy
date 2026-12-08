@@ -980,8 +980,13 @@ ins.vsuvka.animacia-ramik::after {
   /* Firefox presunie celý text na ďalšiu stranu, keď sa text na prvú zmestí, ale spodný okraj
      pod ním už nie (Meditácia, Slobodná; zistené 29. 11. 2026). Pri tlači ho netreba. */
   main { padding-bottom: 0; }
-  /* Strana s textom cez celú obrazovku (min-height so 100vh) by pri tlači poslala pätičku na ďalší list. */
+  /* Strana s textom cez celú obrazovku a text v strede (Grafika 8. 12. 2026) platia len na obrazovke. Pri tlači
+     by min-height so 100vh poslala pätičku na ďalší list a Firefox by dlhý text s automatickým okrajom presunul
+     celý na druhý list (Meditácia: 3 listy, zistené 9. 12. 2026). Tlač ostáva ako doteraz: text hore,
+     listovanie dole na liste. */
   main:has(.listovanie) { min-height: auto; }
+  main:has(.listovanie) > .text { margin-block: 0; }
+  .listovanie { margin-top: auto; }
   .animacia-ciara::after,
   [data-animacia] .zakruzkovane::before,
   [data-animacia] ins.vsuvka,
