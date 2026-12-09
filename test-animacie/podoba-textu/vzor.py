@@ -104,16 +104,17 @@ def vyhodnot(meno, s, m, out, tol=0.75):
 TLAC = [("usne", "Ušné", "48", True), ("zlost", "Zlosť", "7", True), ("sloboda", "Sloboda", "24", True),
         ("meditacia", "Meditácia", "28", False)]
 V3 = "@media print { html { height: 100%; } body { min-height: 100%; } }"
+BLOK = " @media print { body { display: block; } main:has(.listovanie) { display: block; } }"
+SIRKA = " @media print { article.text:not(:has(.stlpec, .okraj)) { width: auto; } }"
 VARIANTY = {
-    # 1. kolo 9. 12.: v3-percenta opravilo Safari (krátky text na 1 list, číslo dole), Firefox Meditáciu nič
-    # (ani main ako blok) – vinníkom je body ako flex pri delení na listy.
+    # 1. kolo 9. 12.: v3-percenta opravilo Safari (krátky text na 1 list, číslo dole). 2. kolo: Firefox Meditáciu
+    # nepomohlo body ani main ako blok, ani mriežka. 3. kolo: obe ako blok naraz a staršie štýly webu (kedy to prestalo).
     "pred": None,
     "v3-percenta": V3,
-    "w1-firefox-blok": V3 + " @supports (-moz-appearance: none) { @media print { body { display: block; } } }",
-    "w2-blok-vsade": V3 + " @media print { body { display: block; } }",
-    "w3-mriezka": V3 + " @media print { body { display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: 100%; } }",
-    "w4-firefox-mriezka": V3 + " @supports (-moz-appearance: none) { @media print { body { display: grid; "
-                          "grid-template-rows: auto 1fr auto; grid-template-columns: 100%; } } }",
+    "x1-oba-blok": V3 + BLOK,
+    "x2-oba-blok-sirka": V3 + BLOK + SIRKA,
+    "h1-styl-pred-stredom": "SUBOR:styl-pred-stred.css",     # styl.css pred 97f3a6b (text na stred, 6. 12.)
+    "h2-styl-so-stredom": "SUBOR:styl-stred.css",            # styl.css v 97f3a6b
 }
 
 
@@ -123,7 +124,9 @@ def pridaj_varianty(W):
     zaklad = open(os.path.join(W, "assets/css/styl.css"), encoding="utf-8").read()
     for v, css in VARIANTY.items():
         cesta = os.path.join(W, f"assets/css/styl-{v}.css")
-        if css is None: shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "styl-pred.css"), cesta)
+        tu = os.path.dirname(os.path.abspath(__file__))
+        if css is None: shutil.copy(os.path.join(tu, "styl-pred.css"), cesta)
+        elif css.startswith("SUBOR:"): shutil.copy(os.path.join(tu, css[6:]), cesta)
         else: open(cesta, "w", encoding="utf-8").write(zaklad + "\n" + css + "\n")
         for t, *_ in TLAC:
             h = open(f"{W}/sk/texty/{t}/index.html", encoding="utf-8").read()
