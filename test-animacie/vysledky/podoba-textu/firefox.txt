@@ -66,26 +66,30 @@ OK    firefox 1440x900 /sk/den/2026-12-09/: bez zmeny rozloženia (min-height au
 firefox: chýb 0
 OK    firefox tlač usne: listov 1, číslo list 1 na 0.83
 VARIANT pred               firefox tlač usne: dobre listov 1, číslo list 1 na 0.83
-VARIANT v1-blok            firefox tlač usne: dobre listov 1, číslo list 1 na 0.38
-VARIANT v2-sirka           firefox tlač usne: dobre listov 1, číslo list 1 na 0.83
 VARIANT v3-percenta        firefox tlač usne: dobre listov 1, číslo list 1 na 0.83
-VARIANT v4-percenta-sirka  firefox tlač usne: dobre listov 1, číslo list 1 na 0.83
+VARIANT w1-firefox-blok    firefox tlač usne: dobre listov 1, číslo list 1 na 0.38
+VARIANT w2-blok-vsade      firefox tlač usne: dobre listov 1, číslo list 1 na 0.38
+VARIANT w3-mriezka         firefox tlač usne: dobre listov 1, číslo list 1 na 0.83
+VARIANT w4-firefox-mriezka firefox tlač usne: dobre listov 1, číslo list 1 na 0.83
 OK    firefox tlač zlost: listov 1, číslo list 1 na 0.83
 VARIANT pred               firefox tlač zlost: dobre listov 1, číslo list 1 na 0.83
-VARIANT v1-blok            firefox tlač zlost: dobre listov 1, číslo list 1 na 0.44
-VARIANT v2-sirka           firefox tlač zlost: dobre listov 1, číslo list 1 na 0.83
 VARIANT v3-percenta        firefox tlač zlost: dobre listov 1, číslo list 1 na 0.83
-VARIANT v4-percenta-sirka  firefox tlač zlost: dobre listov 1, číslo list 1 na 0.83
+VARIANT w1-firefox-blok    firefox tlač zlost: dobre listov 1, číslo list 1 na 0.44
+VARIANT w2-blok-vsade      firefox tlač zlost: dobre listov 1, číslo list 1 na 0.44
+VARIANT w3-mriezka         firefox tlač zlost: dobre listov 1, číslo list 1 na 0.83
+VARIANT w4-firefox-mriezka firefox tlač zlost: dobre listov 1, číslo list 1 na 0.83
 OK    firefox tlač sloboda: listov 1, číslo list 1 na 0.83
 VARIANT pred               firefox tlač sloboda: dobre listov 1, číslo list 1 na 0.83
-VARIANT v1-blok            firefox tlač sloboda: dobre listov 1, číslo list 1 na 0.41
-VARIANT v2-sirka           firefox tlač sloboda: dobre listov 1, číslo list 1 na 0.83
 VARIANT v3-percenta        firefox tlač sloboda: dobre listov 1, číslo list 1 na 0.83
-VARIANT v4-percenta-sirka  firefox tlač sloboda: dobre listov 1, číslo list 1 na 0.83
+VARIANT w1-firefox-blok    firefox tlač sloboda: dobre listov 1, číslo list 1 na 0.41
+VARIANT w2-blok-vsade      firefox tlač sloboda: dobre listov 1, číslo list 1 na 0.41
+VARIANT w3-mriezka         firefox tlač sloboda: dobre listov 1, číslo list 1 na 0.83
+VARIANT w4-firefox-mriezka firefox tlač sloboda: dobre listov 1, číslo list 1 na 0.83
 CHYBA firefox tlač meditacia: listov 3, číslo list 2 na 0.86; na 1. liste nie je text; pätička nie je na poslednom liste
 VARIANT pred               firefox tlač meditacia: zle   listov 3, číslo list 2 na 0.86; na 1. liste nie je text
-VARIANT v1-blok            firefox tlač meditacia: zle   listov 3, číslo list 2 na 0.86; na 1. liste nie je text; pätička nie je na poslednom liste
-VARIANT v2-sirka           firefox tlač meditacia: zle   listov 3, číslo list 2 na 0.86; na 1. liste nie je text; pätička nie je na poslednom liste
 VARIANT v3-percenta        firefox tlač meditacia: zle   listov 3, číslo list 2 na 0.86; na 1. liste nie je text; pätička nie je na poslednom liste
-VARIANT v4-percenta-sirka  firefox tlač meditacia: zle   listov 3, číslo list 2 na 0.86; na 1. liste nie je text; pätička nie je na poslednom liste
+VARIANT w1-firefox-blok    firefox tlač meditacia: zle   listov 3, číslo list 2 na 0.86; na 1. liste nie je text; pätička nie je na poslednom liste
+VARIANT w2-blok-vsade      firefox tlač meditacia: zle   listov 3, číslo list 2 na 0.86; na 1. liste nie je text; pätička nie je na poslednom liste
+VARIANT w3-mriezka         firefox tlač meditacia: zle   listov 3, číslo list 2 na 0.86; na 1. liste nie je text
+VARIANT w4-firefox-mriezka firefox tlač meditacia: zle   listov 3, číslo list 2 na 0.86; na 1. liste nie je text
 firefox s tlačou: chýb 1
