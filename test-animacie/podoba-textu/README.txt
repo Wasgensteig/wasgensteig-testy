@@ -32,3 +32,5 @@ SÚHRN porovná počet listov, text na 1. liste a pätičku s „pred“; PDF ď
 9. 12. (Michael): číslo pod textom vo Firefoxe presunulo Žalúzie celé na 2. list (Meditácia a Slobodná už boli dobre),
 preto sa listovanie netlačí vôbec (ani číslo); pätička sa pri tlači nedelí (break-inside: avoid – Chromium ju bez čísla
 pri Meditácii rozdelil na dva listy). Variant „bez-cisla“ odpadol; „pred“ ostáva.
+Safari na Macu (1. beh): Mier a láska po zmene 2 listy, 2. prázdny (text aj pätička na 1. liste, cez list pretiekol
+len spodný okraj pätičky) → pri tlači pätička bez spodného okraja; Mier a láska je v TLAC (PDF sa uloží).

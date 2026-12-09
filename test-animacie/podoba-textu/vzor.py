@@ -145,7 +145,8 @@ def vyhodnot(meno, s, m, out, tol=0.75):
 # na 2. list, preto bez čísla): pridaj_varianty(W, vsetky=True) tlačí všetky zverejnené texty a suhrn_tlace porovná
 # počet listov s „pred“ (Chromium, Firefox, Safari na Macu; iOS len TLAC).
 TLAC = [("usne", "aforizmus", "48", True), ("zlost", "epigram", "7", True), ("sloboda", "palimpsest", "24", True),
-        ("meditacia", "báseň", "28", False), ("slobodna", "báseň", "3", False)]
+        ("meditacia", "báseň", "28", False), ("slobodna", "báseň", "3", False),
+        ("mier-a-laska", "báseň", "2", False)]
 V3 = "@media print { html { height: 100%; } body { min-height: 100%; } }"
 BLOK = " @media print { body { display: block; } main:has(.listovanie) { display: block; } }"
 SIRKA = " @media print { article.text:not(:has(.stlpec, .okraj)) { width: auto; } }"
