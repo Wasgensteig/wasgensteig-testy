@@ -66,30 +66,14 @@ OK    firefox 1440x900 /sk/den/2026-12-09/: bez zmeny rozloženia (min-height au
 firefox: chýb 0
 OK    firefox tlač usne: listov 1, číslo list 1 na 0.83
 VARIANT pred               firefox tlač usne: dobre listov 1, číslo list 1 na 0.83
-VARIANT v3-percenta        firefox tlač usne: dobre listov 1, číslo list 1 na 0.83
-VARIANT x1-oba-blok        firefox tlač usne: dobre listov 1, číslo list 1 na 0.38
-VARIANT x2-oba-blok-sirka  firefox tlač usne: dobre listov 1, číslo list 1 na 0.38
-VARIANT h1-styl-pred-stredom firefox tlač usne: dobre listov 1, číslo list 1 na 0.83
-VARIANT h2-styl-so-stredom firefox tlač usne: dobre listov 1, číslo list 1 na 0.83
+VARIANT bez-listovania     firefox tlač usne: dobre listov 1, číslo None
 OK    firefox tlač zlost: listov 1, číslo list 1 na 0.83
 VARIANT pred               firefox tlač zlost: dobre listov 1, číslo list 1 na 0.83
-VARIANT v3-percenta        firefox tlač zlost: dobre listov 1, číslo list 1 na 0.83
-VARIANT x1-oba-blok        firefox tlač zlost: dobre listov 1, číslo list 1 na 0.44
-VARIANT x2-oba-blok-sirka  firefox tlač zlost: dobre listov 1, číslo list 1 na 0.44
-VARIANT h1-styl-pred-stredom firefox tlač zlost: dobre listov 1, číslo list 1 na 0.83
-VARIANT h2-styl-so-stredom firefox tlač zlost: dobre listov 1, číslo list 1 na 0.83
+VARIANT bez-listovania     firefox tlač zlost: dobre listov 1, číslo None
 OK    firefox tlač sloboda: listov 1, číslo list 1 na 0.83
 VARIANT pred               firefox tlač sloboda: dobre listov 1, číslo list 1 na 0.83
-VARIANT v3-percenta        firefox tlač sloboda: dobre listov 1, číslo list 1 na 0.83
-VARIANT x1-oba-blok        firefox tlač sloboda: dobre listov 1, číslo list 1 na 0.41
-VARIANT x2-oba-blok-sirka  firefox tlač sloboda: dobre listov 1, číslo list 1 na 0.41
-VARIANT h1-styl-pred-stredom firefox tlač sloboda: dobre listov 1, číslo list 1 na 0.83
-VARIANT h2-styl-so-stredom firefox tlač sloboda: dobre listov 1, číslo list 1 na 0.83
+VARIANT bez-listovania     firefox tlač sloboda: dobre listov 1, číslo None
 CHYBA firefox tlač meditacia: listov 3, číslo list 2 na 0.86; na 1. liste nie je text; pätička nie je na poslednom liste
 VARIANT pred               firefox tlač meditacia: zle   listov 3, číslo list 2 na 0.86; na 1. liste nie je text
-VARIANT v3-percenta        firefox tlač meditacia: zle   listov 3, číslo list 2 na 0.86; na 1. liste nie je text; pätička nie je na poslednom liste
-VARIANT x1-oba-blok        firefox tlač meditacia: zle   listov 3, číslo list 2 na 0.86; na 1. liste nie je text; pätička nie je na poslednom liste
-VARIANT x2-oba-blok-sirka  firefox tlač meditacia: zle   listov 3, číslo list 2 na 0.86; na 1. liste nie je text; pätička nie je na poslednom liste
-VARIANT h1-styl-pred-stredom firefox tlač meditacia: zle   listov 3, číslo list 2 na 0.86; na 1. liste nie je text
-VARIANT h2-styl-so-stredom firefox tlač meditacia: zle   listov 3, číslo list 2 na 0.86; na 1. liste nie je text
+VARIANT bez-listovania     firefox tlač meditacia: zle   listov 2, číslo None; pätička nie je na poslednom liste
 firefox s tlačou: chýb 1
