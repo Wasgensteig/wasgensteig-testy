@@ -17,15 +17,18 @@ def bez(vzor, h, flags=re.S):
 def styl(css):
     return lambda h: h.replace("</head>", f"<style>{css}</style></head>")
 PODOBY = {
-    # 2. kolo: dlhší text (2× strofy) sa na 1. liste rozdelí; <main> → <div> pomohlo. 3. kolo: kde presne sa láme.
+    # 3. kolo: o strofu dlhší text sa vytlačí správne (listovanie na 2. list), pôvodný nie; bez paddingu main sa
+    # všetko zmestí. 4. kolo: je vinníkom listovanie (mriežka, šípky ako flex, padding 4 rem)?
     "povodna": lambda h: h,
-    "o-strofu-dlhsi": lambda h: re.sub(r'(<div class="text-telo">)(\s*<p class="strofa">.*?</p>)', lambda m: m.group(1) + m.group(2) + m.group(2), h, count=1, flags=re.S),
-    "clanok-mimo-main": lambda h: h.replace('<main id="obsah">', '<div>').replace('</main>', '</div>'),
-    "break-auto-vsetko": styl("@media print { * { break-before: auto !important; break-after: auto !important; break-inside: auto !important; orphans: 1 !important; widows: 1 !important; } }"),
-    "main-bez-paddingu": styl("@media print { main { padding: 0 !important; } }"),
-    "main-bez-sirky": styl("@media print { main { width: auto !important; max-width: none !important; margin: 0 !important; } }"),
-    "main-all-unset": styl("@media print { main { all: unset !important; display: block !important; } }"),
-    "main-flow-root": styl("@media print { main { display: flow-root !important; } }"),
+    "listovanie-bez-sipok": styl("@media print { .listovanie-spat, .listovanie-dalej { display: none !important; } }"),
+    "listovanie-blok-inline": styl("@media print { .listovanie { display: block !important; text-align: center; } "
+                                   ".listovanie a { display: inline !important; } }"),
+    "listovanie-padding-1rem": styl("@media print { .listovanie { padding-top: 1rem !important; } }"),
+    "listovanie-nova-strana": styl("@media print { .listovanie { break-before: page !important; } }"),
+    "listovanie-absolutne": styl("@media print { main { position: relative !important; } .listovanie { position: absolute !important; "
+                                 "left: 0; right: 0; bottom: 0; } }"),
+    "paticka-nova-strana": styl("@media print { .paticka { break-before: page !important; } }"),
+    "paticka-skryta": styl("@media print { .paticka { display: none !important; } }"),
 }
 for meno, f in PODOBY.items():
     os.makedirs(f"{W}/__l/{meno}", exist_ok=True)
