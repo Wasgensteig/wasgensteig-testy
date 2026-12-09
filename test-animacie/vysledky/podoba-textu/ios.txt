@@ -19,14 +19,18 @@ OK    ios-safari iPhone_17 /sk/texty/meditacia/ plná lišta: z pätičky na prv
 OK    ios-safari iPhone_17 /sk/: bez zmeny rozloženia (min-height auto, main 91.2–1361)
   iPhone_17 /sk/den/2026-12-09/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [615, 714, 714] (hore, dole, výška okna), okno 714
 OK    ios-safari iPhone_17 /sk/den/2026-12-09/: bez zmeny rozloženia (min-height auto, main 91.2–821); druh „aforizmus“ 5.263 em pri 18 px (loaded)
-  zmenšená lišta: idb nie je nainštalované, preskočené
+  idb connect: 0 udid: C231B9E7-0AAD-424B-AE62-E5FDB90E8C57 is_local: True 
+  iPhone_17 zmenšená lišta (Meditácia po potiahnutí): okno 754, posunuté o 396, lvh 754
+  iPhone_17 Ušné po prechode: okno 714 (svh 714, lvh 754) – plná lišta
+OK    ios-safari iPhone_17 /sk/texty/usne/ po prechode zo zmenšenej lišty: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 812 (svh 714), pätička od 826 → rezerva 14 px; potrebný odstup pätičky od strany aspoň 98 px
 OK    ios-app iPhone_17 /sk/texty/usne/: strana 91.2–874 (svh 874, okno 874), pätička 986 (telefón), v strede 227.4/227.4; druh „aforizmus“ 5.263 em pri 18 px (loaded)
 OK    ios-app iPhone_17 tlač usne: listov 1, číslo list 1 na 0.74
 VARIANT pred               ios-app iPhone_17 tlač usne: dobre listov 1, číslo list 1 na 0.74
-VARIANT v1-blok            ios-app iPhone_17 tlač usne: dobre listov 1, číslo list 1 na 0.40
-VARIANT v2-sirka           ios-app iPhone_17 tlač usne: dobre listov 1, číslo list 1 na 0.74
 VARIANT v3-percenta        ios-app iPhone_17 tlač usne: dobre listov 1, číslo list 1 na 0.82
-VARIANT v4-percenta-sirka  ios-app iPhone_17 tlač usne: dobre listov 1, číslo list 1 na 0.82
+VARIANT w1-firefox-blok    ios-app iPhone_17 tlač usne: dobre listov 1, číslo list 1 na 0.82
+VARIANT w2-blok-vsade      ios-app iPhone_17 tlač usne: dobre listov 1, číslo list 1 na 0.40
+VARIANT w3-mriezka         ios-app iPhone_17 tlač usne: dobre listov 1, číslo list 1 na 0.82
+VARIANT w4-firefox-mriezka ios-app iPhone_17 tlač usne: dobre listov 1, číslo list 1 na 0.82
 OK    ios-app iPhone_17 /sk/texty/zlost/: strana 91.2–874 (svh 874, okno 874), pätička 986 (telefón), v strede 196.4/196.4; druh „epigram“ 4.07 em pri 18 px (loaded)
 OK    ios-app iPhone_17 tlač zlost: listov 1, číslo list 1 na 0.74
 OK    ios-app iPhone_17 /sk/texty/sloboda/: strana 91.2–874 (svh 874, okno 874), pätička 986 (telefón), v strede 211.9/211.9; druh „palimpsest“ 5.466 em pri 18 px (loaded)
@@ -35,10 +39,11 @@ OK    ios-app iPhone_17 /sk/texty/slnko-zhaslo/: strana 91.2–874 (svh 874, okn
 OK    ios-app iPhone_17 /sk/texty/meditacia/: strana 91.2–1049.2 (svh 874, okno 874), pätička 1161.2 (telefón), dlhý text 0/0; druh „báseň“ 2.883 em pri 18 px (loaded)
 OK    ios-app iPhone_17 tlač meditacia: listov 2, číslo list 2 na 0.09
 VARIANT pred               ios-app iPhone_17 tlač meditacia: dobre listov 2, číslo list 2 na 0.08
-VARIANT v1-blok            ios-app iPhone_17 tlač meditacia: dobre listov 2, číslo list 2 na 0.09
-VARIANT v2-sirka           ios-app iPhone_17 tlač meditacia: dobre listov 2, číslo list 2 na 0.09
 VARIANT v3-percenta        ios-app iPhone_17 tlač meditacia: dobre listov 2, číslo list 2 na 0.09
-VARIANT v4-percenta-sirka  ios-app iPhone_17 tlač meditacia: dobre listov 2, číslo list 2 na 0.09
+VARIANT w1-firefox-blok    ios-app iPhone_17 tlač meditacia: dobre listov 2, číslo list 2 na 0.09
+VARIANT w2-blok-vsade      ios-app iPhone_17 tlač meditacia: zle   listov 3, číslo list 2 na 0.91; na 1. liste nie je text
+VARIANT w3-mriezka         ios-app iPhone_17 tlač meditacia: dobre listov 2, číslo list 2 na 0.09
+VARIANT w4-firefox-mriezka ios-app iPhone_17 tlač meditacia: dobre listov 2, číslo list 2 na 0.09
 OK    ios-app iPhone_17 /sk/: bez zmeny rozloženia (min-height auto, main 91.2–1521)
 OK    ios-app iPhone_17 /sk/den/2026-12-09/: bez zmeny rozloženia (min-height auto, main 91.2–821); druh „aforizmus“ 5.263 em pri 18 px (loaded)
 ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPad (A16)
@@ -65,10 +70,11 @@ OK    ios-safari iPad_A16 /sk/den/2026-12-09/: bez zmeny rozloženia (min-height
 OK    ios-app iPad_A16 /sk/texty/usne/: strana 111–1180 (svh 1180, okno 1180), pätička 1180, v strede 356/356; druh „aforizmus“ 5.263 em pri 19.799999 px (loaded)
 CHYBA ios-app iPad_A16 tlač usne: listov 2, číslo list 2 na 0.11; krátky text na 2 listy
 VARIANT pred               ios-app iPad_A16 tlač usne: zle   listov 2, číslo list 2 na 0.11; krátky text na 2 listy
-VARIANT v1-blok            ios-app iPad_A16 tlač usne: dobre listov 1, číslo list 1 na 0.45
-VARIANT v2-sirka           ios-app iPad_A16 tlač usne: zle   listov 2, číslo list 2 na 0.11; krátky text na 2 listy
 VARIANT v3-percenta        ios-app iPad_A16 tlač usne: dobre listov 1, číslo list 1 na 0.82
-VARIANT v4-percenta-sirka  ios-app iPad_A16 tlač usne: dobre listov 1, číslo list 1 na 0.82
+VARIANT w1-firefox-blok    ios-app iPad_A16 tlač usne: dobre listov 1, číslo list 1 na 0.82
+VARIANT w2-blok-vsade      ios-app iPad_A16 tlač usne: dobre listov 1, číslo list 1 na 0.45
+VARIANT w3-mriezka         ios-app iPad_A16 tlač usne: dobre listov 1, číslo list 1 na 0.82
+VARIANT w4-firefox-mriezka ios-app iPad_A16 tlač usne: dobre listov 1, číslo list 1 na 0.82
 OK    ios-app iPad_A16 /sk/texty/zlost/: strana 111–1180 (svh 1180, okno 1180), pätička 1180, v strede 322/322; druh „epigram“ 4.07 em pri 19.799999 px (loaded)
 CHYBA ios-app iPad_A16 tlač zlost: listov 2, číslo list 2 na 0.11; krátky text na 2 listy
 OK    ios-app iPad_A16 /sk/texty/sloboda/: strana 111–1180 (svh 1180, okno 1180), pätička 1180, v strede 339/339; druh „palimpsest“ 5.466 em pri 19.799999 px (loaded)
@@ -77,10 +83,19 @@ OK    ios-app iPad_A16 /sk/texty/slnko-zhaslo/: strana 111–1180 (svh 1180, okn
 OK    ios-app iPad_A16 /sk/texty/meditacia/: strana 111–1180 (svh 1180, okno 1180), pätička 1180, v strede 10.2/10.2; druh „báseň“ 2.883 em pri 19.799999 px (loaded)
 OK    ios-app iPad_A16 tlač meditacia: listov 2, číslo list 2 na 0.19
 VARIANT pred               ios-app iPad_A16 tlač meditacia: dobre listov 2, číslo list 2 na 0.19
-VARIANT v1-blok            ios-app iPad_A16 tlač meditacia: dobre listov 2, číslo list 2 na 0.19
-VARIANT v2-sirka           ios-app iPad_A16 tlač meditacia: dobre listov 2, číslo list 2 na 0.19
 VARIANT v3-percenta        ios-app iPad_A16 tlač meditacia: dobre listov 2, číslo list 2 na 0.19
-VARIANT v4-percenta-sirka  ios-app iPad_A16 tlač meditacia: dobre listov 2, číslo list 2 na 0.19
+VARIANT w1-firefox-blok    ios-app iPad_A16 tlač meditacia: dobre listov 2, číslo list 2 na 0.19
+VARIANT w2-blok-vsade      ios-app iPad_A16 tlač meditacia: dobre listov 2, číslo list 2 na 0.19
+VARIANT w3-mriezka         ios-app iPad_A16 tlač meditacia: dobre listov 2, číslo list 2 na 0.19
+VARIANT w4-firefox-mriezka ios-app iPad_A16 tlač meditacia: dobre listov 2, číslo list 2 na 0.19
 OK    ios-app iPad_A16 /sk/: bez zmeny rozloženia (min-height auto, main 111–1874)
 OK    ios-app iPad_A16 /sk/den/2026-12-09/: bez zmeny rozloženia (min-height auto, main 111–1074.2); druh „aforizmus“ 5.263 em pri 19.799999 px (loaded)
+ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPhone 17 Pro Max
+  iPhone_17_Pro_Max Safari: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1
+  iPhone_17_Pro_Max /sk/texty/usne/: okno 796 × 440, svh 796, lvh 836, dvh 796, visualViewport [440, 796]; po posunutí pätička [697, 796, 796] (hore, dole, výška okna), okno 796
+OK    ios-safari iPhone_17_Pro_Max /sk/texty/usne/: strana 91.2–796 (svh 796, okno 796), pätička 908 (telefón), v strede 188.4/188.4; druh „aforizmus“ 5.263 em pri 18 px (loaded)
+OK    ios-safari iPhone_17_Pro_Max /sk/texty/usne/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 894 (svh 796), pätička od 908 → rezerva 14 px; potrebný odstup pätičky od strany aspoň 98 px
+  iPhone_17_Pro_Max /sk/texty/sloboda/: okno 796 × 440, svh 796, lvh 836, dvh 796, visualViewport [440, 796]; po posunutí pätička [697, 796, 796] (hore, dole, výška okna), okno 796
+OK    ios-safari iPhone_17_Pro_Max /sk/texty/sloboda/: strana 91.2–796 (svh 796, okno 796), pätička 908 (telefón), v strede 172.9/172.9; druh „palimpsest“ 5.466 em pri 18 px (loaded)
+OK    ios-safari iPhone_17_Pro_Max /sk/texty/sloboda/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 894 (svh 796), pätička od 908 → rezerva 14 px; potrebný odstup pätičky od strany aspoň 98 px
 ios: chýb 3
