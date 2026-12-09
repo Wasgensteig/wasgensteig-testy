@@ -1,11 +1,11 @@
 Firefox 161.0
 povodna                listov 3, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
-bez-skriptov           listov 3, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
-bez-css-grafiky        listov 3, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
-bez-zahlavia           listov 2, názov na 1. liste: True, 1. list: ['báseň ', 'Meditácia ', 'Nebýva výsadou výcho', 'ani tou okrasou svät'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
-bez-druhu              listov 2, názov na 1. liste: True, 1. list: ['poetické texty ', 'Meditácia ', 'Nebýva výsadou výcho', 'ani tou okrasou svät'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=862
-bez-listovania         listov 2, názov na 1. liste: True, 1. list: ['poetické texty ', 'báseň ', 'Meditácia ', 'Nebýva výsadou výcho'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
-bez-paticky            listov 2, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
-vsetko-blok            listov 3, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
-bez-pisma-kapitalky    listov 3, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
-riadkovanie            listov 2, názov na 1. liste: True, 1. list: ['poetické texty ', 'báseň ', 'Meditácia ', 'Nebýva výsadou výcho'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
+dlhy-text              listov 3, názov na 1. liste: True, 1. list: ['poetické texty ', 'báseň ', 'Meditácia ', 'Nebýva výsadou výcho'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=2484
+bez-styl-css           listov 2, názov na 1. liste: True, 1. list: ['Preskočiť na obsah p', '• Dnes • ObsahArchív', 'báseň ', 'Meditácia '] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=517
+bez-tried-v-tele       listov 1, názov na 1. liste: True, 1. list: ['poetické texty ', 'báseň ', 'Meditácia ', 'Nebýva výsadou výcho'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=668
+bez-tried-clanku       listov 3, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class= display=block overflow=visible contain=none breakInside=auto h=907
+bez-main-id            listov 3, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
+clanok-mimo-main       listov 2, názov na 1. liste: True, 1. list: ['poetické texty ', 'báseň ', 'Meditácia ', 'Nebýva výsadou výcho'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
+bez-lang-hyphens       listov 3, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
+bez-orphans            listov 3, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
+bez-fit-content        listov 3, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
