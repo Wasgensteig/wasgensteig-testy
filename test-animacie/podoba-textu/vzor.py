@@ -7,7 +7,7 @@
 JS = r"""() => {
   const r = (el) => { if (!el) return null; const b = el.getBoundingClientRect(); return {t: +(b.top + scrollY).toFixed(1), b: +(b.bottom + scrollY).toFixed(1), w: +b.width.toFixed(1), h: +b.height.toFixed(1), tv: +b.top.toFixed(1), bv: +b.bottom.toFixed(1)}; };
   const main = document.querySelector('main'), cs = getComputedStyle(main);
-  const druh = document.querySelector('.text-hlavicka .druh');
+  const druh = document.querySelector('p.druh');
   const sonda = (v) => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;top:0;left:0;width:1px;visibility:hidden;height:' + v; document.body.appendChild(d); const h = d.getBoundingClientRect().height; d.remove(); return +h.toFixed(1); };
   const text = document.querySelector('main > .text'), list = document.querySelector('.listovanie');
   const o = {
@@ -19,11 +19,31 @@ JS = r"""() => {
     telefon: matchMedia('screen and (pointer: coarse) and (max-width: 40em)').matches,
     rem: parseFloat(getComputedStyle(document.documentElement).fontSize),
   };
-  if (text && list) { o.hore = +(o.text.t - (o.main.t + o.padTop)).toFixed(1); o.dole = +(o.list.t - o.text.b).toFixed(1); }
+  // stĺpec (obsah main) a druh vľavo hore, názov v strede, tlačidlo „prehrať znova“ vpravo (Grafika 9. 12. 2026)
+  const mb = main.getBoundingClientRect();
+  o.stlpecL = +(mb.left + parseFloat(cs.paddingLeft)).toFixed(1); o.stlpecR = +(mb.right - parseFloat(cs.paddingRight)).toFixed(1);
+  o.druhMB = druh ? parseFloat(getComputedStyle(druh).marginBottom) : 0;
+  o.druhL = druh ? +druh.getBoundingClientRect().left.toFixed(1) : null;
+  o.druhPrvy = druh ? (druh.parentElement === main && main.firstElementChild === druh) : null;
+  const h1 = document.querySelector('.text-hlavicka h1'), art = document.querySelector('article.text');
+  if (h1) {
+    const hb = h1.getBoundingClientRect(), ab = art.getBoundingClientRect();
+    o.h1Align = getComputedStyle(h1).textAlign; o.h1Cx = +((hb.left + hb.right) / 2).toFixed(1); o.clanokCx = +((ab.left + ab.right) / 2).toFixed(1);
+    o.h1Stred = +(hb.top + hb.height / 2 + scrollY).toFixed(1); o.h1Skryty = h1.classList.contains('bez-nazvu');
+    const w = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) { const i = n.data.search(/\S/); if (i < 0 || n.parentElement.closest('ins, .skryte')) continue;
+      const rg = document.createRange(); rg.setStart(n, i); rg.setEnd(n, i + 1); const r = rg.getBoundingClientRect(); o.pismenoStred = +(r.top + r.height / 2 + scrollY).toFixed(1); break; }
+    const rg = document.createRange(); rg.selectNodeContents(h1); const rs = [...rg.getClientRects()].filter(x => x.width > 0);
+    if (rs.length) { const t0 = Math.min(...rs.map(x => x.top)); o.h1PravyOkraj = +Math.max(...rs.filter(x => x.top < t0 + 0.6 * parseFloat(getComputedStyle(h1).fontSize)).map(x => x.right)).toFixed(1); }
+  }
+  const btn = document.querySelector('.animacia-znova');
+  if (btn && !btn.hidden && getComputedStyle(btn).display !== 'none') { o.tlacidlo = r(btn); const bb = btn.getBoundingClientRect(); o.tlacidloL = +bb.left.toFixed(1); o.tlacidloR = +bb.right.toFixed(1); }
+  if (text && list) { const vrch = druh && druh.parentElement === main ? o.druh.b + o.druhMB : o.main.t + o.padTop;
+    o.hore = +(o.text.t - vrch).toFixed(1); o.dole = +(o.list.t - o.text.b).toFixed(1); }
   if (druh) {
     const cd = getComputedStyle(druh);
     o.druhText = druh.textContent.trim(); o.druhPismo = cd.fontFamily; o.druhPx = parseFloat(cd.fontSize);
-    o.druhPomer = +(parseFloat(cd.fontSize) / parseFloat(getComputedStyle(druh.parentElement.closest('.text-hlavicka')).fontSize)).toFixed(3);
+    o.druhPomer = +(parseFloat(cd.fontSize) / parseFloat(getComputedStyle(druh.parentElement).fontSize)).toFixed(3);
     o.druhTransform = cd.textTransform; o.druhCaps = cd.fontVariantCaps; o.druhSpacing = cd.letterSpacing;
     const s = document.createElement('span'); s.textContent = o.druhText; s.style.whiteSpace = 'nowrap'; druh.appendChild(s);
     o.druhEm = +(s.getBoundingClientRect().width / o.druhPx).toFixed(4); s.remove();
@@ -39,12 +59,14 @@ SIRKY_EM = {"báseň": 2.883, "báseň v próze": 6.929, "lyrická próza": 7.16
 # Texty (všetky druhy; sloboda a svet s animáciou opráv, slnko-zhaslo a svet bez názvu) a stránky, ktoré sa meniť nemajú.
 TEXTY = ["/sk/texty/usne/", "/sk/texty/zlost/", "/sk/texty/sloboda/", "/sk/texty/meditacia/", "/sk/texty/okienko/",
          "/sk/texty/bez-masiek/", "/sk/texty/zivnost/", "/sk/texty/slnko-zhaslo/", "/sk/texty/svet/",
-         "/sk/texty/mysel-v-tichu/", "/sk/texty/bez-otazok-a-ocakavani/"]
-INE = ["/sk/", "/sk/texty/", "/sk/autor/", "/sk/druhy/epigramy/", "/sk/den/2026-12-09/"]
+         "/sk/texty/mysel-v-tichu/", "/sk/texty/bez-otazok-a-ocakavani/", "/sk/texty/ochrana/", "/sk/texty/poucenie/",
+         "/sk/texty/cap-zahradnikom/", "/sk/texty/test-sadzba-v-priestore/", "/sk/texty/test-stlpce/",
+         "/sk/texty/test-nahrada-okraje/"]
+INE = ["/sk/", "/sk/texty/", "/sk/autor/", "/sk/druhy/epigramy/", "/sk/den/2026-12-09/", "/sk/den/2026-12-22/"]
 STRANKY = TEXTY + INE
 # Skutočné Safari v simulátore: menej stránok (každá s dvoma snímkami)
 STRANKY_IOS = ["/sk/texty/usne/", "/sk/texty/zlost/", "/sk/texty/sloboda/", "/sk/texty/slnko-zhaslo/", "/sk/texty/meditacia/",
-               "/sk/", "/sk/den/2026-12-09/"]
+               "/sk/texty/poucenie/", "/sk/texty/test-sadzba-v-priestore/", "/sk/", "/sk/den/2026-12-22/"]
 OKNA = [(390, 844), (768, 1024), (1280, 800), (1440, 900)]
 
 
@@ -79,6 +101,24 @@ def vyhodnot(meno, s, m, out, tol=0.75):
         if s == "/sk/" and m.get("uvod") != "justify":
             chyby.append(f"úvod nie je do bloku ({m.get('uvod')})")
         info.append(f"bez zmeny rozloženia (min-height {m['minH']}, main {m['main']['t']}–{m['main']['b']})")
+    # druh vľavo hore (na okraji stĺpca; na stránke textu prvý v main), názov v strede, tlačidlo na pravom okraji
+    # vo výške 1. riadku názvu a názov do neho nezasahuje (Grafika 9. 12. 2026)
+    if m.get("druhL") is not None:
+        if abs(m["druhL"] - m["stlpecL"]) > tol: chyby.append(f"druh nie je na ľavom okraji stĺpca ({m['druhL']}, stĺpec {m['stlpecL']})")
+        if jeText and not m.get("druhPrvy"): chyby.append("druh nie je prvý v main")
+        if jeText and abs(m["druh"]["t"] - (m["main"]["t"] + m["padTop"])) > tol: chyby.append(f"druh nie je hore pod čiarou ({m['druh']['t']})")
+    if m.get("h1Align") is not None:
+        if m["h1Align"] != "center": chyby.append(f"názov zarovnaný {m['h1Align']}")
+        if abs(m["h1Cx"] - m["clanokCx"]) > tol: chyby.append(f"názov nie je v strede článku ({m['h1Cx']} / {m['clanokCx']})")
+        info.append(f"druh {m.get('druhL')}, názov v strede {m['h1Cx']}")
+    if m.get("tlacidlo"):
+        t = m["tlacidlo"]; stred = t["t"] + t["h"] / 2
+        ciel = m["h1Stred"] if m.get("h1Skryty") or m.get("pismenoStred") is None else m["pismenoStred"]
+        if abs(t["w"] - 44) > tol or abs(t["h"] - 44) > tol: chyby.append(f"tlačidlo {t['w']} × {t['h']}")
+        if abs(stred - ciel) > 1.0: chyby.append(f"tlačidlo nie je na strede 1. riadku názvu ({stred:.1f} / {ciel})")
+        if m.get("h1PravyOkraj") and m["h1PravyOkraj"] > m["tlacidloL"] + 0.5: chyby.append(f"názov zasahuje do tlačidla ({m['h1PravyOkraj']} > {m['tlacidloL']})")
+        if abs(m["tlacidloR"] - (m["stlpecR"] + 10)) > tol: chyby.append(f"tlačidlo nie je na pravom okraji stĺpca ({m['tlacidloR']}, stĺpec {m['stlpecR']})")
+        info.append(f"tlačidlo {stred:.1f} / riadok {ciel}, vpravo {m['tlacidloR']} (stĺpec {m['stlpecR']}), medzera od názvu {m['tlacidloL'] - (m.get('h1PravyOkraj') or 0):.0f}")
     # 1. druh kapitálkami
     if m.get("druhText") is not None:
         d = m["druhText"]
@@ -98,8 +138,8 @@ def vyhodnot(meno, s, m, out, tol=0.75):
     return 1 if chyby else 0
 
 
-# Tlač (9. 12. 2026, Grafika: staršie odchýlky opraviť): krátky text na jeden list, dlhý začína na 1. liste, pätička
-# na poslednom. Na porovnanie sa tie isté stránky vytlačia aj so štýlom pred 8. 12. (styl-pred.css, commit 2120912)
+# Tlač: krátky text na jeden list, dlhý začína na 1. liste, pätička na poslednom. Na porovnanie sa tie isté stránky
+# vytlačia aj v podobe pred zmenou (pred/<text>.html so styl-pred.css: web 9. 12. 2026, commit 3b8a1e7, pred druhom vľavo)
 # a s variantmi tlače (CSS pridané na koniec styl.css), adresy /__<variant>/sk/texty/<text>/.
 TLAC = [("usne", "Ušné", "48", True), ("zlost", "Zlosť", "7", True), ("sloboda", "Sloboda", "24", True),
         ("meditacia", "Meditácia", "28", False)]
@@ -126,7 +166,8 @@ def pridaj_varianty(W):
         elif css.startswith("SUBOR:"): shutil.copy(os.path.join(tu, css[6:]), cesta)
         else: open(cesta, "w", encoding="utf-8").write(zaklad + "\n" + css + "\n")
         for t, *_ in TLAC:
-            h = open(f"{W}/sk/texty/{t}/index.html", encoding="utf-8").read()
+            # „pred“: stránka aj štýl webu pred zmenou (pred/<text>.html, styl-pred.css; 9. 12. 2026 commit 3b8a1e7)
+            h = open(os.path.join(tu, "pred", f"{t}.html") if css is None else f"{W}/sk/texty/{t}/index.html", encoding="utf-8").read()
             h2 = h.replace('href="/assets/css/styl.css', f'href="/assets/css/styl-{v}.css')
             assert h2 != h
             os.makedirs(f"{W}/__{v}/sk/texty/{t}", exist_ok=True)

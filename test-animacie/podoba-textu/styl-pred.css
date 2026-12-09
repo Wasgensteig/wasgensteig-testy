@@ -35,6 +35,19 @@
   font-display: swap;
 }
 
+/* Druh textu nad názvom (báseň, epigram …) kapitálkami: písmo Wasgensteig Kapitalky od Grafiky
+   (8. 12. 2026; súbor sa nemení). Je to upravené EB Garamond Regular 1.003, licencia OFL
+   (fonts/OFL-wasgensteig-kapitalky.txt): písmená sú kapitálky, číslice minuskové a za každým znakom
+   je prestrkanie 0,06 em ako pri logu. V HTML ostáva druh malými písmenami; letter-spacing ani
+   font-variant-caps sa nenastavujú, všetko má písmo. */
+@font-face {
+  font-family: "Wasgensteig Kapitalky";
+  src: url("../fonts/wasgensteig-kapitalky.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
 
 /* ---------- Základné hodnoty ---------- */
 
@@ -386,11 +399,13 @@ del.znacka-cierna             { --farba-ciary: #000000; }   /* výnimka: čierna
   margin-bottom: 1.5em;
 }
 
-/* Druh textu stojí hneď pod čiarou záhlavia, potom je medzera
-   a až po nej názov a text. */
+/* Druh textu stojí nad názvom, potom je medzera a až po nej názov a text.
+   Kapitálky Wasgensteig Kapitalky (Grafika 8. 12. 2026, doteraz malé písmená 0,8 em):
+   pri 0,9 em sú vysoké ako malé písmená textu. Platí aj na stránke dňa. */
 .text-hlavicka .druh {
   margin: 0 0 2.5rem;
-  font-size: 0.8em;
+  font-family: "Wasgensteig Kapitalky", "EB Garamond", serif;
+  font-size: 0.9em;
 }
 
 .text-hlavicka h1:first-child {
@@ -527,22 +542,42 @@ article.text .poznamky {
 
 /* Listovanie pod textom: ← 27 →
    Šípky vedú na predchádzajúci a nasledujúci text, číslo do obsahu.
-   Stojí vždy dole na strane, ako číslo strany v knihe –
-   pri krátkom aj dlhom texte na rovnakom mieste nad pätičkou. */
+   Stojí vždy dole na strane, ako číslo strany v knihe.
+   Strana s textom (Grafika 8. 12. 2026, návrh „Výber“): zaberá celú prvú obrazovku pod záhlavím,
+   listovanie stojí na jej spodku a pätička začína až pod ňou (vidno ju po posunutí).
+   Krátky text stojí v strede medzi čiarou záhlavia a listovaním; dlhý začína hore ako doteraz.
+   svh = výška okna s ukázanými lištami prehliadača (Safari na iPhone), staršie prehliadače vezmú vh.
+   Len stránky s listovaním (texty); úvod, obsah, Autor a stránka dňa sa nemenia. */
 main:has(.listovanie) {
   display: flex;
   flex-direction: column;
+  min-height: calc(100vh - var(--hlavicka));
+  min-height: calc(100svh - var(--hlavicka));
   padding-top: 1rem;
   padding-bottom: 2.5rem;
+}
+
+main:has(.listovanie) > .text {
+  margin-block: auto;
+}
+
+/* Telefón (dotyk a úzke okno; Grafika 9. 12. 2026): Safari na iPhone (iOS 26) kreslí stránku až po spodok displeja
+   pod plávajúcou lištou, asi 100 bodov pod 100svh (lvh − svh je len 40 px). Na stránke textu je preto pätička nižšie,
+   aby z nej na prvej obrazovke nebolo nič vidieť; listovanie ostáva na spodku strany. iPad a počítač bez zmeny,
+   pri tlači tiež (screen). Hodnota overená v simulátore iPhone 17 (wasgensteig-testy, podoba-textu). */
+@media screen and (pointer: coarse) and (max-width: 40em) {
+  main:has(.listovanie) + .paticka {
+    margin-top: 7rem;
+  }
 }
 
 .listovanie {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  margin-top: auto;
+  margin-top: 0;          /* dole ho drží text (margin-block: auto) */
   padding-top: 4rem;
-  font-size: 0.8em;       /* rovnako malé ako druh textu a pätička */
+  font-size: 0.8em;       /* rovnako malé ako pätička */
 }
 
 .listovanie a {
@@ -955,6 +990,17 @@ ins.vsuvka.animacia-ramik::after {
   /* Firefox presunie celý text na ďalšiu stranu, keď sa text na prvú zmestí, ale spodný okraj
      pod ním už nie (Meditácia, Slobodná; zistené 29. 11. 2026). Pri tlači ho netreba. */
   main { padding-bottom: 0; }
+  /* Strana s textom cez celú obrazovku a text v strede (Grafika 8. 12. 2026) platia len na obrazovke. Pri tlači
+     by min-height so 100vh poslala pätičku na ďalší list. Tlač ostáva ako doteraz: text hore, listovanie dole
+     na liste (porovnané so starou tlačou 9. 12. 2026 v Chromiu, Firefoxe, Safari, na iPhone a iPade). */
+  main:has(.listovanie) { min-height: auto; }
+  main:has(.listovanie) > .text { margin-block: 0; }
+  .listovanie { margin-top: auto; }
+  /* Výška stránky pri tlači v percentách, nie vo vh (9. 12. 2026): Safari (Mac, iPad) počíta 100vh aj pri tlači
+     z výšky okna, takže v okne vyššom ako list išlo číslo a pätička krátkeho textu na druhý list. Percentá sa
+     počítajú z listu vo všetkých prehliadačoch; Chromium a Firefox tlačia rovnako ako doteraz. */
+  html { height: 100%; }
+  body { min-height: 100%; }
   .animacia-ciara::after,
   [data-animacia] .zakruzkovane::before,
   [data-animacia] ins.vsuvka,

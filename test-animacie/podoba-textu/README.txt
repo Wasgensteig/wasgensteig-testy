@@ -19,3 +19,9 @@ po posunutí poloha spodku displeja a rezerva; zmenšená lišta cez idb (dotyk)
 lištu. Tlač: výška v percentách (v3) opravila Safari na Macu a iPade, Chromium a Firefox bez zmeny; je na webe.
 Firefox: Meditácia a Slobodná (2 zo 61) – ladenie-firefox.py (9 kôl, mimo workflow): pri tlači sa článok vo Firefoxe
 neoddelí od listovania; keď sa článok zmestí a listovanie nie, ide celý na ďalší list. Bez listovania v tlači sa to nestane.
+9. 12. (Grafika, POKYNY-web-druh-vlavo-nazov-v-strede): druh vľavo hore pod čiarou (prvý v main, na ľavom okraji stĺpca,
+pod ním 2,5 rem, od 48 em 3 rem), názov textu v strede nad textom, tlačidlo „prehrať znova“ pravým okrajom šípky na pravom
+okraji stĺpca (ako „Obsah“) a stredom na strede 1. riadku názvu; na stránke dňa to isté (druh medzi dátumom a textom).
+test = web 9. 12. 2026 po tejto zmene + skúšobné texty z balik-141 (sadzba v priestore, stĺpce, náhrada) prerobené na
+novú podobu. vzor.py meria aj zarovnanie názvu, polohu druhu a tlačidla a či názov nezasahuje do tlačidla.
+Tlač „pred“ = stránky a štýl pred touto zmenou (pred/*.html, styl-pred.css z commitu 3b8a1e7).

@@ -1929,6 +1929,31 @@
     catch (e) { return false; }
   }
 
+  // Tlačidlo „prehrať znova“ stojí na pravom okraji stĺpca na strede 1. riadku názvu (styl.css: 0,625 em od vrchu
+  // názvu, Grafika 9. 12. 2026). Vsuvka nad názvom (Poučenie, Jestvoje …) riadok zvýši a písmená názvu klesnú
+  // o 3–4 px; tlačidlo sa preto zarovná na stred prvého písmena názvu mimo vsuvky. Pri skrytom názve ostane CSS.
+  function zarovnajTlacidlo(clanok, b) {
+    var h1 = clanok.querySelector(".text-hlavicka h1");
+    if (!h1 || !document.createRange) return;
+    function uprav() {
+      b.style.marginTop = "";
+      var w = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT), n, r = null;
+      while ((n = w.nextNode())) {
+        var i = n.data.search(/\S/);
+        if (i < 0 || (n.parentNode.closest && n.parentNode.closest("ins, .skryte"))) continue;
+        var rg = document.createRange(); rg.setStart(n, i); rg.setEnd(n, i + 1);
+        r = rg.getBoundingClientRect(); break;
+      }
+      if (!r || !r.height) return;
+      var fs = parseFloat(getComputedStyle(h1).fontSize);
+      var posun = (r.top + r.height / 2) - (h1.getBoundingClientRect().top + 0.625 * fs);
+      if (Math.abs(posun) > 1) b.style.marginTop = "calc(0.625em - 22px + " + posun.toFixed(1) + "px)";
+    }
+    uprav();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(uprav);
+    window.addEventListener("resize", uprav);
+  }
+
   function pripravStranku() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-animacia]"), function (clanok) {
       if (!opravy(clanok).length) return;
@@ -1938,6 +1963,7 @@
       if (b) {
         b.hidden = false;
         b.addEventListener("click", function () { prehraj(clanok, false); });
+        zarovnajTlacidlo(clanok, b);
       }
       // data-animacia-tuknutim (do 5. 12. 2026 heslo na úvodnej stránke): ťuknutie alebo klik na prvok prehrá
       // animáciu znova, bez tlačidla (od spätného zmazania, ako tlačidlo pri textoch)
