@@ -101,9 +101,11 @@ OK    safari-mac tlač meditacia: listov 2, číslo None
 VARIANT pred               safari-mac tlač meditacia: dobre listov 2, číslo list 2 na 0.19
 OK    safari-mac tlač slobodna: listov 2, číslo None
 VARIANT pred               safari-mac tlač slobodna: dobre listov 2, číslo list 2 na 0.19
+OK    safari-mac tlač mier-a-laska: listov 1, číslo None
+VARIANT pred               safari-mac tlač mier-a-laska: dobre listov 2, číslo list 1 na 0.92
 MENEJ safari-mac tlač duchovny-hlas: listov 2 → 1
-CHYBA safari-mac tlač mier-a-laska: pred 2 (text na 1. liste True), po 2 (text na 1. liste True, číslo None); pätička nie je na poslednom liste
+MENEJ safari-mac tlač mier-a-laska: listov 2 → 1
 MENEJ safari-mac tlač mojej-dcere: listov 2 → 1
 MENEJ safari-mac tlač zachytenie: listov 2 → 1
-SÚHRN safari-mac tlač 61 textov: listov ako pred 57, menej 3, horšie 1
-safari-mac: chýb 1
+SÚHRN safari-mac tlač 61 textov: listov ako pred 57, menej 4, horšie 0
+safari-mac: chýb 0
