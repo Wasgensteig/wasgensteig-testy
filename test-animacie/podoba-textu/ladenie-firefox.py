@@ -17,17 +17,18 @@ def bez(vzor, h, flags=re.S):
 def styl(css):
     return lambda h: h.replace("</head>", f"<style>{css}</style></head>")
 PODOBY = {
+    # 1. kolo (Firefox 161): pomohlo len to, čo stránku skrátilo (bez záhlavia, druhu, listovania, menšie medzery medzi
+    # strofami) – článok sa vo Firefoxe nedelí, celý ide na ďalší list. 2. kolo: čo ho robí nedeliteľným?
     "povodna": lambda h: h,
-    "bez-skriptov": lambda h: bez(r"<script\b.*?</script>", h),
-    "bez-css-grafiky": lambda h: bez(r'<link[^>]*wasgensteig-vsuvka\.css[^>]*>', h),
-    "bez-zahlavia": lambda h: bez(r'<header class="hlavicka".*?</header>', h),
-    "bez-druhu": lambda h: bez(r'<p class="druh">.*?</p>', h),
-    "bez-listovania": lambda h: bez(r'<nav class="listovanie".*?</nav>', h),
-    "bez-paticky": lambda h: bez(r'<footer class="paticka".*?</footer>', h),
-    "vsetko-blok": styl("@media print { html, body, main, article, header, footer, nav, div, p { display: block !important; "
-                        "min-height: 0 !important; height: auto !important; width: auto !important; } }"),
-    "bez-pisma-kapitalky": styl(".text-hlavicka .druh { font-family: 'EB Garamond' !important; }"),
-    "riadkovanie": styl("@media print { .strofa { margin: 0 0 1em !important; } }"),
+    "dlhy-text": lambda h: h.replace('<div class="text-telo">', '<div class="text-telo">' + re.search(r'<div class="text-telo">(.*?)</div>', h, re.S).group(1) * 2, 1),
+    "bez-styl-css": lambda h: bez(r'<link[^>]*assets/css/styl\.css[^>]*>', h),
+    "bez-tried-v-tele": lambda h: re.sub(r'(<div class="text-telo">)(.*?)(</div>)', lambda m: m.group(1) + re.sub(r' class="[^"]*"', "", m.group(2)) + m.group(3), h, count=1, flags=re.S),
+    "bez-tried-clanku": lambda h: h.replace('<article class="text text--vers"', '<article'),
+    "bez-main-id": lambda h: h.replace('<main id="obsah">', '<main>'),
+    "clanok-mimo-main": lambda h: h.replace('<main id="obsah">', '<div>').replace('</main>', '</div>'),
+    "bez-lang-hyphens": styl("@media print { * { hyphens: manual !important; text-wrap: wrap !important; } }"),
+    "bez-orphans": styl("@media print { * { orphans: 1 !important; widows: 1 !important; break-inside: auto !important; } }"),
+    "bez-fit-content": styl("@media print { article.text { width: auto !important; max-width: none !important; margin-inline: 0 !important; } }"),
 }
 for meno, f in PODOBY.items():
     os.makedirs(f"{W}/__l/{meno}", exist_ok=True)
