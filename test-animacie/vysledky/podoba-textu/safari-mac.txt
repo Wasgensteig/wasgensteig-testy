@@ -63,8 +63,8 @@ OK    safari-mac 1440x900 /sk/texty/: bez zmeny rozloženia (min-height auto, ma
 OK    safari-mac 1440x900 /sk/autor/: bez zmeny rozloženia (min-height auto, main 137.8–919.8)
 OK    safari-mac 1440x900 /sk/druhy/epigramy/: bez zmeny rozloženia (min-height auto, main 137.8–914.5)
 OK    safari-mac 1440x900 /sk/den/2026-12-09/: bez zmeny rozloženia (min-height auto, main 137.8–1164.1); druh „aforizmus“ 5.263 em pri 24.75 px (loaded)
-CHYBA safari-mac tlač usne: strán 2 (má byť 1)
-CHYBA safari-mac tlač zlost: strán 2 (má byť 1)
-CHYBA safari-mac tlač sloboda: strán 2 (má byť 1)
-OK    safari-mac tlač meditacia: strán 2
-safari-mac: chýb 3
+OK    safari-mac tlač usne: listov 2 (pred zmenou 2)
+OK    safari-mac tlač zlost: listov 2 (pred zmenou 2)
+OK    safari-mac tlač sloboda: listov 2 (pred zmenou 2)
+OK    safari-mac tlač meditacia: listov 2 (pred zmenou 2)
+safari-mac: chýb 0
