@@ -14,3 +14,8 @@ na webe sa tlač vrátila k doterajšej podobe (text hore, listovanie dole).
 nebolo z nej nič vidieť. ios.py: pätička v kópii sýtozelená, na snímke prvej obrazovky nesmie byť nič zelené; zo snímky
 po posunutí poloha spodku displeja a rezerva; zmenšená lišta cez idb (dotyk), ak sa nainštaluje. Tlač: staršie odchýlky
 (Safari krátky text na 2 listy, Firefox Meditácia na 3) – varianty tlače v vzor.py (VARIANTY), výsledky ako VARIANT.
+9. 12. výsledky: pätička na telefóne – na iPhone 17 aj 17 Pro Max spodok displeja 98 bodov pod 100svh, so 7 rem rezerva
+14 px, na prvej obrazovke nič zelené; zmenšená lišta (idb, potiahnutie) – po prechode na ďalší text má Safari znova plnú
+lištu. Tlač: výška v percentách (v3) opravila Safari na Macu a iPade, Chromium a Firefox bez zmeny; je na webe.
+Firefox: Meditácia a Slobodná (2 zo 61) – ladenie-firefox.py (9 kôl, mimo workflow): pri tlači sa článok vo Firefoxe
+neoddelí od listovania; keď sa článok zmestí a listovanie nie, ide celý na ďalší list. Bez listovania v tlači sa to nestane.

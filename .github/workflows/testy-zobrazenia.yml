@@ -26,7 +26,6 @@ jobs:
       - run: pip install playwright numpy pillow selenium pymupdf imageio-ffmpeg
       - run: python -m playwright install --with-deps firefox
       - run: mkdir -p test-animacie/vysledky/podoba-textu && python test-animacie/podoba-textu/podoba.py firefox test-animacie/podoba-textu/test 8990 test-animacie/vysledky/podoba-textu | tee test-animacie/vysledky/podoba-textu/firefox.txt
-      - run: python test-animacie/podoba-textu/ladenie-firefox.py test-animacie/podoba-textu/test 8991 test-animacie/vysledky/podoba-textu | tee test-animacie/vysledky/podoba-textu/ladenie-firefox.txt
       - name: Výsledky do repozitára
         if: always()
         run: |

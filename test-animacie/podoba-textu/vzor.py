@@ -107,14 +107,11 @@ V3 = "@media print { html { height: 100%; } body { min-height: 100%; } }"
 BLOK = " @media print { body { display: block; } main:has(.listovanie) { display: block; } }"
 SIRKA = " @media print { article.text:not(:has(.stlpec, .okraj)) { width: auto; } }"
 VARIANTY = {
-    # 1. kolo 9. 12.: v3-percenta opravilo Safari (krátky text na 1 list, číslo dole). 2. kolo: Firefox Meditáciu
-    # nepomohlo body ani main ako blok, ani mriežka. 3. kolo: obe ako blok naraz a staršie štýly webu (kedy to prestalo).
+    # 9. 12.: v3-percenta (výška pri tlači v percentách) opravilo Safari a je na webe. Firefox: Meditácia a Slobodná
+    # (2 zo 61 textov) – keď sa článok zmestí a listovanie nie, Firefox presunie celý článok na ďalší list
+    # (ladenie-firefox.py, 9 kôl); bez listovania pri tlači sa to nestane – rozhodne Michael.
     "pred": None,
-    "v3-percenta": V3,
-    "x1-oba-blok": V3 + BLOK,
-    "x2-oba-blok-sirka": V3 + BLOK + SIRKA,
-    "h1-styl-pred-stredom": "SUBOR:styl-pred-stred.css",     # styl.css pred 97f3a6b (text na stred, 6. 12.)
-    "h2-styl-so-stredom": "SUBOR:styl-stred.css",            # styl.css v 97f3a6b
+    "bez-listovania": "@media print { .listovanie { display: none; } }",
 }
 
 
