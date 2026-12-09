@@ -108,6 +108,8 @@ for d in zariadenia:
         stav["merania"].clear(); stav["posun"] = False
         sh("xcrun", "simctl", "openurl", U, f"http://127.0.0.1:{PORT}{s}", check=False)
         hore = cakaj("hore", 120 if i == 0 else 45)
+        if hore is None:   # Safari po prvom spustení niekedy ukáže len prázdnu kartu (9. 12. 2026, iPad): ešte raz
+            sh("xcrun", "simctl", "openurl", U, f"http://127.0.0.1:{PORT}{s}", check=False); hore = cakaj("hore", 60)
         if hore is None:
             snimka(U, f"{OUT}/ios-safari-{meno}-{kluc(s)}-bez-merania.png"); out(f"CHYBA ios-safari {meno} {s}: bez merania"); zle += 1; continue
         time.sleep(0.8); snimka(U, f"{OUT}/ios-safari-{meno}-{kluc(s)}-hore.png")
