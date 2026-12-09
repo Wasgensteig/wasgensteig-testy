@@ -1,21 +1,62 @@
 Firefox 161.0
-meditacia povodna-140            listov 1, názov na 1. liste: True, číslo list 1 na 0.83, pätička na liste [1]
-meditacia bez-listovania-140     listov 1, názov na 1. liste: True, číslo ?, pätička na liste [1]
-meditacia povodna-120            listov 2, názov na 1. liste: True, číslo list 1 na 0.83, pätička na liste [2]
-meditacia bez-listovania-120     listov 1, názov na 1. liste: True, číslo ?, pätička na liste [1]
-meditacia povodna-100            listov 2, názov na 1. liste: True, číslo list 1 na 0.85, pätička na liste [2]
-meditacia bez-listovania-100     listov 1, názov na 1. liste: True, číslo ?, pätička na liste [1]
-meditacia povodna-80             listov 2, názov na 1. liste: True, číslo list 1 na 0.87, pätička na liste [1]
-meditacia bez-listovania-80      listov 1, názov na 1. liste: True, číslo ?, pätička na liste [1]
-meditacia povodna-60             listov 2, názov na 1. liste: True, číslo list 1 na 0.89, pätička na liste [2]
-meditacia bez-listovania-60      listov 1, názov na 1. liste: True, číslo ?, pätička na liste [1]
-meditacia povodna-40             listov 2, názov na 1. liste: True, číslo list 1 na 0.91, pätička na liste [2]
-meditacia bez-listovania-40      listov 1, názov na 1. liste: True, číslo ?, pätička na liste [1]
-meditacia povodna-20             listov 3, názov na 1. liste: False, číslo list 2 na 0.86, pätička na liste [2]
-meditacia bez-listovania-20      listov 2, názov na 1. liste: True, číslo ?, pätička na liste [2]
-meditacia povodna+0              listov 3, názov na 1. liste: False, číslo list 2 na 0.86, pätička na liste [2]
-meditacia bez-listovania+0       listov 2, názov na 1. liste: True, číslo ?, pätička na liste [1]
-meditacia povodna+20             listov 2, názov na 1. liste: True, číslo list 2 na 0.12, pätička na liste [2]
-meditacia bez-listovania+20      listov 2, názov na 1. liste: True, číslo ?, pätička na liste [1]
-meditacia povodna+40             listov 2, názov na 1. liste: True, číslo list 2 na 0.12, pätička na liste [2]
-meditacia bez-listovania+40      listov 2, názov na 1. liste: True, číslo ?, pätička na liste [2]
+ok  18-11-2026                   listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  19-11-2026                   listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  ako-som-obisiel              listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  bez-masiek                   listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  bez-otazok-a-ocakavani       listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  cap-zahradnikom              listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  carodej                      listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  co-oko-to-srdce              listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  duchovne-skoly               listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  duchovny-hlas                listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  dusa-slobodna                listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  inspiracia                   listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  jama                         listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  jestvoje                     listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  ked-sa-laska-zalubi          listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  kocur                        listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  kto-ma-cas-citat             listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  kusok-hliny                  listov 4, začiatok názvu na 1. liste: True, číslo list 3 na 0.85
+ok  letak                        listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  luby-pan                     listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  marketing                    listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ZLE meditacia                    listov 3, začiatok názvu na 1. liste: False, číslo list 2 na 0.86
+ok  mier-a-laska                 listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  mojej-dcere                  listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  mudrejsia-jak-vcera          listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  mysel-v-tichu                listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  nanestastie-nestastie        listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  nevsednost                   listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  nutene-rady                  listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  ochrana                      listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  odporucanie                  listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  okamih                       listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  okienko                      listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  peklo-a-raj                  listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  poucenie                     listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  pri-koryte                   listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  rada                         listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  rovnovaha                    listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  s-vlkmi-zit                  listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  sila                         listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  skromunosnost                listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  slnko-zhaslo                 listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  sloboda                      listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ZLE slobodna                     listov 3, začiatok názvu na 1. liste: False, číslo list 2 na 0.86
+ok  snaha-zaujat                 listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  spro-100ty                   listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  sprostorekost                listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  staromodny                   listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  svedectvo                    listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  svet                         listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  tri-podoby-jazyka            listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  ucty-hodny                   listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  usne                         listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  vrabec-v-hrsti               listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  vrana                        listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  zabehnuty-system             listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  zachytenie                   listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  zaluzie                      listov 2, začiatok názvu na 1. liste: True, číslo list 2 na 0.12
+ok  zivnost                      listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  zlost                        listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
+ok  zrkadlo-lasky                listov 1, začiatok názvu na 1. liste: True, číslo list 1 na 0.83
