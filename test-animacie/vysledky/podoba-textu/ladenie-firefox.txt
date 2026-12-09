@@ -1,11 +1,9 @@
 Firefox 161.0
-povodna                listov 3, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
-dlhy-text              listov 3, názov na 1. liste: True, 1. list: ['poetické texty ', 'báseň ', 'Meditácia ', 'Nebýva výsadou výcho'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=2484
-bez-styl-css           listov 2, názov na 1. liste: True, 1. list: ['Preskočiť na obsah p', '• Dnes • ObsahArchív', 'báseň ', 'Meditácia '] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=517
-bez-tried-v-tele       listov 1, názov na 1. liste: True, 1. list: ['poetické texty ', 'báseň ', 'Meditácia ', 'Nebýva výsadou výcho'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=668
-bez-tried-clanku       listov 3, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class= display=block overflow=visible contain=none breakInside=auto h=907
-bez-main-id            listov 3, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
-clanok-mimo-main       listov 2, názov na 1. liste: True, 1. list: ['poetické texty ', 'báseň ', 'Meditácia ', 'Nebýva výsadou výcho'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
-bez-lang-hyphens       listov 3, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
-bez-orphans            listov 3, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
-bez-fit-content        listov 3, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
+povodna              listov 3, názov na 1. liste: False | poetické texty … poetické texty (koniec 102/842) ‖ báseň  … Pridať na ploc (koniec 784/842) ‖ © Michael Hock … © Michael Hock (koniec 53/842)
+o-strofu-dlhsi       listov 2, názov na 1. liste: True | poetické texty … Obsah  (koniec 92/842) ‖ 28  … Ochrana údajov (koniec 183/842)
+clanok-mimo-main     listov 2, názov na 1. liste: True | poetické texty … Obsah  (koniec 91/842) ‖ © Michael Hock … © Michael Hock (koniec 53/842)
+break-auto-vsetko    listov 3, názov na 1. liste: False | poetické texty … poetické texty (koniec 102/842) ‖ báseň  … Pridať na ploc (koniec 784/842) ‖ © Michael Hock … © Michael Hock (koniec 53/842)
+main-bez-paddingu    listov 2, názov na 1. liste: True | poetické texty … Obsah  (koniec 92/842) ‖ Pridať na ploc … Ochrana údajov (koniec 86/842)
+main-bez-sirky       listov 3, názov na 1. liste: False | poetické texty … poetické texty (koniec 102/842) ‖ báseň  … Pridať na ploc (koniec 784/842) ‖ © Michael Hock … © Michael Hock (koniec 53/842)
+main-all-unset       listov 2, názov na 1. liste: True | poetické texty … Obsah  (koniec 91/842) ‖ © Michael Hock … © Michael Hock (koniec 53/842)
+main-flow-root       listov 3, názov na 1. liste: False | poetické texty … poetické texty (koniec 102/842) ‖ báseň  … Pridať na ploc (koniec 784/842) ‖ © Michael Hock … © Michael Hock (koniec 53/842)
