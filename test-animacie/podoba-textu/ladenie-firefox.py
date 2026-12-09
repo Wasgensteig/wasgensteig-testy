@@ -9,19 +9,21 @@ ROOT, PORT, OUT = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); o
 W = os.path.join(tempfile.mkdtemp(), "web"); shutil.copytree(ROOT, W)
 out = lambda x: print(x, flush=True)
 
-TEXTY = {"meditacia": ("Meditácia", "28")}
+import glob, html as _html
+TEXTY = {}
+for f in sorted(glob.glob(f"{W}/sk/texty/*/index.html")):
+    t = f.split("/")[-2]; h = open(f, encoding="utf-8").read()
+    m = re.search(r'data-druh-cislo="[^"#]*#t(\d+)"', h); n = re.search(r'<p class="druh">(?:<a[^>]*>)?([^<]+)<', h)
+    if m and n: TEXTY[t] = (_html.unescape(n.group(1)).strip(), m.group(1))   # druh: je na 1. liste aj začiatok textu?
 def bez(vzor, h, flags=re.S):
     h2 = re.sub(vzor, "", h, flags=flags)
     assert h2 != h, vzor
     return h2
 def styl(css):
     return lambda h: h.replace("</head>", f"<style>{css}</style></head>")
-# 7. kolo: povodna zlyhá v okne, keď sa článok zmestí a listovanie nie (posun 0; pri +20 px sa článok už láme vnútri);
-# n1 (rezerva paddingom) okno len posunie (20–100 px). 8. kolo: bez listovania v tlači – zlyhá niekde (posun −140…+40)?
-PODOBY = {}
-for posun in range(-140, 41, 20):
-    PODOBY[f"povodna{posun:+d}"] = styl(f"@media print {{ .hlavicka {{ margin-bottom: {posun}px !important; }} }}")
-    PODOBY[f"bez-listovania{posun:+d}"] = styl(f"@media print {{ .hlavicka {{ margin-bottom: {posun}px !important; }} .listovanie {{ display: none !important; }} }}")
+# 8. kolo: bez listovania v tlači sa Meditácia vytlačí dobre pri každej dĺžke; s listovaním zlyhá v okne asi 40 px.
+# 9. kolo: ktoré zverejnené texty sú dnes v tom okne (tlač vo Firefoxe so súčasným štýlom)?
+PODOBY = {"dnes": lambda h: h}
 for t in TEXTY:
     zaklad = open(f"{W}/sk/texty/{t}/index.html", encoding="utf-8").read()
     for meno, f in PODOBY.items():
@@ -51,5 +53,6 @@ for t, (nazov, cislo) in TEXTY.items():
     doc = pymupdf.open(pdf)
     poloha = [f"list {i + 1} na {w[3] / pg.rect.height:.2f}" for i, pg in enumerate(doc) for w in pg.get_text("words") if w[4] == cislo]
     pat = [i + 1 for i, pg in enumerate(doc) if "Impressum" in pg.get_text()]
-    out(f"{t:9} {meno:22} listov {len(doc)}, názov na 1. liste: {nazov in doc[0].get_text()}, číslo {poloha[-1] if poloha else '?'}, pätička na liste {pat}")
+    zle_t = nazov not in doc[0].get_text()
+    out(f"{'ZLE ' if zle_t else 'ok  '}{t:28} listov {len(doc)}, začiatok názvu na 1. liste: {not zle_t}, číslo {poloha[-1] if poloha else '?'}")
 d.quit(); srv.shutdown()
