@@ -9,24 +9,22 @@ ROOT, PORT, OUT = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); o
 W = os.path.join(tempfile.mkdtemp(), "web"); shutil.copytree(ROOT, W)
 out = lambda x: print(x, flush=True)
 
-TEXTY = {"meditacia": ("Meditácia", "28"), "usne": ("Ušné", "48")}
+TEXTY = {"meditacia": ("Meditácia", "28")}
 def bez(vzor, h, flags=re.S):
     h2 = re.sub(vzor, "", h, flags=flags)
     assert h2 != h, vzor
     return h2
 def styl(css):
     return lambda h: h.replace("</head>", f"<style>{css}</style></head>")
-PODOBY = {
-    # 5. kolo: medzera pred listovaním okrajom, vložkou ani blokom nepomohla – Firefox článok od listovania neoddelí.
-    # 6. kolo: listovanie mimo toku (absolútne, s rezervou dole v main), BFC, posun záhlavia (láme sa vnútri článku?).
-    "povodna": lambda h: h,
-    "n1-abs-rezerva": styl("@media print { main:has(.listovanie) { position: relative !important; padding-bottom: 6rem !important; } "
-                           ".listovanie { position: absolute !important; left: var(--okraj); right: var(--okraj); bottom: 0; padding-top: 0 !important; } }"),
-    "n2-flow-root": styl("@media print { article.text { display: flow-root !important; } }"),
-    "n3-telo-padding": styl("@media print { .text-telo { padding-bottom: 0.1px !important; } }"),
-    "n4-posun-hlavicky": styl("@media print { .hlavicka { margin-bottom: 150px !important; } }"),
-    "n5-bez-zapornych": styl("@media print { .listovanie a { margin: 0 !important; padding: 0 !important; } }"),
-}
+# 6. kolo: s posunutým záhlavím sa článok vo Firefoxe láme vnútri – zlyhá len okno, keď sa článok zmestí a listovanie
+# nie. Listovanie absolútne s rezervou dole v main (n1) Meditáciu opravilo. 7. kolo: posun záhlavia po 20 px – je n1
+# dobré pri každej dĺžke textu?
+N1 = ("main:has(.listovanie) { position: relative !important; padding-bottom: 6rem !important; } "
+      ".listovanie { position: absolute !important; left: var(--okraj); right: var(--okraj); bottom: 0; padding-top: 0 !important; }")
+PODOBY = {}
+for posun in range(0, 181, 20):
+    PODOBY[f"povodna-posun{posun}"] = styl(f"@media print {{ .hlavicka {{ margin-bottom: {posun}px !important; }} }}")
+    PODOBY[f"n1-posun{posun}"] = styl(f"@media print {{ .hlavicka {{ margin-bottom: {posun}px !important; }} {N1} }}")
 for t in TEXTY:
     zaklad = open(f"{W}/sk/texty/{t}/index.html", encoding="utf-8").read()
     for meno, f in PODOBY.items():
