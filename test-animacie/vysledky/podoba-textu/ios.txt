@@ -9,9 +9,9 @@ OK    ios-safari iPhone_17 /sk/texty/zlost/ plná lišta: z pätičky na prvej o
   iPhone_17 /sk/texty/sloboda/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [615, 714, 714] (hore, dole, výška okna), okno 714
 OK    ios-safari iPhone_17 /sk/texty/sloboda/: strana 91.2–714 (svh 714, okno 714), pätička 826 (telefón), v strede 131.9/131.9; druh 20, názov v strede 201; tlačidlo 318.6 / riadok 318.6, vpravo 392 (stĺpec 382), medzera od názvu 118; druh „palimpsest“ 5.466 em pri 18 px (loaded)
 OK    ios-safari iPhone_17 /sk/texty/sloboda/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 812 (svh 714), pätička od 826 → rezerva 14 px; potrebný odstup pätičky od strany aspoň 98 px
-  iPhone_17 /sk/texty/slnko-zhaslo/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [-99, 0, 714] (hore, dole, výška okna), okno 714
+  iPhone_17 /sk/texty/slnko-zhaslo/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [615, 714, 714] (hore, dole, výška okna), okno 714
 OK    ios-safari iPhone_17 /sk/texty/slnko-zhaslo/: strana 91.2–714 (svh 714, okno 714), pätička 826 (telefón), v strede 147.4/147.4; druh 20, názov v strede 201; druh „oživená fráza“ 7.189 em pri 18 px (loaded)
-OK    ios-safari iPhone_17 /sk/texty/slnko-zhaslo/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 98 (svh 714), pätička od 826 → rezerva 728 px; potrebný odstup pätičky od strany aspoň -616 px
+OK    ios-safari iPhone_17 /sk/texty/slnko-zhaslo/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 812 (svh 714), pätička od 826 → rezerva 14 px; potrebný odstup pätičky od strany aspoň 98 px
   iPhone_17 /sk/texty/meditacia/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [614, 714, 714] (hore, dole, výška okna), okno 714
 OK    ios-safari iPhone_17 /sk/texty/meditacia/: strana 91.2–1049.2 (svh 714, okno 714), pätička 1161.2 (telefón), dlhý text 0/0; druh 20, názov v strede 201; druh „báseň“ 2.883 em pri 18 px (loaded)
 OK    ios-safari iPhone_17 /sk/texty/meditacia/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 812 (svh 714), pätička od 1161 → rezerva 350 px; potrebný odstup pätičky od strany aspoň -238 px
@@ -26,28 +26,26 @@ OK    ios-safari iPhone_17 /sk/: bez zmeny rozloženia (min-height auto, main 91
   iPhone_17 /sk/den/2026-12-22/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [614, 714, 714] (hore, dole, výška okna), okno 714
 OK    ios-safari iPhone_17 /sk/den/2026-12-22/: bez zmeny rozloženia (min-height auto, main 91.2–797.2); druh 20, názov v strede 201; tlačidlo 378.7 / riadok 378.7, vpravo 392 (stĺpec 382), medzera od názvu 124; druh „palimpsest“ 5.466 em pri 18 px (loaded)
   idb connect: 0 udid: C231B9E7-0AAD-424B-AE62-E5FDB90E8C57 is_local: True 
-  iPhone_17 zmenšená lišta (Meditácia po potiahnutí): okno 754, posunuté o 250, lvh 754
+  iPhone_17 zmenšená lišta (Meditácia po potiahnutí): okno 754, posunuté o 200, lvh 754
   iPhone_17 Ušné po prechode: okno 714 (svh 714, lvh 754) – plná lišta
 OK    ios-safari iPhone_17 /sk/texty/usne/ po prechode zo zmenšenej lišty: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 812 (svh 714), pätička od 826 → rezerva 14 px; potrebný odstup pätičky od strany aspoň 98 px
 OK    ios-app iPhone_17 /sk/texty/usne/: strana 91.2–874 (svh 874, okno 874), pätička 986 (telefón), v strede 227.4/227.4; druh 20, názov v strede 201; druh „aforizmus“ 5.263 em pri 18 px (loaded)
-OK    ios-app iPhone_17 tlač usne: listov 1, číslo list 1 na 0.82
+OK    ios-app iPhone_17 tlač usne: listov 1, číslo None
 VARIANT pred               ios-app iPhone_17 tlač usne: dobre listov 1, číslo list 1 na 0.82
-VARIANT bez-listovania     ios-app iPhone_17 tlač usne: dobre listov 1, číslo None
 OK    ios-app iPhone_17 /sk/texty/zlost/: strana 91.2–874 (svh 874, okno 874), pätička 986 (telefón), v strede 196.4/196.4; druh 20, názov v strede 201; druh „epigram“ 4.07 em pri 18 px (loaded)
-OK    ios-app iPhone_17 tlač zlost: listov 1, číslo list 1 na 0.82
+OK    ios-app iPhone_17 tlač zlost: listov 1, číslo None
 OK    ios-app iPhone_17 /sk/texty/sloboda/: strana 91.2–874 (svh 874, okno 874), pätička 986 (telefón), v strede 211.9/211.9; druh 20, názov v strede 201; tlačidlo 398.6 / riadok 398.6, vpravo 392 (stĺpec 382), medzera od názvu 118; druh „palimpsest“ 5.466 em pri 18 px (loaded)
-OK    ios-app iPhone_17 tlač sloboda: listov 1, číslo list 1 na 0.82
+OK    ios-app iPhone_17 tlač sloboda: listov 1, číslo None
 OK    ios-app iPhone_17 /sk/texty/slnko-zhaslo/: strana 91.2–874 (svh 874, okno 874), pätička 986 (telefón), v strede 227.4/227.4; druh 20, názov v strede 201; druh „oživená fráza“ 7.189 em pri 18 px (loaded)
 OK    ios-app iPhone_17 /sk/texty/meditacia/: strana 91.2–1049.2 (svh 874, okno 874), pätička 1161.2 (telefón), dlhý text 0/0; druh 20, názov v strede 201; druh „báseň“ 2.883 em pri 18 px (loaded)
-OK    ios-app iPhone_17 tlač meditacia: listov 2, číslo list 2 na 0.09
+OK    ios-app iPhone_17 tlač meditacia: listov 2, číslo None
 VARIANT pred               ios-app iPhone_17 tlač meditacia: dobre listov 2, číslo list 2 na 0.09
-VARIANT bez-listovania     ios-app iPhone_17 tlač meditacia: dobre listov 2, číslo None
 OK    ios-app iPhone_17 /sk/texty/poucenie/: strana 91.2–874 (svh 874, okno 874), pätička 986 (telefón), v strede 132.9/132.9; druh 20, názov v strede 201; tlačidlo 322.6 / riadok 322.6, vpravo 392 (stĺpec 382), medzera od názvu 124; druh „palimpsest“ 5.466 em pri 18 px (loaded)
 OK    ios-app iPhone_17 /sk/texty/test-sadzba-v-priestore/: strana 91.2–1117.2 (svh 874, okno 874), pätička 1229.2 (telefón), dlhý text 0/0; druh 20, názov v strede 201; druh „báseň“ 2.883 em pri 18 px (loaded)
 OK    ios-app iPhone_17 /sk/: bez zmeny rozloženia (min-height auto, main 91.2–1521)
 OK    ios-app iPhone_17 /sk/den/2026-12-22/: bez zmeny rozloženia (min-height auto, main 91.2–797.2); druh 20, názov v strede 201; tlačidlo 378.7 / riadok 378.7, vpravo 392 (stĺpec 382), medzera od názvu 124; druh „palimpsest“ 5.466 em pri 18 px (loaded)
 ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPad (A16)
-  iPad_A16 Safari: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15
+  iPad_A16 Safari: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1
   iPad_A16 /sk/texty/usne/: okno 1094 × 820, svh 1094, lvh 1123, dvh 1094, visualViewport [820, 1094]; po posunutí pätička [988, 1094, 1094] (hore, dole, výška okna), okno 1094
 OK    ios-safari iPad_A16 /sk/texty/usne/: strana 111–1094 (svh 1094, okno 1094), pätička 1094, v strede 313/313; druh 146, názov v strede 410; druh „aforizmus“ 5.263 em pri 19.799999 px (loaded)
 OK    ios-safari iPad_A16 /sk/texty/usne/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 1094 (svh 1094), pätička od 1094 → rezerva 0 px; potrebný odstup pätičky od strany aspoň 0 px
@@ -74,18 +72,16 @@ OK    ios-safari iPad_A16 /sk/: bez zmeny rozloženia (min-height auto, main 111
   iPad_A16 /sk/den/2026-12-22/: okno 1048 × 820, svh 1048, lvh 1123, dvh 1048, visualViewport [820, 1048]; po posunutí pätička [942, 1048, 1048] (hore, dole, výška okna), okno 1048
 OK    ios-safari iPad_A16 /sk/den/2026-12-22/: bez zmeny rozloženia (min-height auto, main 111–942.2); druh 146, názov v strede 410; tlačidlo 436.0 / riadok 436, vpravo 684 (stĺpec 674), medzera od názvu 205; druh „palimpsest“ 5.466 em pri 19.799999 px (loaded)
 OK    ios-app iPad_A16 /sk/texty/usne/: strana 111–1180 (svh 1180, okno 1180), pätička 1180, v strede 356/356; druh 146, názov v strede 410; druh „aforizmus“ 5.263 em pri 19.799999 px (loaded)
-OK    ios-app iPad_A16 tlač usne: listov 1, číslo list 1 na 0.82
+OK    ios-app iPad_A16 tlač usne: listov 1, číslo None
 VARIANT pred               ios-app iPad_A16 tlač usne: dobre listov 1, číslo list 1 na 0.82
-VARIANT bez-listovania     ios-app iPad_A16 tlač usne: dobre listov 1, číslo None
 OK    ios-app iPad_A16 /sk/texty/zlost/: strana 111–1180 (svh 1180, okno 1180), pätička 1180, v strede 322/322; druh 146, názov v strede 410; druh „epigram“ 4.07 em pri 19.799999 px (loaded)
-OK    ios-app iPad_A16 tlač zlost: listov 1, číslo list 1 na 0.82
+OK    ios-app iPad_A16 tlač zlost: listov 1, číslo None
 OK    ios-app iPad_A16 /sk/texty/sloboda/: strana 111–1180 (svh 1180, okno 1180), pätička 1180, v strede 339/339; druh 146, názov v strede 410; tlačidlo 561.7 / riadok 561, vpravo 684 (stĺpec 674), medzera od názvu 198; druh „palimpsest“ 5.466 em pri 19.799999 px (loaded)
-OK    ios-app iPad_A16 tlač sloboda: listov 1, číslo list 1 na 0.82
+OK    ios-app iPad_A16 tlač sloboda: listov 1, číslo None
 OK    ios-app iPad_A16 /sk/texty/slnko-zhaslo/: strana 111–1180 (svh 1180, okno 1180), pätička 1180, v strede 355.7/355.8; druh 146, názov v strede 410; druh „oživená fráza“ 7.189 em pri 19.799999 px (loaded)
 OK    ios-app iPad_A16 /sk/texty/meditacia/: strana 111–1180 (svh 1180, okno 1180), pätička 1180, v strede 10.2/10.2; druh 146, názov v strede 410; druh „báseň“ 2.883 em pri 19.799999 px (loaded)
-OK    ios-app iPad_A16 tlač meditacia: listov 2, číslo list 2 na 0.19
+OK    ios-app iPad_A16 tlač meditacia: listov 2, číslo None
 VARIANT pred               ios-app iPad_A16 tlač meditacia: dobre listov 2, číslo list 2 na 0.19
-VARIANT bez-listovania     ios-app iPad_A16 tlač meditacia: dobre listov 2, číslo None
 OK    ios-app iPad_A16 /sk/texty/poucenie/: strana 111–1180 (svh 1180, okno 1180), pätička 1180, v strede 252.1/252.1; druh 146, názov v strede 410; tlačidlo 478.1 / riadok 478.1, vpravo 684 (stĺpec 674), medzera od názvu 205; druh „palimpsest“ 5.466 em pri 19.799999 px (loaded)
 OK    ios-app iPad_A16 /sk/texty/test-sadzba-v-priestore/: strana 111–1233.9 (svh 1180, okno 1180), pätička 1233.9, dlhý text 0/0; druh 146, názov v strede 410; druh „báseň“ 2.883 em pri 19.799999 px (loaded)
 OK    ios-app iPad_A16 /sk/: bez zmeny rozloženia (min-height auto, main 111–1874)
