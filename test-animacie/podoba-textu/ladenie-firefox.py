@@ -17,18 +17,15 @@ def bez(vzor, h, flags=re.S):
 def styl(css):
     return lambda h: h.replace("</head>", f"<style>{css}</style></head>")
 PODOBY = {
-    # 1. kolo (Firefox 161): pomohlo len to, čo stránku skrátilo (bez záhlavia, druhu, listovania, menšie medzery medzi
-    # strofami) – článok sa vo Firefoxe nedelí, celý ide na ďalší list. 2. kolo: čo ho robí nedeliteľným?
+    # 2. kolo: dlhší text (2× strofy) sa na 1. liste rozdelí; <main> → <div> pomohlo. 3. kolo: kde presne sa láme.
     "povodna": lambda h: h,
-    "dlhy-text": lambda h: h.replace('<div class="text-telo">', '<div class="text-telo">' + re.search(r'<div class="text-telo">(.*?)</div>', h, re.S).group(1) * 2, 1),
-    "bez-styl-css": lambda h: bez(r'<link[^>]*assets/css/styl\.css[^>]*>', h),
-    "bez-tried-v-tele": lambda h: re.sub(r'(<div class="text-telo">)(.*?)(</div>)', lambda m: m.group(1) + re.sub(r' class="[^"]*"', "", m.group(2)) + m.group(3), h, count=1, flags=re.S),
-    "bez-tried-clanku": lambda h: h.replace('<article class="text text--vers"', '<article'),
-    "bez-main-id": lambda h: h.replace('<main id="obsah">', '<main>'),
+    "o-strofu-dlhsi": lambda h: re.sub(r'(<div class="text-telo">)(\s*<p class="strofa">.*?</p>)', lambda m: m.group(1) + m.group(2) + m.group(2), h, count=1, flags=re.S),
     "clanok-mimo-main": lambda h: h.replace('<main id="obsah">', '<div>').replace('</main>', '</div>'),
-    "bez-lang-hyphens": styl("@media print { * { hyphens: manual !important; text-wrap: wrap !important; } }"),
-    "bez-orphans": styl("@media print { * { orphans: 1 !important; widows: 1 !important; break-inside: auto !important; } }"),
-    "bez-fit-content": styl("@media print { article.text { width: auto !important; max-width: none !important; margin-inline: 0 !important; } }"),
+    "break-auto-vsetko": styl("@media print { * { break-before: auto !important; break-after: auto !important; break-inside: auto !important; orphans: 1 !important; widows: 1 !important; } }"),
+    "main-bez-paddingu": styl("@media print { main { padding: 0 !important; } }"),
+    "main-bez-sirky": styl("@media print { main { width: auto !important; max-width: none !important; margin: 0 !important; } }"),
+    "main-all-unset": styl("@media print { main { all: unset !important; display: block !important; } }"),
+    "main-flow-root": styl("@media print { main { display: flow-root !important; } }"),
 }
 for meno, f in PODOBY.items():
     os.makedirs(f"{W}/__l/{meno}", exist_ok=True)
@@ -58,6 +55,7 @@ for meno in PODOBY:
     po.margin_top = po.margin_bottom = po.margin_left = po.margin_right = 1.27
     pdf = f"{OUT}/ladenie-firefox-{meno}.pdf"; open(pdf, "wb").write(base64.b64decode(d.print_page(po)))
     doc = pymupdf.open(pdf)
-    out(f"{meno:22} listov {len(doc)}, názov na 1. liste: {'Meditácia' in doc[0].get_text()}, 1. list: "
-        f"{[b[4][:20].replace(chr(10), ' ') for b in doc[0].get_text('blocks')][:4]} | {info}")
+    listy = " ‖ ".join(f"{(bl[0][4][:14] + ' … ' + bl[-1][4][:14]).replace(chr(10), ' ')} (koniec {bl[-1][3]:.0f}/{pg.rect.height:.0f})" if bl else "prázdny"
+                       for pg in doc for bl in [pg.get_text('blocks')])
+    out(f"{meno:20} listov {len(doc)}, názov na 1. liste: {'Meditácia' in doc[0].get_text()} | {listy}")
 d.quit(); srv.shutdown()
