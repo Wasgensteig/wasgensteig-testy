@@ -65,26 +65,30 @@ OK    safari-mac 1440x900 /sk/druhy/epigramy/: bez zmeny rozloženia (min-height
 OK    safari-mac 1440x900 /sk/den/2026-12-09/: bez zmeny rozloženia (min-height auto, main 137.8–1120.1); druh „aforizmus“ 5.263 em pri 24.75 px (loaded)
 CHYBA safari-mac tlač usne: listov 2, číslo list 2 na 0.13; krátky text na 2 listy
 VARIANT pred               safari-mac tlač usne: zle   listov 2, číslo list 2 na 0.13; krátky text na 2 listy
-VARIANT v1-blok            safari-mac tlač usne: dobre listov 1, číslo list 1 na 0.45
-VARIANT v2-sirka           safari-mac tlač usne: zle   listov 2, číslo list 2 na 0.13; krátky text na 2 listy
 VARIANT v3-percenta        safari-mac tlač usne: dobre listov 1, číslo list 1 na 0.82
-VARIANT v4-percenta-sirka  safari-mac tlač usne: dobre listov 1, číslo list 1 na 0.82
+VARIANT w1-firefox-blok    safari-mac tlač usne: dobre listov 1, číslo list 1 na 0.82
+VARIANT w2-blok-vsade      safari-mac tlač usne: dobre listov 1, číslo list 1 na 0.45
+VARIANT w3-mriezka         safari-mac tlač usne: dobre listov 1, číslo list 1 na 0.82
+VARIANT w4-firefox-mriezka safari-mac tlač usne: dobre listov 1, číslo list 1 na 0.82
 CHYBA safari-mac tlač zlost: listov 2, číslo list 2 na 0.13; krátky text na 2 listy
 VARIANT pred               safari-mac tlač zlost: zle   listov 2, číslo list 2 na 0.13; krátky text na 2 listy
-VARIANT v1-blok            safari-mac tlač zlost: dobre listov 1, číslo list 1 na 0.51
-VARIANT v2-sirka           safari-mac tlač zlost: zle   listov 2, číslo list 2 na 0.13; krátky text na 2 listy
 VARIANT v3-percenta        safari-mac tlač zlost: dobre listov 1, číslo list 1 na 0.82
-VARIANT v4-percenta-sirka  safari-mac tlač zlost: dobre listov 1, číslo list 1 na 0.82
+VARIANT w1-firefox-blok    safari-mac tlač zlost: dobre listov 1, číslo list 1 na 0.82
+VARIANT w2-blok-vsade      safari-mac tlač zlost: dobre listov 1, číslo list 1 na 0.51
+VARIANT w3-mriezka         safari-mac tlač zlost: dobre listov 1, číslo list 1 na 0.82
+VARIANT w4-firefox-mriezka safari-mac tlač zlost: dobre listov 1, číslo list 1 na 0.82
 CHYBA safari-mac tlač sloboda: listov 2, číslo list 2 na 0.13; krátky text na 2 listy
 VARIANT pred               safari-mac tlač sloboda: zle   listov 2, číslo list 2 na 0.13; krátky text na 2 listy
-VARIANT v1-blok            safari-mac tlač sloboda: dobre listov 1, číslo list 1 na 0.48
-VARIANT v2-sirka           safari-mac tlač sloboda: zle   listov 2, číslo list 2 na 0.13; krátky text na 2 listy
 VARIANT v3-percenta        safari-mac tlač sloboda: dobre listov 1, číslo list 1 na 0.82
-VARIANT v4-percenta-sirka  safari-mac tlač sloboda: dobre listov 1, číslo list 1 na 0.82
+VARIANT w1-firefox-blok    safari-mac tlač sloboda: dobre listov 1, číslo list 1 na 0.82
+VARIANT w2-blok-vsade      safari-mac tlač sloboda: dobre listov 1, číslo list 1 na 0.48
+VARIANT w3-mriezka         safari-mac tlač sloboda: dobre listov 1, číslo list 1 na 0.82
+VARIANT w4-firefox-mriezka safari-mac tlač sloboda: dobre listov 1, číslo list 1 na 0.82
 OK    safari-mac tlač meditacia: listov 2, číslo list 2 na 0.19
 VARIANT pred               safari-mac tlač meditacia: dobre listov 2, číslo list 2 na 0.19
-VARIANT v1-blok            safari-mac tlač meditacia: dobre listov 2, číslo list 2 na 0.19
-VARIANT v2-sirka           safari-mac tlač meditacia: dobre listov 2, číslo list 2 na 0.19
 VARIANT v3-percenta        safari-mac tlač meditacia: dobre listov 2, číslo list 2 na 0.19
-VARIANT v4-percenta-sirka  safari-mac tlač meditacia: dobre listov 2, číslo list 2 na 0.19
+VARIANT w1-firefox-blok    safari-mac tlač meditacia: dobre listov 2, číslo list 2 na 0.19
+VARIANT w2-blok-vsade      safari-mac tlač meditacia: dobre listov 2, číslo list 2 na 0.19
+VARIANT w3-mriezka         safari-mac tlač meditacia: dobre listov 2, číslo list 2 na 0.19
+VARIANT w4-firefox-mriezka safari-mac tlač meditacia: dobre listov 2, číslo list 2 na 0.19
 safari-mac: chýb 3
