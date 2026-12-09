@@ -15,7 +15,7 @@ OK    safari-mac 390x844 /sk/texty/poucenie/: strana 91.2–844 (svh 844, okno 8
 OK    safari-mac 390x844 /sk/texty/cap-zahradnikom/: strana 91.2–844 (svh 844, okno 844), pätička 844, v strede 150.4/150.4; druh 20, názov v strede 186.5; druh „báseň“ 2.883 em pri 18 px (loaded)
 OK    safari-mac 390x844 /sk/texty/test-sadzba-v-priestore/: strana 91.2–1117.2 (svh 844, okno 844), pätička 1117.2, dlhý text 0/0; druh 20, názov v strede 186.5; druh „báseň“ 2.883 em pri 18 px (loaded)
 OK    safari-mac 390x844 /sk/texty/test-stlpce/: strana 91.2–934.2 (svh 844, okno 844), pätička 934.2, dlhý text 0/0; druh 20, názov v strede 186.5; druh „báseň“ 2.883 em pri 18 px (loaded)
-OK    safari-mac 390x844 /sk/texty/test-nahrada-okraje/: strana 91.2–844 (svh 844, okno 844), pätička 844, v strede 119.4/119.4; druh 20, názov v strede 186.5; druh „báseň“ 2.883 em pri 18 px (loaded)
+OK    safari-mac 390x844 /sk/texty/test-nahrada-okraje/: strana 91.2–844 (svh 844, okno 844), pätička 844, v strede 133.4/133.4; druh 20, názov v strede 186.5; druh „báseň“ 2.883 em pri 18 px (loaded)
 OK    safari-mac 390x844 /sk/: bez zmeny rozloženia (min-height auto, main 91.2–1491)
 OK    safari-mac 390x844 /sk/texty/: bez zmeny rozloženia (min-height auto, main 91.2–2756.4)
 OK    safari-mac 390x844 /sk/autor/: bez zmeny rozloženia (min-height auto, main 91.2–757.2)
@@ -38,7 +38,7 @@ OK    safari-mac 768x1024 /sk/texty/poucenie/: strana 91.2–1024 (svh 1024, okn
 OK    safari-mac 768x1024 /sk/texty/cap-zahradnikom/: strana 91.2–1024 (svh 1024, okno 1024), pätička 1024, v strede 240.4/240.4; druh 111.5, názov v strede 375.5; druh „báseň“ 2.883 em pri 18 px (loaded)
 OK    safari-mac 768x1024 /sk/texty/test-sadzba-v-priestore/: strana 91.2–1117.2 (svh 1024, okno 1024), pätička 1117.2, dlhý text 0/0; druh 111.5, názov v strede 375.5; druh „báseň“ 2.883 em pri 18 px (loaded)
 OK    safari-mac 768x1024 /sk/texty/test-stlpce/: strana 91.2–1024 (svh 1024, okno 1024), pätička 1024, v strede 44.9/44.9; druh 111.5, názov v strede 375.5; druh „báseň“ 2.883 em pri 18 px (loaded)
-OK    safari-mac 768x1024 /sk/texty/test-nahrada-okraje/: strana 91.2–1024 (svh 1024, okno 1024), pätička 1024, v strede 224.9/224.9; druh 111.5, názov v strede 375.5; druh „báseň“ 2.883 em pri 18 px (loaded)
+OK    safari-mac 768x1024 /sk/texty/test-nahrada-okraje/: strana 91.2–1024 (svh 1024, okno 1024), pätička 1024, v strede 238.9/238.9; druh 111.5, názov v strede 375.5; druh „báseň“ 2.883 em pri 18 px (loaded)
 OK    safari-mac 768x1024 /sk/: bez zmeny rozloženia (min-height auto, main 91.2–1671)
 OK    safari-mac 768x1024 /sk/texty/: bez zmeny rozloženia (min-height auto, main 91.2–2726.8)
 OK    safari-mac 768x1024 /sk/autor/: bez zmeny rozloženia (min-height auto, main 111–918.2)
@@ -61,7 +61,7 @@ OK    safari-mac 1280x800 /sk/texty/poucenie/: strana 137.8–840.6 (svh 800, ok
 OK    safari-mac 1280x800 /sk/texty/cap-zahradnikom/: strana 137.8–800 (svh 800, okno 800), pätička 800, v strede 24/24; druh 301.5, názov v strede 631.5; druh „báseň“ 2.883 em pri 24.75 px (loaded)
 OK    safari-mac 1280x800 /sk/texty/test-sadzba-v-priestore/: strana 137.8–1532.6 (svh 800, okno 800), pätička 1532.6, dlhý text 0/0; druh 301.5, názov v strede 631.5; druh „báseň“ 2.883 em pri 24.75 px (loaded)
 OK    safari-mac 1280x800 /sk/texty/test-stlpce/: strana 137.8–1284.1 (svh 800, okno 800), pätička 1284.1, dlhý text 0/0; druh 301.5, názov v strede 631.5; druh „báseň“ 2.883 em pri 24.75 px (loaded)
-OK    safari-mac 1280x800 /sk/texty/test-nahrada-okraje/: strana 137.8–800 (svh 800, okno 800), pätička 800, v strede 2.5/2.5; druh 301.5, názov v strede 631.5; druh „báseň“ 2.883 em pri 24.75 px (loaded)
+OK    safari-mac 1280x800 /sk/texty/test-nahrada-okraje/: strana 137.8–800 (svh 800, okno 800), pätička 800, v strede 21.7/21.7; druh 301.5, názov v strede 631.5; druh „báseň“ 2.883 em pri 24.75 px (loaded)
 OK    safari-mac 1280x800 /sk/: bez zmeny rozloženia (min-height auto, main 137.8–1661)
 OK    safari-mac 1280x800 /sk/texty/: bez zmeny rozloženia (min-height auto, main 137.8–3723.5)
 OK    safari-mac 1280x800 /sk/autor/: bez zmeny rozloženia (min-height auto, main 137.8–919.8)
@@ -84,23 +84,26 @@ OK    safari-mac 1440x900 /sk/texty/poucenie/: strana 137.8–900 (svh 900, okno
 OK    safari-mac 1440x900 /sk/texty/cap-zahradnikom/: strana 137.8–900 (svh 900, okno 900), pätička 900, v strede 74/74; druh 381.5, názov v strede 711.5; druh „báseň“ 2.883 em pri 24.75 px (loaded)
 OK    safari-mac 1440x900 /sk/texty/test-sadzba-v-priestore/: strana 137.8–1532.6 (svh 900, okno 900), pätička 1532.6, dlhý text 0/0; druh 381.5, názov v strede 711.5; druh „báseň“ 2.883 em pri 24.75 px (loaded)
 OK    safari-mac 1440x900 /sk/texty/test-stlpce/: strana 137.8–1284.1 (svh 900, okno 900), pätička 1284.1, dlhý text 0/0; druh 381.5, názov v strede 711.5; druh „báseň“ 2.883 em pri 24.75 px (loaded)
-OK    safari-mac 1440x900 /sk/texty/test-nahrada-okraje/: strana 137.8–900 (svh 900, okno 900), pätička 900, v strede 52.5/52.5; druh 381.5, názov v strede 711.5; druh „báseň“ 2.883 em pri 24.75 px (loaded)
+OK    safari-mac 1440x900 /sk/texty/test-nahrada-okraje/: strana 137.8–900 (svh 900, okno 900), pätička 900, v strede 71.7/71.7; druh 381.5, názov v strede 711.5; druh „báseň“ 2.883 em pri 24.75 px (loaded)
 OK    safari-mac 1440x900 /sk/: bez zmeny rozloženia (min-height auto, main 137.8–1761)
 OK    safari-mac 1440x900 /sk/texty/: bez zmeny rozloženia (min-height auto, main 137.8–3723.5)
 OK    safari-mac 1440x900 /sk/autor/: bez zmeny rozloženia (min-height auto, main 137.8–919.8)
 OK    safari-mac 1440x900 /sk/druhy/epigramy/: bez zmeny rozloženia (min-height auto, main 137.8–914.5)
 OK    safari-mac 1440x900 /sk/den/2026-12-09/: bez zmeny rozloženia (min-height auto, main 137.8–1120.1); druh 381.5, názov v strede 711.5; druh „aforizmus“ 5.263 em pri 24.75 px (loaded)
 OK    safari-mac 1440x900 /sk/den/2026-12-22/: bez zmeny rozloženia (min-height auto, main 137.8–1103.6); druh 381.5, názov v strede 711.5; druh „palimpsest“ 5.466 em pri 24.75 px (loaded)
-OK    safari-mac tlač usne: listov 1, číslo list 1 na 0.82
+OK    safari-mac tlač usne: listov 1, číslo None
 VARIANT pred               safari-mac tlač usne: dobre listov 1, číslo list 1 na 0.82
-VARIANT bez-listovania     safari-mac tlač usne: dobre listov 1, číslo None
-OK    safari-mac tlač zlost: listov 1, číslo list 1 na 0.82
+OK    safari-mac tlač zlost: listov 1, číslo None
 VARIANT pred               safari-mac tlač zlost: dobre listov 1, číslo list 1 na 0.82
-VARIANT bez-listovania     safari-mac tlač zlost: dobre listov 1, číslo None
-OK    safari-mac tlač sloboda: listov 1, číslo list 1 na 0.82
+OK    safari-mac tlač sloboda: listov 1, číslo None
 VARIANT pred               safari-mac tlač sloboda: dobre listov 1, číslo list 1 na 0.82
-VARIANT bez-listovania     safari-mac tlač sloboda: dobre listov 1, číslo None
-OK    safari-mac tlač meditacia: listov 2, číslo list 2 na 0.19
+OK    safari-mac tlač meditacia: listov 2, číslo None
 VARIANT pred               safari-mac tlač meditacia: dobre listov 2, číslo list 2 na 0.19
-VARIANT bez-listovania     safari-mac tlač meditacia: dobre listov 2, číslo None
-safari-mac: chýb 0
+OK    safari-mac tlač slobodna: listov 2, číslo None
+VARIANT pred               safari-mac tlač slobodna: dobre listov 2, číslo list 2 na 0.19
+MENEJ safari-mac tlač duchovny-hlas: listov 2 → 1
+CHYBA safari-mac tlač mier-a-laska: pred 2 (text na 1. liste True), po 2 (text na 1. liste True, číslo None); pätička nie je na poslednom liste
+MENEJ safari-mac tlač mojej-dcere: listov 2 → 1
+MENEJ safari-mac tlač zachytenie: listov 2 → 1
+SÚHRN safari-mac tlač 61 textov: listov ako pred 57, menej 3, horšie 1
+safari-mac: chýb 1
