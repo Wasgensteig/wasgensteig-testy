@@ -16,15 +16,12 @@ def bez(vzor, h, flags=re.S):
     return h2
 def styl(css):
     return lambda h: h.replace("</head>", f"<style>{css}</style></head>")
-# 6. kolo: s posunutým záhlavím sa článok vo Firefoxe láme vnútri – zlyhá len okno, keď sa článok zmestí a listovanie
-# nie. Listovanie absolútne s rezervou dole v main (n1) Meditáciu opravilo. 7. kolo: posun záhlavia po 20 px – je n1
-# dobré pri každej dĺžke textu?
-N1 = ("main:has(.listovanie) { position: relative !important; padding-bottom: 6rem !important; } "
-      ".listovanie { position: absolute !important; left: var(--okraj); right: var(--okraj); bottom: 0; padding-top: 0 !important; }")
+# 7. kolo: povodna zlyhá v okne, keď sa článok zmestí a listovanie nie (posun 0; pri +20 px sa článok už láme vnútri);
+# n1 (rezerva paddingom) okno len posunie (20–100 px). 8. kolo: bez listovania v tlači – zlyhá niekde (posun −140…+40)?
 PODOBY = {}
-for posun in range(0, 181, 20):
-    PODOBY[f"povodna-posun{posun}"] = styl(f"@media print {{ .hlavicka {{ margin-bottom: {posun}px !important; }} }}")
-    PODOBY[f"n1-posun{posun}"] = styl(f"@media print {{ .hlavicka {{ margin-bottom: {posun}px !important; }} {N1} }}")
+for posun in range(-140, 41, 20):
+    PODOBY[f"povodna{posun:+d}"] = styl(f"@media print {{ .hlavicka {{ margin-bottom: {posun}px !important; }} }}")
+    PODOBY[f"bez-listovania{posun:+d}"] = styl(f"@media print {{ .hlavicka {{ margin-bottom: {posun}px !important; }} .listovanie {{ display: none !important; }} }}")
 for t in TEXTY:
     zaklad = open(f"{W}/sk/texty/{t}/index.html", encoding="utf-8").read()
     for meno, f in PODOBY.items():
