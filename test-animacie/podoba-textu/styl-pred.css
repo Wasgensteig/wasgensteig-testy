@@ -392,33 +392,45 @@ del.znacka-cierna             { --farba-ciary: #000000; }   /* výnimka: čierna
 
 /* ---------- Text (báseň, báseň v próze, lyrická próza, aforizmus, epigram, palimpsest, príslovie, oživená fráza, úvaha) ---------- */
 
-/* Nad názvom je menším písmom druh textu (báseň, epigram …).
-   Názov má rovnakú veľkosť ako text, ako v príspevkoch podľa dokumentu „identita“.
-   Básne aj prózy sú zarovnané doľava, na rovnakú os ako logo a úvod. */
+/* Strana s textom (Grafika 9. 12. 2026, variant 2, vybral Michael): na okrajoch strany je rám – logo, druh, menu,
+   šípky –, na stredovej osi text – názov, verše, číslo (ako v starých zbierkach a časopisoch). Názov má rovnakú
+   veľkosť ako text, ako v príspevkoch podľa dokumentu „identita“. Verše a odseky sa nemenia (doľava, prózy do bloku). */
 .text-hlavicka {
   margin-bottom: 1.5em;
 }
 
-/* Druh textu stojí nad názvom, potom je medzera a až po nej názov a text.
-   Kapitálky Wasgensteig Kapitalky (Grafika 8. 12. 2026, doteraz malé písmená 0,8 em):
-   pri 0,9 em sú vysoké ako malé písmená textu. Platí aj na stránke dňa. */
-.text-hlavicka .druh {
+/* Druh textu vľavo hore pod čiarou záhlavia, mimo článku (v main pred ním; na stránke dňa medzi dátumom a textom),
+   na každej stránke textu na tom istom mieste; pod ním medzera (od 48 em 3rem). Odkaz na stránku druhu.
+   Kapitálky Wasgensteig Kapitalky (Grafika 8. 12. 2026): pri 0,9 em sú vysoké ako malé písmená textu. */
+p.druh {
   margin: 0 0 2.5rem;
   font-family: "Wasgensteig Kapitalky", "EB Garamond", serif;
   font-size: 0.9em;
+  text-align: left;
 }
 
-.text-hlavicka h1:first-child {
-  margin-top: 2.5rem;     /* text bez druhu: názov nestojí nalepený na čiare */
+/* Text bez druhu: názov nestojí nalepený na čiare (padding, nie okraj názvu: tlačidlo „prehrať znova“
+   si berie polohu z miesta pred názvom) */
+main > article.text:first-child .text-hlavicka {
+  padding-top: 2.5rem;
 }
 
 .text h1 {
   font-size: 1em;
   margin: 0;
+  text-align: center;     /* názov v strede nad textom (Grafika 9. 12. 2026) */
   /* Opravy v nadpise (vsuvka, náhrada, dopísaný text) majú rez nadpisu, teda kurzívu
      (Michael 2. 12. 2026; Grafika 1.34, wasgensteig-vsuvka.css 1.35 číta --rez-opravy).
      Názov v obsahu je obyčajným rezom, preto tam premenná ostáva predvolená (normal). */
   --rez-opravy: italic;
+}
+
+/* Animovaný text: názov sa zalomí skôr, než by zasiahol do plochy tlačidla „prehrať znova“ na pravom okraji
+   stĺpca – najviac stĺpec bez 2 × 2,75 rem, v strede (Grafika 9. 12. 2026). Šírku článku to nemení: dnes je
+   najmenšia medzera medzi koncom názvu a šípkou 65 px (okno 360 px, Cap záhradníkom). */
+[data-animacia] .text-hlavicka h1 {
+  max-width: calc(min(100vw - 2 * var(--okraj), var(--sirka-textu)) - 5.5rem);
+  margin-inline: auto;
 }
 
 /* Text bez názvu (bezNazvu: true): miesto jednoriadkového názvu ostane prázdne,
@@ -873,8 +885,7 @@ main:has(.uvodna-strana) {
     padding-top: 1.25rem;
   }
 
-  .text-hlavicka .druh,
-  .text-hlavicka .druh-riadok {   /* silnejší výber: pravidlo riadku stojí v súbore nižšie */
+  p.druh {
     margin-bottom: 3rem;
   }
 }
@@ -948,28 +959,25 @@ ins.vsuvka.animacia-ramik::after {
   mask-repeat: no-repeat;
 }
 
-/* Druh textu a vpravo tlačidlo „prehrať opravy znova“ (tenká šípka v kruhu,
-   rovnaká hrúbka čiary ako šípky listovania). Tlačidlo ukáže až skript animácie. */
-.druh-riadok {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;      /* symbol na strede riadku s druhom */
-  gap: 1rem;
-  margin: 0 0 2.5rem;       /* medzera pod druhom patrí celému riadku */
-}
-.text-hlavicka .druh-riadok .druh {
-  margin: 0;
+/* Tlačidlo „prehrať opravy znova“ (tenká šípka v kruhu, rovnaká hrúbka čiary ako šípky listovania; ukáže ho až
+   skript animácie): od 9. 12. 2026 (Grafika, variant 2) na pravom okraji stĺpca – okraj šípky na okraji stĺpca ako
+   „Obsah“ – a zvisle na strede 1. riadku názvu (pri skrytom názve na jeho prázdnom mieste). Stojí v hlavičke článku
+   pred názvom: absolútne bez „top“ ostane vo výške začiatku názvu, vodorovne ho drží main (position: relative).
+   Plocha 44 × 44 px, šípka 24 × 24 px v strede: o 10 px za okraj stĺpca, stred plochy na strede riadku názvu
+   (riadok 1,25 em, preto 0,625 em – 22 px; font-size: inherit, tlačidlo má inak vlastné písmo prehliadača). */
+main:has(.animacia-znova) {
+  position: relative;
 }
 .animacia-znova {
-  /* šípka wasgensteig-sipka-znova.svg (24 × 24 px, farba textu) na stred plochy
-     44 × 44 px; záporný okraj: plocha presahuje, riadok s druhom sa nezväčší */
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: none;
+  position: absolute;
+  right: calc(var(--okraj) - 10px);
   width: 44px;
   height: 44px;
-  margin: -10px -10px -10px 0;
+  margin: calc(0.625em - 22px) 0 0;
+  font-size: inherit;
   padding: 0;
   border: 0;
   background: none;

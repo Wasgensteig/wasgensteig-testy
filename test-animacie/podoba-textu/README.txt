@@ -25,3 +25,7 @@ okraji stĺpca (ako „Obsah“) a stredom na strede 1. riadku názvu; na strán
 test = web 9. 12. 2026 po tejto zmene + skúšobné texty z balik-141 (sadzba v priestore, stĺpce, náhrada) prerobené na
 novú podobu. vzor.py meria aj zarovnanie názvu, polohu druhu a tlačidla a či názov nezasahuje do tlačidla.
 Tlač „pred“ = stránky a štýl pred touto zmenou (pred/*.html, styl-pred.css z commitu 3b8a1e7).
+9. 12. (Grafika): tlač bez šípok, číslo textu priamo pod textom v strede (odstup ako medzi strofami); ak by Firefox
+dával Meditáciu a Slobodnú na druhý list, tlačiť bez čísla (variant „bez-cisla“). „pred“ = web 2aa832f (styl-pred.css,
+HTML rovnaké). Chromium, Firefox a Safari na Macu tlačia všetky zverejnené texty (pridaj_varianty(W, vsetky=True));
+SÚHRN porovná počet listov, text na 1. liste a pätičku s „pred“; PDF ďalších textov sa neukladajú. iOS len TLAC.
