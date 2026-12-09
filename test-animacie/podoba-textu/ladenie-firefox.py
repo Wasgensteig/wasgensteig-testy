@@ -17,15 +17,15 @@ def bez(vzor, h, flags=re.S):
 def styl(css):
     return lambda h: h.replace("</head>", f"<style>{css}</style></head>")
 PODOBY = {
-    # 4. kolo: keď sa listovanie na 1. list nezmestí, Firefox presunie aj celý článok (break-before: page na listovaní
-    # článok nechá na 1. liste). Vinník: padding-top 4 rem listovania (ako 29. 11. spodný padding main).
-    # 5. kolo: medzera pred listovaním inak než paddingom; krátky text (Ušné): číslo má ostať dole na liste.
+    # 5. kolo: medzera pred listovaním okrajom, vložkou ani blokom nepomohla – Firefox článok od listovania neoddelí.
+    # 6. kolo: listovanie mimo toku (absolútne, s rezervou dole v main), BFC, posun záhlavia (láme sa vnútri článku?).
     "povodna": lambda h: h,
-    "m1-okraj-4rem": styl("@media print { .listovanie { padding-top: 0 !important; margin-top: 4rem !important; } }"),
-    "m2-okraj-pod-textom": styl("@media print { .listovanie { padding-top: 0 !important; } main:has(.listovanie) > .text { margin-bottom: 4rem !important; } }"),
-    "m3-vlozka-pred": styl("@media print { .listovanie { padding-top: 0 !important; } .listovanie::before { content: ''; grid-column: 1 / -1; height: 4rem; } }"),
-    "m4-blok-okraj": styl("@media print { main:has(.listovanie) { display: block !important; } .listovanie { padding-top: 0 !important; margin-top: 4rem !important; } }"),
-    "m5-oddelovac": lambda h: h.replace('<nav class="listovanie"', '<div class="tlac-medzera" style="height:4rem"></div><nav class="listovanie"').replace("</head>", "<style>@media print { .listovanie { padding-top: 0 !important; } }</style></head>"),
+    "n1-abs-rezerva": styl("@media print { main:has(.listovanie) { position: relative !important; padding-bottom: 6rem !important; } "
+                           ".listovanie { position: absolute !important; left: var(--okraj); right: var(--okraj); bottom: 0; padding-top: 0 !important; } }"),
+    "n2-flow-root": styl("@media print { article.text { display: flow-root !important; } }"),
+    "n3-telo-padding": styl("@media print { .text-telo { padding-bottom: 0.1px !important; } }"),
+    "n4-posun-hlavicky": styl("@media print { .hlavicka { margin-bottom: 150px !important; } }"),
+    "n5-bez-zapornych": styl("@media print { .listovanie a { margin: 0 !important; padding: 0 !important; } }"),
 }
 for t in TEXTY:
     zaklad = open(f"{W}/sk/texty/{t}/index.html", encoding="utf-8").read()
