@@ -10,3 +10,7 @@ meranie pošle stránka serveru, snímky hore a dole; WKWebView cez celú obrazo
 Tlač má ostať ako pred zmenou: porovnáva sa s tlačou so štýlom pred zmenou (styl-pred.css, adresy /__pred/…, vzor.py).
 Prvý beh 9. 12.: obrazovka bez chýb všade; tlač so stredom a bez min-height: Firefox dlhý text na 3 listy, Safari krátky na 2 →
 na webe sa tlač vrátila k doterajšej podobe (text hore, listovanie dole).
+9. 12. (Grafika): na telefóne (dotyk, úzke okno) pätička stránky textu o 7 rem nižšie, aby pod plávajúcou lištou Safari
+nebolo z nej nič vidieť. ios.py: pätička v kópii sýtozelená, na snímke prvej obrazovky nesmie byť nič zelené; zo snímky
+po posunutí poloha spodku displeja a rezerva; zmenšená lišta cez idb (dotyk), ak sa nainštaluje. Tlač: staršie odchýlky
+(Safari krátky text na 2 listy, Firefox Meditácia na 3) – varianty tlače v vzor.py (VARIANTY), výsledky ako VARIANT.

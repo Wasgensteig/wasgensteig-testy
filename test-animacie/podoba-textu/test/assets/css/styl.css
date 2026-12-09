@@ -561,6 +561,16 @@ main:has(.listovanie) > .text {
   margin-block: auto;
 }
 
+/* Telefón (dotyk a úzke okno; Grafika 9. 12. 2026): Safari na iPhone (iOS 26) kreslí stránku až po spodok displeja
+   pod plávajúcou lištou, asi 100 bodov pod 100svh (lvh − svh je len 40 px). Na stránke textu je preto pätička nižšie,
+   aby z nej na prvej obrazovke nebolo nič vidieť; listovanie ostáva na spodku strany. iPad a počítač bez zmeny,
+   pri tlači tiež (screen). Hodnota overená v simulátore iPhone 17 (wasgensteig-testy, podoba-textu). */
+@media screen and (pointer: coarse) and (max-width: 40em) {
+  main:has(.listovanie) + .paticka {
+    margin-top: 7rem;
+  }
+}
+
 .listovanie {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -981,9 +991,8 @@ ins.vsuvka.animacia-ramik::after {
      pod ním už nie (Meditácia, Slobodná; zistené 29. 11. 2026). Pri tlači ho netreba. */
   main { padding-bottom: 0; }
   /* Strana s textom cez celú obrazovku a text v strede (Grafika 8. 12. 2026) platia len na obrazovke. Pri tlači
-     by min-height so 100vh poslala pätičku na ďalší list a Firefox by dlhý text s automatickým okrajom presunul
-     celý na druhý list (Meditácia: 3 listy, zistené 9. 12. 2026). Tlač ostáva ako doteraz: text hore,
-     listovanie dole na liste. */
+     by min-height so 100vh poslala pätičku na ďalší list. Tlač ostáva ako doteraz: text hore, listovanie dole
+     na liste (porovnané so starou tlačou 9. 12. 2026 v Chromiu, Firefoxe, Safari, na iPhone a iPade). */
   main:has(.listovanie) { min-height: auto; }
   main:has(.listovanie) > .text { margin-block: 0; }
   .listovanie { margin-top: auto; }

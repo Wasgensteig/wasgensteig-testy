@@ -16,6 +16,8 @@ JS = r"""() => {
     text: r(text), druh: r(druh), list: r(list), paticka: r(document.querySelector('.paticka')),
     vyskaStranky: document.documentElement.scrollHeight,
     uvod: document.querySelector('.uvod p') ? getComputedStyle(document.querySelector('.uvod p')).textAlign : null,
+    telefon: matchMedia('screen and (pointer: coarse) and (max-width: 40em)').matches,
+    rem: parseFloat(getComputedStyle(document.documentElement).fontSize),
   };
   if (text && list) { o.hore = +(o.text.t - (o.main.t + o.padTop)).toFixed(1); o.dole = +(o.list.t - o.text.b).toFixed(1); }
   if (druh) {
@@ -62,12 +64,14 @@ def vyhodnot(meno, s, m, out, tol=0.75):
         # 3. strana cez celú obrazovku: spodok main aspoň po spodok malého výrezu (svh), pätička hneď pod ním
         if m["main"]["b"] < m["svh"] - tol:
             chyby.append(f"strana končí na {m['main']['b']}, výrez {m['svh']}")
-        if abs(m["paticka"]["t"] - m["main"]["b"]) > tol:
-            chyby.append(f"pätička {m['paticka']['t']} nie je pod stranou {m['main']['b']}")
+        # pätička hneď pod stranou; na telefóne (dotyk, úzke okno) o 7 rem nižšie (Grafika 9. 12. 2026)
+        odstup = 7 * m["rem"] if m.get("telefon") else 0
+        if abs(m["paticka"]["t"] - m["main"]["b"] - odstup) > tol:
+            chyby.append(f"pätička {m['paticka']['t']} nie je {odstup:g} px pod stranou {m['main']['b']}")
         # 2. text v strede: medzera nad textom = medzera pod ním (pri dlhom obe 0)
         if abs(m["hore"] - m["dole"]) > tol:
             chyby.append(f"text nie je v strede: hore {m['hore']}, dole {m['dole']}")
-        info.append(f"strana {m['main']['t']}–{m['main']['b']} (svh {m['svh']}, okno {m['okno']}), pätička {m['paticka']['t']}, "
+        info.append(f"strana {m['main']['t']}–{m['main']['b']} (svh {m['svh']}, okno {m['okno']}), pätička {m['paticka']['t']}{' (telefón)' if m.get('telefon') else ''}, "
                     f"{'dlhý text' if m['hore'] <= tol else 'v strede'} {m['hore']}/{m['dole']}")
     else:
         if m["minH"] not in ("auto", "0px"):
@@ -94,31 +98,62 @@ def vyhodnot(meno, s, m, out, tol=0.75):
     return 1 if chyby else 0
 
 
-# Tlač: má ostať ako pred zmenou (Grafika rieši len obrazovku). Na porovnanie sa tie isté stránky vytlačia aj so štýlom
-# webu pred zmenou (styl-pred.css = styl.css z 8. 12. 2026, commit 2120912), adresy /__pred/sk/texty/<text>/.
-TLAC = [("usne", "Ušné"), ("zlost", "Zlosť"), ("sloboda", "Sloboda"), ("meditacia", "Meditácia")]
+# Tlač (9. 12. 2026, Grafika: staršie odchýlky opraviť): krátky text na jeden list, dlhý začína na 1. liste, pätička
+# na poslednom. Na porovnanie sa tie isté stránky vytlačia aj so štýlom pred 8. 12. (styl-pred.css, commit 2120912)
+# a s variantmi tlače (CSS pridané na koniec styl.css), adresy /__<variant>/sk/texty/<text>/.
+TLAC = [("usne", "Ušné", "48", True), ("zlost", "Zlosť", "7", True), ("sloboda", "Sloboda", "24", True),
+        ("meditacia", "Meditácia", "28", False)]
+VARIANTY = {
+    "pred": None,
+    "v1-blok": "@media print { body { min-height: 0; } main:has(.listovanie) { display: block; } }",
+    "v2-sirka": "@media print { article.text:not(:has(.stlpec, .okraj)) { width: auto; } }",
+    "v3-percenta": "@media print { html { height: 100%; } body { min-height: 100%; } }",
+    "v4-percenta-sirka": "@media print { html { height: 100%; } body { min-height: 100%; } "
+                         "article.text:not(:has(.stlpec, .okraj)) { width: auto; } }",
+}
 
 
-def pridaj_pred(W):
-    """Do kópie skúšobného webu W pridá stránky na tlač so starým štýlom."""
+def pridaj_varianty(W):
+    """Do kópie skúšobného webu W pridá stránky na tlač so starým štýlom a s variantmi tlače."""
     import os, shutil
-    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "styl-pred.css"), os.path.join(W, "assets/css/styl-pred.css"))
-    for s, _ in TLAC:
-        h = open(f"{W}/sk/texty/{s}/index.html", encoding="utf-8").read()
-        h2 = h.replace('href="/assets/css/styl.css', 'href="/assets/css/styl-pred.css')
-        assert h2 != h
-        os.makedirs(f"{W}/__pred/sk/texty/{s}", exist_ok=True)
-        open(f"{W}/__pred/sk/texty/{s}/index.html", "w", encoding="utf-8").write(h2)
+    zaklad = open(os.path.join(W, "assets/css/styl.css"), encoding="utf-8").read()
+    for v, css in VARIANTY.items():
+        cesta = os.path.join(W, f"assets/css/styl-{v}.css")
+        if css is None: shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "styl-pred.css"), cesta)
+        else: open(cesta, "w", encoding="utf-8").write(zaklad + "\n" + css + "\n")
+        for t, *_ in TLAC:
+            h = open(f"{W}/sk/texty/{t}/index.html", encoding="utf-8").read()
+            h2 = h.replace('href="/assets/css/styl.css', f'href="/assets/css/styl-{v}.css')
+            assert h2 != h
+            os.makedirs(f"{W}/__{v}/sk/texty/{t}", exist_ok=True)
+            open(f"{W}/__{v}/sk/texty/{t}/index.html", "w", encoding="utf-8").write(h2)
 
 
-def vyhodnot_tlac(meno, s, nazov, pdf_po, pdf_pred, out):
-    """Porovná tlač po zmene s tlačou pred zmenou: rovnaký počet listov, názov na 1. liste, pätička na poslednom."""
+def popis_tlace(pdf, nazov, cislo):
+    """Listy, názov na 1. liste, pätička na poslednom, poloha čísla textu (podiel výšky listu, 1 = spodok)."""
     import pymupdf
-    po, pred = pymupdf.open(pdf_po), pymupdf.open(pdf_pred)
-    po[0].get_pixmap(dpi=60).save(pdf_po[:-4] + ".png")
+    d = pymupdf.open(pdf)
+    cislo_poloha = None
+    for i, pg in enumerate(d):
+        for w in pg.get_text("words"):
+            if w[4] == cislo:
+                cislo_poloha = f"list {i + 1} na {w[3] / pg.rect.height:.2f}"
+    return {"listov": len(d), "nazov1": nazov in d[0].get_text(), "paticka": "Impressum" in d[-1].get_text(), "cislo": cislo_poloha}
+
+
+def vyhodnot_tlac(meno, t, nazov, cislo, kratky, pdf, out, variant=None):
+    """Po zmene (variant None): krátky text 1 list, názov na 1. liste, pätička na poslednom. Varianty len vypíše."""
+    import pymupdf
+    try: pymupdf.open(pdf)[0].get_pixmap(dpi=60).save(pdf[:-4] + ".png")
+    except Exception: pass
+    p = popis_tlace(pdf, nazov, cislo)
     chyby = []
-    if len(po) != len(pred): chyby.append(f"listov {len(po)}, pred zmenou {len(pred)}")
-    if nazov not in po[0].get_text(): chyby.append("na 1. liste nie je text")
-    if "Impressum" not in po[-1].get_text(): chyby.append("pätička nie je na poslednom liste")
-    out(("CHYBA " if chyby else "OK    ") + f"{meno} tlač {s}: listov {len(po)} (pred zmenou {len(pred)})" + ("; " + "; ".join(chyby) if chyby else ""))
+    if kratky and p["listov"] != 1: chyby.append(f"krátky text na {p['listov']} listy")
+    if not p["nazov1"]: chyby.append("na 1. liste nie je text")
+    if not p["paticka"]: chyby.append("pätička nie je na poslednom liste")
+    popis = f"listov {p['listov']}, číslo {p['cislo']}" + ("; " + "; ".join(chyby) if chyby else "")
+    if variant:
+        out(f"VARIANT {variant:18} {meno} tlač {t}: " + ("zle  " if chyby else "dobre") + " " + popis)
+        return 0
+    out(("CHYBA " if chyby else "OK    ") + f"{meno} tlač {t}: {popis}")
     return 1 if chyby else 0

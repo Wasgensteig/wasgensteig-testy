@@ -2,9 +2,9 @@
    krátkeho a dlhého textu (../tlac-safari.swift). python safari-mac.py <skúšobný web> <port> <výstup>"""
 import functools, http.server, json, os, shutil, subprocess, sys, tempfile, threading
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
-from vzor import JS, STRANKY, OKNA, TLAC, vyhodnot, vyhodnot_tlac, pridaj_pred, kluc
+from vzor import JS, STRANKY, OKNA, TLAC, VARIANTY, vyhodnot, vyhodnot_tlac, pridaj_varianty, kluc
 ROOT, PORT, OUT = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); os.makedirs(OUT, exist_ok=True)
-W = os.path.join(tempfile.mkdtemp(), "web"); shutil.copytree(ROOT, W); pridaj_pred(W)
+W = os.path.join(tempfile.mkdtemp(), "web"); shutil.copytree(ROOT, W); pridaj_varianty(W)
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), functools.partial(Q, directory=W)); threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -36,10 +36,11 @@ def tlac(cesta, pdf):
     except subprocess.TimeoutExpired:
         return "čas vypršal"
     return None if os.path.exists(pdf) else f"bez PDF {t.stdout[-300:]} {t.stderr[-300:]}"
-for s, nazov in TLAC:
-    po, pred = os.path.join(OUT, f"safari-mac-tlac-{s}.pdf"), os.path.join(OUT, f"safari-mac-tlac-pred-{s}.pdf")
-    chyba = tlac(f"/sk/texty/{s}/", po) or tlac(f"/__pred/sk/texty/{s}/", pred)
-    if chyba: out(f"CHYBA safari-mac tlač {s}: {chyba}"); zle += 1; continue
-    zle += vyhodnot_tlac("safari-mac", s, nazov, po, pred, out)
+for t, nazov, cislo, kratky in TLAC:
+    for v in [None] + list(VARIANTY):
+        pdf = os.path.join(OUT, f"safari-mac-tlac-{v or 'po'}-{t}.pdf")
+        chyba = tlac(f"/sk/texty/{t}/" if v is None else f"/__{v}/sk/texty/{t}/", pdf)
+        if chyba: out(f"CHYBA safari-mac tlač {t} {v or ''}: {chyba}"); zle += 1; continue
+        zle += vyhodnot_tlac("safari-mac", t, nazov, cislo, kratky, pdf, out, v)
 out(f"safari-mac: chýb {zle}")
 srv.shutdown()

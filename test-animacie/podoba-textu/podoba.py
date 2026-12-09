@@ -2,10 +2,10 @@
    python podoba.py <prehliadač> <skúšobný web> <port> <výstup>"""
 import base64, functools, http.server, os, shutil, sys, tempfile, threading, time
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
-from vzor import JS, STRANKY, OKNA, TLAC, vyhodnot, vyhodnot_tlac, pridaj_pred, kluc
+from vzor import JS, STRANKY, OKNA, TLAC, VARIANTY, vyhodnot, vyhodnot_tlac, pridaj_varianty, kluc
 from playwright.sync_api import sync_playwright
 PREH, ROOT, PORT, OUT = sys.argv[1], sys.argv[2], int(sys.argv[3]), os.path.abspath(sys.argv[4]); os.makedirs(OUT, exist_ok=True)
-W = os.path.join(tempfile.mkdtemp(), "web"); shutil.copytree(ROOT, W); pridaj_pred(W)
+W = os.path.join(tempfile.mkdtemp(), "web"); shutil.copytree(ROOT, W); pridaj_varianty(W)
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), functools.partial(Q, directory=W)); threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -28,10 +28,12 @@ with sync_playwright() as p:
         k.close()
     if PREH == "chromium":   # tlač v Chromiu (len Playwright Chromium vie PDF)
         pg = b.new_page()
-        for t, nazov in TLAC:
-            for cesta, pdf in ((f"/sk/texty/{t}/", f"{OUT}/chromium-tlac-{t}.pdf"), (f"/__pred/sk/texty/{t}/", f"{OUT}/chromium-tlac-pred-{t}.pdf")):
+        for t, nazov, cislo, kratky in TLAC:
+            for v in [None] + list(VARIANTY):
+                cesta = f"/sk/texty/{t}/" if v is None else f"/__{v}/sk/texty/{t}/"
+                pdf = f"{OUT}/chromium-tlac-{v or 'po'}-{t}.pdf"
                 pg.goto(f"http://127.0.0.1:{PORT}{cesta}"); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(400); pg.pdf(path=pdf, format="A4")
-            zle += vyhodnot_tlac("chromium", t, nazov, f"{OUT}/chromium-tlac-{t}.pdf", f"{OUT}/chromium-tlac-pred-{t}.pdf", out)
+                zle += vyhodnot_tlac("chromium", t, nazov, cislo, kratky, pdf, out, v)
     b.close()
 out(f"{PREH}: chýb {zle}")
 
@@ -52,10 +54,11 @@ if PREH == "firefox":
         po = PrintOptions(); po.page_width = 21.0; po.page_height = 29.7
         po.margin_top = po.margin_bottom = po.margin_left = po.margin_right = 1.27
         open(pdf, "wb").write(base64.b64decode(d.print_page(po)))
-    for s, nazov in TLAC:
-        po, pred = f"{OUT}/firefox-tlac-{s}.pdf", f"{OUT}/firefox-tlac-pred-{s}.pdf"
-        tlac(f"/sk/texty/{s}/", po); tlac(f"/__pred/sk/texty/{s}/", pred)
-        zle += vyhodnot_tlac("firefox", s, nazov, po, pred, out)
+    for t, nazov, cislo, kratky in TLAC:
+        for v in [None] + list(VARIANTY):
+            pdf = f"{OUT}/firefox-tlac-{v or 'po'}-{t}.pdf"
+            tlac(f"/sk/texty/{t}/" if v is None else f"/__{v}/sk/texty/{t}/", pdf)
+            zle += vyhodnot_tlac("firefox", t, nazov, cislo, kratky, pdf, out, v)
     d.quit()
     out(f"firefox s tlačou: chýb {zle}")
 srv.shutdown()

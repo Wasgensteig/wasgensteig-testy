@@ -90,8 +90,10 @@
  *   – časová os sa vypočíta vopred (WasgensteigAnimacia.plan) a beží v requestAnimationFrame.
  * Tlačidlo ↻ vedľa druhu textu prehrá animáciu znova (od spätného zmazania).
  * Logo „poetické texty“ v hlavičke (hlavicka.njk, od 5. 12. 2026; predtým heslo pod čiarou
- * na úvodnej stránke) má rovnakú animáciu bez tlačidla: prehrá sa pri každom načítaní stránky,
- * aj pri návrate tlačidlom Späť (data-animacia-pri-navrate). Ťuknutie (data-animacia-tuknutim)
+ * na úvodnej stránke) má rovnakú animáciu bez tlačidla. Od 9. 12. 2026 (Michael: pri každom listovaní
+ * priveľa) sa prehrá len pri príchode na web zvonku (data-animacia-pri-prichode): keď stránka nemá odkazujúcu
+ * stránku z toho istého webu (Google, iný web, napísaná adresa, otvorenie aplikácie). Pri listovaní, klikaní
+ * po webe a pri návrate tlačidlom Späť ostane hotové (do 9. 12. pri každom načítaní). Ťuknutie (data-animacia-tuknutim)
  * logo nemá – na podstránkach je odkazom na úvod; voľba ostáva pre iné prvky.
  * Od loga C2 (wasgensteig-vsuvka.css 1.39, Grafika 1.38) ide škrt loga od obrysu po obrys
  * prečiarknutých písmen: CSS ho posunie o --skrt-od a skráti o --skrt-od a --skrt-do (em). Pás s mäkkou
@@ -1920,9 +1922,18 @@
     io.observe(clanok);
   }
 
+  // stránka otvorená z inej stránky toho istého webu (listovanie, menu, obsah)? Odkazujúcu stránku prehliadač
+  // posiela v rámci webu celú (web nemá Referrer-Policy, predvolená strict-origin-when-cross-origin); nič sa neukladá.
+  function zWebu() {
+    try { return !!document.referrer && new URL(document.referrer).origin === location.origin; }
+    catch (e) { return false; }
+  }
+
   function pripravStranku() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-animacia]"), function (clanok) {
       if (!opravy(clanok).length) return;
+      // data-animacia-pri-prichode (logo v hlavičke): len pri príchode na web zvonku, inak ostane hotové
+      if (clanok.hasAttribute("data-animacia-pri-prichode") && zWebu()) return;
       var b = clanok.querySelector(".animacia-znova");
       if (b) {
         b.hidden = false;
@@ -1941,7 +1952,7 @@
     });
   }
 
-  // data-animacia-pri-navrate (logo v hlavičke, názvy v obsahu): prehrá sa aj pri návrate na stránku tlačidlom
+  // data-animacia-pri-navrate (názvy v obsahu; logo do 9. 12. 2026): prehrá sa aj pri návrate na stránku tlačidlom
   // Späť, keď prehliadač stránku nenačíta znova, ale ukáže ju z pamäte (bfcache)
   window.addEventListener("pageshow", function (e) {
     if (!e.persisted || !pohyb) return;

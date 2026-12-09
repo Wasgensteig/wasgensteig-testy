@@ -45,10 +45,31 @@ jobs:
       - run: python -m playwright install webkit
       - run: mkdir -p test-animacie/vysledky/podoba-textu && python test-animacie/podoba-textu/podoba.py webkit test-animacie/podoba-textu/test 8980 test-animacie/vysledky/podoba-textu | tee test-animacie/vysledky/podoba-textu/webkit.txt
       - run: python test-animacie/podoba-textu/safari-mac.py test-animacie/podoba-textu/test 8987 test-animacie/vysledky/podoba-textu | tee test-animacie/vysledky/podoba-textu/safari-mac.txt
-      - run: python test-animacie/podoba-textu/ios.py test-animacie/podoba-textu/test 8988 test-animacie/vysledky/podoba-textu | tee test-animacie/vysledky/podoba-textu/ios.txt
       - name: Výsledky do repozitára
         if: always()
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add test-animacie/vysledky; git commit -q -m "Výsledky testov: Safari" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
+  # iPhone a iPad v simulátore (samostatne, beží súbežne so Safari na Macu)
+  ios:
+    if: ${{ !contains(github.event.head_commit.message, '[len firefox]') }}
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pillow pymupdf
+      - name: idb na dotyk v simulátore (nepovinné; zmenšená lišta Safari)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: brew tap facebook/fb && brew install idb-companion && pip install fb-idb && idb list-targets | head -5
+      - run: mkdir -p test-animacie/vysledky/podoba-textu && python test-animacie/podoba-textu/ios.py test-animacie/podoba-textu/test 8988 test-animacie/vysledky/podoba-textu | tee test-animacie/vysledky/podoba-textu/ios.txt
+      - name: Výsledky do repozitára
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add test-animacie/vysledky; git commit -q -m "Výsledky testov: iOS" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
