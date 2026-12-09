@@ -113,6 +113,12 @@ def vyber(predpona, pref):
     return zoz[0] if zoz else None
 zariadenia = [x for x in (vyber("iPhone", ["iPhone 17", "iPhone 16", "iPhone 16e", "iPhone 17 Pro"]),
                           vyber("iPad", ["iPad Air 11-inch (M3)", "iPad Air", "iPad (A16)", "iPad mini", "iPad Pro"])) if x]
+# ďalšie telefóny len v Safari a len s krátkymi textami (pätička pod lištou: iný displej, iná lišta)
+dalsie = []
+for pref in (["iPhone 17 Pro Max", "iPhone 16 Pro Max"], ["iPhone 16e", "iPhone SE (3rd generation)"]):
+    x = vyber("iPhone", pref)
+    if x and x not in zariadenia and x not in dalsie and any(p in x["name"] for p in pref): dalsie.append(x)
+zariadenia += dalsie
 def pod_listou(meno, s, hore, dole, zel_hore, zel_dole, stav_listy="plná lišta"):
     """Na prvej obrazovke stránky textu nesmie byť z pätičky nič vidieť (ani pod plávajúcou lištou Safari).
     Zo snímky po posunutí: kde je spodok displeja v súradniciach stránky a koľko miesta má pätička v rezerve."""
@@ -135,8 +141,9 @@ for d in zariadenia:
     U, meno = d["udid"], d["name"].replace(" ", "_").replace("(", "").replace(")", "")
     out(f"ZARIADENIE {najnov} {d['name']}")
     sh("xcrun", "simctl", "boot", U, check=False); sh("xcrun", "simctl", "bootstatus", U, "-b", timeout=900)
+    len_safari = d in dalsie
     # A) skutočné Safari; prvé otvorenie s dlhším čakaním (Safari sa spúšťa prvý raz)
-    for i, s in enumerate(STRANKY_IOS):
+    for i, s in enumerate(["/sk/texty/usne/", "/sk/texty/sloboda/"] if len_safari else STRANKY_IOS):
         stav["merania"].clear(); stav["posun"] = False
         sh("xcrun", "simctl", "openurl", U, f"http://127.0.0.1:{PORT}{s}", check=False)
         hore = cakaj("hore", 120 if i == 0 else 45)
@@ -157,6 +164,8 @@ for d in zariadenia:
         zle += pod_listou(meno, s, hore, dole, zel_hore, zel_dole)
     # Zmenšená lišta (len iPhone, ak je idb): dlhý text, potiahnutie prstom nahor (lišta sa zmenší), potom šípkou
     # na krátky text – prvá obrazovka nového textu so zmenšenou lištou, ak ju Safari pri prechode nechá.
+    if len_safari:
+        sh("xcrun", "simctl", "shutdown", U, check=False); continue
     if d["name"].startswith("iPhone") and shutil.which("idb"):
         try:
             r = subprocess.run(["idb", "connect", U], capture_output=True, text=True, timeout=180); out(f"  idb connect: {r.returncode} {r.stdout.strip()[-200:]} {r.stderr.strip()[-200:]}")

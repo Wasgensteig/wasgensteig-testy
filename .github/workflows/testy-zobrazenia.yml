@@ -65,7 +65,7 @@ jobs:
       - name: idb na dotyk v simulátore (nepovinné; zmenšená lišta Safari)
         continue-on-error: true
         timeout-minutes: 15
-        run: brew tap facebook/fb && brew install idb-companion && pip install fb-idb && idb list-targets | head -5
+        run: brew tap facebook/fb && brew trust facebook/fb && brew install idb-companion && pip install fb-idb && which idb && idb list-targets | head -5
       - run: mkdir -p test-animacie/vysledky/podoba-textu && python test-animacie/podoba-textu/ios.py test-animacie/podoba-textu/test 8988 test-animacie/vysledky/podoba-textu | tee test-animacie/vysledky/podoba-textu/ios.txt
       - name: Výsledky do repozitára
         if: always()

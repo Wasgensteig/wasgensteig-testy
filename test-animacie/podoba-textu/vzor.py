@@ -103,13 +103,17 @@ def vyhodnot(meno, s, m, out, tol=0.75):
 # a s variantmi tlače (CSS pridané na koniec styl.css), adresy /__<variant>/sk/texty/<text>/.
 TLAC = [("usne", "Ušné", "48", True), ("zlost", "Zlosť", "7", True), ("sloboda", "Sloboda", "24", True),
         ("meditacia", "Meditácia", "28", False)]
+V3 = "@media print { html { height: 100%; } body { min-height: 100%; } }"
 VARIANTY = {
+    # 1. kolo 9. 12.: v3-percenta opravilo Safari (krátky text na 1 list, číslo dole), Firefox Meditáciu nič
+    # (ani main ako blok) – vinníkom je body ako flex pri delení na listy.
     "pred": None,
-    "v1-blok": "@media print { body { min-height: 0; } main:has(.listovanie) { display: block; } }",
-    "v2-sirka": "@media print { article.text:not(:has(.stlpec, .okraj)) { width: auto; } }",
-    "v3-percenta": "@media print { html { height: 100%; } body { min-height: 100%; } }",
-    "v4-percenta-sirka": "@media print { html { height: 100%; } body { min-height: 100%; } "
-                         "article.text:not(:has(.stlpec, .okraj)) { width: auto; } }",
+    "v3-percenta": V3,
+    "w1-firefox-blok": V3 + " @supports (-moz-appearance: none) { @media print { body { display: block; } } }",
+    "w2-blok-vsade": V3 + " @media print { body { display: block; } }",
+    "w3-mriezka": V3 + " @media print { body { display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: 100%; } }",
+    "w4-firefox-mriezka": V3 + " @supports (-moz-appearance: none) { @media print { body { display: grid; "
+                          "grid-template-rows: auto 1fr auto; grid-template-columns: 100%; } } }",
 }
 
 
