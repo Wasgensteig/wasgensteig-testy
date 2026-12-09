@@ -102,6 +102,8 @@ OK    firefox tlač meditacia: listov 2, číslo None
 VARIANT pred               firefox tlač meditacia: zle   listov 3, číslo list 2 na 0.86; na 1. liste nie je text; pätička nie je na poslednom liste
 OK    firefox tlač slobodna: listov 2, číslo None
 VARIANT pred               firefox tlač slobodna: zle   listov 3, číslo list 2 na 0.86; na 1. liste nie je text; pätička nie je na poslednom liste
+OK    firefox tlač mier-a-laska: listov 1, číslo None
+VARIANT pred               firefox tlač mier-a-laska: dobre listov 1, číslo list 1 na 0.83
 MENEJ firefox tlač kusok-hliny: listov 4 → 3
 MENEJ firefox tlač meditacia: listov 3 → 2
 MENEJ firefox tlač slobodna: listov 3 → 2
