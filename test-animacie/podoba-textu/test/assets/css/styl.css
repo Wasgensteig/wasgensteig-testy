@@ -1005,17 +1005,11 @@ main:has(.animacia-znova) {
      9. 12. 2026 v Chromiu, Firefoxe, Safari, na iPhone a iPade). */
   main:has(.listovanie) { min-height: auto; }
   main:has(.listovanie) > .text { margin-block: 0; }
-  /* Listovanie pri tlači (Grafika 9. 12. 2026): šípky na papieri nemajú zmysel, číslo textu stojí priamo pod textom
-     v strede, s odstupom ako medzi strofami (1,4 em textu = 1,75 em pri písme listovania 0,8 em). Pätičku drží
-     na spodku listu výška stránky (nižšie). */
-  .listovanie {
-    display: block;
-    margin-top: 0;
-    padding-top: 1.75em;
-    text-align: center;
-  }
-  .listovanie .listovanie-spat,
-  .listovanie .listovanie-dalej { display: none; }
+  /* Listovanie sa netlačí (Grafika a Michael 9. 12. 2026): šípky na papieri nemajú zmysel a s číslom priamo pod
+     textom Firefox niektoré texty presunul celé na 2. list (prázdny 1. list; 9. 12. Žalúzie, predtým Meditácia
+     a Slobodná – článok sa vo Firefoxe neoddelí od toho, čo je pod ním). Pätička sa nedelí na dva listy. */
+  .listovanie { display: none; }
+  .paticka { break-inside: avoid; }
   /* Výška stránky pri tlači v percentách, nie vo vh (9. 12. 2026): Safari (Mac, iPad) počíta 100vh aj pri tlači
      z výšky okna, takže v okne vyššom ako list išlo číslo a pätička krátkeho textu na druhý list. Percentá sa
      počítajú z listu vo všetkých prehliadačoch; Chromium a Firefox tlačia rovnako ako doteraz. */

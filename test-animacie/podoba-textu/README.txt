@@ -29,3 +29,6 @@ Tlač „pred“ = stránky a štýl pred touto zmenou (pred/*.html, styl-pred.c
 dával Meditáciu a Slobodnú na druhý list, tlačiť bez čísla (variant „bez-cisla“). „pred“ = web 2aa832f (styl-pred.css,
 HTML rovnaké). Chromium, Firefox a Safari na Macu tlačia všetky zverejnené texty (pridaj_varianty(W, vsetky=True));
 SÚHRN porovná počet listov, text na 1. liste a pätičku s „pred“; PDF ďalších textov sa neukladajú. iOS len TLAC.
+9. 12. (Michael): číslo pod textom vo Firefoxe presunulo Žalúzie celé na 2. list (Meditácia a Slobodná už boli dobre),
+preto sa listovanie netlačí vôbec (ani číslo); pätička sa pri tlači nedelí (break-inside: avoid – Chromium ju bez čísla
+pri Meditácii rozdelil na dva listy). Variant „bez-cisla“ odpadol; „pred“ ostáva.

@@ -141,8 +141,9 @@ def vyhodnot(meno, s, m, out, tol=0.75):
 # Tlač: krátky text na jeden list, dlhý začína na 1. liste, pätička na poslednom. Na porovnanie sa tie isté stránky
 # vytlačia aj v podobe pred zmenou (HTML je rovnaké, styl-pred.css: web 9. 12. 2026, commit 2aa832f – šípky
 # a číslo dole na liste) a s variantmi tlače (CSS pridané na koniec styl.css), adresy /__<variant>/sk/texty/<text>/.
-# Tlač bez šípok, číslo priamo pod textom (Grafika 9. 12. 2026): pridaj_varianty(W, vsetky=True) tlačí všetky
-# zverejnené texty a suhrn_tlace porovná počet listov s „pred“ (Chromium, Firefox, Safari na Macu; iOS len TLAC).
+# Tlač bez listovania (Grafika a Michael 9. 12. 2026: bez šípok; číslo pod textom vo Firefoxe presunulo Žalúzie celé
+# na 2. list, preto bez čísla): pridaj_varianty(W, vsetky=True) tlačí všetky zverejnené texty a suhrn_tlace porovná
+# počet listov s „pred“ (Chromium, Firefox, Safari na Macu; iOS len TLAC).
 TLAC = [("usne", "aforizmus", "48", True), ("zlost", "epigram", "7", True), ("sloboda", "palimpsest", "24", True),
         ("meditacia", "báseň", "28", False), ("slobodna", "báseň", "3", False)]
 V3 = "@media print { html { height: 100%; } body { min-height: 100%; } }"
@@ -153,8 +154,6 @@ VARIANTY = {
     # (2 zo 61 textov) – keď sa článok zmestí a listovanie nie, Firefox presunie celý článok na ďalší list
     # (ladenie-firefox.py, 9 kôl); bez listovania pri tlači sa to nestane – rozhodne Michael.
     "pred": None,
-    # ak by Firefox dával Meditáciu a Slobodnú aj s číslom pod textom na druhý list, tlačiť bez čísla (Grafika)
-    "bez-cisla": "@media print { .listovanie { display: none; } }",
 }
 VYSLEDKY_TLACE = {}
 
@@ -219,6 +218,7 @@ def vyhodnot_tlac(meno, t, nazov, cislo, kratky, pdf, out, variant=None):
     if kratky and p["listov"] != 1: chyby.append(f"krátky text na {p['listov']} listy")
     if not p["nazov1"]: chyby.append("na 1. liste nie je text")
     if not p["paticka"]: chyby.append("pätička nie je na poslednom liste")
+    if variant is None and p["cislo"] is not None: chyby.append("tlačí sa číslo")
     popis = f"listov {p['listov']}, číslo {p['cislo']}" + (f" ({p['odstup']} pt pod textom)" if p["odstup"] is not None and variant != "pred" else "") + ("; " + "; ".join(chyby) if chyby else "")
     VYSLEDKY_TLACE[(meno, t, variant or "po")] = dict(p, chyby=chyby)
     if kratky is None:   # ďalšie texty: len do súhrnu
@@ -236,22 +236,21 @@ def suhrn_tlace(meno, out):
     texty = sorted({t for (m, t, v) in VYSLEDKY_TLACE if m == meno})
     zle, rovnako, menej, riadky = 0, 0, 0, []
     for t in texty:
-        po, pred, bez = (VYSLEDKY_TLACE.get((meno, t, v)) for v in ("po", "pred", "bez-cisla"))
+        po, pred, bez = (VYSLEDKY_TLACE.get((meno, t, v)) for v in ("po", "pred", "cislo-pod-textom"))
         if not po or not pred: continue
         horsie = []
         if po["listov"] > pred["listov"]: horsie.append(f"listov {pred['listov']} → {po['listov']}")
         if pred["nazov1"] and not po["nazov1"]: horsie.append("text už nie je na 1. liste")
         if pred["paticka"] and not po["paticka"]: horsie.append("pätička nie je na poslednom liste")
-        if po["cislo"] is None: horsie.append("bez čísla")
+        if po["cislo"] is not None: horsie.append("tlačí sa číslo (listovanie)")
         if po["listov"] < pred["listov"]: menej += 1; riadky.append(f"MENEJ {meno} tlač {t}: listov {pred['listov']} → {po['listov']}")
         elif not horsie: rovnako += 1
-        b = f"; bez čísla listov {bez['listov']}, text na 1. liste {bez['nazov1']}" if bez else ""
+        b = f"; s číslom pod textom listov {bez['listov']}, text na 1. liste {bez['nazov1']}" if bez else ""
         if horsie or not po["nazov1"]:
             zle += 1 if horsie else 0
             riadky.append(f"{'CHYBA' if horsie else 'POZOR'} {meno} tlač {t}: pred {pred['listov']} (text na 1. liste {pred['nazov1']}), "
                           f"po {po['listov']} (text na 1. liste {po['nazov1']}, číslo {po['cislo']}){b}" + ("; " + "; ".join(horsie) if horsie else ""))
     for r in riadky: out(r)
     odstupy = sorted({VYSLEDKY_TLACE[(meno, t, 'po')]['odstup'] for t in texty if (meno, t, 'po') in VYSLEDKY_TLACE} - {None})
-    out(f"SÚHRN {meno} tlač {len(texty)} textov: listov ako pred {rovnako}, menej {menej}, horšie {zle}; "
-        f"odstup čísla od textu {odstupy[0] if odstupy else '?'}–{odstupy[-1] if odstupy else '?'} pt")
+    out(f"SÚHRN {meno} tlač {len(texty)} textov: listov ako pred {rovnako}, menej {menej}, horšie {zle}")
     return zle

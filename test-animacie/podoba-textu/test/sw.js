@@ -11,14 +11,14 @@
 // - Nič sa neposiela na žiadny server; všetko ostáva v zariadení čitateľa.
 'use strict';
 
-var VERZIA = "4cce924907";
+var VERZIA = "eeb863fcda";
 // Súbory, ktoré si zariadenie uloží hneď pri prvej návšteve: [adresa, kľúč v pamäti].
 var SUBORY = [
-  ["/assets/css/styl.css?v=mxg6we8x","/assets/css/styl.css?v=mxg6we8x"],
-  ["/assets/css/wasgensteig-vsuvka.css?v=mxg6we8x","/assets/css/wasgensteig-vsuvka.css?v=mxg6we8x"],
-  ["/assets/js/wasgensteig-vsuvka.js?v=mxg6we8x","/assets/js/wasgensteig-vsuvka.js?v=mxg6we8x"],
-  ["/assets/js/animacia.js?v=mxg6we8x","/assets/js/animacia.js?v=mxg6we8x"],
-  ["/assets/js/aplikacia.js?v=mxg6we8x","/assets/js/aplikacia.js?v=mxg6we8x"],
+  ["/assets/css/styl.css?v=mxg7adyb","/assets/css/styl.css?v=mxg7adyb"],
+  ["/assets/css/wasgensteig-vsuvka.css?v=mxg7adyb","/assets/css/wasgensteig-vsuvka.css?v=mxg7adyb"],
+  ["/assets/js/wasgensteig-vsuvka.js?v=mxg7adyb","/assets/js/wasgensteig-vsuvka.js?v=mxg7adyb"],
+  ["/assets/js/animacia.js?v=mxg7adyb","/assets/js/animacia.js?v=mxg7adyb"],
+  ["/assets/js/aplikacia.js?v=mxg7adyb","/assets/js/aplikacia.js?v=mxg7adyb"],
   ["/assets/css/wasgensteig-diakritika-italic.woff2","/assets/css/wasgensteig-diakritika-italic.woff2?o=33636d6034"],
   ["/assets/css/wasgensteig-diakritika-regular.woff2","/assets/css/wasgensteig-diakritika-regular.woff2?o=9e3b9c7fc7"],
   ["/assets/css/wasgensteig-logo.woff2","/assets/css/wasgensteig-logo.woff2?o=a90f11fcf1"],
@@ -28,7 +28,7 @@ var SUBORY = [
 ];
 // Odtlačok obsahu každého súboru bez ?v= (písma, ikony): pri zmene súboru sa zmení aj kľúč.
 var ODTLACKY = {
-  "/assets/css/styl.css": "6c15c6deac",
+  "/assets/css/styl.css": "41b0a29194",
   "/assets/css/wasgensteig-diakritika-italic.woff2": "33636d6034",
   "/assets/css/wasgensteig-diakritika-regular.woff2": "9e3b9c7fc7",
   "/assets/css/wasgensteig-logo.woff2": "a90f11fcf1",
