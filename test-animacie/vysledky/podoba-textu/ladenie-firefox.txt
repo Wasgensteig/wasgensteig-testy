@@ -1,0 +1,11 @@
+Firefox 161.0
+povodna                listov 3, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
+bez-skriptov           listov 3, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
+bez-css-grafiky        listov 3, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
+bez-zahlavia           listov 2, názov na 1. liste: True, 1. list: ['báseň ', 'Meditácia ', 'Nebýva výsadou výcho', 'ani tou okrasou svät'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
+bez-druhu              listov 2, názov na 1. liste: True, 1. list: ['poetické texty ', 'Meditácia ', 'Nebýva výsadou výcho', 'ani tou okrasou svät'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=862
+bez-listovania         listov 2, názov na 1. liste: True, 1. list: ['poetické texty ', 'báseň ', 'Meditácia ', 'Nebýva výsadou výcho'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
+bez-paticky            listov 2, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
+vsetko-blok            listov 3, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
+bez-pisma-kapitalky    listov 3, názov na 1. liste: False, 1. list: ['poetické texty Obsah'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
+riadkovanie            listov 2, názov na 1. liste: True, 1. list: ['poetické texty ', 'báseň ', 'Meditácia ', 'Nebýva výsadou výcho'] | článok style= class=text text--vers display=block overflow=visible contain=none breakInside=auto h=900
