@@ -92,24 +92,18 @@ OK    firefox 1440x900 /sk/druhy/epigramy/: bez zmeny rozloženia (min-height au
 OK    firefox 1440x900 /sk/den/2026-12-09/: bez zmeny rozloženia (min-height auto, main 137.8–1124.6); druh 390, názov v strede 720; druh „aforizmus“ 5.2633 em pri 24.75 px (loaded)
 OK    firefox 1440x900 /sk/den/2026-12-22/: bez zmeny rozloženia (min-height auto, main 137.8–1109.2); druh 390, názov v strede 720; tlačidlo 545.6 / riadok 545.6, vpravo 1060 (stĺpec 1050), medzera od názvu 265; druh „palimpsest“ 5.4667 em pri 24.75 px (loaded)
 firefox: chýb 0
-OK    firefox tlač usne: listov 1, číslo list 1 na 0.35 (24.4 pt pod textom)
+OK    firefox tlač usne: listov 1, číslo None
 VARIANT pred               firefox tlač usne: dobre listov 1, číslo list 1 na 0.83
-VARIANT bez-cisla          firefox tlač usne: dobre listov 1, číslo None
-OK    firefox tlač zlost: listov 1, číslo list 1 na 0.40 (24.4 pt pod textom)
+OK    firefox tlač zlost: listov 1, číslo None
 VARIANT pred               firefox tlač zlost: dobre listov 1, číslo list 1 na 0.83
-VARIANT bez-cisla          firefox tlač zlost: dobre listov 1, číslo None
-OK    firefox tlač sloboda: listov 1, číslo list 1 na 0.38 (24.4 pt pod textom)
+OK    firefox tlač sloboda: listov 1, číslo None
 VARIANT pred               firefox tlač sloboda: dobre listov 1, číslo list 1 na 0.83
-VARIANT bez-cisla          firefox tlač sloboda: dobre listov 1, číslo None
-OK    firefox tlač meditacia: listov 2, číslo list 1 na 0.91 (24.4 pt pod textom)
+OK    firefox tlač meditacia: listov 2, číslo None
 VARIANT pred               firefox tlač meditacia: zle   listov 3, číslo list 2 na 0.86; na 1. liste nie je text; pätička nie je na poslednom liste
-VARIANT bez-cisla          firefox tlač meditacia: zle   listov 2, číslo None; pätička nie je na poslednom liste
-OK    firefox tlač slobodna: listov 2, číslo list 1 na 0.91 (24.4 pt pod textom)
+OK    firefox tlač slobodna: listov 2, číslo None
 VARIANT pred               firefox tlač slobodna: zle   listov 3, číslo list 2 na 0.86; na 1. liste nie je text; pätička nie je na poslednom liste
-VARIANT bez-cisla          firefox tlač slobodna: zle   listov 2, číslo None; pätička nie je na poslednom liste
 MENEJ firefox tlač kusok-hliny: listov 4 → 3
 MENEJ firefox tlač meditacia: listov 3 → 2
 MENEJ firefox tlač slobodna: listov 3 → 2
-CHYBA firefox tlač zaluzie: pred 2 (text na 1. liste True), po 3 (text na 1. liste False, číslo list 2 na 0.86); bez čísla listov 2, text na 1. liste True; listov 2 → 3; text už nie je na 1. liste; pätička nie je na poslednom liste
-SÚHRN firefox tlač 61 textov: listov ako pred 57, menej 3, horšie 1; odstup čísla od textu 24.4–28.7 pt
-firefox s tlačou: chýb 1
+SÚHRN firefox tlač 61 textov: listov ako pred 58, menej 3, horšie 0
+firefox s tlačou: chýb 0
