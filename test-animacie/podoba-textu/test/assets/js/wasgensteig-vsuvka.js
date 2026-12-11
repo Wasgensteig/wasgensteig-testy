@@ -1,7 +1,11 @@
 /*!
- * Wasgensteig – vsuvka: výška nad písmenami (variant B) a značky vo vsuvke (D), lomka, oblúčiky, náhrada, krúžok v texte, prečiarknuté znamienko, sadzba v priestore, zvýraznenie, výška čiary, znak oddelene, znak spolu, logo tvorby, verzia 1.30, 5. 12. 2026
+ * Wasgensteig – vsuvka: výška nad písmenami (variant B) a značky vo vsuvke (D), lomka, oblúčiky, náhrada, krúžok v texte, prečiarknuté znamienko, sadzba v priestore, zvýraznenie, výška čiary, znak oddelene, znak spolu, logo tvorby, verzia 1.31, 11. 12. 2026
  * Pravidlá sú v dokumente „Wasgensteig – identita“, bod Vsuvka. Pri rozpore platí dokument.
  * Rovnaké pravidlo a rovnakú tabuľku používa modul príspevkov wasgensteig-ig.js (od verzie 1.12).
+ * 1.31: úroveň schodu (ako modul príspevkov 1.41, Michael Hock 11. 12. 2026): .vers.schod s data-schod="2" … "9"
+ *      (bez atribútu = 1) začne pod koncom najbližšieho .vers nad ním v tej istej strofe, ktorý má nižšiu úroveň (verš bez
+ *      schodu má 0), o 0,2 em ďalej; dva schody s rovnakou úrovňou za sebou začnú na rovnakom mieste. Úroveň je najviac
+ *      o 1 vyššia ako pri verši nad ním (vyššia sa zníži). Jeden schod pod veršom bez schodu bez zmeny.
  * 1.30: na prečiarknutých prvkoch zapíše aj zmeranú základnú líniu od vrchu písma (--zakladna-linia, em), z ktorej CSS 1.39
  *      počíta škrt loga tvorby (.logo-tvorby: stred 0,2265 em nad líniou, hrúbka 0,075 em). Ostatné škrty bez zmeny.
  * 1.29: maska znaku „píše sa spolu“ (--sp-tvar) v tisícinách em a so šírkou a výškou: Safari na Macu, iPhone a iPad
@@ -362,11 +366,30 @@
         }
       });
     }
-    // 2. schod: pod koncom predchádzajúceho verša, o medzeru ďalej (v poradí dokumentu, takže schody idú za sebou)
+    // 2. schod: pod koncom verša nad ním, o medzeru ďalej (v poradí dokumentu, takže verš nad ním je už rozložený);
+    // 1.31: úroveň ako odrážka – kotva je najbližší verš nad ním s nižšou úrovňou (verš bez schodu 0, schod 1 alebo data-schod)
+    function predVers(el) {
+      var pr = el.previousElementSibling;
+      while (pr && !(pr.classList && pr.classList.contains('vers'))) pr = pr.previousElementSibling;
+      return pr;
+    }
     function rozlozSchody() {
+      var urovne = [];
+      function uroven(el) {   // úroveň verša v strofe: najviac o 1 vyššia ako pri verši nad ním
+        for (var i = 0; i < urovne.length; i++) if (urovne[i].v === el) return urovne[i].u;
+        var u = 0, pr;
+        if (el.classList.contains('schod') && (pr = predVers(el))) {
+          var n = parseInt(el.getAttribute('data-schod'), 10);
+          u = Math.min(n >= 1 ? Math.min(n, 9) : 1, uroven(pr) + 1);
+        }
+        urovne.push({ v: el, u: u });
+        return u;
+      }
       schody.forEach(function (v) {
-        var pr = v.previousElementSibling;
-        while (pr && !(pr.classList && pr.classList.contains('vers'))) pr = pr.previousElementSibling;
+        var pr = predVers(v);
+        if (!pr) return;
+        var u = uroven(v);
+        while (pr && uroven(pr) >= u) pr = predVers(pr);
         if (!pr) return;
         var koniec = koniecVersa(pr);
         if (koniec === null) return;
@@ -1736,7 +1759,7 @@
     var em = parseFloat(getComputedStyle(ins ? ins.parentElement : el).fontSize), hr = Z.kruzok.hrubka * em, rx = (w - hr) / 2, ry = (h - hr) / 2;
     return { rx: rx, ry: ry, hrubka: hr, dlzka: Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry))), em: em };
   }
-  global.WasgensteigVsuvka = { uprav: uprav, vyskaNadLiniou: vyskaNadLiniou, oddelenieInfo: oddelenieInfo, spoluInfo: spoluInfo, oblucikyOdkry: oblucikyOdkry, oblucikyPriprav: oblucikyPriprav, oblucikyInfo: oblucikyInfo, kruzokInfo: kruzokInfo, znamienkoInfo: znamienkoInfo, ZNAMIENKO: ZN, PRAVIDLO: V, ZNACKY: Z, LOMKA: L, NAHRADA: N, TABULKA: TAB, PROFILY: PROFILY, POSUN: P, verzia: '1.30', SADZBA: SADZBA, sadzbaInfo: sadzbaInfo };
+  global.WasgensteigVsuvka = { uprav: uprav, vyskaNadLiniou: vyskaNadLiniou, oddelenieInfo: oddelenieInfo, spoluInfo: spoluInfo, oblucikyOdkry: oblucikyOdkry, oblucikyPriprav: oblucikyPriprav, oblucikyInfo: oblucikyInfo, kruzokInfo: kruzokInfo, znamienkoInfo: znamienkoInfo, ZNAMIENKO: ZN, PRAVIDLO: V, ZNACKY: Z, LOMKA: L, NAHRADA: N, TABULKA: TAB, PROFILY: PROFILY, POSUN: P, verzia: '1.31', SADZBA: SADZBA, sadzbaInfo: sadzbaInfo };
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   }

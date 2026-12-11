@@ -3,10 +3,17 @@
    2. krátky text v strede medzi čiarou záhlavia a listovaním (dlhý začína hore); od 11. 12. 2026 (Michael: text bol
       priveľmi nízko) stojí viditeľný text (názov a text) v strede medzi čiarou záhlavia a číslom (vložka pod textom
       zoberie rozdiel odstupov nad a pod textom, pri skrytom názve aj jeho miesto; pri malom voľnom mieste text začne hore),
-   3. strana s textom cez celú obrazovku (100svh), pätička až pod ňou; úvod, obsah, Autor a stránka dňa bez zmeny."""
+   3. strana s textom cez celú obrazovku (100svh), pätička až pod ňou; úvod, obsah, Autor a stránka dňa bez zmeny.
+   4. (Grafika 1.43, 11. 12. 2026) úroveň schodu: každý verš so schodom začína pod koncom najbližšieho verša nad ním
+      s nižšou úrovňou (po znížení preskočenej úrovne), o 0,2 em ďalej; /sk/texty/test-schody/?pismo=38 (t33 pri písme
+      38 px, okno aspoň 1000 px): ľavý okraj obrysu písma veršov oproti 1. veršu strofy ako v tabuľke Grafiky (do 1 px)."""
 
 # Meranie v stránke: arrow funkcia, výsledok je objekt (Playwright evaluate, WKWebView JSON.stringify((JS)())).
 JS = r"""() => {
+  if (location.search.indexOf('pismo=38') >= 0 && !document.getElementById('pismo38')) {   // t33 pri písme 38 px (Grafika 1.43)
+    const st = document.createElement('style'); st.id = 'pismo38'; st.textContent = '.text-telo { font-size: 38px !important; }';
+    document.head.appendChild(st); window.WasgensteigVsuvka && WasgensteigVsuvka.uprav(document);
+  }
   const r = (el) => { if (!el) return null; const b = el.getBoundingClientRect(); return {t: +(b.top + scrollY).toFixed(1), b: +(b.bottom + scrollY).toFixed(1), w: +b.width.toFixed(1), h: +b.height.toFixed(1), tv: +b.top.toFixed(1), bv: +b.bottom.toFixed(1)}; };
   const main = document.querySelector('main'), cs = getComputedStyle(main);
   const druh = document.querySelector('p.druh');
@@ -58,6 +65,30 @@ JS = r"""() => {
     o.druhEm = +(s.getBoundingClientRect().width / o.druhPx).toFixed(4); s.remove();
     o.kapitalky = document.fonts ? [...document.fonts].filter(f => f.family.replace(/"/g, '') === 'Wasgensteig Kapitalky').map(f => f.status).join(',') : '?';
   }
+  // 4. schody (Grafika 1.43): začiatok verša = koniec kotvy (najbližší verš nad ním s nižšou úrovňou) + 0,2 em
+  if (document.querySelector('.text-telo .vers.schod')) {
+    const prvy = (v) => { const tw = document.createTreeWalker(v, NodeFilter.SHOW_TEXT); let n;
+      while ((n = tw.nextNode())) { const i = n.data.search(/\S/); if (i < 0) continue; const g = document.createRange(); g.setStart(n, i); g.setEnd(n, i + 1); return {q: g.getBoundingClientRect(), n: n, i: i}; } return null; };
+    const koniec = (v) => { const g = document.createRange(); g.selectNodeContents(v); const q = [...g.getClientRects()].filter(x => x.width > 0);
+      const b = Math.max(...q.map(x => x.bottom)); return Math.max(...q.filter(x => x.bottom > b - 2).map(x => x.right)); };
+    const cv = document.createElement('canvas').getContext('2d');
+    o.schody = []; o.schody38 = [];
+    [...document.querySelectorAll('.text-telo .strofa')].forEach((p, si) => {
+      const vs = [...p.querySelectorAll(':scope > .vers')], u = [], ink = [];
+      vs.forEach((v, vi) => {
+        let n = 0; if (v.classList.contains('schod') && vi > 0) n = Math.min(parseInt(v.getAttribute('data-schod') || '1', 10), u[vi - 1] + 1);
+        u.push(n);
+        const f = prvy(v); const cs = getComputedStyle(f.n.parentElement); cv.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+        ink.push(f.q.left - cv.measureText(f.n.data[f.i]).actualBoundingBoxLeft);
+        if (!n) return;
+        let k = vi - 1; while (k > 0 && u[k] >= n) k--;
+        const em = parseFloat(getComputedStyle(v).fontSize), ocak = koniec(vs[k]) + 0.2 * em;
+        o.schody.push({s: si + 1, v: vi + 1, u: n, kotva: k + 1, rozdiel: +(f.q.left - ocak).toFixed(2)});
+      });
+      o.schody38.push(ink.map(x => +(x - ink[0]).toFixed(1)));
+    });
+    o.pismoTextu = parseFloat(getComputedStyle(document.querySelector('.text-telo .vers')).fontSize);
+  }
   return o;
 }"""
 
@@ -70,18 +101,36 @@ TEXTY = ["/sk/texty/usne/", "/sk/texty/zlost/", "/sk/texty/sloboda/", "/sk/texty
          "/sk/texty/bez-masiek/", "/sk/texty/zivnost/", "/sk/texty/slnko-zhaslo/", "/sk/texty/svet/",
          "/sk/texty/mysel-v-tichu/", "/sk/texty/bez-otazok-a-ocakavani/", "/sk/texty/ochrana/", "/sk/texty/poucenie/",
          "/sk/texty/cap-zahradnikom/", "/sk/texty/test-sadzba-v-priestore/", "/sk/texty/test-stlpce/",
-         "/sk/texty/test-nahrada-okraje/", "/sk/texty/kto-chce-psa/"]
+         "/sk/texty/test-nahrada-okraje/", "/sk/texty/kto-chce-psa/", "/sk/texty/test-schody/", "/sk/texty/test-schody/?pismo=38"]
 INE = ["/sk/", "/sk/texty/", "/sk/autor/", "/sk/druhy/epigramy/", "/sk/den/2026-12-09/", "/sk/den/2026-12-22/"]
 STRANKY = TEXTY + INE
 # Skutočné Safari v simulátore: menej stránok (každá s dvoma snímkami)
 STRANKY_IOS = ["/sk/texty/usne/", "/sk/texty/zlost/", "/sk/texty/sloboda/", "/sk/texty/kto-chce-psa/", "/sk/texty/meditacia/",
-               "/sk/texty/poucenie/", "/sk/texty/test-sadzba-v-priestore/", "/sk/", "/sk/den/2026-12-22/"]
+               "/sk/texty/poucenie/", "/sk/texty/test-sadzba-v-priestore/", "/sk/texty/test-schody/", "/sk/", "/sk/den/2026-12-22/"]
 OKNA = [(390, 844), (768, 1024), (1280, 800), (1440, 900)]
 
 
 def kluc(s):
-    k = s.strip("/").replace("/", "-")
+    k = s.strip("/").replace("/", "-").replace("?", "-").replace("=", "")
     return k or "koren"
+
+
+# t33 (Grafika 1.43): ľavý okraj obrysu písma veršov oproti 1. veršu strofy pri písme 38 px (Chromium, skript 1.31 = modul)
+VZOR_SCHODY = [[0, 67, 67, 163, 67], [0, 176, 330, -2, 204], [0, 163, 208, 1, 147, 407]]
+
+
+def vyhodnot_schody(m, chyby, info):
+    """Schody (Grafika 1.43): pravidlo kotvy pri každej veľkosti; tabuľka t33 pri písme 38 px v okne aspoň 1000 px."""
+    if m.get("schody") is None:
+        return
+    zle = [x for x in m["schody"] if abs(x["rozdiel"]) > 0.6]
+    for x in zle: chyby.append(f"schod strofa {x['s']}, verš {x['v']} (úroveň {x['u']}, kotva verš {x['kotva']}): {x['rozdiel']:+} px od konca kotvy + 0,2 em")
+    info.append(f"schodov {len(m['schody'])}, odchýlka do {max([abs(x['rozdiel']) for x in m['schody']] or [0])} px (písmo {m.get('pismoTextu')} px)")
+    if abs((m.get("pismoTextu") or 0) - 38) < 0.01 and m.get("sirkaOkna", 0) >= 1000:
+        rozd = [[round(a - c, 1) for a, c in zip(x, y)] for x, y in zip(m["schody38"], VZOR_SCHODY)]
+        if any(abs(d) > 1.0 for r_ in rozd for d in r_) or [len(x) for x in m["schody38"]] != [len(x) for x in VZOR_SCHODY]:
+            chyby.append(f"t33 pri 38 px: {m['schody38']} (rozdiel od Grafiky {rozd})")
+        info.append(f"t33 pri 38 px oproti Grafike {rozd}")
 
 
 def vyhodnot(meno, s, m, out, tol=0.75):
@@ -90,6 +139,10 @@ def vyhodnot(meno, s, m, out, tol=0.75):
         out(f"CHYBA {meno} {s}: bez merania {str(m)[:200]}")
         return 1
     chyby, info = [], []
+    vyhodnot_schody(m, chyby, info)
+    if "pismo=38" in s:   # stránka len na tabuľku schodov (písmo 38 px), ostatné merania by sedeli na iné písmo
+        out(("CHYBA " if chyby else "OK    ") + f"{meno} {s}: " + "; ".join(chyby + info))
+        return 1 if chyby else 0
     jeText = m.get("list") is not None
     if jeText:
         # 3. strana cez celú obrazovku: spodok main aspoň po spodok malého výrezu (svh), pätička hneď pod ním
@@ -163,7 +216,40 @@ def vyhodnot(meno, s, m, out, tol=0.75):
 # počet listov s „pred“ (Chromium, Firefox, Safari na Macu; iOS len TLAC).
 TLAC = [("usne", "aforizmus", "48", True), ("zlost", "epigram", "7", True), ("sloboda", "palimpsest", "24", True),
         ("meditacia", "báseň", "28", False), ("slobodna", "báseň", "3", False),
-        ("mier-a-laska", "báseň", "2", False)]
+        ("mier-a-laska", "báseň", "2", False), ("test-schody", "báseň", "933", True)]
+
+# t33 pri tlači (Grafika 1.43): prvé slová veršov a úroveň schodu podľa zápisu (po znížení preskočenej úrovne)
+SCHODY_VERSE = [[("Svet", 0), ("Priedomie", 1), ("Svetlo", 1), ("Svet", 2), ("Svedomie", 1)],
+                [("Slovo", 0), ("Sloboda", 1), ("slovo", 2), ("Ale", 0), ("čítať?", 1)],
+                [("Peklo", 0), ("Sú", 1), ("v", 2), ("Oddelené", 0), ("jemným", 1), ("Je", 2)]]
+
+
+def tlac_schody(pdf):
+    """V PDF: začiatok každého schodového verša = koniec kotvy (posledné slovo jej riadku) + 0,2 písma; vráti zoznam odchýlok (pt)."""
+    import pymupdf
+    pg = pymupdf.open(pdf)[0]
+    riadky = []   # (y, x0 prvého slova, x1 posledného slova, prvé slovo, veľkosť písma)
+    for b in pg.get_text("dict")["blocks"]:
+        for l in b.get("lines", []):
+            sp = [x for x in l["spans"] if x["text"].strip()]
+            if not sp: continue
+            slova = " ".join(x["text"] for x in sp).split()
+            riadky.append((round(l["bbox"][1], 1), sp[0]["bbox"][0], sp[-1]["bbox"][2], slova[0], sp[0]["size"]))
+    riadky.sort()
+    vys, i = [], 0
+    for si, strofa in enumerate(SCHODY_VERSE):
+        najdene = []
+        for slovo, u in strofa:
+            while i < len(riadky) and riadky[i][3] != slovo: i += 1
+            if i == len(riadky): return [f"strofa {si + 1}: verš „{slovo}“ v PDF nie je"]
+            najdene.append((riadky[i], u)); i += 1
+        for vi, ((y, x0, x1, sl, vel), u) in enumerate(najdene):
+            if not u: continue
+            k = vi - 1
+            while k > 0 and najdene[k][1] >= u: k -= 1
+            ocak = najdene[k][0][2] + 0.2 * vel
+            if abs(x0 - ocak) > 1.0: vys.append(f"strofa {si + 1}, verš {vi + 1} „{sl}“: {x0 - ocak:+.1f} pt")
+    return vys
 V3 = "@media print { html { height: 100%; } body { min-height: 100%; } }"
 BLOK = " @media print { body { display: block; } main:has(.listovanie) { display: block; } }"
 SIRKA = " @media print { article.text:not(:has(.stlpec, .okraj)) { width: auto; } }"
@@ -237,6 +323,7 @@ def vyhodnot_tlac(meno, t, nazov, cislo, kratky, pdf, out, variant=None):
     if not p["nazov1"]: chyby.append("na 1. liste nie je text")
     if not p["paticka"]: chyby.append("pätička nie je na poslednom liste")
     if variant is None and p["cislo"] is not None: chyby.append("tlačí sa číslo")
+    if variant is None and t == "test-schody": chyby += ["schod pri tlači " + x for x in tlac_schody(pdf)]
     popis = f"listov {p['listov']}, číslo {p['cislo']}" + (f" ({p['odstup']} pt pod textom)" if p["odstup"] is not None and variant != "pred" else "") + ("; " + "; ".join(chyby) if chyby else "")
     VYSLEDKY_TLACE[(meno, t, variant or "po")] = dict(p, chyby=chyby)
     if kratky is None:   # ďalšie texty: len do súhrnu

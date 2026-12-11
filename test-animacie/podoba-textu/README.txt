@@ -39,3 +39,7 @@ len spodný okraj pätičky) → pri tlači pätička bez spodného okraja; Mier
 + medzera) a pod ním (listovanie 4 rem), pri skrytom názve aj jeho miesto (2,75 em); zvyšok si rovnako rozdelia okraje.
 vzor.py meria stred viditeľného textu oproti stredu čiara–číslo (najviac 3 px nižšie, 12 px vyššie). styl-pred.css =
 web d4a5be5 (pred touto zmenou; tlač sa nemení).
+11. 12. (Grafika 1.43, skript 1.31): úroveň schodu. test = web 5e4a3f3 + skript 1.31 + nový zápis [schod 2] … (znacky.js,
+sadzba.js) + skúšobný text t33 (/sk/texty/test-schody/, zo súboru, ktorý sa do webu nezapisuje). vzor.py: pri každom
+schode začiatok verša = koniec kotvy (najbližší verš nad ním s nižšou úrovňou) + 0,2 em (do 0,6 px); /?pismo=38 v okne
+aspoň 1000 px: ľavý okraj obrysu písma veršov oproti tabuľke Grafiky (do 1 px); tlač t33: to isté pravidlo v PDF (do 1 pt).

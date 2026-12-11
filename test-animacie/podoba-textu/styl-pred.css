@@ -575,6 +575,34 @@ main:has(.listovanie) > .text {
   margin-block: auto;
 }
 
+/* Krátky text v strede (Michael 11. 12. 2026: text bol na iPade aj na telefóne priveľmi nízko): viditeľný text (názov
+   a text) stojí v strede medzi čiarou záhlavia a číslom pod ním. Nad textom je odstup strany, riadok druhu a medzera
+   pod druhom, pod textom len horný okraj listovania (4 rem); s rovnakými okrajmi (margin auto) by text stál o polovicu
+   rozdielu nižšie. Vložka ::after medzi textom a listovaním (listovanie má order 1) preto najprv zoberie z voľného
+   miesta tento rozdiel (max-height) a zvyšok si rovnako rozdelia okraje textu; pri malom voľnom mieste text začne hore,
+   dlhý text sa nemení (voľné miesto 0). Skrytý názov necháva svoje miesto prázdne (dlhý text začína pod ním), preto
+   vložka zoberie aj toľko miesta, koľko zaberá (riadok 1,25 em + 1,5 em pod hlavičkou); inak by krátky text stál
+   o polovicu z neho nižšie. Riadok druhu: 0,9 em × riadkovanie 1,55. Len na obrazovke, tlač bez zmeny. */
+@media screen {
+  main:has(.listovanie)::after {
+    content: "";
+    flex: 1 1 0;
+    max-height: calc(1rem + 0.9em * 1.55 + 2.5rem - 4rem);
+  }
+  main:has(.listovanie):has(h1.bez-nazvu)::after {
+    max-height: calc(1rem + 0.9em * 1.55 + 2.5rem - 4rem + 2.75em);
+  }
+  main:has(.listovanie) > .listovanie { order: 1; }
+}
+@media screen and (min-width: 48em) {
+  main:has(.listovanie)::after {
+    max-height: calc(1.25rem + 0.9em * 1.55 + 3rem - 4rem);
+  }
+  main:has(.listovanie):has(h1.bez-nazvu)::after {
+    max-height: calc(1.25rem + 0.9em * 1.55 + 3rem - 4rem + 2.75em);
+  }
+}
+
 /* Telefón (dotyk a úzke okno; Grafika 9. 12. 2026): Safari na iPhone (iOS 26) kreslí stránku až po spodok displeja
    pod plávajúcou lištou, asi 100 bodov pod 100svh (lvh − svh je len 40 px). Na stránke textu je preto pätička nižšie,
    aby z nej na prvej obrazovke nebolo nič vidieť; listovanie ostáva na spodku strany. iPad a počítač bez zmeny,
