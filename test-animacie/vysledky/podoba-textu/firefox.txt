@@ -106,25 +106,17 @@ OK    firefox 1440x900 /sk/den/2026-12-22/: bez zmeny rozloženia (min-height au
 firefox: chýb 0
 OK    firefox tlač usne: listov 1, číslo None
 VARIANT pred               firefox tlač usne: dobre listov 1, číslo None
-VARIANT paticka-celok      firefox tlač usne: dobre listov 1, číslo None
 OK    firefox tlač zlost: listov 1, číslo None
 VARIANT pred               firefox tlač zlost: dobre listov 1, číslo None
-VARIANT paticka-celok      firefox tlač zlost: dobre listov 1, číslo None
 OK    firefox tlač sloboda: listov 1, číslo None
 VARIANT pred               firefox tlač sloboda: dobre listov 1, číslo None
-VARIANT paticka-celok      firefox tlač sloboda: dobre listov 1, číslo None
 OK    firefox tlač meditacia: listov 2, číslo None
 VARIANT pred               firefox tlač meditacia: dobre listov 2, číslo None
-VARIANT paticka-celok      firefox tlač meditacia: dobre listov 2, číslo None
 OK    firefox tlač slobodna: listov 2, číslo None
 VARIANT pred               firefox tlač slobodna: dobre listov 2, číslo None
-VARIANT paticka-celok      firefox tlač slobodna: dobre listov 2, číslo None
 OK    firefox tlač mier-a-laska: listov 1, číslo None
 VARIANT pred               firefox tlač mier-a-laska: dobre listov 1, číslo None
-VARIANT paticka-celok      firefox tlač mier-a-laska: dobre listov 1, číslo None
 OK    firefox tlač test-schody: listov 1, číslo None
 VARIANT pred               firefox tlač test-schody: dobre listov 1, číslo None
-VARIANT paticka-celok      firefox tlač test-schody: dobre listov 1, číslo None
 SÚHRN firefox tlač 64 textov: listov ako pred 64, menej 0, horšie 0
-SÚHRN VARIANT paticka-celok firefox tlač 64 textov: inak ako po zmene 0
 firefox s tlačou: chýb 0
