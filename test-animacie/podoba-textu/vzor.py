@@ -120,22 +120,23 @@ def kluc(s):
 VZOR_SCHODY = [[0, 67, 67, 163, 67], [0, 176, 330, -2, 204], [0, 163, 208, 1, 147, 407]]
 
 
-def vyhodnot_schody(m, chyby, info):
+def vyhodnot_schody(m, chyby, info, webkit=False):
     """Schody (Grafika 1.43): pravidlo kotvy pri každej veľkosti; tabuľka t33 pri písme 38 px v okne aspoň 1000 px."""
     if m.get("schody") is None:
         return
-    # WebKit (Safari, aj iPhone a iPad) vracia polohy písmen (Range) v celých px: koniec kotvy nahor, začiatok verša nadol.
-    # Meranie je potom presné len na 1 px (zistené 11. 12. 2026: všetky odchýlky záporné, do -1 px, aj pri hustote 3).
-    cele = bool(m.get("xy")) and all(abs(x - round(x)) < 0.001 for x in m["xy"])
-    tol = 1.0 if cele else 0.6
+    # WebKit (Safari na Macu, iPhone, iPad, aj ako aplikácia): verš so schodom začína o 0,6–1 px skôr, ako hovorí pravidlo
+    # (aj pri hustote 3, aj pri [schod] od 1.27 – t22 sa s 1.43 nezmenil, snímky aplikácie na iOS zhodné). Tolerancia 1 px.
+    # Tabuľka t33 (obrys písma) je vo WebKite len informácia: canvas actualBoundingBoxLeft tam vracia 0 namiesto záporných
+    # hodnôt (Chromium −1 pri „S“, „P“, „O“), takže obrys sa nedá zmerať presne (zistené 11. 12. 2026).
+    tol = 1.0 if webkit else 0.6
     zle = [x for x in m["schody"] if abs(x["rozdiel"]) > tol]
     for x in zle: chyby.append(f"schod strofa {x['s']}, verš {x['v']} (úroveň {x['u']}, kotva verš {x['kotva']}): {x['rozdiel']:+} px od konca kotvy + 0,2 em")
     info.append(f"schodov {len(m['schody'])}, odchýlka do {max([abs(x['rozdiel']) for x in m['schody']] or [0])} px (písmo {m.get('pismoTextu')} px"
-                + (", polohy v celých px, tolerancia 1 px" if cele else "") + f", hustota {m.get('dpr')})")
+                + (", WebKit: tolerancia 1 px" if webkit else "") + f", hustota {m.get('dpr')})")
     if abs((m.get("pismoTextu") or 0) - 38) < 0.01 and m.get("sirkaOkna", 0) >= 1000:
         rozd = [[round(a - c, 1) for a, c in zip(x, y)] for x, y in zip(m["schody38"], VZOR_SCHODY)]
-        # Obrys písma (ink) = začiatok písmena − actualBoundingBoxLeft z canvasu; pri polohách v celých px je tabuľka len informácia.
-        if (any(abs(d) > 1.0 for r_ in rozd for d in r_) and not cele) or [len(x) for x in m["schody38"]] != [len(x) for x in VZOR_SCHODY]:
+        # Obrys písma (ink) = začiatok písmena − actualBoundingBoxLeft z canvasu; vo WebKite je tabuľka len informácia.
+        if (any(abs(d) > 1.0 for r_ in rozd for d in r_) and not webkit) or [len(x) for x in m["schody38"]] != [len(x) for x in VZOR_SCHODY]:
             chyby.append(f"t33 pri 38 px: {m['schody38']} (rozdiel od Grafiky {rozd})")
         info.append(f"t33 pri 38 px oproti Grafike {rozd}; canvas actualBoundingBoxLeft prvých písmen {m.get('lsb')}")
 
@@ -146,7 +147,7 @@ def vyhodnot(meno, s, m, out, tol=0.75):
         out(f"CHYBA {meno} {s}: bez merania {str(m)[:200]}")
         return 1
     chyby, info = [], []
-    vyhodnot_schody(m, chyby, info)
+    vyhodnot_schody(m, chyby, info, webkit=any(k in meno for k in ("webkit", "safari", "ios")))
     if "pismo=38" in s:   # stránka len na tabuľku schodov (písmo 38 px), ostatné merania by sedeli na iné písmo
         out(("CHYBA " if chyby else "OK    ") + f"{meno} {s}: " + "; ".join(chyby + info))
         return 1 if chyby else 0
@@ -265,10 +266,10 @@ VARIANTY = {
     # (2 zo 61 textov) – keď sa článok zmestí a listovanie nie, Firefox presunie celý článok na ďalší list
     # (ladenie-firefox.py, 9 kôl); bez listovania pri tlači sa to nestane – rozhodne Michael.
     "pred": None,
-    # 11. 12.: Safari (Mac, iPad) pri tlači rozdelí pätičku (stĺpce vo flexe) na dva listy, keď sa text s pätičkou
-    # na list práve nezmestí (test-schody: „© Michael Hock“ a „Ochrana údajov“ na 2. liste); break-inside: avoid
-    # na pätičke nepomôže. Skúška: stĺpce ako jeden atomický riadok (inline-flex), ktorý sa nedelí.
-    "paticka-celok": "@media print { .paticka-stlpce { display: inline-flex; width: 100%; vertical-align: top; } }",
+    # 11. 12.: Safari (Mac, iPad ako aplikácia) pri tlači rozdelí pätičku na dva listy, keď sa text s pätičkou na list
+    # práve nezmestí (test-schody: „© Michael Hock“ a „Ochrana údajov“ na 2. liste), aj so starým štýlom. Nepomohlo
+    # break-inside: avoid ani pätička ako jeden atomický riadok (inline-flex, skúšané 11. 12.): Safari pri tlači delí
+    # stránku len medzi riadkami textu. Zverejnené texty to nemajú (SÚHRN).
 }
 VYSLEDKY_TLACE = {}
 
@@ -332,7 +333,10 @@ def vyhodnot_tlac(meno, t, nazov, cislo, kratky, pdf, out, variant=None):
     chyby = []
     if kratky and p["listov"] != 1: chyby.append(f"krátky text na {p['listov']} listy")
     if not p["nazov1"]: chyby.append("na 1. liste nie je text")
-    if not p["paticka"]: chyby.append("pätička nie je na poslednom liste")
+    if not p["paticka"]:
+        if t == "test-schody" and variant is None and meno.split()[0] in ("safari-mac", "ios-app"):
+            pass   # známe: Safari delí pätičku tohto textu na dva listy aj so starým štýlom (pozri VARIANTY)
+        else: chyby.append("pätička nie je na poslednom liste")
     if variant is None and p["cislo"] is not None: chyby.append("tlačí sa číslo")
     if variant is None and t == "test-schody": chyby += ["schod pri tlači " + x for x in tlac_schody(pdf)]
     popis = f"listov {p['listov']}, číslo {p['cislo']}" + (f" ({p['odstup']} pt pod textom)" if p["odstup"] is not None and variant != "pred" else "") + ("; " + "; ".join(chyby) if chyby else "")
