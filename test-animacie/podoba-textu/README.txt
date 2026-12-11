@@ -43,3 +43,8 @@ web d4a5be5 (pred touto zmenou; tlač sa nemení).
 sadzba.js) + skúšobný text t33 (/sk/texty/test-schody/, zo súboru, ktorý sa do webu nezapisuje). vzor.py: pri každom
 schode začiatok verša = koniec kotvy (najbližší verš nad ním s nižšou úrovňou) + 0,2 em (do 0,6 px); /?pismo=38 v okne
 aspoň 1000 px: ľavý okraj obrysu písma veršov oproti tabuľke Grafiky (do 1 px); tlač t33: to isté pravidlo v PDF (do 1 pt).
+12. 12. (Grafika 1.44, skript 1.32): schod ako tabulátor – [schod] … [schod 9] posunie verš o úroveň × 2 em od ľavého
+okraja textu, aj v prvom verši strofy (rozhodol Michael 12. 12.). test = web 316cbd4 + skript 1.32 + sadzba.js (schod aj
+v 1. verši strofy) + nový t33 (/sk/texty/test-schody/, zo súboru, ktorý sa do webu nezapisuje). vzor.py: začiatok verša =
+okraj verša + úroveň × 2 em (do 0,6 px, všetky prehliadače rovnako; tolerancia WebKitu a tabuľka 38 px z 1.43 odpadli);
+tlač t33: to isté v PDF (do 1 pt). Porovnanie s obrázkami modulu 1.42 (Chromium, 42 px) urobené mimo testov.

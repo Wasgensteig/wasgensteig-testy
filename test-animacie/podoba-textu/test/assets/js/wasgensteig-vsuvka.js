@@ -1,7 +1,10 @@
 /*!
- * Wasgensteig – vsuvka: výška nad písmenami (variant B) a značky vo vsuvke (D), lomka, oblúčiky, náhrada, krúžok v texte, prečiarknuté znamienko, sadzba v priestore, zvýraznenie, výška čiary, znak oddelene, znak spolu, logo tvorby, verzia 1.31, 11. 12. 2026
+ * Wasgensteig – vsuvka: výška nad písmenami (variant B) a značky vo vsuvke (D), lomka, oblúčiky, náhrada, krúžok v texte, prečiarknuté znamienko, sadzba v priestore, zvýraznenie, výška čiary, znak oddelene, znak spolu, logo tvorby, verzia 1.32, 12. 12. 2026
  * Pravidlá sú v dokumente „Wasgensteig – identita“, bod Vsuvka. Pri rozpore platí dokument.
  * Rovnaké pravidlo a rovnakú tabuľku používa modul príspevkov wasgensteig-ig.js (od verzie 1.12).
+ * 1.32: schod ako tabulátor (ako modul príspevkov 1.42, Michael Hock 12. 12. 2026): .vers.schod s data-schod="2" … "9"
+ *      (bez atribútu = 1) začne úroveň × 2 em (SADZBA.schod) od ľavého okraja textu, nezávisle od verša nad ním, aj prvý
+ *      verš strofy (--schod = úroveň × 2 em). Do 1.31 pod koncom verša nad ním.
  * 1.31: úroveň schodu (ako modul príspevkov 1.41, Michael Hock 11. 12. 2026): .vers.schod s data-schod="2" … "9"
  *      (bez atribútu = 1) začne pod koncom najbližšieho .vers nad ním v tej istej strofe, ktorý má nižšiu úroveň (verš bez
  *      schodu má 0), o 0,2 em ďalej; dva schody s rovnakou úrovňou za sebou začnú na rovnakom mieste. Úroveň je najviac
@@ -288,7 +291,7 @@
   // uzke (1.21, Michael Hock 29. 11. 2026): keď je text užší ako pole, pole je široké ako text; najprv sa skráti
   // odstup okraja (najmenej odstupMin), potom sa zmenší písmo (--sadzba-mierka na článku), pri texte s okrajom
   // najviac na mierkaMin (potom sa verš zalomí pred okrajom); medzera stĺpca sa neskracuje
-  var SADZBA = { medzera: 0.2, stlpec: 0.5, okraj: { velkost: 0.7, odstup: 1 }, pole: 710 / 38,
+  var SADZBA = { medzera: 0.2, schod: 2, stlpec: 0.5, okraj: { velkost: 0.7, odstup: 1 }, pole: 710 / 38,
     uzke: { odstupMin: 0.5, mierkaMin: 0.85, rezerva: 0.002 } };   // rezerva (1.23): časť šírky textu, ktorá ostane voľná
   var infoSadzby = typeof WeakMap === 'function' ? new WeakMap() : null;
   function emPrvku(el) { return parseFloat(getComputedStyle(el).fontSize); }
@@ -366,35 +369,11 @@
         }
       });
     }
-    // 2. schod: pod koncom verša nad ním, o medzeru ďalej (v poradí dokumentu, takže verš nad ním je už rozložený);
-    // 1.31: úroveň ako odrážka – kotva je najbližší verš nad ním s nižšou úrovňou (verš bez schodu 0, schod 1 alebo data-schod)
-    function predVers(el) {
-      var pr = el.previousElementSibling;
-      while (pr && !(pr.classList && pr.classList.contains('vers'))) pr = pr.previousElementSibling;
-      return pr;
-    }
+    // 2. schod (1.32): tabulátor – úroveň × SADZBA.schod em od ľavého okraja textu (data-schod, bez atribútu 1), aj v prvom verši
     function rozlozSchody() {
-      var urovne = [];
-      function uroven(el) {   // úroveň verša v strofe: najviac o 1 vyššia ako pri verši nad ním
-        for (var i = 0; i < urovne.length; i++) if (urovne[i].v === el) return urovne[i].u;
-        var u = 0, pr;
-        if (el.classList.contains('schod') && (pr = predVers(el))) {
-          var n = parseInt(el.getAttribute('data-schod'), 10);
-          u = Math.min(n >= 1 ? Math.min(n, 9) : 1, uroven(pr) + 1);
-        }
-        urovne.push({ v: el, u: u });
-        return u;
-      }
       schody.forEach(function (v) {
-        var pr = predVers(v);
-        if (!pr) return;
-        var u = uroven(v);
-        while (pr && uroven(pr) >= u) pr = predVers(pr);
-        if (!pr) return;
-        var koniec = koniecVersa(pr);
-        if (koniec === null) return;
-        var em = emPrvku(v);
-        v.style.setProperty('--schod', ((koniec - v.getBoundingClientRect().left) / em + SADZBA.medzera).toFixed(4) + 'em');
+        var n = parseInt(v.getAttribute('data-schod'), 10);
+        v.style.setProperty('--schod', ((n >= 1 ? Math.min(n, 9) : 1) * SADZBA.schod) + 'em');
       });
     }
     // 3. okraj: stĺpec pri pravom okraji poľa (g.pole em od začiatku verša), zarovnaný podľa najširšieho okraja v článku
@@ -1759,7 +1738,7 @@
     var em = parseFloat(getComputedStyle(ins ? ins.parentElement : el).fontSize), hr = Z.kruzok.hrubka * em, rx = (w - hr) / 2, ry = (h - hr) / 2;
     return { rx: rx, ry: ry, hrubka: hr, dlzka: Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry))), em: em };
   }
-  global.WasgensteigVsuvka = { uprav: uprav, vyskaNadLiniou: vyskaNadLiniou, oddelenieInfo: oddelenieInfo, spoluInfo: spoluInfo, oblucikyOdkry: oblucikyOdkry, oblucikyPriprav: oblucikyPriprav, oblucikyInfo: oblucikyInfo, kruzokInfo: kruzokInfo, znamienkoInfo: znamienkoInfo, ZNAMIENKO: ZN, PRAVIDLO: V, ZNACKY: Z, LOMKA: L, NAHRADA: N, TABULKA: TAB, PROFILY: PROFILY, POSUN: P, verzia: '1.31', SADZBA: SADZBA, sadzbaInfo: sadzbaInfo };
+  global.WasgensteigVsuvka = { uprav: uprav, vyskaNadLiniou: vyskaNadLiniou, oddelenieInfo: oddelenieInfo, spoluInfo: spoluInfo, oblucikyOdkry: oblucikyOdkry, oblucikyPriprav: oblucikyPriprav, oblucikyInfo: oblucikyInfo, kruzokInfo: kruzokInfo, znamienkoInfo: znamienkoInfo, ZNAMIENKO: ZN, PRAVIDLO: V, ZNACKY: Z, LOMKA: L, NAHRADA: N, TABULKA: TAB, PROFILY: PROFILY, POSUN: P, verzia: '1.32', SADZBA: SADZBA, sadzbaInfo: sadzbaInfo };
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   }
