@@ -72,17 +72,18 @@ JS = r"""() => {
     const koniec = (v) => { const g = document.createRange(); g.selectNodeContents(v); const q = [...g.getClientRects()].filter(x => x.width > 0);
       const b = Math.max(...q.map(x => x.bottom)); return Math.max(...q.filter(x => x.bottom > b - 2).map(x => x.right)); };
     const cv = document.createElement('canvas').getContext('2d');
-    o.schody = []; o.schody38 = [];
+    o.schody = []; o.schody38 = []; o.lsb = []; o.xy = []; o.dpr = devicePixelRatio;
     [...document.querySelectorAll('.text-telo .strofa')].forEach((p, si) => {
       const vs = [...p.querySelectorAll(':scope > .vers')], u = [], ink = [];
       vs.forEach((v, vi) => {
         let n = 0; if (v.classList.contains('schod') && vi > 0) n = Math.min(parseInt(v.getAttribute('data-schod') || '1', 10), u[vi - 1] + 1);
         u.push(n);
         const f = prvy(v); const cs = getComputedStyle(f.n.parentElement); cv.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
-        ink.push(f.q.left - cv.measureText(f.n.data[f.i]).actualBoundingBoxLeft);
+        const lsb = cv.measureText(f.n.data[f.i]).actualBoundingBoxLeft; ink.push(f.q.left - lsb); o.lsb.push(+lsb.toFixed(2));
+        o.xy.push(f.q.left);
         if (!n) return;
         let k = vi - 1; while (k > 0 && u[k] >= n) k--;
-        const em = parseFloat(getComputedStyle(v).fontSize), ocak = koniec(vs[k]) + 0.2 * em;
+        const em = parseFloat(getComputedStyle(v).fontSize), kon = koniec(vs[k]), ocak = kon + 0.2 * em; o.xy.push(kon);
         o.schody.push({s: si + 1, v: vi + 1, u: n, kotva: k + 1, rozdiel: +(f.q.left - ocak).toFixed(2)});
       });
       o.schody38.push(ink.map(x => +(x - ink[0]).toFixed(1)));
@@ -123,14 +124,20 @@ def vyhodnot_schody(m, chyby, info):
     """Schody (Grafika 1.43): pravidlo kotvy pri každej veľkosti; tabuľka t33 pri písme 38 px v okne aspoň 1000 px."""
     if m.get("schody") is None:
         return
-    zle = [x for x in m["schody"] if abs(x["rozdiel"]) > 0.6]
+    # WebKit (Safari, aj iPhone a iPad) vracia polohy písmen (Range) v celých px: koniec kotvy nahor, začiatok verša nadol.
+    # Meranie je potom presné len na 1 px (zistené 11. 12. 2026: všetky odchýlky záporné, do -1 px, aj pri hustote 3).
+    cele = bool(m.get("xy")) and all(abs(x - round(x)) < 0.001 for x in m["xy"])
+    tol = 1.0 if cele else 0.6
+    zle = [x for x in m["schody"] if abs(x["rozdiel"]) > tol]
     for x in zle: chyby.append(f"schod strofa {x['s']}, verš {x['v']} (úroveň {x['u']}, kotva verš {x['kotva']}): {x['rozdiel']:+} px od konca kotvy + 0,2 em")
-    info.append(f"schodov {len(m['schody'])}, odchýlka do {max([abs(x['rozdiel']) for x in m['schody']] or [0])} px (písmo {m.get('pismoTextu')} px)")
+    info.append(f"schodov {len(m['schody'])}, odchýlka do {max([abs(x['rozdiel']) for x in m['schody']] or [0])} px (písmo {m.get('pismoTextu')} px"
+                + (", polohy v celých px, tolerancia 1 px" if cele else "") + f", hustota {m.get('dpr')})")
     if abs((m.get("pismoTextu") or 0) - 38) < 0.01 and m.get("sirkaOkna", 0) >= 1000:
         rozd = [[round(a - c, 1) for a, c in zip(x, y)] for x, y in zip(m["schody38"], VZOR_SCHODY)]
-        if any(abs(d) > 1.0 for r_ in rozd for d in r_) or [len(x) for x in m["schody38"]] != [len(x) for x in VZOR_SCHODY]:
+        # Obrys písma (ink) = začiatok písmena − actualBoundingBoxLeft z canvasu; pri polohách v celých px je tabuľka len informácia.
+        if (any(abs(d) > 1.0 for r_ in rozd for d in r_) and not cele) or [len(x) for x in m["schody38"]] != [len(x) for x in VZOR_SCHODY]:
             chyby.append(f"t33 pri 38 px: {m['schody38']} (rozdiel od Grafiky {rozd})")
-        info.append(f"t33 pri 38 px oproti Grafike {rozd}")
+        info.append(f"t33 pri 38 px oproti Grafike {rozd}; canvas actualBoundingBoxLeft prvých písmen {m.get('lsb')}")
 
 
 def vyhodnot(meno, s, m, out, tol=0.75):
@@ -216,7 +223,7 @@ def vyhodnot(meno, s, m, out, tol=0.75):
 # počet listov s „pred“ (Chromium, Firefox, Safari na Macu; iOS len TLAC).
 TLAC = [("usne", "aforizmus", "48", True), ("zlost", "epigram", "7", True), ("sloboda", "palimpsest", "24", True),
         ("meditacia", "báseň", "28", False), ("slobodna", "báseň", "3", False),
-        ("mier-a-laska", "báseň", "2", False), ("test-schody", "báseň", "933", True)]
+        ("mier-a-laska", "báseň", "2", False), ("test-schody", "báseň", "933", False)]   # test-schody: v Safari na 1 list nevyjde (dlhší text)
 
 # t33 pri tlači (Grafika 1.43): prvé slová veršov a úroveň schodu podľa zápisu (po znížení preskočenej úrovne)
 SCHODY_VERSE = [[("Svet", 0), ("Priedomie", 1), ("Svetlo", 1), ("Svet", 2), ("Svedomie", 1)],
@@ -258,6 +265,10 @@ VARIANTY = {
     # (2 zo 61 textov) – keď sa článok zmestí a listovanie nie, Firefox presunie celý článok na ďalší list
     # (ladenie-firefox.py, 9 kôl); bez listovania pri tlači sa to nestane – rozhodne Michael.
     "pred": None,
+    # 11. 12.: Safari (Mac, iPad) pri tlači rozdelí pätičku (stĺpce vo flexe) na dva listy, keď sa text s pätičkou
+    # na list práve nezmestí (test-schody: „© Michael Hock“ a „Ochrana údajov“ na 2. liste); break-inside: avoid
+    # na pätičke nepomôže. Skúška: stĺpce ako jeden atomický riadok (inline-flex), ktorý sa nedelí.
+    "paticka-celok": "@media print { .paticka-stlpce { display: inline-flex; width: 100%; vertical-align: top; } }",
 }
 VYSLEDKY_TLACE = {}
 
@@ -358,4 +369,14 @@ def suhrn_tlace(meno, out):
     for r in riadky: out(r)
     odstupy = sorted({VYSLEDKY_TLACE[(meno, t, 'po')]['odstup'] for t in texty if (meno, t, 'po') in VYSLEDKY_TLACE} - {None})
     out(f"SÚHRN {meno} tlač {len(texty)} textov: listov ako pred {rovnako}, menej {menej}, horšie {zle}")
+    for v in VARIANTY:   # varianty oproti stavu po zmene (len informácia)
+        if v == "pred": continue
+        ine = []
+        for t in texty:
+            po, x = VYSLEDKY_TLACE.get((meno, t, "po")), VYSLEDKY_TLACE.get((meno, t, v))
+            if not po or not x: continue
+            if (x["listov"], x["nazov1"], x["paticka"]) != (po["listov"], po["nazov1"], po["paticka"]):
+                ine.append(f"{t} (listov {po['listov']} → {x['listov']}, pätička na poslednom {po['paticka']} → {x['paticka']})")
+        n = sum(1 for t in texty if (meno, t, v) in VYSLEDKY_TLACE)
+        out(f"SÚHRN VARIANT {v} {meno} tlač {n} textov: inak ako po zmene {len(ine)}" + (": " + "; ".join(ine) if ine else ""))
     return zle
