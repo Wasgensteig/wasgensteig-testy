@@ -34,3 +34,8 @@ preto sa listovanie netlačí vôbec (ani číslo); pätička sa pri tlači nede
 pri Meditácii rozdelil na dva listy). Variant „bez-cisla“ odpadol; „pred“ ostáva.
 Safari na Macu (1. beh): Mier a láska po zmene 2 listy, 2. prázdny (text aj pätička na 1. liste, cez list pretiekol
 len spodný okraj pätičky) → pri tlači pätička bez spodného okraja; Mier a láska je v TLAC (PDF sa uloží).
+11. 12. (Michael: krátky text priveľmi nízko na iPade aj telefóne): viditeľný text (názov a text) stojí v strede medzi
+čiarou záhlavia a číslom. Vložka ::after pod textom zoberie z voľného miesta rozdiel odstupov nad textom (strana + druh
++ medzera) a pod ním (listovanie 4 rem), pri skrytom názve aj jeho miesto (2,75 em); zvyšok si rovnako rozdelia okraje.
+vzor.py meria stred viditeľného textu oproti stredu čiara–číslo (najviac 3 px nižšie, 12 px vyššie). styl-pred.css =
+web d4a5be5 (pred touto zmenou; tlač sa nemení).

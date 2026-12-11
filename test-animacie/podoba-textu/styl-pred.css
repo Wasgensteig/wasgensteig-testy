@@ -463,7 +463,9 @@ main > article.text:first-child .text-hlavicka {
   margin-bottom: 1.4em;
 }
 
-.text-telo > :last-child {
+.text-telo > :last-child,
+.text-telo:has(.strofa) > p:last-child {   /* aj jednoriadkový odsek na konci básne (9. 12. 2026: Svedectvo,
+                                               Kto má čas čítať? mali pod textom o 1,4 em viac) */
   margin-bottom: 0;
 }
 
@@ -999,11 +1001,17 @@ main:has(.animacia-znova) {
      pod ním už nie (Meditácia, Slobodná; zistené 29. 11. 2026). Pri tlači ho netreba. */
   main { padding-bottom: 0; }
   /* Strana s textom cez celú obrazovku a text v strede (Grafika 8. 12. 2026) platia len na obrazovke. Pri tlači
-     by min-height so 100vh poslala pätičku na ďalší list. Tlač ostáva ako doteraz: text hore, listovanie dole
-     na liste (porovnané so starou tlačou 9. 12. 2026 v Chromiu, Firefoxe, Safari, na iPhone a iPade). */
+     by min-height so 100vh poslala pätičku na ďalší list. Pri tlači je text hore (porovnané so starou tlačou
+     9. 12. 2026 v Chromiu, Firefoxe, Safari, na iPhone a iPade). */
   main:has(.listovanie) { min-height: auto; }
   main:has(.listovanie) > .text { margin-block: 0; }
-  .listovanie { margin-top: auto; }
+  /* Listovanie sa netlačí (Grafika a Michael 9. 12. 2026): šípky na papieri nemajú zmysel a s číslom priamo pod
+     textom Firefox niektoré texty presunul celé na 2. list (prázdny 1. list; 9. 12. Žalúzie, predtým Meditácia
+     a Slobodná – článok sa vo Firefoxe neoddelí od toho, čo je pod ním). Pätička sa nedelí na dva listy a nemá
+     spodný okraj (okraj má list): Safari pri Mieri a láske, kde sa text s pätičkou na list práve zmestil, pridalo
+     kvôli nemu prázdny 2. list. */
+  .listovanie { display: none; }
+  .paticka { break-inside: avoid; padding-bottom: 0; }
   /* Výška stránky pri tlači v percentách, nie vo vh (9. 12. 2026): Safari (Mac, iPad) počíta 100vh aj pri tlači
      z výšky okna, takže v okne vyššom ako list išlo číslo a pätička krátkeho textu na druhý list. Percentá sa
      počítajú z listu vo všetkých prehliadačoch; Chromium a Firefox tlačia rovnako ako doteraz. */
