@@ -2067,6 +2067,25 @@
   if (document.readyState === "complete") blokStart();
   else window.addEventListener("load", blokStart);
 
+  // Stred krátkeho textu (Michael 12. 12. 2026): na stred medzi čiarou záhlavia a číslom sa ráta len samotný text,
+  // názov stojí nad ním. Vložka main::after v styl.css potrebuje výšku hlavičky článku (od vrchu názvu po začiatok
+  // textu, aj so zalomeným názvom); bez skriptu ráta s jednoriadkovým názvom (2,75 em). Pri tlači sa nepoužije.
+  // Výška sa zmení pri načítaní písma a pri zmene šírky (zalomenie), preto ResizeObserver na názve.
+  (function () {
+    var main = document.querySelector("main");
+    var h1 = main && main.querySelector(".listovanie") && main.querySelector("article.text h1");
+    var telo = h1 && main.querySelector("article.text .text-telo");
+    if (!telo) return;
+    function zapis() {
+      var v = telo.getBoundingClientRect().top - h1.getBoundingClientRect().top;
+      if (v > 0) main.style.setProperty("--vyska-hlavicky", v.toFixed(2) + "px");
+    }
+    zapis();
+    if (window.ResizeObserver) new ResizeObserver(zapis).observe(h1);
+    else window.addEventListener("resize", zapis);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(zapis);
+  })();
+
   if (!pohyb) return;
 
   // tlač: animácia sa zastaví a vytlačí sa hotový text. Safari na iPade (a iPhone) pri tlači neposiela

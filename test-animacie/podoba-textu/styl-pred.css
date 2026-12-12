@@ -1317,3 +1317,81 @@ main:has(.animacia-znova) {
   text-decoration: underline;
   text-decoration-thickness: 1px;
 }
+
+
+/* ---------- Hrešba (Michael 12. 12. 2026) ----------
+   Texty s vulgarizmami v samostatnej časti. Pri druhu nad textom „· hrešba“ s bodkou ako vo výbere druhu;
+   medzistránka /sk/hresba/: nadpis, Michaelova veta a dve tlačidlá (rovnaké ako „Pridať na plochu“) vedľa seba,
+   všetko v strede obrazovky pod čiarou záhlavia (Michael 12. 12. 2026), pätička až pod ňou ako pri texte. */
+@media screen {
+  main:has(.hresba-brana) {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - var(--hlavicka));
+    min-height: calc(100svh - var(--hlavicka));
+    padding-block: 1rem;
+  }
+}
+.hresba-brana {
+  margin-block: auto;
+  text-align: center;
+}
+.hresba-brana h1 {
+  margin-top: 0;
+}
+.hresba-brana .hresba-volby {
+  justify-content: center;
+}
+.druh-oddel {
+  padding: 0 0.5em;
+}
+.hresba-volby {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  margin-top: 2rem;
+}
+.hresba-volby .tlacidlo {
+  text-decoration: none;
+}
+.hresba-volby .tlacidlo:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+/* Karty nad obsahom (Michael 12. 12. 2026): na stránke Obsah stojí vedľa nadpisu „Obsah“ rovnako veľké „Hrešba“,
+   v Hrešbe naopak „Obsah“ vedľa nadpisu „Hrešba“ – ako dve karty. Obe kurzívou ako nadpis; vybraná (nadpis) je
+   podčiarknutá rumelkou čiarou ako pri značke [podčiarknuté červenou: …] – 1 px, 0,15 em pod základnou líniou
+   (variant B, Michael 12. 12. 2026); druhá je odkaz, pod myšou sa podčiarkne čiernou. */
+.karty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.25em;
+  margin: 0 0 1.5rem;
+}
+.karty h1 {
+  margin: 0;
+}
+.karty h1 a,
+.karta {
+  color: inherit;
+  text-decoration: none;
+}
+.karta {
+  font-size: 1.25em;
+  font-style: italic;
+  line-height: 1.25;
+}
+.karta:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.karta-vybrana {
+  background-image: linear-gradient(var(--cervena), var(--cervena));
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: 0 calc(1.007em + 0.15em);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}

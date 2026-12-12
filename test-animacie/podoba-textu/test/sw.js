@@ -11,14 +11,14 @@
 // - Nič sa neposiela na žiadny server; všetko ostáva v zariadení čitateľa.
 'use strict';
 
-var VERZIA = "6c29c94fbc";
+var VERZIA = "d419f8202b";
 // Súbory, ktoré si zariadenie uloží hneď pri prvej návšteve: [adresa, kľúč v pamäti].
 var SUBORY = [
-  ["/assets/css/styl.css?v=mxjlyme3","/assets/css/styl.css?v=mxjlyme3"],
-  ["/assets/css/wasgensteig-vsuvka.css?v=mxjlyme3","/assets/css/wasgensteig-vsuvka.css?v=mxjlyme3"],
-  ["/assets/js/wasgensteig-vsuvka.js?v=mxjlyme3","/assets/js/wasgensteig-vsuvka.js?v=mxjlyme3"],
-  ["/assets/js/animacia.js?v=mxjlyme3","/assets/js/animacia.js?v=mxjlyme3"],
-  ["/assets/js/aplikacia.js?v=mxjlyme3","/assets/js/aplikacia.js?v=mxjlyme3"],
+  ["/assets/css/styl.css?v=mxk74v8t","/assets/css/styl.css?v=mxk74v8t"],
+  ["/assets/css/wasgensteig-vsuvka.css?v=mxk74v8t","/assets/css/wasgensteig-vsuvka.css?v=mxk74v8t"],
+  ["/assets/js/wasgensteig-vsuvka.js?v=mxk74v8t","/assets/js/wasgensteig-vsuvka.js?v=mxk74v8t"],
+  ["/assets/js/animacia.js?v=mxk74v8t","/assets/js/animacia.js?v=mxk74v8t"],
+  ["/assets/js/aplikacia.js?v=mxk74v8t","/assets/js/aplikacia.js?v=mxk74v8t"],
   ["/assets/css/wasgensteig-diakritika-italic.woff2","/assets/css/wasgensteig-diakritika-italic.woff2?o=33636d6034"],
   ["/assets/css/wasgensteig-diakritika-regular.woff2","/assets/css/wasgensteig-diakritika-regular.woff2?o=9e3b9c7fc7"],
   ["/assets/css/wasgensteig-logo.woff2","/assets/css/wasgensteig-logo.woff2?o=a90f11fcf1"],
@@ -28,7 +28,7 @@ var SUBORY = [
 ];
 // Odtlačok obsahu každého súboru bez ?v= (písma, ikony): pri zmene súboru sa zmení aj kľúč.
 var ODTLACKY = {
-  "/assets/css/styl.css": "265c768303",
+  "/assets/css/styl.css": "06c99d8a23",
   "/assets/css/wasgensteig-diakritika-italic.woff2": "33636d6034",
   "/assets/css/wasgensteig-diakritika-regular.woff2": "9e3b9c7fc7",
   "/assets/css/wasgensteig-logo.woff2": "a90f11fcf1",
@@ -38,7 +38,7 @@ var ODTLACKY = {
   "/assets/fonts/eb-garamond-v33-latin_latin-ext-regular.woff2": "94fc0a4959",
   "/assets/fonts/wasgensteig-kapitalky.woff2": "d69af120ce",
   "/assets/img/wasgensteig-napis.svg": "2ec2443242",
-  "/assets/js/animacia.js": "7b6c91f982",
+  "/assets/js/animacia.js": "6cd558b21b",
   "/assets/js/aplikacia.js": "1581e2119f",
   "/assets/js/wasgensteig-vsuvka.js": "b3a3103e30",
   "/favicon.ico": "020aecf161",

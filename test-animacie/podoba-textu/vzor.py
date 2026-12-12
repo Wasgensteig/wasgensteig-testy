@@ -1,8 +1,9 @@
 """Podoba stránky textu (Grafika 8. 12. 2026, návrh „Výber“): meranie a vyhodnotenie, spoločné pre všetky prehliadače.
    1. druh textu kapitálkami písmom Wasgensteig Kapitalky (0,9 em),
    2. krátky text v strede medzi čiarou záhlavia a listovaním (dlhý začína hore); od 11. 12. 2026 (Michael: text bol
-      priveľmi nízko) stojí viditeľný text (názov a text) v strede medzi čiarou záhlavia a číslom (vložka pod textom
-      zoberie rozdiel odstupov nad a pod textom, pri skrytom názve aj jeho miesto; pri malom voľnom mieste text začne hore),
+      priveľmi nízko) v strede medzi čiarou záhlavia a číslom, od 12. 12. 2026 (Michael) len samotný text – názov stojí
+      nad ním (vložka pod textom zoberie rozdiel odstupov nad a pod textom aj s hlavičkou článku; pri malom voľnom mieste
+      text začne hore),
    3. strana s textom cez celú obrazovku (100svh), pätička až pod ňou; úvod, obsah, Autor a stránka dňa bez zmeny.
    4. (Grafika 1.44, 12. 12. 2026) schod ako tabulátor: každý verš so schodom (aj prvý v strofe) začína úroveň × 2 em
       od ľavého okraja textu (do 0,6 px); pri tlači t33 to isté v PDF (do 1 pt). (1.43: pod koncom kotvy + 0,2 em.)"""
@@ -44,16 +45,16 @@ JS = r"""() => {
   if (btn && !btn.hidden && getComputedStyle(btn).display !== 'none') { o.tlacidlo = r(btn); const bb = btn.getBoundingClientRect(); o.tlacidloL = +bb.left.toFixed(1); o.tlacidloR = +bb.right.toFixed(1); }
   if (text && list) { const vrch = druh && druh.parentElement === main ? o.druh.b + o.druhMB : o.main.t + o.padTop;
     o.hore = +(o.text.t - vrch).toFixed(1); o.dole = +(o.list.t - o.text.b).toFixed(1);
-    // viditeľný text: od písmen názvu (pri skrytom názve od textu) po spodok textu; cieľ = stred medzi čiarou a číslom
+    // samotný text (od 12. 12. 2026 bez názvu, Michael): od písmen textu po jeho spodok; cieľ = stred medzi čiarou a číslom
     const pis = (el) => { if (!el) return []; const g = document.createRange(); g.selectNodeContents(el); return [...g.getClientRects()].filter(x => x.width > 0 && x.height > 0); };
     const nz = h1 && !h1.classList.contains('bez-nazvu') ? pis(h1) : [], tl = pis(text.querySelector('.text-telo'));
     const c = pis(document.querySelector('.listovanie-cislo'));
-    if (tl.length && c.length) { const vt = Math.min(...nz.concat(tl).map(x => x.top)), vb = Math.max(...tl.map(x => x.bottom));
+    if (tl.length && c.length) { const vt = Math.min(...tl.map(x => x.top)), vb = Math.max(...tl.map(x => x.bottom));
       o.viditelnyStred = +((vt + vb) / 2 + scrollY).toFixed(1);
       o.ciel = +((o.hlavicka.b + Math.min(...c.map(x => x.top)) + scrollY) / 2).toFixed(1); } }
   if (druh) {
     const cd = getComputedStyle(druh);
-    o.druhText = druh.textContent.trim(); o.druhPismo = cd.fontFamily; o.druhPx = parseFloat(cd.fontSize);
+    o.druhText = (druh.querySelector('a') || druh).textContent.trim(); o.druhPismo = cd.fontFamily; o.druhPx = parseFloat(cd.fontSize);
     o.druhPomer = +(parseFloat(cd.fontSize) / parseFloat(getComputedStyle(druh.parentElement).fontSize)).toFixed(3);
     o.druhTransform = cd.textTransform; o.druhCaps = cd.fontVariantCaps; o.druhSpacing = cd.letterSpacing;
     const s = document.createElement('span'); s.textContent = o.druhText; s.style.whiteSpace = 'nowrap'; druh.appendChild(s);
@@ -89,12 +90,13 @@ TEXTY = ["/sk/texty/usne/", "/sk/texty/zlost/", "/sk/texty/sloboda/", "/sk/texty
          "/sk/texty/bez-masiek/", "/sk/texty/zivnost/", "/sk/texty/slnko-zhaslo/", "/sk/texty/svet/",
          "/sk/texty/mysel-v-tichu/", "/sk/texty/bez-otazok-a-ocakavani/", "/sk/texty/ochrana/", "/sk/texty/poucenie/",
          "/sk/texty/cap-zahradnikom/", "/sk/texty/test-sadzba-v-priestore/", "/sk/texty/test-stlpce/",
-         "/sk/texty/test-nahrada-okraje/", "/sk/texty/kto-chce-psa/", "/sk/texty/test-schody/"]
+         "/sk/texty/test-nahrada-okraje/", "/sk/texty/kto-chce-psa/", "/sk/texty/test-schody/",
+         "/sk/hresba/argument/", "/sk/hresba/co-ta-nezahubi/"]
 INE = ["/sk/", "/sk/texty/", "/sk/autor/", "/sk/druhy/epigramy/", "/sk/den/2026-12-09/", "/sk/den/2026-12-22/"]
 STRANKY = TEXTY + INE
 # Skutočné Safari v simulátore: menej stránok (každá s dvoma snímkami)
 STRANKY_IOS = ["/sk/texty/usne/", "/sk/texty/zlost/", "/sk/texty/sloboda/", "/sk/texty/kto-chce-psa/", "/sk/texty/meditacia/",
-               "/sk/texty/poucenie/", "/sk/texty/test-sadzba-v-priestore/", "/sk/texty/test-schody/", "/sk/", "/sk/den/2026-12-22/"]
+               "/sk/texty/poucenie/", "/sk/texty/test-sadzba-v-priestore/", "/sk/texty/test-schody/", "/sk/hresba/argument/", "/sk/", "/sk/den/2026-12-22/"]
 OKNA = [(390, 844), (768, 1024), (1280, 800), (1440, 900)]
 
 
@@ -130,7 +132,7 @@ def vyhodnot(meno, s, m, out, tol=0.75):
         odstup = 7 * m["rem"] if m.get("telefon") else 0
         if abs(m["paticka"]["t"] - m["main"]["b"] - odstup) > tol:
             chyby.append(f"pätička {m['paticka']['t']} nie je {odstup:g} px pod stranou {m['main']['b']}")
-        # 2. text v strede (Michael 11. 12. 2026): viditeľný text najviac 3 px pod stredom medzi čiarou záhlavia a číslom
+        # 2. text v strede (Michael 11. 12. 2026; od 12. 12. 2026 samotný text, názov nad ním): najviac 3 px pod stredom medzi čiarou záhlavia a číslom
         #    a najviac 12 px nad ním (vsuvka nad riadkom ho zdvihne); keď voľné miesto nestačí, text začne hore
         #    (nad ním 0) a stred môže byť nižšie; dlhý text: nad aj pod ním 0
         posun = None
@@ -167,7 +169,7 @@ def vyhodnot(meno, s, m, out, tol=0.75):
         if m.get("h1PravyOkraj") and m["h1PravyOkraj"] > m["tlacidloL"] + 0.5: chyby.append(f"názov zasahuje do tlačidla ({m['h1PravyOkraj']} > {m['tlacidloL']})")
         if abs(m["tlacidloR"] - (m["stlpecR"] + 10)) > tol: chyby.append(f"tlačidlo nie je na pravom okraji stĺpca ({m['tlacidloR']}, stĺpec {m['stlpecR']})")
         info.append(f"tlačidlo {stred:.1f} / riadok {ciel}, vpravo {m['tlacidloR']} (stĺpec {m['stlpecR']}), medzera od názvu {m['tlacidloL'] - (m.get('h1PravyOkraj') or 0):.0f}")
-    # 1. druh kapitálkami
+    # 1. druh kapitálkami (meria sa len druh, v Hrešbe bez „· hrešba“)
     if m.get("druhText") is not None:
         d = m["druhText"]
         if not m["druhPismo"].replace('"', "").startswith("Wasgensteig Kapitalky"):

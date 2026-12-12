@@ -48,3 +48,6 @@ okraja textu, aj v prvom verši strofy (rozhodol Michael 12. 12.). test = web 31
 v 1. verši strofy) + nový t33 (/sk/texty/test-schody/, zo súboru, ktorý sa do webu nezapisuje). vzor.py: začiatok verša =
 okraj verša + úroveň × 2 em (do 0,6 px, všetky prehliadače rovnako; tolerancia WebKitu a tabuľka 38 px z 1.43 odpadli);
 tlač t33: to isté v PDF (do 1 pt). Porovnanie s obrázkami modulu 1.42 (Chromium, 42 px) urobené mimo testov.
+12. 12. (Michael): na stred medzi čiarou záhlavia a číslom sa ráta len samotný text, názov stojí nad ním (styl.css,
+--vyska-hlavicky z animacia.js). vzor.py meria stred samotného textu (predtým názov aj text); medzi testované texty
+pribudli H1 Argument a H2 Čo ťa nezahubí (Hrešba). styl-pred.css = styl.css pred zmenou (tlač sa nemá zmeniť).
