@@ -11,36 +11,44 @@
 // - Nič sa neposiela na žiadny server; všetko ostáva v zariadení čitateľa.
 'use strict';
 
-var VERZIA = "d419f8202b";
+var VERZIA = "fc7427114c";
 // Súbory, ktoré si zariadenie uloží hneď pri prvej návšteve: [adresa, kľúč v pamäti].
 var SUBORY = [
-  ["/assets/css/styl.css?v=mxk74v8t","/assets/css/styl.css?v=mxk74v8t"],
-  ["/assets/css/wasgensteig-vsuvka.css?v=mxk74v8t","/assets/css/wasgensteig-vsuvka.css?v=mxk74v8t"],
-  ["/assets/js/wasgensteig-vsuvka.js?v=mxk74v8t","/assets/js/wasgensteig-vsuvka.js?v=mxk74v8t"],
-  ["/assets/js/animacia.js?v=mxk74v8t","/assets/js/animacia.js?v=mxk74v8t"],
-  ["/assets/js/aplikacia.js?v=mxk74v8t","/assets/js/aplikacia.js?v=mxk74v8t"],
+  ["/assets/css/styl.css?v=mxulfd0p","/assets/css/styl.css?v=mxulfd0p"],
+  ["/assets/css/wasgensteig-vsuvka.css?v=mxulfd0p","/assets/css/wasgensteig-vsuvka.css?v=mxulfd0p"],
+  ["/assets/js/wasgensteig-vsuvka.js?v=mxulfd0p","/assets/js/wasgensteig-vsuvka.js?v=mxulfd0p"],
+  ["/assets/js/animacia.js?v=mxulfd0p","/assets/js/animacia.js?v=mxulfd0p"],
+  ["/assets/js/aplikacia.js?v=mxulfd0p","/assets/js/aplikacia.js?v=mxulfd0p"],
   ["/assets/css/wasgensteig-diakritika-italic.woff2","/assets/css/wasgensteig-diakritika-italic.woff2?o=33636d6034"],
+  ["/assets/css/wasgensteig-diakritika-medium-italic.woff2","/assets/css/wasgensteig-diakritika-medium-italic.woff2?o=205535b23f"],
+  ["/assets/css/wasgensteig-diakritika-medium.woff2","/assets/css/wasgensteig-diakritika-medium.woff2?o=e6cadaf655"],
   ["/assets/css/wasgensteig-diakritika-regular.woff2","/assets/css/wasgensteig-diakritika-regular.woff2?o=9e3b9c7fc7"],
   ["/assets/css/wasgensteig-logo.woff2","/assets/css/wasgensteig-logo.woff2?o=a90f11fcf1"],
+  ["/assets/fonts/eb-garamond-v33-latin_latin-ext-500.woff2","/assets/fonts/eb-garamond-v33-latin_latin-ext-500.woff2?o=187ba9dd3f"],
+  ["/assets/fonts/eb-garamond-v33-latin_latin-ext-500italic.woff2","/assets/fonts/eb-garamond-v33-latin_latin-ext-500italic.woff2?o=1d254dc2ed"],
   ["/assets/fonts/eb-garamond-v33-latin_latin-ext-italic.woff2","/assets/fonts/eb-garamond-v33-latin_latin-ext-italic.woff2?o=282efef20b"],
   ["/assets/fonts/eb-garamond-v33-latin_latin-ext-regular.woff2","/assets/fonts/eb-garamond-v33-latin_latin-ext-regular.woff2?o=94fc0a4959"],
   ["/assets/fonts/wasgensteig-kapitalky.woff2","/assets/fonts/wasgensteig-kapitalky.woff2?o=d69af120ce"]
 ];
 // Odtlačok obsahu každého súboru bez ?v= (písma, ikony): pri zmene súboru sa zmení aj kľúč.
 var ODTLACKY = {
-  "/assets/css/styl.css": "06c99d8a23",
+  "/assets/css/styl.css": "c8f8941bc8",
   "/assets/css/wasgensteig-diakritika-italic.woff2": "33636d6034",
+  "/assets/css/wasgensteig-diakritika-medium-italic.woff2": "205535b23f",
+  "/assets/css/wasgensteig-diakritika-medium.woff2": "e6cadaf655",
   "/assets/css/wasgensteig-diakritika-regular.woff2": "9e3b9c7fc7",
   "/assets/css/wasgensteig-logo.woff2": "a90f11fcf1",
-  "/assets/css/wasgensteig-vsuvka.css": "ffa8b1b103",
+  "/assets/css/wasgensteig-vsuvka.css": "8d6f0dcf2d",
+  "/assets/fonts/eb-garamond-v33-latin_latin-ext-500.woff2": "187ba9dd3f",
+  "/assets/fonts/eb-garamond-v33-latin_latin-ext-500italic.woff2": "1d254dc2ed",
   "/assets/fonts/eb-garamond-v33-latin_latin-ext-600italic.woff2": "b5f6ecc43c",
   "/assets/fonts/eb-garamond-v33-latin_latin-ext-italic.woff2": "282efef20b",
   "/assets/fonts/eb-garamond-v33-latin_latin-ext-regular.woff2": "94fc0a4959",
   "/assets/fonts/wasgensteig-kapitalky.woff2": "d69af120ce",
   "/assets/img/wasgensteig-napis.svg": "2ec2443242",
-  "/assets/js/animacia.js": "6cd558b21b",
+  "/assets/js/animacia.js": "17e29e4ff8",
   "/assets/js/aplikacia.js": "1581e2119f",
-  "/assets/js/wasgensteig-vsuvka.js": "b3a3103e30",
+  "/assets/js/wasgensteig-vsuvka.js": "4995a7301d",
   "/favicon.ico": "020aecf161",
   "/michaelhock-favicon-180.png": "7e819b6eb1",
   "/michaelhock-favicon-512.png": "aab7bf0e85",

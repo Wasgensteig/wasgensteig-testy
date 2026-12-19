@@ -2,14 +2,16 @@
    WASGENSTEIG – vzhľad webu
    Písmo: EB Garamond, SIL Open Font License 1.1 (pozri fonts/OFL.txt)
    Farby: čierna na bielom podklade (dokument „Wasgensteig – identita“)
-   Texty v reze Regular; nadpisy a zvýraznenie kurzívou.
+   Texty v reze Regular; nadpisy a zvýraznenie kurzívou; názov nad textom v reze Medium
+   a opravy (vsuvka, náhrada, dopísaný text) kurzívou (Grafika 1.45, variant B4, Michael 19. 12. 2026).
    Postup: najprv mobil, na konci úpravy pre širšie obrazovky
    ========================================================= */
 
 
 /* ---------- Písmo ---------- */
-/* Regular a Italic sú základ. SemiBold slúži len na hrubé písmo v texte
-   (**slovo**); prehliadač ho stiahne iba na stránke, kde sa naozaj použije. */
+/* Regular a Italic sú základ. Medium (500) a Medium Italic sú pre názov nad textom a opravy v ňom
+   (Grafika 1.45, súbory z balíka Grafiky bez zmeny). SemiBold slúži len na hrubé písmo v texte
+   (**slovo**); prehliadač každý rez stiahne iba na stránke, kde sa naozaj použije. */
 
 @font-face {
   font-family: "EB Garamond";
@@ -23,6 +25,22 @@
   font-family: "EB Garamond";
   src: url("../fonts/eb-garamond-v33-latin_latin-ext-italic.woff2") format("woff2");
   font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/eb-garamond-v33-latin_latin-ext-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/eb-garamond-v33-latin_latin-ext-500italic.woff2") format("woff2");
+  font-weight: 500;
   font-style: italic;
   font-display: swap;
 }
@@ -305,8 +323,8 @@ b {
 /* ---------- Značky v textoch (nastroje/znacky.js) ---------- */
 
 /* Farba písma: [červená: …] [modrá: …] [zelená: …]
-   Farebný text v riadku je oprava (dopísaný text); obyčajný rez mu dáva
-   wasgensteig-vsuvka.css (od 1.12), aj v nadpise a s kurzívou vo vnútri. */
+   Farebný text v riadku je oprava (dopísaný text); kurzívu mu dáva
+   wasgensteig-vsuvka.css (od 1.40, predtým obyčajný rez), aj v nadpise a s kurzívou vo vnútri. */
 .farba-cervena { color: var(--cervena); }
 .farba-modra   { color: var(--modra); }
 .farba-zelena  { color: var(--zelena); }
@@ -419,10 +437,18 @@ main > article.text:first-child .text-hlavicka {
   font-size: 1em;
   margin: 0;
   text-align: center;     /* názov v strede nad textom (Grafika 9. 12. 2026) */
-  /* Opravy v nadpise (vsuvka, náhrada, dopísaný text) majú rez nadpisu, teda kurzívu
-     (Michael 2. 12. 2026; Grafika 1.34, wasgensteig-vsuvka.css 1.35 číta --rez-opravy).
-     Názov v obsahu je obyčajným rezom, preto tam premenná ostáva predvolená (normal). */
-  --rez-opravy: italic;
+  /* Názov nad textom (stránka textu, stránka dňa, Hrešba) v reze Medium obyčajným rezom, rovnako veľký ako text;
+     opravy v ňom (vsuvka, náhrada, dopísaný text) Medium Italic – kurzívu im dáva wasgensteig-vsuvka.css 1.40
+     (--rez-opravy predvolene italic), hrúbku --vaha-opravy (Grafika 1.45, variant B4, Michael 19. 12. 2026;
+     predtým názov kurzívou v reze Regular). Názvy v obsahu a na stránkach druhov ostávajú Regular. */
+  font-style: normal;
+  font-weight: 500;
+  --vaha-opravy: 500;
+}
+
+/* Zvýraznenie v názve opačným rezom ako názov, teda kurzívou (Medium Italic) */
+.text h1 em {
+  font-style: italic;
 }
 
 /* Animovaný text: názov sa zalomí skôr, než by zasiahol do plochy tlačidla „prehrať znova“ na pravom okraji
@@ -1318,7 +1344,8 @@ main:has(.animacia-znova) {
 /* ---------- Hrešba (Michael 12. 12. 2026) ----------
    Texty s vulgarizmami v samostatnej časti. Pri druhu nad textom „· hrešba“ s bodkou ako vo výbere druhu;
    medzistránka /sk/hresba/: nadpis, Michaelova veta a dve tlačidlá (rovnaké ako „Pridať na plochu“) vedľa seba,
-   všetko v strede obrazovky pod čiarou záhlavia (Michael 12. 12. 2026), pätička až pod ňou ako pri texte. */
+   všetko pod čiarou záhlavia v optickom strede: voľné miesto nad a pod oznámením v pomere 2 : 3, veta asi vo výške
+   40 % plochy (Michael 13. 12. 2026, variant B; predtým v strede, pôsobilo nízko), pätička až pod ňou ako pri texte. */
 @media screen {
   main:has(.hresba-brana) {
     display: flex;
@@ -1327,9 +1354,16 @@ main:has(.animacia-znova) {
     min-height: calc(100svh - var(--hlavicka));
     padding-block: 1rem;
   }
+  main:has(.hresba-brana)::before {
+    content: "";
+    flex: 2 1 0;
+  }
+  main:has(.hresba-brana)::after {
+    content: "";
+    flex: 3 1 0;
+  }
 }
 .hresba-brana {
-  margin-block: auto;
   text-align: center;
 }
 .hresba-brana h1 {

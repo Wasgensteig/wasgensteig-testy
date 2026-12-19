@@ -51,3 +51,7 @@ tlač t33: to isté v PDF (do 1 pt). Porovnanie s obrázkami modulu 1.42 (Chromi
 12. 12. (Michael): na stred medzi čiarou záhlavia a číslom sa ráta len samotný text, názov stojí nad ním (styl.css,
 --vyska-hlavicky z animacia.js). vzor.py meria stred samotného textu (predtým názov aj text); medzi testované texty
 pribudli H1 Argument a H2 Čo ťa nezahubí (Hrešba). styl-pred.css = styl.css pred zmenou (tlač sa nemá zmeniť).
+19. 12. (Grafika 1.45, variant B4, Michael): názov nad textom EB Garamond Medium obyčajným rezom, opravy kurzívou (v názve
+Medium Italic). vzor.py bod 5: rez názvu a opráv, písmo Medium načítané, --b vsuviek a náhrad oproti modulu 1.43 do 0,005 em
+(MODUL_B; t03, t16 = č. 32, t26, t34, 19), obsah Regular s opravami kurzívou. Nové skúšobné stránky test-vsuvka (t03),
+test-zvyraznenie-nadpis-vsuvka (t26) a test-nadpis-medium (t34; zápis podľa vstupov Grafiky). styl-pred.css = styl.css pred 1.45.

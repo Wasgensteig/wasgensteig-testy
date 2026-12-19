@@ -1,8 +1,15 @@
 /*
  * Wasgensteig – vsuvka (stríška A, výška B, značky D), lomka, oblúčiky, farba diakritiky, náhrada, dopísaný text
  * a čiara prečiarknutia, krúžok v texte, prečiarknuté znamienko, sadzba v priestore, zvýraznenie, znak „píše sa oddelene“,
- * znak „píše sa spolu“, logo tvorby, verzia 1.39, 5. 12. 2026
+ * znak „píše sa spolu“, logo tvorby, verzia 1.40, 19. 12. 2026
  * Chýbajúce písmeno alebo slovo dopísané nad riadok. Stríška (∧) tesne pod základnou líniou ukazuje do miesta vsuvky.
+ * 1.40: opravy kurzívou a názov v reze Medium (Michael Hock 19. 12. 2026, variant B4; modul príspevkov 1.43): vsuvka,
+ *      náhrada a dopísaný (farebný) text sú kurzívou v texte aj v nadpise – --rez-opravy je predvolene italic (do 1.39
+ *      normal). Hrúbku vsuvky a náhrady určuje nová premenná --vaha-opravy, predvolene 400; web ju na názve nad textom
+ *      (písmo EB Garamond Medium, font-weight 500) nastaví na 500, aby opravy v názve boli Medium Italic, napríklad
+ *      .text h1 { font-weight: 500; font-style: normal; --vaha-opravy: 500; }. Dopísaný text hrúbku zdedí sám.
+ *      Písmo Wasgensteig Diakritika má aj rez Medium a Medium Italic (wasgensteig-diakritika-medium.woff2,
+ *      wasgensteig-diakritika-medium-italic.woff2 v tom istom priečinku), takže farebné znamienka v názve majú hrúbku názvu.
  * 1.39: logo tvorby „poetické texty“ v podobe C2 (Michael Hock 5. 12. 2026): trieda .logo-tvorby s písmom Wasgensteig Logo
  *      (wasgensteig-logo.woff2 v tom istom priečinku: kapitálky EB Garamond s prestrkaním 0,06 em), škrt hrúbky 0,075 em
  *      so stredom 0,2265 em nad základnou líniou (stred kapitálok) podľa --zakladna-linia zo skriptu 1.30.
@@ -173,8 +180,8 @@
  *             ve<span class="preciarknute-znamienko">ľ</span>ký                 čiara cez mäkčeň: číta sa „velký“
  *             <span class="preciarknute-znamienko znacka-zelena">ä</span>     medenka (znacka-modra = lazurit)
  *
- * Vsuvka je zásah jednej ruky: v texte obyčajným rezom, v kurzívnom nadpise kurzívou (od 1.35, --rez-opravy);
- * od textu ju odlišuje farba, veľkosť a poloha. Výnimku (inú farbu) určí autor pri konkrétnej vsuvke.
+ * Vsuvka je oprava: kurzívou v texte aj v nadpise (od 1.40; --rez-opravy, v názve Medium Italic cez --vaha-opravy);
+ * od textu ju odlišuje rez, farba, veľkosť a poloha. Výnimku (inú farbu) určí autor pri konkrétnej vsuvke.
  * Stríška má farbu vsuvky; písmená vo vsuvke môžu mať inú farbu (ďalší zásah do vsuvky).
  * Značky okolitého textu na vsuvku neprechádzajú (prečiarknuté slovo neprečiarkne vsuvku).
  * Čiary vo vsuvke sú hrubé ako v texte: prečiarknutie a podčiarknutie 0,05 em textu, krúžok 0,075 em textu.
@@ -195,8 +202,8 @@ ins.vsuvka {
   top: calc(-1em * var(--b) / var(--k));
   font-size: calc(1em * var(--k));
   line-height: 1;
-  font-style: var(--rez-opravy, normal);   /* aj vo zvýraznení; v kurzívnom nadpise kurzívou, ak web nastaví --rez-opravy: italic (1.35) */
-  font-weight: 400;
+  font-style: var(--rez-opravy, italic);   /* aj vo zvýraznení; od 1.40 kurzívou všade (1.35 – 1.39 len v nadpise) */
+  font-weight: var(--vaha-opravy, 400);    /* 1.40: v názve v reze Medium web nastaví --vaha-opravy: 500 */
   text-decoration: none;
   white-space: nowrap;
   color: var(--vsuvka, #A73923);
@@ -211,7 +218,7 @@ ins.vsuvka.zelena  { --vsuvka: #1E7359; }  /* medenka */
 ins.vsuvka.modra   { --vsuvka: #3A5AA1; }  /* lazurit */
 
 /* výnimka: vsuvka kurzívou */
-ins.vsuvka.kurziva { font-style: var(--rez-opravy, normal); }   /* od 1.11 ako ostatné vsuvky */
+ins.vsuvka.kurziva { font-style: var(--rez-opravy, italic); }   /* od 1.11 ako ostatné vsuvky */
 
 /* stríška ∧: šírka 0,36 em, výška 0,24 em, hrot 0,015 em pod základnou líniou (spodok 0,255 em pod ňou),
    čiara 0,05 em (hrúbka prečiarknutia) so zaoblenými koncami */
@@ -398,6 +405,20 @@ ins.vsuvka :is(.preciarknute, s, del).lomka::after {
   font-display: swap;
   src: url("wasgensteig-diakritika-italic.woff2") format("woff2");
 }
+@font-face {   /* 1.40: názov v reze Medium */
+  font-family: "Wasgensteig Diakritika";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("wasgensteig-diakritika-medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Wasgensteig Diakritika";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("wasgensteig-diakritika-medium-italic.woff2") format("woff2");
+}
 @font-palette-values --wasgensteig-rumelka { font-family: "Wasgensteig Diakritika"; base-palette: 0; }
 @font-palette-values --wasgensteig-medenka { font-family: "Wasgensteig Diakritika"; base-palette: 1; }
 @font-palette-values --wasgensteig-lazurit { font-family: "Wasgensteig Diakritika"; base-palette: 2; }
@@ -445,10 +466,10 @@ ins.vsuvka :is(.preciarknute, s, del).lomka::after {
 :where(.preciarknute, s, del).znacka-cierna { --farba-ciary: #000000; }
 .nahrada > ins.vsuvka::after { content: none; }   /* bez stríšky */
 
-/* 1.12: dopísaný text (farebný text v riadku) obyčajným rezom, aj keď je v ňom kurzíva;
-   1.35: v nadpise s --rez-opravy: italic kurzívou ako nadpis */
+/* 1.12: dopísaný text (farebný text v riadku) jedným rezom, aj keď je v ňom kurzíva;
+   1.35: v nadpise s --rez-opravy: italic kurzívou; 1.40: kurzívou všade (--rez-opravy predvolene italic) */
 .farba-cervena, .farba-zelena, .farba-modra,
-.farba-cervena *, .farba-zelena *, .farba-modra * { font-style: var(--rez-opravy, normal); }
+.farba-cervena *, .farba-zelena *, .farba-modra * { font-style: var(--rez-opravy, italic); }
 
 /* ---------- Čiara prečiarknutia nad písmenami (1.13) ----------
  * Čiara ide cez písmená ako ťah pera korektora („identita“, Prečiarknutie, 21. 11. 2026). V texte sa prvok

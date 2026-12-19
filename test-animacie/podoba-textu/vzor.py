@@ -6,7 +6,10 @@
       text začne hore),
    3. strana s textom cez celú obrazovku (100svh), pätička až pod ňou; úvod, obsah, Autor a stránka dňa bez zmeny.
    4. (Grafika 1.44, 12. 12. 2026) schod ako tabulátor: každý verš so schodom (aj prvý v strofe) začína úroveň × 2 em
-      od ľavého okraja textu (do 0,6 px); pri tlači t33 to isté v PDF (do 1 pt). (1.43: pod koncom kotvy + 0,2 em.)"""
+      od ľavého okraja textu (do 0,6 px); pri tlači t33 to isté v PDF (do 1 pt). (1.43: pod koncom kotvy + 0,2 em.)
+   5. (Grafika 1.45, 19. 12. 2026, variant B4) názov nad textom EB Garamond Medium (500) obyčajným rezom, opravy (vsuvka,
+      náhrada, dopísaný text) kurzívou – v názve Medium Italic (500), v texte Italic (400); výška vsuviek a náhrad (--b)
+      ako v module príspevkov 1.43 do 0,005 em (MODUL_B); písmo Medium načítané; obsah: názvy Regular, opravy v nich kurzívou."""
 
 # Meranie v stránke: arrow funkcia, výsledok je objekt (Playwright evaluate, WKWebView JSON.stringify((JS)())).
 JS = r"""() => {
@@ -78,6 +81,22 @@ JS = r"""() => {
     o.okrajeVersov = okraje.size;   // všetky verše majú spoločný ľavý okraj (1)
     o.pismoTextu = parseFloat(getComputedStyle(document.querySelector('.text-telo .vers')).fontSize);
   }
+  // 5. Grafika 1.45 (variant B4): rez názvu, rez a hrúbka opráv, --b vsuviek a náhrad, písmo Medium, obsah
+  if (h1 && !h1.classList.contains('bez-nazvu')) { const ch = getComputedStyle(h1); o.h1Vaha = ch.fontWeight; o.h1Rez = ch.fontStyle; }
+  const OPR = 'ins.vsuvka, .farba-cervena, .farba-zelena, .farba-modra';
+  const opr = (koren) => koren ? [...koren.querySelectorAll(OPR)].filter(e => e.matches('ins.vsuvka') || !e.parentElement.closest(OPR)).map(e => {
+    const c = getComputedStyle(e);
+    return {t: e.textContent.replace(/\u00a0/g, ' ').replace(/\u200b/g, ''), druh: e.matches('ins.vsuvka') ? (e.closest('.nahrada') ? 'N' : 'V') : 'D',
+            rez: c.fontStyle, vaha: c.fontWeight, b: e.matches('ins.vsuvka') ? +parseFloat(c.getPropertyValue('--b')).toFixed(3) : null}; }) : [];
+  if (art) { o.opravyNazov = h1 && !h1.classList.contains('bez-nazvu') ? opr(h1) : []; o.opravyText = opr(art.querySelector('.text-telo')); }
+  o.medium = document.fonts ? [...document.fonts].filter(f => /EB Garamond|Wasgensteig Diakritika/.test(f.family) && String(f.weight) === '500')
+    .map(f => f.family.replace(/"/g, '') + ' ' + f.style + ' ' + f.status).sort().join(', ') : '?';
+  o.diakritikaNazov = h1 ? [...h1.querySelectorAll('.diakritika')].map(e => getComputedStyle(e).fontWeight + ' ' + getComputedStyle(e).fontFamily.split(',')[0].replace(/"/g, '')) : [];
+  const on = [...document.querySelectorAll('.obsah-nazov')];
+  if (on.length) {
+    const rz = (e) => getComputedStyle(e).fontStyle + ' ' + getComputedStyle(e).fontWeight;
+    o.obsahNazvy = [...new Set(on.map(rz))]; o.obsahOpravy = [...new Set(on.flatMap(e => [...e.querySelectorAll(OPR)].map(rz)))];
+  }
   return o;
 }"""
 
@@ -91,12 +110,17 @@ TEXTY = ["/sk/texty/usne/", "/sk/texty/zlost/", "/sk/texty/sloboda/", "/sk/texty
          "/sk/texty/mysel-v-tichu/", "/sk/texty/bez-otazok-a-ocakavani/", "/sk/texty/ochrana/", "/sk/texty/poucenie/",
          "/sk/texty/cap-zahradnikom/", "/sk/texty/test-sadzba-v-priestore/", "/sk/texty/test-stlpce/",
          "/sk/texty/test-nahrada-okraje/", "/sk/texty/kto-chce-psa/", "/sk/texty/test-schody/",
-         "/sk/hresba/argument/", "/sk/hresba/co-ta-nezahubi/"]
+         "/sk/hresba/argument/", "/sk/hresba/co-ta-nezahubi/",
+         # Grafika 1.45: názvy s opravami (19, 32, 36, 38, 44, 50, 56; 46 už vyššie; 10 próza) a skúšky t03, t26, t34
+         "/sk/texty/skromunosnost/", "/sk/texty/ako-som-obisiel/", "/sk/texty/jestvoje/", "/sk/texty/duchovne-skoly/",
+         "/sk/texty/odporucanie/", "/sk/texty/luby-pan/", "/sk/texty/uvstup/", "/sk/texty/test-vsuvka/",
+         "/sk/texty/test-zvyraznenie-nadpis-vsuvka/", "/sk/texty/test-nadpis-medium/"]
 INE = ["/sk/", "/sk/texty/", "/sk/autor/", "/sk/druhy/epigramy/", "/sk/den/2026-12-09/", "/sk/den/2026-12-22/"]
 STRANKY = TEXTY + INE
 # Skutočné Safari v simulátore: menej stránok (každá s dvoma snímkami)
 STRANKY_IOS = ["/sk/texty/usne/", "/sk/texty/zlost/", "/sk/texty/sloboda/", "/sk/texty/kto-chce-psa/", "/sk/texty/meditacia/",
-               "/sk/texty/poucenie/", "/sk/texty/test-sadzba-v-priestore/", "/sk/texty/test-schody/", "/sk/hresba/argument/", "/sk/", "/sk/den/2026-12-22/"]
+               "/sk/texty/poucenie/", "/sk/texty/test-sadzba-v-priestore/", "/sk/texty/test-schody/", "/sk/hresba/argument/",
+               "/sk/texty/skromunosnost/", "/sk/texty/test-zvyraznenie-nadpis-vsuvka/", "/sk/texty/test-nadpis-medium/", "/sk/texty/", "/sk/", "/sk/den/2026-12-22/"]
 OKNA = [(390, 844), (768, 1024), (1280, 800), (1440, 900)]
 
 
@@ -116,6 +140,51 @@ def vyhodnot_schody(m, chyby, info):
                 f"(písmo {m.get('pismoTextu')} px, hustota {m.get('dpr')})")
 
 
+# Modul príspevkov 1.43 (Grafika 1.45; vykresli so záznamom v.b po rozložení riadku, Chromium 19. 12. 2026): --b vsuviek
+# a náhrad v em v poradí v názve a v texte. Zápis na webe zodpovedá vstupom t03, t16 (= č. 32), t26, t34 a 19.
+MODUL_B = {
+    "test-vsuvka": ([0.738], [0.701, 0.557]),
+    "test-zvyraznenie-nadpis-vsuvka": ([0.738], [0.701, 0.557, 0.787, 0.787, 0.787, 0.787]),
+    "skromunosnost": ([0.787], [0.787, 0.787, 0.787, 0.787, 0.626, 0.626, 0.79, 0.79, 0.79, 0.786, 0.786]),
+    "test-nadpis-medium": ([0.787], [0.79, 0.715]),
+    "poucenie": ([0.503], [0.79, 0.789, 0.79, 0.787, 0.571, 0.79, 0.79]),
+}
+
+
+def vyhodnot_opravy(s, m, chyby, info, tol_b=0.005):
+    """Grafika 1.45 (variant B4): názov Medium obyčajným rezom, opravy kurzívou (v názve 500, v texte 400), --b ako modul."""
+    if m.get("h1Vaha") is not None and m.get("list") is not None:
+        if str(m["h1Vaha"]) != "500" or m.get("h1Rez") != "normal": chyby.append(f"názov {m['h1Rez']} {m['h1Vaha']}, čakané normal 500")
+        if "EB Garamond normal loaded" not in m.get("medium", ""): chyby.append(f"Medium sa nenačítalo ({m.get('medium')})")
+    for kde, vaha in (("opravyNazov", "500"), ("opravyText", "400")):
+        for x in m.get(kde) or []:
+            if x["rez"] != "italic" or str(x["vaha"]) != vaha:
+                chyby.append(f"{'názov' if kde == 'opravyNazov' else 'text'}: oprava „{x['t']}“ {x['rez']} {x['vaha']}, čakané italic {vaha}")
+    if any(x["rez"] == "italic" for x in m.get("opravyNazov") or []) and "EB Garamond italic loaded" not in m.get("medium", ""):
+        chyby.append(f"Medium Italic sa nenačítalo ({m.get('medium')})")
+    for d in m.get("diakritikaNazov") or []:
+        if not d.startswith("500 Wasgensteig Diakritika"): chyby.append(f"farebné znamienko v názve: {d}")
+    if m.get("diakritikaNazov") and "Wasgensteig Diakritika normal loaded" not in m.get("medium", ""):
+        chyby.append(f"Wasgensteig Diakritika 500 sa nenačítala ({m.get('medium')})")
+    k = s.strip("/").split("/")[-1]
+    if k in MODUL_B and m.get("opravyNazov") is not None:
+        rozdiely = []
+        for kde, ocak in zip(("opravyNazov", "opravyText"), MODUL_B[k]):
+            b = [x["b"] for x in m.get(kde) or [] if x["b"] is not None]
+            if len(b) != len(ocak): chyby.append(f"{kde}: {len(b)} vsuviek, modul {len(ocak)}"); continue
+            rozdiely += [round(x - y, 3) for x, y in zip(b, ocak)]
+        if rozdiely:
+            zle = [d for d in rozdiely if abs(d) > tol_b]
+            if zle: chyby.append(f"--b iné ako v module: {rozdiely}")
+            info.append(f"--b ako modul do {max(abs(d) for d in rozdiely):.3f} em ({len(rozdiely)} vsuviek a náhrad)")
+    elif m.get("opravyNazov") or m.get("opravyText"):
+        info.append(f"opráv v názve {len(m.get('opravyNazov') or [])}, v texte {len(m.get('opravyText') or [])}")
+    if m.get("obsahNazvy") is not None:
+        if m["obsahNazvy"] != ["normal 400"]: chyby.append(f"názvy v obsahu {m['obsahNazvy']}")
+        if any(x != "italic 400" for x in m.get("obsahOpravy") or []): chyby.append(f"opravy v obsahu {m['obsahOpravy']}")
+        info.append(f"obsah: názvy {m['obsahNazvy']}, opravy {m.get('obsahOpravy')}")
+
+
 def vyhodnot(meno, s, m, out, tol=0.75):
     """Vypíše výsledok stránky a vráti počet chýb."""
     if not isinstance(m, dict) or "main" not in m:
@@ -123,6 +192,7 @@ def vyhodnot(meno, s, m, out, tol=0.75):
         return 1
     chyby, info = [], []
     vyhodnot_schody(m, chyby, info)
+    vyhodnot_opravy(s, m, chyby, info)
     jeText = m.get("list") is not None
     if jeText:
         # 3. strana cez celú obrazovku: spodok main aspoň po spodok malého výrezu (svh), pätička hneď pod ním
