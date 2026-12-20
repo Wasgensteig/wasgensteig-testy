@@ -1,11 +1,11 @@
 ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPhone 17
   iPhone_17 Safari: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1
-  iPhone_17 /sk/texty/usne/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [-99, 0, 714] (hore, dole, výška okna), okno 714
+  iPhone_17 /sk/texty/usne/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [615, 714, 714] (hore, dole, výška okna), okno 714
 OK    ios-safari iPhone_17 /sk/texty/usne/: strana 91.2–714 (svh 714, okno 714), pätička 826 (telefón), v strede -1.0 px od stredu čiara–číslo (voľné 109.9/184.9); druh 20, názov v strede 201; druh „aforizmus“ 5.263 em pri 18 px (loaded)
-OK    ios-safari iPhone_17 /sk/texty/usne/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 98 (svh 714), pätička od 826 → rezerva 728 px; potrebný odstup pätičky od strany aspoň -616 px
-  iPhone_17 /sk/texty/zlost/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [615, 714, 714] (hore, dole, výška okna), okno 714
+OK    ios-safari iPhone_17 /sk/texty/usne/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 812 (svh 714), pätička od 826 → rezerva 14 px; potrebný odstup pätičky od strany aspoň 98 px
+  iPhone_17 /sk/texty/zlost/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [-99, 0, 714] (hore, dole, výška okna), okno 714
 OK    ios-safari iPhone_17 /sk/texty/zlost/: strana 91.2–714 (svh 714, okno 714), pätička 826 (telefón), v strede -1.0 px od stredu čiara–číslo (voľné 78.9/153.9); druh 20, názov v strede 201; druh „epigram“ 4.07 em pri 18 px (loaded)
-OK    ios-safari iPhone_17 /sk/texty/zlost/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 812 (svh 714), pätička od 826 → rezerva 14 px; potrebný odstup pätičky od strany aspoň 98 px
+OK    ios-safari iPhone_17 /sk/texty/zlost/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 98 (svh 714), pätička od 826 → rezerva 728 px; potrebný odstup pätičky od strany aspoň -616 px
   iPhone_17 /sk/texty/sloboda/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [615, 714, 714] (hore, dole, výška okna), okno 714
 OK    ios-safari iPhone_17 /sk/texty/sloboda/: opráv v názve 0, v texte 2; strana 91.2–714 (svh 714, okno 714), pätička 826 (telefón), v strede -1.0 px od stredu čiara–číslo (voľné 94.4/169.4); druh 20, názov v strede 201; tlačidlo 281.1 / riadok 281.1, vpravo 392 (stĺpec 382), medzera od názvu 115; druh „palimpsest“ 5.466 em pri 18 px (loaded)
 OK    ios-safari iPhone_17 /sk/texty/sloboda/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 812 (svh 714), pätička od 826 → rezerva 14 px; potrebný odstup pätičky od strany aspoň 98 px
@@ -36,14 +36,14 @@ OK    ios-safari iPhone_17 /sk/texty/test-zvyraznenie-nadpis-vsuvka/ plná lišt
 OK    ios-safari iPhone_17 /sk/texty/test-nadpis-medium/: --b ako modul do 0.001 em (3 vsuviek a náhrad); strana 91.2–714 (svh 714, okno 714), pätička 826 (telefón), v strede -6.4 px od stredu čiara–číslo (voľné 72.9/153.9); druh 20, názov v strede 201; tlačidlo 262.6 / riadok 262.6, vpravo 392 (stĺpec 382), medzera od názvu 125; druh „palimpsest“ 5.466 em pri 18 px (loaded)
 OK    ios-safari iPhone_17 /sk/texty/test-nadpis-medium/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 812 (svh 714), pätička od 826 → rezerva 14 px; potrebný odstup pätičky od strany aspoň 98 px
   iPhone_17 /sk/texty/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [614, 714, 714] (hore, dole, výška okna), okno 714
-OK    ios-safari iPhone_17 /sk/texty/: obsah: názvy ['normal 400'], opravy ['italic 400']; bez zmeny rozloženia (min-height auto, main 91.2–3068.4)
-OK    ios-safari iPhone_17 /sk/texty/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 812 (svh 714), pätička od 3068 → rezerva 2257 px; potrebný odstup pätičky od strany aspoň -2257 px
+OK    ios-safari iPhone_17 /sk/texty/: obsah: názvy ['normal 400'], opravy ['italic 400']; bez zmeny rozloženia (min-height auto, main 91.2–2951.4)
+OK    ios-safari iPhone_17 /sk/texty/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 812 (svh 714), pätička od 2951 → rezerva 2140 px; potrebný odstup pätičky od strany aspoň -2140 px
   iPhone_17 /sk/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [615, 714, 714] (hore, dole, výška okna), okno 714
-OK    ios-safari iPhone_17 /sk/: obsah: názvy ['normal 400'], opravy ['italic 400']; bez zmeny rozloženia (min-height auto, main 91.2–1361)
-  iPhone_17 /sk/den/2026-12-22/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [615, 714, 714] (hore, dole, výška okna), okno 714
-OK    ios-safari iPhone_17 /sk/den/2026-12-22/: opráv v názve 1, v texte 3; bez zmeny rozloženia (min-height auto, main 91.2–821.8); druh 20, názov v strede 201; tlačidlo 378.7 / riadok 378.7, vpravo 392 (stĺpec 382), medzera od názvu 125; druh „palimpsest“ 5.466 em pri 18 px (loaded)
-  idb connect: 0 udid: 7A654C94-4A1D-4F23-8C91-662448C37039 is_local: True 
-  iPhone_17 zmenšená lišta (Meditácia po potiahnutí): okno 754, posunuté o 360, lvh 754
+OK    ios-safari iPhone_17 /sk/: obsah: názvy ['normal 400'], opravy []; bez zmeny rozloženia (min-height auto, main 91.2–1361)
+  iPhone_17 /sk/den/2026-12-22/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [614, 714, 714] (hore, dole, výška okna), okno 714
+OK    ios-safari iPhone_17 /sk/den/2026-12-22/: bez zmeny rozloženia (min-height auto, main 91.2–940.4); druh 20, názov v strede 201; druh „báseň“ 2.883 em pri 18 px (loaded)
+  idb connect: 0 udid: 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE is_local: True 
+  iPhone_17 zmenšená lišta (Meditácia po potiahnutí): okno 754, posunuté o 310, lvh 754
   iPhone_17 Ušné po prechode: okno 714 (svh 714, lvh 754) – plná lišta
 OK    ios-safari iPhone_17 /sk/texty/usne/ po prechode zo zmenšenej lišty: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 812 (svh 714), pätička od 826 → rezerva 14 px; potrebný odstup pätičky od strany aspoň 98 px
 OK    ios-app iPhone_17 /sk/texty/usne/: strana 91.2–874 (svh 874, okno 874), pätička 986 (telefón), v strede -1.0 px od stredu čiara–číslo (voľné 189.9/264.9); druh 20, názov v strede 201; druh „aforizmus“ 5.263 em pri 18 px (loaded)
@@ -65,9 +65,9 @@ OK    ios-app iPhone_17 /sk/hresba/argument/: strana 91.2–874 (svh 874, okno 8
 OK    ios-app iPhone_17 /sk/texty/skromunosnost/: --b ako modul do 0.000 em (12 vsuviek a náhrad); strana 91.2–874 (svh 874, okno 874), pätička 986 (telefón), v strede -6.3 px od stredu čiara–číslo (voľné 138.9/219.9); druh 20, názov v strede 201; tlačidlo 328.6 / riadok 328.6, vpravo 392 (stĺpec 382), medzera od názvu 148; druh „palimpsest“ 5.466 em pri 18 px (loaded)
 OK    ios-app iPhone_17 /sk/texty/test-zvyraznenie-nadpis-vsuvka/: --b ako modul do 0.000 em (7 vsuviek a náhrad); strana 91.2–874 (svh 874, okno 874), pätička 986 (telefón), v strede -5.0 px od stredu čiara–číslo (voľné 154.4/235.4); druh 20, názov v strede 201; tlačidlo 344.1 / riadok 344.1, vpravo 392 (stĺpec 382), medzera od názvu 54; druh „báseň“ 2.883 em pri 18 px (loaded)
 OK    ios-app iPhone_17 /sk/texty/test-nadpis-medium/: --b ako modul do 0.001 em (3 vsuviek a náhrad); strana 91.2–874 (svh 874, okno 874), pätička 986 (telefón), v strede -6.4 px od stredu čiara–číslo (voľné 152.9/233.9); druh 20, názov v strede 201; tlačidlo 342.6 / riadok 342.6, vpravo 392 (stĺpec 382), medzera od názvu 125; druh „palimpsest“ 5.466 em pri 18 px (loaded)
-OK    ios-app iPhone_17 /sk/texty/: obsah: názvy ['normal 400'], opravy ['italic 400']; bez zmeny rozloženia (min-height auto, main 91.2–3068.4)
-OK    ios-app iPhone_17 /sk/: obsah: názvy ['normal 400'], opravy ['italic 400']; bez zmeny rozloženia (min-height auto, main 91.2–1521)
-OK    ios-app iPhone_17 /sk/den/2026-12-22/: opráv v názve 1, v texte 3; bez zmeny rozloženia (min-height auto, main 91.2–821.8); druh 20, názov v strede 201; tlačidlo 378.7 / riadok 378.7, vpravo 392 (stĺpec 382), medzera od názvu 125; druh „palimpsest“ 5.466 em pri 18 px (loaded)
+OK    ios-app iPhone_17 /sk/texty/: obsah: názvy ['normal 400'], opravy ['italic 400']; bez zmeny rozloženia (min-height auto, main 91.2–2951.4)
+OK    ios-app iPhone_17 /sk/: obsah: názvy ['normal 400'], opravy []; bez zmeny rozloženia (min-height auto, main 91.2–1521)
+OK    ios-app iPhone_17 /sk/den/2026-12-22/: bez zmeny rozloženia (min-height auto, main 91.2–940.4); druh 20, názov v strede 201; druh „báseň“ 2.883 em pri 18 px (loaded)
 ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPad (A16)
   iPad_A16 Safari: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15
   iPad_A16 /sk/texty/usne/: okno 1094 × 820, svh 1094, lvh 1123, dvh 1094, visualViewport [820, 1094]; po posunutí pätička [988, 1094, 1094] (hore, dole, výška okna), okno 1094
@@ -105,13 +105,13 @@ OK    ios-safari iPad_A16 /sk/texty/test-zvyraznenie-nadpis-vsuvka/ plná lišta
   iPad_A16 /sk/texty/test-nadpis-medium/: okno 1048 × 820, svh 1048, lvh 1123, dvh 1048, visualViewport [820, 1048]; po posunutí pätička [942, 1048, 1048] (hore, dole, výška okna), okno 1048
 OK    ios-safari iPad_A16 /sk/texty/test-nadpis-medium/: --b ako modul do 0.000 em (3 vsuviek a náhrad); strana 111–1048 (svh 1048, okno 1048), pätička 1048, v strede -6.6 px od stredu čiara–číslo (voľné 201.6/303.4); druh 146, názov v strede 410; tlačidlo 427.7 / riadok 427.6, vpravo 684 (stĺpec 674), medzera od názvu 206; druh „palimpsest“ 5.466 em pri 19.799999 px (loaded)
 OK    ios-safari iPad_A16 /sk/texty/test-nadpis-medium/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 1048 (svh 1048), pätička od 1048 → rezerva 0 px; potrebný odstup pätičky od strany aspoň 0 px
-  iPad_A16 /sk/texty/: okno 1048 × 820, svh 1048, lvh 1123, dvh 1048, visualViewport [820, 1048]; po posunutí pätička [942, 1048, 1048] (hore, dole, výška okna), okno 1048
-OK    ios-safari iPad_A16 /sk/texty/: obsah: názvy ['normal 400'], opravy ['italic 400']; bez zmeny rozloženia (min-height auto, main 111–3346.1)
-OK    ios-safari iPad_A16 /sk/texty/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 1048 (svh 1048), pätička od 3346 → rezerva 2298 px; potrebný odstup pätičky od strany aspoň -2298 px
+  iPad_A16 /sk/texty/: okno 1048 × 820, svh 1048, lvh 1123, dvh 1048, visualViewport [820, 1048]; po posunutí pätička [943, 1048, 1048] (hore, dole, výška okna), okno 1048
+OK    ios-safari iPad_A16 /sk/texty/: obsah: názvy ['normal 400'], opravy ['italic 400']; bez zmeny rozloženia (min-height auto, main 111–3217.7)
+OK    ios-safari iPad_A16 /sk/texty/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 1048 (svh 1048), pätička od 3218 → rezerva 2169 px; potrebný odstup pätičky od strany aspoň -2169 px
   iPad_A16 /sk/: okno 1048 × 820, svh 1048, lvh 1123, dvh 1048, visualViewport [820, 1048]; po posunutí pätička [942, 1048, 1048] (hore, dole, výška okna), okno 1048
-OK    ios-safari iPad_A16 /sk/: obsah: názvy ['normal 400'], opravy ['italic 400']; bez zmeny rozloženia (min-height auto, main 111–1742)
+OK    ios-safari iPad_A16 /sk/: obsah: názvy ['normal 400'], opravy []; bez zmeny rozloženia (min-height auto, main 111–1742)
   iPad_A16 /sk/den/2026-12-22/: okno 1048 × 820, svh 1048, lvh 1123, dvh 1048, visualViewport [820, 1048]; po posunutí pätička [942, 1048, 1048] (hore, dole, výška okna), okno 1048
-OK    ios-safari iPad_A16 /sk/den/2026-12-22/: opráv v názve 1, v texte 3; bez zmeny rozloženia (min-height auto, main 111–942.2); druh 146, názov v strede 410; tlačidlo 436.0 / riadok 436, vpravo 684 (stĺpec 674), medzera od názvu 206; druh „palimpsest“ 5.466 em pri 19.799999 px (loaded)
+OK    ios-safari iPad_A16 /sk/den/2026-12-22/: bez zmeny rozloženia (min-height auto, main 111–1030.3); druh 146, názov v strede 410; druh „báseň“ 2.883 em pri 19.799999 px (loaded)
 OK    ios-app iPad_A16 /sk/texty/usne/: strana 111–1180 (svh 1180, okno 1180), pätička 1180, v strede -0.9 px od stredu čiara–číslo (voľné 308.6/403.4); druh 146, názov v strede 410; druh „aforizmus“ 5.263 em pri 19.799999 px (loaded)
 OK    ios-app iPad_A16 tlač usne: listov 1, číslo None
 VARIANT pred               ios-app iPad_A16 tlač usne: dobre listov 1, číslo None
@@ -131,9 +131,9 @@ OK    ios-app iPad_A16 /sk/hresba/argument/: strana 111–1180 (svh 1180, okno 1
 OK    ios-app iPad_A16 /sk/texty/skromunosnost/: --b ako modul do 0.001 em (12 vsuviek a náhrad); strana 111–1180 (svh 1180, okno 1180), pätička 1180, v strede -6.5 px od stredu čiara–číslo (voľné 252.2/354); druh 146, názov v strede 410; tlačidlo 478.3 / riadok 478.2, vpravo 684 (stĺpec 674), medzera od názvu 231; druh „palimpsest“ 5.466 em pri 19.799999 px (loaded)
 OK    ios-app iPad_A16 /sk/texty/test-zvyraznenie-nadpis-vsuvka/: --b ako modul do 0.000 em (7 vsuviek a náhrad); strana 111–1180 (svh 1180, okno 1180), pätička 1180, v strede -5.1 px od stredu čiara–číslo (voľné 269.2/371); druh 146, názov v strede 410; tlačidlo 495.3 / riadok 495.2, vpravo 684 (stĺpec 674), medzera od názvu 128; druh „báseň“ 2.883 em pri 19.799999 px (loaded)
 OK    ios-app iPad_A16 /sk/texty/test-nadpis-medium/: --b ako modul do 0.000 em (3 vsuviek a náhrad); strana 111–1180 (svh 1180, okno 1180), pätička 1180, v strede -6.6 px od stredu čiara–číslo (voľné 267.6/369.4); druh 146, názov v strede 410; tlačidlo 493.7 / riadok 493.6, vpravo 684 (stĺpec 674), medzera od názvu 206; druh „palimpsest“ 5.466 em pri 19.799999 px (loaded)
-OK    ios-app iPad_A16 /sk/texty/: obsah: názvy ['normal 400'], opravy ['italic 400']; bez zmeny rozloženia (min-height auto, main 111–3346.1)
-OK    ios-app iPad_A16 /sk/: obsah: názvy ['normal 400'], opravy ['italic 400']; bez zmeny rozloženia (min-height auto, main 111–1874)
-OK    ios-app iPad_A16 /sk/den/2026-12-22/: opráv v názve 1, v texte 3; bez zmeny rozloženia (min-height auto, main 111–1074.2); druh 146, názov v strede 410; tlačidlo 436.0 / riadok 436, vpravo 684 (stĺpec 674), medzera od názvu 206; druh „palimpsest“ 5.466 em pri 19.799999 px (loaded)
+OK    ios-app iPad_A16 /sk/texty/: obsah: názvy ['normal 400'], opravy ['italic 400']; bez zmeny rozloženia (min-height auto, main 111–3217.7)
+OK    ios-app iPad_A16 /sk/: obsah: názvy ['normal 400'], opravy []; bez zmeny rozloženia (min-height auto, main 111–1874)
+OK    ios-app iPad_A16 /sk/den/2026-12-22/: bez zmeny rozloženia (min-height auto, main 111–1074.2); druh 146, názov v strede 410; druh „báseň“ 2.883 em pri 19.799999 px (loaded)
 ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPhone 17 Pro Max
   iPhone_17_Pro_Max Safari: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1
   iPhone_17_Pro_Max /sk/texty/usne/: okno 796 × 440, svh 796, lvh 836, dvh 796, visualViewport [440, 796]; po posunutí pätička [697, 796, 796] (hore, dole, výška okna), okno 796

@@ -1,0 +1,25 @@
+ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPhone 17 Pro
+  Safari: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1, okno [402, 714]
+OK    ios iPhone_17_Pro /sk/texty/uvstup/: lomiek 1 (Ú), animácia 5800 + 4600 ms, 1.34 oproti 1.33 do 0.0020 px, --lomka-x 1.34 0.0696em
+CHYBA ios iPhone_17_Pro /sk/texty/uvstup/: snímka 1.34 inak ako 1.33 (45935 bodov, rozdiel 255)
+OK    ios iPhone_17_Pro /sk/texty/jestvoje/: lomiek 2 (su), animácia 6450 + 5250 ms, 1.34 oproti 1.33 do 0.0020 px, --lomka-x 1.34 0.0696em,0.0696em
+      snímka po „prehrať znova“ 1.34 = 1.33 (najväčší rozdiel bodu 0)
+OK    ios iPhone_17_Pro /sk/texty/skromunosnost/: lomiek 7 (au..ín?), animácia 18944 + 17744 ms, 1.34 oproti 1.33 do 0.0020 px, --lomka-x 1.34 0.0696em,0.0696em,0.0696em,0.0696em,0.0696em,0.0696em,0.0696em
+      snímka po „prehrať znova“ 1.34 = 1.33 (najväčší rozdiel bodu 0)
+OK    ios iPhone_17_Pro /sk/texty/svedectvo/: lomiek 1 (u), animácia 7820 + 6620 ms, 1.34 oproti 1.33 do 0.0020 px, --lomka-x 1.34 0.0696em
+      snímka po „prehrať znova“ 1.34 = 1.33 (najväčší rozdiel bodu 0)
+OK    ios iPhone_17_Pro /sk/texty/duchovne-skoly/: lomiek 1 (š), animácia 5742 + 4542 ms, 1.34 oproti 1.33 do 0.0020 px, --lomka-x 1.34 0.0695em
+CHYBA ios iPhone_17_Pro /sk/texty/duchovne-skoly/: snímka 1.34 inak ako 1.33 (315 bodov, rozdiel 221)
+OK    ios iPhone_17_Pro /sk/texty/: lomiek 4 (Úsuš), animácia 6450 + 5250 ms, 1.34 oproti 1.33 do 0.0020 px, --lomka-x 1.34 0.0695em,0.0696em,0.0696em,0.0695em
+      snímka po „prehrať znova“ 1.34 = 1.33 (najväčší rozdiel bodu 0)
+OK    ios iPhone_17_Pro /sk/druhy/aforizmy/: lomiek 1 (Ú), animácia 5800 + 4600 ms, 1.34 oproti 1.33 do 0.0020 px, --lomka-x 1.34 0.0695em
+      snímka po „prehrať znova“ 1.34 = 1.33 (najväčší rozdiel bodu 0)
+OK    ios iPhone_17_Pro /sk/druhy/basne/: lomiek 1 (š), animácia 5737 + 4537 ms, 1.34 oproti 1.33 do 0.0020 px, --lomka-x 1.34 0.0696em
+      snímka po „prehrať znova“ 1.34 = 1.33 (najväčší rozdiel bodu 0)
+OK    ios iPhone_17_Pro /sk/druhy/uvahy/: lomiek 2 (su), animácia 6450 + 5250 ms, 1.34 oproti 1.33 do 0.0020 px, --lomka-x 1.34 0.0696em,0.0696em
+      snímka po „prehrať znova“ 1.34 = 1.33 (najväčší rozdiel bodu 0)
+ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPad Pro 13-inch (M5)
+  Safari: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1, okno [1032, 1290]
+CHYBA ios iPad_Pro_13-inch_M5 /sk/texty/uvstup/: hotovy 1.34 inak ako 1.33 (23.0, 0.00010000000000000286)
+CHYBA ios iPad_Pro_13-inch_M5 /sk/texty/uvstup/: poPrvej 1.34 inak ako 1.33 (23.0, 0.00010000000000000286)
+CHYBA ios iPad_Pro_13-inch_M5 /sk/texty/uvstup/: poZnova 1.34 inak ako 1.33 (23.0, 0.0)
