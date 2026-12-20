@@ -29,59 +29,98 @@ def priprav(root, verzia):
     return w
 
 
-def server(w, port):
-    """Statický server kópie; POST /__lomka uloží výsledok skúšky podľa adresy stránky."""
+def server(w, port, spolocne=None):
+    """Statický server kópie; POST /__lomka uloží výsledok skúšky (kľúč „režim:adresa“), GET /__dalej vráti a zmaže
+       spolocne["dalej"] (adresa, kam má stránka s ?riadene ísť ďalej; spoločné pre oba servery)."""
     vysledky = {}
+    spolocne = spolocne if spolocne is not None else {}
     class Q(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
         def end_headers(self):
             self.send_header("Cache-Control", "no-store"); super().end_headers()
         def do_POST(self):
             n = int(self.headers.get("Content-Length", 0)); d = json.loads(self.rfile.read(n) or b"{}")
-            vysledky[d.get("url", "?")] = d
+            vysledky[f"{d.get('rezim', '?')}:{d.get('url', '?')}"] = d
             self.send_response(204); self.end_headers()
+        def do_GET(self):
+            if self.path.startswith("/__dalej"):
+                b = (spolocne.pop("dalej", None) or "").encode()
+                self.send_response(200); self.send_header("Content-Type", "text/plain"); self.send_header("Content-Length", str(len(b)))
+                self.end_headers(); self.wfile.write(b); return
+            return super().do_GET()
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", port), functools.partial(Q, directory=w))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, vysledky
 
 
-def _rozdiel(a, b):
-    """Najväčší rozdiel polohy dvoch zoznamov lomiek (px; --lomka-x v em); None, ak sa nezhoduje počet alebo znak."""
+def _rozdiel(a, b, kluce=("l", "t", "w", "h", "rl", "rt")):
+    """Najväčší rozdiel polohy dvoch zoznamov lomiek (px; --lomka-x v em); None, ak sa nezhoduje počet alebo znak.
+       l, t, w, h: ::after voči prvku lomky; rl, rt: prvok na stránke (závisí od okna, medzi verziami sa neporovnáva)."""
     if a is None or b is None or len(a) != len(b): return None
     dpx = dx = 0.0
     for p, q in zip(a, b):
         if p["znak"] != q["znak"]: return None
-        for k in ("l", "t", "w", "h", "rl", "rt"):
+        for k in kluce:
             dpx = max(dpx, abs((p[k] or 0) - (q[k] or 0)))
         try: dx = max(dx, abs(float(p["x"].replace("em", "")) - float(q["x"].replace("em", ""))))
         except ValueError: dx = 9
     return dpx, dx
 
 
-def vyhodnot(meno, s, v33, v34, out):
-    """Porovná výsledky skúšky 1.33 a 1.34 jednej stránky; vráti počet chýb."""
+def vyhodnot(meno, s, v33, v34, out, r33=None, r34=None):
+    """Porovná výsledky skúšky 1.33 a 1.34 jednej stránky (v) a referencie bez animácie (r); vráti počet chýb."""
     zle = 0
     if not v33 or not v34:
         out(f"CHYBA {meno} {s}: bez výsledku ({'1.33' if not v33 else ''} {'1.34' if not v34 else ''})"); return 1
     poz = []
-    for v, ver in ((v33, "1.33"), (v34, "1.34")):
-        if v.get("chyby"):
-            out(f"CHYBA {meno} {s} {ver}: konzola {v['chyby'][:3]}"); zle += 1
+    for v, r, ver in ((v33, r33, "1.33"), (v34, r34, "1.34")):
+        for x in (v, r):
+            if x and x.get("chyby"): out(f"CHYBA {meno} {s} {ver} {x.get('rezim')}: konzola {x['chyby'][:3]}"); zle += 1
         for krok in ("poPrvej", "poZnova"):
-            r = _rozdiel(v.get("hotovy"), v.get(krok))
-            if r is None or r[0] > TOL_PX:
-                out(f"CHYBA {meno} {s} {ver}: {krok} inak ako hotový text {r}"); zle += 1
+            d = _rozdiel(v.get("hotovy"), v.get(krok))
+            if d is None or d[0] > TOL_PX:
+                out(f"CHYBA {meno} {s} {ver}: {krok} inak ako hotový text {d}"); zle += 1
+        if r:
+            d = _rozdiel(r.get("hotovy"), v.get("poZnova"), ("l", "t", "w", "h"))
+            if d is None or d[0] > TOL_PX or d[1] > 0.00011:
+                out(f"CHYBA {meno} {s} {ver}: po „prehrať znova“ inak ako text bez animácie {d}"); zle += 1
     for krok in ("hotovy", "poPrvej", "poZnova"):
-        r = _rozdiel(v33.get(krok), v34.get(krok))
-        if r is None or r[0] > TOL_PX or r[1] > 0.00011:
-            out(f"CHYBA {meno} {s}: {krok} 1.34 inak ako 1.33 {r}"); zle += 1
-        else: poz.append(r[0])
+        d = _rozdiel(v33.get(krok), v34.get(krok), ("l", "t", "w", "h"))
+        if d is None or d[0] > TOL_PX or d[1] > 0.00011:
+            out(f"CHYBA {meno} {s}: {krok} 1.34 inak ako 1.33 {d}"); zle += 1
+        else: poz.append(d[0])
     n = len(v34.get("hotovy") or [])
     znaky = "".join(x["znak"] for x in (v34.get("hotovy") or []))
     if n == 0: out(f"CHYBA {meno} {s}: na stránke nie je lomka"); zle += 1
     out(("OK    " if not zle else "      ") + f"{meno} {s}: lomiek {n} ({znaky}), animácia {v34.get('prva', {}).get('ms')} + "
-        f"{v34.get('znova', {}).get('ms')} ms, 1.34 oproti 1.33 do {max(poz) if poz else '?':.4f} px, --lomka-x 1.34 "
+        f"{v34.get('znova', {}).get('ms')} ms, 1.34 oproti 1.33 do {max(poz) if poz else 0:.4f} px, --lomka-x 1.34 "
         f"{','.join(x['x'] for x in (v34.get('poZnova') or []))}")
+    return zle
+
+
+def vyhodnot_snimky(meno, s, sn, out, rez=None):
+    """Snímky po „prehrať znova“ (skuska) a bez animácie (referencia) pre 1.33 a 1.34; sn[(verzia, režim)] = súbor.
+       1.34 sa musí zhodovať s referenciou (inak CHYBA); pri 1.33 sa vypíše, či sa chyba z 1.45 prejavila (lomka po animácii
+       inde ako v hotovom texte). rez = (od, do) zlomky výšky (iOS: bez stavového riadku a lišty). Vráti počet chýb."""
+    import numpy as np
+    from PIL import Image
+    zle, txt = 0, []
+    for ver in VERZIE:
+        a, b = sn.get((ver, "referencia")), sn.get((ver, "skuska"))
+        if not (a and b and os.path.exists(a) and os.path.exists(b)):
+            out(f"CHYBA {meno} {s} {ver}: chýba snímka"); zle += 1; continue
+        x = np.asarray(Image.open(a).convert("RGB")).astype(int); y = np.asarray(Image.open(b).convert("RGB")).astype(int)
+        if x.shape != y.shape: out(f"CHYBA {meno} {s} {ver}: snímky majú iný rozmer {x.shape} {y.shape}"); zle += 1; continue
+        if rez: h = x.shape[0]; x, y = x[int(h * rez[0]):int(h * rez[1])], y[int(h * rez[0]):int(h * rez[1])]
+        d = np.abs(x - y).max(axis=2) > 32; n = int(d.sum())
+        if ver == "1.34":
+            if n: out(f"CHYBA {meno} {s} 1.34: po „prehrať znova“ inak ako text bez animácie ({n} bodov)"); zle += 1
+            else: txt.append("1.34 po „prehrať znova“ = bez animácie")
+        else:
+            txt.append(f"1.33 po „prehrať znova“ {'INAK ako bez animácie (' + str(n) + ' bodov) – chyba z 1.45 sa tu prejavila' if n else '= bez animácie'}")
+        if not n:
+            for f in (a,) + ((b,) if s != "/sk/texty/uvstup/" else ()): os.remove(f)
+    if txt: out("      snímky: " + "; ".join(txt))
     return zle
 
 
