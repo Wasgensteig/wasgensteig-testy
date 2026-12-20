@@ -1,16 +1,17 @@
-"""Skúška lomky 1.46 v iOS simulátore (iPhone a iPad, skutočné Safari): skript 1.33 a 1.34, poloha lomiek po prvej animácii
-   a po „prehrať znova“, chyby v konzole; snímka obrazovky po „prehrať znova“ oproti stránke bez animácie (1.34 sa musí
-   zhodovať; pri 1.33 sa ukáže, či sa chyba z 1.45 prejavila). Všetky stránky v jednej karte Safari: stránka po výsledku
-   ide sama na ďalšiu adresu (?riadene, GET /__dalej), aby sa lišta a karty medzi snímkami nemenili.
-   python ios.py <skúšobný web> <port> <výstup>   (port a port+1)"""
+"""Skúška lomky v iOS simulátore (iPhone a iPad, skutočné Safari): skripty VERZIE (1.33, 1.34, 1.35), poloha lomiek po prvej
+   animácii a po „prehrať znova“, chyby v konzole; snímka obrazovky po „prehrať znova“ oproti stránke bez animácie (novšie
+   verzie sa musia zhodovať; pri 1.33 sa ukáže, či sa chyba Safari prejavila) a stránky bez animácie medzi verziami. Všetky
+   stránky v jednej karte Safari: stránka po výsledku ide sama na ďalšiu adresu (?riadene, GET /__dalej), aby sa lišta
+   a karty medzi snímkami nemenili. Opakovanie: LOMKA_OPAK, LOMKA_STRANKY, LOMKA_ZARIADENIE.
+   python ios.py <skúšobný web> <port> <výstup>   (porty port, port+1, …)"""
 import json, os, subprocess, sys, time
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
-from lomka_spolocne import STRANKY, VERZIE, kluc, priprav, server, vyhodnot, vyhodnot_snimky
+from lomka_spolocne import STRANKY, VERZIE, ZAKLAD, NOVA, kluc, priprav, server, vyhodnot, vyhodnot_snimky
 from PIL import Image
 ROOT, PORT, OUT = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); os.makedirs(OUT, exist_ok=True)
 out = lambda x: print(x, flush=True)
 weby = {v: priprav(ROOT, v) for v in VERZIE}
-porty = {"1.33": PORT, "1.34": PORT + 1}
+porty = {v: PORT + i for i, v in enumerate(VERZIE)}
 spolocne = {}
 srv = {v: server(weby[v], porty[v], spolocne) for v in VERZIE}
 
@@ -43,7 +44,7 @@ OPAK = int(os.environ.get("LOMKA_OPAK") or 1)
 if os.environ.get("LOMKA_STRANKY"): STRANKY = os.environ["LOMKA_STRANKY"].split(",")
 if os.environ.get("LOMKA_ZARIADENIE"): zariadenia = [d for d in zariadenia if d["name"].startswith(os.environ["LOMKA_ZARIADENIE"])]
 plan = [(v, rz, s, o) for o in range(OPAK) for s in STRANKY for v in VERZIE for rz in ("referencia", "skuska")]
-zle = 0
+zle = prejavila = 0
 for d in zariadenia:
     U, meno = d["udid"], d["name"].replace(" ", "_").replace("(", "").replace(")", "")
     out(f"ZARIADENIE {najnov} {d['name']}")
@@ -51,12 +52,12 @@ for d in zariadenia:
     for v in VERZIE: srv[v][1].clear()
     spolocne.clear()
     # zahriatie: prvé spustenie Safari (bublina s radou po prvom spustení zmizne pri ďalšej stránke)
-    zah = ("1.34", "referencia", "/sk/texty/uvstup/")
+    zah = (NOVA, "referencia", "/sk/texty/uvstup/")
     sh("xcrun", "simctl", "openurl", U, adresa(*zah), check=False)
     r = cakaj(*zah, 150)
     if r is None: sh("xcrun", "simctl", "openurl", U, adresa(*zah), check=False); r = cakaj(*zah, 90)
     out(f"  Safari: {r and r.get('ua')}, okno {r and r.get('okno')}")
-    srv["1.34"][1].clear()
+    srv[NOVA][1].clear()
     vys, sn = {}, {}
     spolocne["dalej"] = adresa(*plan[0][:3])
     for i, (v, rz, s, o) in enumerate(plan):
@@ -72,11 +73,12 @@ for d in zariadenia:
     for o in range(OPAK):
         for s in STRANKY:
             g = lambda v, rz: vys.get((v, rz, s, o)); m = f"ios {meno}" + (f" ({o + 1}. raz)" if OPAK > 1 else "")
-            zle += vyhodnot(m, s, g("1.33", "skuska"), g("1.34", "skuska"), out, g("1.33", "referencia"), g("1.34", "referencia"))
-            zle += vyhodnot_snimky(m, s, {(v, rz): sn.get((v, rz, s, o)) for v in VERZIE for rz in ("referencia", "skuska")}, out, rez=(0.07, 0.82))
+            zle += vyhodnot(m, s, {(v, rz): g(v, rz) for v in VERZIE for rz in ("referencia", "skuska")}, out)
+            z, pr = vyhodnot_snimky(m, s, {(v, rz): sn.get((v, rz, s, o)) for v in VERZIE for rz in ("referencia", "skuska")}, out, rez=(0.07, 0.82))
+            zle += z; prejavila += pr
     for f in os.listdir(OUT):   # ponechané snímky zmenšiť
         if f.startswith(f"ios-{meno}-") and f.endswith(".png"):
             im = Image.open(os.path.join(OUT, f)); im.thumbnail((im.width // 2, im.height // 2)); im.save(os.path.join(OUT, f), optimize=True)
     sh("xcrun", "simctl", "shutdown", U, check=False)
 for v in VERZIE: srv[v][0].shutdown()
-out(f"ios lomka: chýb {zle}")
+out(f"ios lomka: chýb {zle}; chyba Safari so skriptom {ZAKLAD} sa prejavila na {prejavila} z {len(zariadenia) * OPAK * len(STRANKY)} stránok")

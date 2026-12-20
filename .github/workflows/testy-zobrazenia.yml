@@ -3,7 +3,7 @@
 # Hlavný repozitár (Wasgensteig/wasgensteig-web) testy zobrazenia nespúšťa.
 # Výsledky (PDF, PNG, TXT) sa uložia späť do test-animacie/vysledky v tomto repozitári.
 # Commit so slovami [len firefox] spustí len Firefox (Linux); so slovami [len lomka] len skúšku lomky (balik-146), bez celej sady;
-# s [opakovanie] aj len iPhone, dve stránky šesť ráz (ako často sa lomka posunie).
+# s [opakovanie] z lomky len iPhone, ÚVstup šesť ráz (ako často sa lomka posunie).
 # Kroky sa menia podľa skúšaného balíka; skripty starších skúšok ostávajú v test-animacie/balik-*.
 name: Testy zobrazenia
 on:
@@ -28,7 +28,7 @@ jobs:
       - run: python -m playwright install --with-deps firefox
       - if: ${{ !contains(github.event.head_commit.message, '[len lomka]') }}
         run: mkdir -p test-animacie/vysledky/podoba-textu && python test-animacie/podoba-textu/podoba.py firefox test-animacie/podoba-textu/test 8990 test-animacie/vysledky/podoba-textu | tee test-animacie/vysledky/podoba-textu/firefox.txt
-      - name: Lomka 1.46 (skript 1.33 a 1.34)
+      - name: Lomka (skripty 1.33, 1.34, 1.35)
         if: ${{ always() && !contains(github.event.head_commit.message, '[opakovanie]') }}
         run: mkdir -p test-animacie/vysledky/balik-146 && python test-animacie/balik-146/lomka.py firefox test-animacie/podoba-textu/test 8960 test-animacie/vysledky/balik-146 | tee test-animacie/vysledky/balik-146/firefox.txt
       - name: Výsledky do repozitára
@@ -52,12 +52,12 @@ jobs:
         run: mkdir -p test-animacie/vysledky/podoba-textu && python test-animacie/podoba-textu/podoba.py webkit test-animacie/podoba-textu/test 8980 test-animacie/vysledky/podoba-textu | tee test-animacie/vysledky/podoba-textu/webkit.txt
       - if: ${{ !contains(github.event.head_commit.message, '[len lomka]') }}
         run: python test-animacie/podoba-textu/safari-mac.py test-animacie/podoba-textu/test 8987 test-animacie/vysledky/podoba-textu | tee test-animacie/vysledky/podoba-textu/safari-mac.txt
-      - name: Lomka 1.46 – WebKit
+      - name: Lomka – WebKit (skripty 1.33, 1.34, 1.35)
         if: ${{ always() && !contains(github.event.head_commit.message, '[opakovanie]') }}
         run: mkdir -p test-animacie/vysledky/balik-146 && python test-animacie/balik-146/lomka.py webkit test-animacie/podoba-textu/test 8962 test-animacie/vysledky/balik-146 | tee test-animacie/vysledky/balik-146/webkit.txt
-      - name: Lomka 1.46 – Safari na Macu
+      - name: Lomka – Safari na Macu (skripty 1.33, 1.34, 1.35)
         if: ${{ always() && !contains(github.event.head_commit.message, '[opakovanie]') }}
-        run: mkdir -p test-animacie/vysledky/balik-146 && python test-animacie/balik-146/safari-mac.py test-animacie/podoba-textu/test 8964 test-animacie/vysledky/balik-146 | tee test-animacie/vysledky/balik-146/safari-mac.txt
+        run: mkdir -p test-animacie/vysledky/balik-146 && python test-animacie/balik-146/safari-mac.py test-animacie/podoba-textu/test 8974 test-animacie/vysledky/balik-146 | tee test-animacie/vysledky/balik-146/safari-mac.txt
       - name: Výsledky do repozitára
         if: always()
         run: |
@@ -82,13 +82,16 @@ jobs:
         run: brew tap facebook/fb && brew trust facebook/fb && brew install idb-companion && pip install fb-idb && which idb && idb list-targets | head -5
       - if: ${{ !contains(github.event.head_commit.message, '[len lomka]') }}
         run: mkdir -p test-animacie/vysledky/podoba-textu && python test-animacie/podoba-textu/ios.py test-animacie/podoba-textu/test 8988 test-animacie/vysledky/podoba-textu | tee test-animacie/vysledky/podoba-textu/ios.txt
-      - name: Lomka 1.46 – iPhone a iPad
-        if: always()
-        env:   # [opakovanie]: len iPhone, ÚVstup a Duchovné školy, šesť ráz za sebou
-          LOMKA_OPAK: ${{ contains(github.event.head_commit.message, '[opakovanie]') && '6' || '1' }}
-          LOMKA_STRANKY: ${{ contains(github.event.head_commit.message, '[opakovanie]') && '/sk/texty/uvstup/,/sk/texty/duchovne-skoly/' || '' }}
-          LOMKA_ZARIADENIE: ${{ contains(github.event.head_commit.message, '[opakovanie]') && 'iPhone' || '' }}
+      - name: Lomka – iPhone a iPad (skripty 1.33, 1.34, 1.35)
+        if: ${{ always() && !contains(github.event.head_commit.message, '[opakovanie]') }}
         run: mkdir -p test-animacie/vysledky/balik-146 && python test-animacie/balik-146/ios.py test-animacie/podoba-textu/test 8966 test-animacie/vysledky/balik-146 | tee test-animacie/vysledky/balik-146/ios.txt
+      - name: Lomka – iPhone, ÚVstup 6× (aj stránka bez animácie)
+        if: always()
+        env:
+          LOMKA_OPAK: "6"
+          LOMKA_STRANKY: /sk/texty/uvstup/
+          LOMKA_ZARIADENIE: iPhone
+        run: mkdir -p test-animacie/vysledky/balik-146/opakovanie && python test-animacie/balik-146/ios.py test-animacie/podoba-textu/test 8970 test-animacie/vysledky/balik-146/opakovanie | tee test-animacie/vysledky/balik-146/ios-opakovanie.txt
       - name: Výsledky do repozitára
         if: always()
         run: |

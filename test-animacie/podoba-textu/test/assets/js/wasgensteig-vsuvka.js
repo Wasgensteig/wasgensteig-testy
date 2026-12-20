@@ -1,7 +1,13 @@
 /*!
- * Wasgensteig – vsuvka: výška nad písmenami (variant B) a značky vo vsuvke (D), lomka, oblúčiky, náhrada, krúžok v texte, prečiarknuté znamienko, sadzba v priestore, zvýraznenie, výška čiary, znak oddelene, znak spolu, logo tvorby, verzia 1.33, 19. 12. 2026
+ * Wasgensteig – vsuvka: výška nad písmenami (variant B) a značky vo vsuvke (D), lomka, oblúčiky, náhrada, krúžok v texte, prečiarknuté znamienko, sadzba v priestore, zvýraznenie, výška čiary, znak oddelene, znak spolu, logo tvorby, verzia 1.35, 20. 12. 2026
  * Pravidlá sú v dokumente „Wasgensteig – identita“, bod Vsuvka. Pri rozpore platí dokument.
  * Rovnaké pravidlo a rovnakú tabuľku používa modul príspevkov wasgensteig-ig.js (od verzie 1.12).
+ * 1.35: stráž lomky vždy skončí na zmeranej hodnote (hlásenie Webu k 1.46, 20. 12. 2026): --lomka-x sa posunie
+ *      o 0,0001 em, rozloženie sa prepočíta (getBoundingClientRect) a hodnota sa hneď vráti na zmeranú. Lomka tak stojí
+ *      presne ako v 1.33 aj pri tlači (pri 1.34 ostala po tlačovom prepočte niekedy na +0,0001 em a v Skromunosnosti sa pri
+ *      zaokrúhlení na celý px posunula o 0,2 – 0,25 mm). To isté robí každé meranie lomky (lomky() v uprav()), takže každé
+ *      uprav() – načítanie, písmo, zmena veľkosti okna, tlač – lomku v Safari umiestni znova, aj keď sa jej poloha nezmenila.
+ *      Opravené aj číslo verzie v hlavičke a vo WasgensteigVsuvka.verzia (v 1.34 ostalo 1.33).
  * 1.34: stráž lomky (hlásenie Michaela Hocka 19. 12. 2026, iPad Pro 12,9″, iPadOS 27.2.1, Safari aj Chrome): keď sa v bloku
  *      s lomkou zmení iný prvok (animácia vsuvky – výplň, okraj, maska –, trieda lomky), Safari na iPade nechal ::after lomky
  *      na starom mieste, o --posun vsuvky vľavo (na šírku, text 10 ÚVstup). Meranie bolo správne. Skript preto sleduje blok
@@ -702,19 +708,22 @@
   // lomka: prečiarknutie s jediným viditeľným znakom (okrem okrúhlych) dostane triedu „lomka“ a tvar.
   // Jedno prečiarknutie je jeden prvok .preciarknute, s alebo del – alebo od 1.12 všetky prvky s rovnakým atribútom
   // data-skrt v tom istom bloku (ako vlastnosť skrt v module príspevkov), keď ho editor stavia po úsekoch.
-  // ---------- stráž lomky (1.34) ----------
-  // Safari na iPade (iPadOS 27) nechal ::after lomky na starom mieste, keď sa v jej bloku zmenil iný prvok (animácia vsuvky).
-  // Pri každej zmene triedy alebo štýlu v bloku (okrem štýlu samotnej lomky) sa --lomka-x prepne o 0,0001 em tam a späť –
-  // hneď v MutationObserveri, ešte pred vykreslením snímku. Každý blok sa sleduje raz.
+  // ---------- stráž lomky (1.34, od 1.35 s návratom na zmeranú hodnotu) ----------
+  // Safari (iPad, iPhone, Mac) nechal ::after lomky na starom mieste, keď sa v jej bloku zmenil iný prvok (animácia vsuvky).
+  // Pri každej zmene triedy alebo štýlu v bloku (okrem štýlu samotnej lomky) sa --lomka-x posunie o 0,0001 em, rozloženie
+  // sa prepočíta a hodnota sa vráti na zmeranú – hneď v MutationObserveri, ešte pred vykreslením snímku. Každý blok sa sleduje raz.
   var strazeneBloky = typeof WeakSet === 'function' ? new WeakSet() : null;
-  function prepniLomky(b) {
-    var ls = b.querySelectorAll('.lomka');
-    for (var i = 0; i < ls.length; i++) {
-      var el = ls[i], x = el.__lomkaX;
+  function umiestniLomky(ls) {
+    var hotove = [], i;
+    for (i = 0; i < ls.length; i++) {
+      var x = ls[i].__lomkaX;
       if (!x) continue;
-      el.__lomkaPrepnute = !el.__lomkaPrepnute;
-      el.style.setProperty('--lomka-x', el.__lomkaPrepnute ? (parseFloat(x) + 0.0001).toFixed(4) + 'em' : x);
+      ls[i].style.setProperty('--lomka-x', (parseFloat(x) + 0.0001).toFixed(4) + 'em');
+      hotove.push(ls[i]);
     }
+    if (!hotove.length) return;
+    hotove[0].getBoundingClientRect();   // rozloženie s posunutou hodnotou (Safari lomku umiestni znova)
+    for (i = 0; i < hotove.length; i++) hotove[i].style.setProperty('--lomka-x', hotove[i].__lomkaX);
   }
   function strazLomku(el) {
     if (!strazeneBloky || typeof MutationObserver !== 'function') return;
@@ -724,7 +733,7 @@
     new MutationObserver(function (zaznamy) {
       for (var i = 0; i < zaznamy.length; i++) {
         var t = zaznamy[i].target;
-        if (!(zaznamy[i].attributeName === 'style' && t.classList && t.classList.contains('lomka'))) { prepniLomky(b); return; }
+        if (!(zaznamy[i].attributeName === 'style' && t.classList && t.classList.contains('lomka'))) { umiestniLomky(b.querySelectorAll('.lomka')); return; }
       }
     }).observe(b, { attributes: true, subtree: true, attributeFilter: ['class', 'style'] });
   }
@@ -738,7 +747,7 @@
     if (koren.matches && koren.matches('.preciarknute, s, del')) prvky.push(koren);
     var rng = document.createRange();
     // skupiny: prvok bez data-skrt sám; prvky s rovnakým data-skrt v tom istom bloku spolu (1.12)
-    var skupiny = [], kluce = [];
+    var skupiny = [], kluce = [], zmerane = [];
     prvky.forEach(function (el) {
       var k = el.getAttribute('data-skrt');
       if (k == null || k === '') { skupiny.push([el]); return; }
@@ -771,13 +780,14 @@
       el.__lomkaZ = { l: z.l, r: z.r, base: z.ft != null ? z.ft + nadLiniouPx(najdene.n.parentElement, parseFloat(getComputedStyle(najdene.n.parentElement).fontSize)) : null };   // 1.26: zmeraná
       // od 1.13 v em prvku (pri tlači s inou veľkosťou písma ostane lomka na znaku); do 1.12 v px
       var emL = parseFloat(getComputedStyle(el).fontSize) || 16;
-      el.__lomkaX = ((z.l - re.left) / emL).toFixed(4) + 'em'; el.__lomkaPrepnute = false;
-      el.style.setProperty('--lomka-x', el.__lomkaX);
+      el.__lomkaX = ((z.l - re.left) / emL).toFixed(4) + 'em';
+      zmerane.push(el);   // 1.35: --lomka-x nastaví umiestniLomky po meraní všetkých skupín
       strazLomku(el);   // 1.34
       el.style.setProperty('--lomka-s', ((z.r - z.l) / emL).toFixed(4) + 'em');
       el.style.setProperty('--lomka-y', (tv.cy + tv.pol).toFixed(4) + 'em');
       el.style.setProperty('--lomka-v', (2 * tv.pol).toFixed(4) + 'em');
     });
+    umiestniLomky(zmerane);   // 1.35: cez +0,0001 em na zmeranú hodnotu – Safari lomku pri každom uprav() umiestni znova
   }
 
   // ---------- delenie slova na slabiky (oblúčiky, zápis [slabiky: …]); rovnaký kód je v module aj v skripte webu ----------
@@ -1779,7 +1789,7 @@
     var em = parseFloat(getComputedStyle(ins ? ins.parentElement : el).fontSize), hr = Z.kruzok.hrubka * em, rx = (w - hr) / 2, ry = (h - hr) / 2;
     return { rx: rx, ry: ry, hrubka: hr, dlzka: Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry))), em: em };
   }
-  global.WasgensteigVsuvka = { uprav: uprav, vyskaNadLiniou: vyskaNadLiniou, oddelenieInfo: oddelenieInfo, spoluInfo: spoluInfo, oblucikyOdkry: oblucikyOdkry, oblucikyPriprav: oblucikyPriprav, oblucikyInfo: oblucikyInfo, kruzokInfo: kruzokInfo, znamienkoInfo: znamienkoInfo, ZNAMIENKO: ZN, PRAVIDLO: V, ZNACKY: Z, LOMKA: L, NAHRADA: N, TABULKA: TAB, PROFILY: PROFILY, POSUN: P, verzia: '1.33', SADZBA: SADZBA, sadzbaInfo: sadzbaInfo };
+  global.WasgensteigVsuvka = { uprav: uprav, vyskaNadLiniou: vyskaNadLiniou, oddelenieInfo: oddelenieInfo, spoluInfo: spoluInfo, oblucikyOdkry: oblucikyOdkry, oblucikyPriprav: oblucikyPriprav, oblucikyInfo: oblucikyInfo, kruzokInfo: kruzokInfo, znamienkoInfo: znamienkoInfo, ZNAMIENKO: ZN, PRAVIDLO: V, ZNACKY: Z, LOMKA: L, NAHRADA: N, TABULKA: TAB, PROFILY: PROFILY, POSUN: P, verzia: '1.35', SADZBA: SADZBA, sadzbaInfo: sadzbaInfo };
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   }

@@ -60,3 +60,8 @@ test-zvyraznenie-nadpis-vsuvka (t26) a test-nadpis-medium (t34; zápis podľa vs
 skript 1.33 a 1.34 na tom istom webe, stránky s lomkou (ÚVstup, Jestvoje, Skromunosnosť, Svedectvo, Duchovné školy,
 obsah, druhy aforizmy, básne, úvahy) – poloha lomiek po prvej animácii a po „prehrať znova“, chyby v konzole, snímky
 a tlač (Chromium, Firefox, WebKit, Safari na Macu, iPhone a iPad v simulátore).
+20. 12. (Grafika 1.47, skript 1.35 – stráž lomky s návratom na zmeranú hodnotu): test = web so skriptom 1.35 ešte pred
+nasadením. Skúška ../balik-146 porovnáva skripty 1.33, 1.34 a 1.35 (súbory wasgensteig-vsuvka-<verzia>.js): 1.33 má
+v Safari na Macu a v simulátore chybu ešte ukázať (kontrola skúšky), 1.34 a 1.35 sa po „prehrať znova“ musia zhodovať
+so stránkou bez animácie, stránky bez animácie sa porovnajú aj medzi verziami, tlač 1.35 sa musí zhodovať s 1.33.
+Navyše iPhone, ÚVstup 6× za sebou (vysledky/balik-146/opakovanie).
