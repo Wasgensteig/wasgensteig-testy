@@ -2,6 +2,12 @@
  * Wasgensteig – vsuvka: výška nad písmenami (variant B) a značky vo vsuvke (D), lomka, oblúčiky, náhrada, krúžok v texte, prečiarknuté znamienko, sadzba v priestore, zvýraznenie, výška čiary, znak oddelene, znak spolu, logo tvorby, verzia 1.33, 19. 12. 2026
  * Pravidlá sú v dokumente „Wasgensteig – identita“, bod Vsuvka. Pri rozpore platí dokument.
  * Rovnaké pravidlo a rovnakú tabuľku používa modul príspevkov wasgensteig-ig.js (od verzie 1.12).
+ * 1.34: stráž lomky (hlásenie Michaela Hocka 19. 12. 2026, iPad Pro 12,9″, iPadOS 27.2.1, Safari aj Chrome): keď sa v bloku
+ *      s lomkou zmení iný prvok (animácia vsuvky – výplň, okraj, maska –, trieda lomky), Safari na iPade nechal ::after lomky
+ *      na starom mieste, o --posun vsuvky vľavo (na šírku, text 10 ÚVstup). Meranie bolo správne. Skript preto sleduje blok
+ *      s lomkou (MutationObserver, atribúty class a style v celom bloku; zmeny štýlu samotnej lomky nie) a pri každej zmene
+ *      prepne --lomka-x o 0,0001 em tam a späť. Safari lomku umiestni znova, ešte pred vykreslením snímku. Poloha sa nemení
+ *      (0,0001 em), v pokoji sa nedeje nič. Overené na iPade na skúšobnej stránke webu (variant G, 20. 12. 2026).
  * 1.33: názov v reze Medium (Michael Hock 19. 12. 2026, variant B4; modul príspevkov 1.43): rez prvku sa určí
  *      z font-style aj font-weight – hrúbka 500 je Medium (R, kurzíva I), inak Regular (r) a Italic (i) ako doteraz.
  *      Tabuľky TAB, PROFILY, ZNAMIENKA, ZNAMIENKA_LOMKA a ZNAMIENKA_VYSSIE majú rezy R a I (rovnaké ako v module 1.43).
@@ -696,9 +702,35 @@
   // lomka: prečiarknutie s jediným viditeľným znakom (okrem okrúhlych) dostane triedu „lomka“ a tvar.
   // Jedno prečiarknutie je jeden prvok .preciarknute, s alebo del – alebo od 1.12 všetky prvky s rovnakým atribútom
   // data-skrt v tom istom bloku (ako vlastnosť skrt v module príspevkov), keď ho editor stavia po úsekoch.
+  // ---------- stráž lomky (1.34) ----------
+  // Safari na iPade (iPadOS 27) nechal ::after lomky na starom mieste, keď sa v jej bloku zmenil iný prvok (animácia vsuvky).
+  // Pri každej zmene triedy alebo štýlu v bloku (okrem štýlu samotnej lomky) sa --lomka-x prepne o 0,0001 em tam a späť –
+  // hneď v MutationObserveri, ešte pred vykreslením snímku. Každý blok sa sleduje raz.
+  var strazeneBloky = typeof WeakSet === 'function' ? new WeakSet() : null;
+  function prepniLomky(b) {
+    var ls = b.querySelectorAll('.lomka');
+    for (var i = 0; i < ls.length; i++) {
+      var el = ls[i], x = el.__lomkaX;
+      if (!x) continue;
+      el.__lomkaPrepnute = !el.__lomkaPrepnute;
+      el.style.setProperty('--lomka-x', el.__lomkaPrepnute ? (parseFloat(x) + 0.0001).toFixed(4) + 'em' : x);
+    }
+  }
+  function strazLomku(el) {
+    if (!strazeneBloky || typeof MutationObserver !== 'function') return;
+    var b = blok(el);
+    if (!b || strazeneBloky.has(b)) return;
+    strazeneBloky.add(b);
+    new MutationObserver(function (zaznamy) {
+      for (var i = 0; i < zaznamy.length; i++) {
+        var t = zaznamy[i].target;
+        if (!(zaznamy[i].attributeName === 'style' && t.classList && t.classList.contains('lomka'))) { prepniLomky(b); return; }
+      }
+    }).observe(b, { attributes: true, subtree: true, attributeFilter: ['class', 'style'] });
+  }
   function zrusLomku(el) {
     if (!el.classList.contains('lomka')) return;
-    el.classList.remove('lomka'); el.__lomka = null; el.__lomkaZ = null;
+    el.classList.remove('lomka'); el.__lomka = null; el.__lomkaZ = null; el.__lomkaX = null;
     ['--lomka-x', '--lomka-s', '--lomka-y', '--lomka-v'].forEach(function (q) { el.style.removeProperty(q); });
   }
   function lomky(koren) {
@@ -739,7 +771,9 @@
       el.__lomkaZ = { l: z.l, r: z.r, base: z.ft != null ? z.ft + nadLiniouPx(najdene.n.parentElement, parseFloat(getComputedStyle(najdene.n.parentElement).fontSize)) : null };   // 1.26: zmeraná
       // od 1.13 v em prvku (pri tlači s inou veľkosťou písma ostane lomka na znaku); do 1.12 v px
       var emL = parseFloat(getComputedStyle(el).fontSize) || 16;
-      el.style.setProperty('--lomka-x', ((z.l - re.left) / emL).toFixed(4) + 'em');
+      el.__lomkaX = ((z.l - re.left) / emL).toFixed(4) + 'em'; el.__lomkaPrepnute = false;
+      el.style.setProperty('--lomka-x', el.__lomkaX);
+      strazLomku(el);   // 1.34
       el.style.setProperty('--lomka-s', ((z.r - z.l) / emL).toFixed(4) + 'em');
       el.style.setProperty('--lomka-y', (tv.cy + tv.pol).toFixed(4) + 'em');
       el.style.setProperty('--lomka-v', (2 * tv.pol).toFixed(4) + 'em');

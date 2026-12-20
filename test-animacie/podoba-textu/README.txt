@@ -55,3 +55,8 @@ pribudli H1 Argument a H2 Čo ťa nezahubí (Hrešba). styl-pred.css = styl.css 
 Medium Italic). vzor.py bod 5: rez názvu a opráv, písmo Medium načítané, --b vsuviek a náhrad oproti modulu 1.43 do 0,005 em
 (MODUL_B; t03, t16 = č. 32, t26, t34, 19), obsah Regular s opravami kurzívou. Nové skúšobné stránky test-vsuvka (t03),
 test-zvyraznenie-nadpis-vsuvka (t26) a test-nadpis-medium (t34; zápis podľa vstupov Grafiky). styl-pred.css = styl.css pred 1.45.
+20. 12. (Grafika 1.46, skript 1.34 – stráž lomky; CSS a modul bez zmeny): test = web so skriptom 1.34, bez skúšobnej stránky
+/skuska-lomky/. Celá sada beží ako regresia (styl-pred.css = styl.css 1.45, CSS sa nemení). Nová skúška ../balik-146:
+skript 1.33 a 1.34 na tom istom webe, stránky s lomkou (ÚVstup, Jestvoje, Skromunosnosť, Svedectvo, Duchovné školy,
+obsah, druhy aforizmy, básne, úvahy) – poloha lomiek po prvej animácii a po „prehrať znova“, chyby v konzole, snímky
+a tlač (Chromium, Firefox, WebKit, Safari na Macu, iPhone a iPad v simulátore).
