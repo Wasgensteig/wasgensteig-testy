@@ -3,15 +3,15 @@ ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPhone 17
   iPhone_17 /sk/texty/usne/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [615, 714, 714] (hore, dole, výška okna), okno 714
 OK    ios-safari iPhone_17 /sk/texty/usne/: strana 91.2–714 (svh 714, okno 714), pätička 826 (telefón), v strede -1.0 px od stredu čiara–číslo (voľné 109.9/184.9); druh 20, názov v strede 201; druh „aforizmus“ 5.263 em pri 18 px (loaded)
 OK    ios-safari iPhone_17 /sk/texty/usne/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 812 (svh 714), pätička od 826 → rezerva 14 px; potrebný odstup pätičky od strany aspoň 98 px
-  iPhone_17 /sk/texty/zlost/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [-99, 0, 714] (hore, dole, výška okna), okno 714
+  iPhone_17 /sk/texty/zlost/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [615, 714, 714] (hore, dole, výška okna), okno 714
 OK    ios-safari iPhone_17 /sk/texty/zlost/: strana 91.2–714 (svh 714, okno 714), pätička 826 (telefón), v strede -1.0 px od stredu čiara–číslo (voľné 78.9/153.9); druh 20, názov v strede 201; druh „epigram“ 4.07 em pri 18 px (loaded)
-OK    ios-safari iPhone_17 /sk/texty/zlost/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 98 (svh 714), pätička od 826 → rezerva 728 px; potrebný odstup pätičky od strany aspoň -616 px
+OK    ios-safari iPhone_17 /sk/texty/zlost/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 812 (svh 714), pätička od 826 → rezerva 14 px; potrebný odstup pätičky od strany aspoň 98 px
   iPhone_17 /sk/texty/sloboda/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [615, 714, 714] (hore, dole, výška okna), okno 714
 OK    ios-safari iPhone_17 /sk/texty/sloboda/: opráv v názve 0, v texte 2; strana 91.2–714 (svh 714, okno 714), pätička 826 (telefón), v strede -1.0 px od stredu čiara–číslo (voľné 94.4/169.4); druh 20, názov v strede 201; tlačidlo 281.1 / riadok 281.1, vpravo 392 (stĺpec 382), medzera od názvu 115; druh „palimpsest“ 5.466 em pri 18 px (loaded)
 OK    ios-safari iPhone_17 /sk/texty/sloboda/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 812 (svh 714), pätička od 826 → rezerva 14 px; potrebný odstup pätičky od strany aspoň 98 px
-  iPhone_17 /sk/texty/kto-chce-psa/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [615, 714, 714] (hore, dole, výška okna), okno 714
+  iPhone_17 /sk/texty/kto-chce-psa/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [-99, 0, 714] (hore, dole, výška okna), okno 714
 OK    ios-safari iPhone_17 /sk/texty/kto-chce-psa/: strana 91.2–714 (svh 714, okno 714), pätička 826 (telefón), v strede -1.0 px od stredu čiara–číslo (voľné 125.4/200.4); druh 20, názov v strede 201; druh „oživená fráza“ 7.189 em pri 18 px (loaded)
-OK    ios-safari iPhone_17 /sk/texty/kto-chce-psa/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 812 (svh 714), pätička od 826 → rezerva 14 px; potrebný odstup pätičky od strany aspoň 98 px
+OK    ios-safari iPhone_17 /sk/texty/kto-chce-psa/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; po posunutí zelené nevidno (meranie polohy nejde)
   iPhone_17 /sk/texty/meditacia/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [614, 714, 714] (hore, dole, výška okna), okno 714
 OK    ios-safari iPhone_17 /sk/texty/meditacia/: strana 91.2–1049.2 (svh 714, okno 714), pätička 1161.2 (telefón), dlhý text 0/0; druh 20, názov v strede 201; druh „báseň“ 2.883 em pri 18 px (loaded)
 OK    ios-safari iPhone_17 /sk/texty/meditacia/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 812 (svh 714), pätička od 1161 → rezerva 350 px; potrebný odstup pätičky od strany aspoň -238 px
@@ -43,7 +43,7 @@ OK    ios-safari iPhone_17 /sk/: obsah: názvy ['normal 400'], opravy []; bez zm
   iPhone_17 /sk/den/2026-12-22/: okno 714 × 402, svh 714, lvh 754, dvh 714, visualViewport [402, 714]; po posunutí pätička [614, 714, 714] (hore, dole, výška okna), okno 714
 OK    ios-safari iPhone_17 /sk/den/2026-12-22/: bez zmeny rozloženia (min-height auto, main 91.2–940.4); druh 20, názov v strede 201; druh „báseň“ 2.883 em pri 18 px (loaded)
   idb connect: 0 udid: 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE is_local: True 
-  iPhone_17 zmenšená lišta (Meditácia po potiahnutí): okno 754, posunuté o 310, lvh 754
+  iPhone_17 zmenšená lišta (Meditácia po potiahnutí): okno 754, posunuté o 260, lvh 754
   iPhone_17 Ušné po prechode: okno 714 (svh 714, lvh 754) – plná lišta
 OK    ios-safari iPhone_17 /sk/texty/usne/ po prechode zo zmenšenej lišty: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 812 (svh 714), pätička od 826 → rezerva 14 px; potrebný odstup pätičky od strany aspoň 98 px
 OK    ios-app iPhone_17 /sk/texty/usne/: strana 91.2–874 (svh 874, okno 874), pätička 986 (telefón), v strede -1.0 px od stredu čiara–číslo (voľné 189.9/264.9); druh 20, názov v strede 201; druh „aforizmus“ 5.263 em pri 18 px (loaded)
@@ -69,7 +69,7 @@ OK    ios-app iPhone_17 /sk/texty/: obsah: názvy ['normal 400'], opravy ['itali
 OK    ios-app iPhone_17 /sk/: obsah: názvy ['normal 400'], opravy []; bez zmeny rozloženia (min-height auto, main 91.2–1521)
 OK    ios-app iPhone_17 /sk/den/2026-12-22/: bez zmeny rozloženia (min-height auto, main 91.2–940.4); druh 20, názov v strede 201; druh „báseň“ 2.883 em pri 18 px (loaded)
 ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPad (A16)
-  iPad_A16 Safari: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15
+  iPad_A16 Safari: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1
   iPad_A16 /sk/texty/usne/: okno 1094 × 820, svh 1094, lvh 1123, dvh 1094, visualViewport [820, 1094]; po posunutí pätička [988, 1094, 1094] (hore, dole, výška okna), okno 1094
 OK    ios-safari iPad_A16 /sk/texty/usne/: strana 111–1094 (svh 1094, okno 1094), pätička 1094, v strede -0.9 px od stredu čiara–číslo (voľné 265.6/360.4); druh 146, názov v strede 410; druh „aforizmus“ 5.263 em pri 19.799999 px (loaded)
 OK    ios-safari iPad_A16 /sk/texty/usne/ plná lišta: z pätičky na prvej obrazovke 0 zelených bodov; spodok displeja 1094 (svh 1094), pätička od 1094 → rezerva 0 px; potrebný odstup pätičky od strany aspoň 0 px
