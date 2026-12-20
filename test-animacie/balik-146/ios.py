@@ -23,7 +23,7 @@ def adresa(v, rezim, s):
 def cakaj(v, rezim, s, limit):
     t0 = time.time()
     while time.time() - t0 < limit:
-        r = srv[v][1].get(f"{rezim}:{s}")
+        r = srv[v][1].pop(f"{rezim}:{s}", None)
         if r: return r
         time.sleep(0.25)
     return None
@@ -38,7 +38,11 @@ def vyber(predpona, pref):
             if p in d["name"]: return d
     return zoz[0] if zoz else None
 zariadenia = [x for x in (vyber("iPhone", ["iPhone 17 Pro", "iPhone 17", "iPhone 16"]), vyber("iPad", ["iPad Pro 13", "iPad Pro", "iPad Air 13", "iPad"])) if x]
-plan = [(v, rz, s) for s in STRANKY for v in VERZIE for rz in ("referencia", "skuska")]
+# opakovanie (env LOMKA_OPAK, LOMKA_STRANKY, LOMKA_ZARIADENIE): tie isté stránky viac ráz za sebou, ako často sa lomka posunie
+OPAK = int(os.environ.get("LOMKA_OPAK") or 1)
+if os.environ.get("LOMKA_STRANKY"): STRANKY = os.environ["LOMKA_STRANKY"].split(",")
+if os.environ.get("LOMKA_ZARIADENIE"): zariadenia = [d for d in zariadenia if d["name"].startswith(os.environ["LOMKA_ZARIADENIE"])]
+plan = [(v, rz, s, o) for o in range(OPAK) for s in STRANKY for v in VERZIE for rz in ("referencia", "skuska")]
 zle = 0
 for d in zariadenia:
     U, meno = d["udid"], d["name"].replace(" ", "_").replace("(", "").replace(")", "")
@@ -54,21 +58,22 @@ for d in zariadenia:
     out(f"  Safari: {r and r.get('ua')}, okno {r and r.get('okno')}")
     srv["1.34"][1].clear()
     vys, sn = {}, {}
-    spolocne["dalej"] = adresa(*plan[0])
-    for i, (v, rz, s) in enumerate(plan):
+    spolocne["dalej"] = adresa(*plan[0][:3])
+    for i, (v, rz, s, o) in enumerate(plan):
         r = cakaj(v, rz, s, 120)
         if r is None:   # stránka sa nepohla: otvoriť priamo
             out(f"  {meno} {s} {v} {rz}: bez výsledku, otváram znova"); spolocne.pop("dalej", None)
             sh("xcrun", "simctl", "openurl", U, adresa(v, rz, s), check=False); r = cakaj(v, rz, s, 90)
-        vys[(v, rz, s)] = r
+        vys[(v, rz, s, o)] = r
         time.sleep(0.6)
-        f = f"{OUT}/ios-{meno}-{kluc(s)}-{v}-{rz}.png"
-        sh("xcrun", "simctl", "io", U, "screenshot", "--type=png", f, check=False); sn[(v, rz, s)] = f
-        if i + 1 < len(plan): spolocne["dalej"] = adresa(*plan[i + 1])
-    for s in STRANKY:
-        g = lambda v, rz: vys.get((v, rz, s))
-        zle += vyhodnot(f"ios {meno}", s, g("1.33", "skuska"), g("1.34", "skuska"), out, g("1.33", "referencia"), g("1.34", "referencia"))
-        zle += vyhodnot_snimky(f"ios {meno}", s, {(v, rz): sn.get((v, rz, s)) for v in VERZIE for rz in ("referencia", "skuska")}, out, rez=(0.07, 0.82))
+        f = f"{OUT}/ios-{meno}-{kluc(s)}-{v}-{rz}{'-' + str(o + 1) if OPAK > 1 else ''}.png"
+        sh("xcrun", "simctl", "io", U, "screenshot", "--type=png", f, check=False); sn[(v, rz, s, o)] = f
+        if i + 1 < len(plan): spolocne["dalej"] = adresa(*plan[i + 1][:3])
+    for o in range(OPAK):
+        for s in STRANKY:
+            g = lambda v, rz: vys.get((v, rz, s, o)); m = f"ios {meno}" + (f" ({o + 1}. raz)" if OPAK > 1 else "")
+            zle += vyhodnot(m, s, g("1.33", "skuska"), g("1.34", "skuska"), out, g("1.33", "referencia"), g("1.34", "referencia"))
+            zle += vyhodnot_snimky(m, s, {(v, rz): sn.get((v, rz, s, o)) for v in VERZIE for rz in ("referencia", "skuska")}, out, rez=(0.07, 0.82))
     for f in os.listdir(OUT):   # ponechané snímky zmenšiť
         if f.startswith(f"ios-{meno}-") and f.endswith(".png"):
             im = Image.open(os.path.join(OUT, f)); im.thumbnail((im.width // 2, im.height // 2)); im.save(os.path.join(OUT, f), optimize=True)
