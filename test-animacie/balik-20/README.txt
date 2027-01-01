@@ -52,3 +52,14 @@ iPhone 17 Pro a iPad Pro 13 v iOS 26.5):
   Safari – iná adresa), iPhone ÚVstup 6× bez chyby;
 - tlač (78 textov oproti 1.47): Chromium Okienko 1 → 2 listy (posledný riadok a pätička) a Kúsok hliny 3 → 4 (pätička),
   Safari na Macu Mier a láska 1 → 2 (aj skúšobná test-schody), Firefox Meditácia a Slobodná 2 → 1; ostatné rovnako.
+
+Výsledky 2.0.1 (beh 53117350219, 1. 1. 2027; plný Chromium 161, Firefox 162, WebKit 27.2, Safari na Macu, iPhone 17 Pro
+a iPad Pro 13 v iOS 26.5): chýb 0.
+- --b ako modul 2.0 v plnom Chromiu do 0,002 em (aj č. 32); Firefox pri 390 px č. 32 „ob“ a „?“ −0,04 em (výnimka do 0,05);
+- tlač 78 textov: nikde viac listov ako v 1.47 (Chromium s okrajom 0 aj 0,4 palca, Firefox, Safari na Macu); Meditácia
+  a Slobodná o list menej (Chromium s okrajom 0, Firefox); Mier a láska a test-schody v Safari na Macu 1 list ako v 1.47;
+- tlač z telefónu: Chromium z okna 390 px (okraj 0 aj 0,4 palca) a iPhone 17 Pro v simulátore (WKWebView) – 1. verš
+  Jestvoje a Sprostorekosti v jednom riadku, 1 list, hoci bol na obrazovke článok zúžený (blok-zlom); kontrola chybu
+  odhalí (so styl.css 2.0 verš zalomený). Firefox: v okne 390 px sa verš nezalomil, jeho tlač z telefónu nič neoverí;
+- lomka so skriptom 2.0 všade ako bez animácie (iPhone ÚVstup 6×).
+Web 2.0.1 nasadený 1. 1. 2027 (wasgensteig-web b8a0a1c); /skuska-pisma/ zo servera zmazaný, pisma.sh berie písmo z /assets/.
