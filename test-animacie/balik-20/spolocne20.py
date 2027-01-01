@@ -8,7 +8,8 @@ import functools, glob, http.server, json, os, re, shutil, tempfile, threading
 D = os.path.dirname(os.path.abspath(__file__))
 STARY = os.path.join(D, "..", "podoba-textu", "test")
 NOVY = os.path.join(D, "test")
-HLAVNE = ["/", "/sk/", "/sk/texty/jestvoje/", "/sk/texty/sprostorekost/", "/sk/texty/uvstup/", "/sk/texty/poucenie/", "/sk/texty/skromunosnost/",
+HLAVNE = ["/sk/", "/sk/texty/jestvoje/",   # „/“ len presmeruje na /sk/ (úvod s logom)
+          "/sk/texty/sprostorekost/", "/sk/texty/uvstup/", "/sk/texty/poucenie/", "/sk/texty/skromunosnost/",
           "/sk/texty/zabehnuty-system/", "/sk/texty/ochrana/", "/sk/texty/ako-som-obisiel/", "/sk/texty/", "/sk/den/2027-01-01/",
           "/sk/hresba/argument/", "/sk/texty/test-vsuvka/", "/sk/texty/test-zvyraznenie-nadpis-vsuvka/", "/sk/texty/test-nadpis-medium/"]
 ZALOMENE = ["/sk/texty/jestvoje/", "/sk/texty/sprostorekost/"]   # pri 390 px zalomený prvý verš (Grafika)
@@ -88,7 +89,10 @@ def vyhodnot(meno, s, nov, star, out, pocitac):
     if not nov: out(f"CHYBA {meno} {s}: nový web bez výsledku"); return 1
     m, zle, info = nov.get("m") or {}, 0, []
     ch = [c for c in nov.get("chyby") or [] if "favicon" not in c]
-    if ch: out(f"CHYBA {meno} {s}: konzola {ch[:3]}"); zle += 1
+    ch0 = {c.split(": ", 1)[-1] for c in ((star or {}).get("chyby") or [])}
+    nove = [c for c in ch if c.split(": ", 1)[-1] not in ch0]
+    if nove: out(f"CHYBA {meno} {s}: konzola {nove[:3]}"); zle += 1
+    elif ch: out(f"ODCHÝLKA {meno} {s}: konzola ako v 1.47 {ch[:2]}")
     pis = m.get("pisma") or []
     orol = [p for p in pis if p.startswith("Orol 21") and p.endswith("loaded")]
     if not orol: out(f"CHYBA {meno} {s}: Orol 21 nenačítaný ({pis})"); zle += 1
@@ -108,12 +112,14 @@ def vyhodnot(meno, s, nov, star, out, pocitac):
         a, b = pocty(star["m"]), pocty(m)
         if len(a) != len(b): out(f"CHYBA {meno} {s}: iný počet názvov a veršov ({len(a)} → {len(b)})"); zle += 1
         else:
-            ine = [f"{'názov' if x[1] == 'názov' else 'verš ' + str(x[1])}: {x[2]} → {y[2]}" for x, y in zip(a, b) if x[2] != y[2]]
+            lepsie = [f"{'názov' if x[1] == 'názov' else 'verš ' + str(x[1])}: {x[2]} → {y[2]}" for x, y in zip(a, b) if y[2] < x[2]]
+            if lepsie: out(f"ODCHÝLKA {meno} {s}: menej zalomené ako v 1.47 (lepšie) – {'; '.join(lepsie[:6])}")
+            ine = [f"{'názov' if x[1] == 'názov' else 'verš ' + str(x[1])}: {x[2]} → {y[2]}" for x, y in zip(a, b) if y[2] > x[2]]
             if ine:
                 if pocitac and "/test-" in s: out(f"ODCHÝLKA {meno} {s}: skúšobná stránka (nie zverejnený text) zalomená inak ako dnes – {'; '.join(ine[:6])}")
                 elif pocitac: out(f"CHYBA {meno} {s}: zalomené inak ako dnes – {'; '.join(ine[:6])}"); zle += 1
                 else: out(f"ODCHÝLKA {meno} {s}: zalomené inak ako dnes (telefón) – {'; '.join(ine[:6])}")
-            info.append(f"{len(b)} riadkov ako dnes" if not ine else f"{len(ine)} zmien zlomu")
+            info.append(f"{len(b)} riadkov ako dnes" if not ine and not lepsie else f"{len(ine) + len(lepsie)} zmien zlomu")
     for i, c in enumerate(m.get("clanky") or []):
         # zalomený verš: vyvážený zlom (riadky podobne dlhé) a článok v strede stĺpca (blokZlom, Grafika 2.0)
         zal = [(j + 1, v) for j, v in enumerate(c.get("versy") or []) if len(v) > 1]
@@ -147,11 +153,13 @@ def vyhodnot(meno, s, nov, star, out, pocitac):
         dy = st["text"] - st["ciel"]; p0 = f" (1.47: {st0['text'] - st0['ciel']:+.1f})" if st0 else ""
         if st["hore"] > 0.75:
             dy0 = st0["text"] - st0["ciel"] if st0 else None
-            if (dy > 3 or dy < -12) and (dy0 is None or abs(dy - dy0) > 3): out(f"CHYBA {meno} {s}: text mimo stredu o {dy:+.1f} px"); zle += 1
+            mimo0 = dy0 is not None and (dy0 > 3 or dy0 < -12)
+            if (dy > 3 or dy < -12) and not mimo0 and (dy0 is None or abs(dy - dy0) > 3): out(f"CHYBA {meno} {s}: text mimo stredu o {dy:+.1f} px"); zle += 1
             elif dy > 3 or dy < -12: info.append("mimo stredu už v 1.47 (poznámka pod textom)")
             info.append(f"stred {dy:+.1f} px" + p0)
         else:
-            if (st.get("dole") or 0) > 0.75 and dy < -12: out(f"CHYBA {meno} {s}: text hore, hoci by sa zmestil do stredu ({dy:+.1f} px)"); zle += 1
+            dy0 = st0["text"] - st0["ciel"] if st0 else None
+            if (st.get("dole") or 0) > 0.75 and dy < -12 and not (dy0 is not None and dy0 < -12): out(f"CHYBA {meno} {s}: text hore, hoci by sa zmestil do stredu ({dy:+.1f} px)"); zle += 1
             info.append(f"text hore (málo miesta, {dy:+.1f} px)" + p0)
     # po animácii rovnaké zlomy a článok
     pa = nov.get("poAnimacii")

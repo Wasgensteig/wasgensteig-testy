@@ -21,9 +21,9 @@ def uloha(meno, web, s, q, w, h, snimka=None):
 for w, h, _ in OKNA:
     o = f"{w}x{h}"
     for s in STRANKY:
-        uloha(o, "stary", s, "", w, h, os.path.join(DOC, f"{o}-stary-{kluc(s)}.png") if s in ("/", "/sk/texty/uvstup/") else None)
+        uloha(o, "stary", s, "", w, h, os.path.join(DOC, f"{o}-stary-{kluc(s)}.png") if s in ("/sk/", "/sk/texty/uvstup/") else None)
         sn = f"{OUT}/safari-mac-{o}-{kluc(s)}-2.0.png" if s in HLAVNE else None
-        uloha(o, "novy", s, "?anim" if s in HLAVNE else "", w, h, os.path.join(DOC, f"{o}-novy-{kluc(s)}.png") if s in ("/", "/sk/texty/uvstup/") and not sn else sn)
+        uloha(o, "novy", s, "?anim" if s in HLAVNE else "", w, h, os.path.join(DOC, f"{o}-novy-{kluc(s)}.png") if s in ("/sk/", "/sk/texty/uvstup/") and not sn else sn)
     for web in ("novy", "stary"):
         for x in ("v", "l"): uloha(o, web, "/sk/texty/uvstup/", f"?skry={x}", w, h, os.path.join(DOC, f"{o}-{web}-uvstup-{x}.png"))
 json.dump(ulohy, open("/tmp/m20-safari-ulohy.json", "w"))
@@ -42,7 +42,7 @@ for w, h, pocitac in OKNA:
         zle += vyhodnot(f"safari-mac {o}", s, nov, vys.get((o, "stary", s, "")), out, pocitac)
     # logo: kapitálky oproti dnešku (snímka okna, výrez podľa merania v stránke)
     from PIL import Image
-    for s in ("/", "/sk/texty/uvstup/"):
+    for s in ("/sk/", "/sk/texty/uvstup/"):
         at = {}
         for web in ("stary", "novy"):
             f = next((u["snimka"] for u, m in zip(ulohy, mena) if m[:3] == (o, web, s) and "skry" not in m[3] and u["snimka"]), None)

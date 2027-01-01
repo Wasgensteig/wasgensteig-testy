@@ -15,8 +15,10 @@
   if (skry) {
     var st = document.createElement('style');
     // viditeľný ostane len názov článku (nič iné červené na snímke), z neho len vsuvky (v) alebo len lomky (l)
-    st.textContent = 'body { visibility: hidden !important; } article.text h1, article.text h1 * { visibility: visible; } ' +
-      (skry === 'v' ? '.lomka::after, ins.vsuvka::after { visibility: hidden !important; }' : 'ins.vsuvka { visibility: hidden !important; }');
+    // (ak prehliadač kreslí lomku inak ako cez ::after, skryje sa s celým prvkom – preto sa ukazujú len celé prvky)
+    st.textContent = 'body, article.text h1 * { visibility: hidden !important; } ' +
+      (skry === 'v' ? 'article.text h1 ins.vsuvka, article.text h1 ins.vsuvka * { visibility: visible !important; } ins.vsuvka::after { visibility: hidden !important; }'
+                    : 'article.text h1 .lomka, article.text h1 .lomka * { visibility: visible !important; }');
     (document.head || document.documentElement).appendChild(st);
   }
   function cakaj(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }

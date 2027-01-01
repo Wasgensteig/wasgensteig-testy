@@ -2089,6 +2089,22 @@
       });
       if (!zalom) return;
       var r0 = c.getBoundingClientRect(), prava = r0.left;
+      // Článok užší ako stĺpec, a predsa zalomený verš (skúška 2.0, 1. 1. 2027): Firefox ráta šírku fit-content bez presahu
+      // zvýraznenia na konci verša (0,1 em, v riadku ho však potrebuje) – č. 66 Zabehnutý systém, verš 9 „… do školy!“ pri
+      // 22 px. Vtedy sa článok rozšíri na šírku najdlhšieho nezalomeného verša alebo názvu (scrollWidth s nowrap, aj
+      // s presahom) a užší sa nerobí – inak by sa zalomili aj ďalšie verše.
+      var rodic = c.parentElement, rs = getComputedStyle(rodic);
+      var stlpec = rodic.clientWidth - parseFloat(rs.paddingLeft) - parseFloat(rs.paddingRight);
+      var em0 = parseFloat(getComputedStyle(c).fontSize);
+      if (r0.width < stlpec - 0.1 * em0) {
+        var sw = r0.width;
+        Array.prototype.forEach.call(c.querySelectorAll("h1, .vers"), function (o) {
+          var ws = o.style.whiteSpace; o.style.whiteSpace = "nowrap"; sw = Math.max(sw, o.scrollWidth); o.style.whiteSpace = ws;
+        });
+        c.style.setProperty("--blok-zlom", (Math.min(sw, stlpec) / em0 + 0.03).toFixed(4) + "em");
+        c.classList.add("blok-zlom");
+        return;
+      }
       Array.prototype.forEach.call(c.querySelectorAll("h1, .vers"), function (o) {
         var tw = document.createTreeWalker(o, NodeFilter.SHOW_TEXT, null), n;
         while ((n = tw.nextNode())) {

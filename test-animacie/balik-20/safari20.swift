@@ -5,7 +5,7 @@ import Cocoa
 import WebKit
 struct Uloha: Decodable { let url: String; let sirka: Double; let vyska: Double; let snimka: String? }
 final class Davka: NSObject, WKNavigationDelegate {
-  let ulohy: [Uloha]; var i = 0; var web: WKWebView?; var win: NSWindow?; var t0 = Date()
+  let ulohy: [Uloha]; var i = 0; var web: WKWebView?; var win: NSWindow?; var t0 = Date(); var bezi = -1
   init(_ u: [Uloha]) { ulohy = u; super.init() }
   func dalsia() {
     guard i < ulohy.count else { NSApp.terminate(nil); return }
@@ -16,7 +16,8 @@ final class Davka: NSObject, WKNavigationDelegate {
     w.navigationDelegate = self; web = w; win = o
     w.load(URLRequest(url: URL(string: u.url)!))
   }
-  func webView(_ w: WKWebView, didFinish n: WKNavigation!) { t0 = Date(); skus(w) }
+  // stránka môže po načítaní prejsť inam (presmerovanie) – každá úloha sa vyhodnotí len raz
+  func webView(_ w: WKWebView, didFinish n: WKNavigation!) { if bezi == i { return }; bezi = i; t0 = Date(); skus(w) }
   func skus(_ w: WKWebView) {
     w.evaluateJavaScript("window.__m20 ? JSON.stringify(window.__m20) : ''") { res, err in
       let s = res as? String ?? ""

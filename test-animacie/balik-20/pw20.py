@@ -50,15 +50,15 @@ with sync_playwright() as p:
         if meno != "iPhone":
             at = {}
             for web in ("stary", "novy"):
-                for s in ("/", "/sk/texty/uvstup/"):
+                for s in ("/sk/", "/sk/texty/uvstup/"):
                     nacitaj(pg, web, s)
                     h = pg.locator(".logo-tvorby").first.bounding_box()
                     f = os.path.join(DOC, f"logo-{web}-{kluc(s)}.png")
                     pg.screenshot(path=f, clip={"x": 0, "y": 0, "width": h["x"] + h["width"] + 30, "height": h["y"] + h["height"] + 20})
                     at[(web, s)] = atrament_loga(f)
-                    if web == "novy" and s == "/": pg.screenshot(path=f"{OUT}/{PREH}-{meno}-logo-2.0.png", clip={"x": max(0, h["x"] - 10), "y": max(0, h["y"] - 10), "width": h["width"] + 20, "height": h["height"] + 20})
+                    if web == "novy" and s == "/sk/": pg.screenshot(path=f"{OUT}/{PREH}-{meno}-logo-2.0.png", clip={"x": max(0, h["x"] - 10), "y": max(0, h["y"] - 10), "width": h["width"] + 20, "height": h["height"] + 20})
             dpr = pg.evaluate("devicePixelRatio")
-            for s in ("/", "/sk/texty/uvstup/"):
+            for s in ("/sk/", "/sk/texty/uvstup/"):
                 a0, a1 = at[("stary", s)], at[("novy", s)]
                 if not (a0 and a1 and a1[2]): out(f"CHYBA {PREH} {meno} logo {s}: písmená alebo škrty loga sa nenašli"); zle += 1; continue
                 if len(a0[0]) != len(a1[0]): out(f"CHYBA {PREH} {meno} logo {s}: riadkov loga {len(a0[0])} → {len(a1[0])}"); zle += 1; continue
