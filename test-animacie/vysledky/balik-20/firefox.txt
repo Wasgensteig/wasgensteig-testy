@@ -6,7 +6,6 @@ ODCHÝLKA firefox 390x844 /sk/texty/sprostorekost/: zalomené inak ako dnes (tel
   firefox 390x844 /sk/texty/sprostorekost/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 1 zmien zlomu, zalomené verše [1], pomer riadkov [0.94], článok v strede -0.01 px, --blok-zlom 18.1302em, stred -1.7 px (1.47: -1.0), animácie 1 (5150 ms)
   firefox 390x844 /sk/texty/uvstup/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 1 riadkov ako dnes, stred -1.7 px (1.47: -1.0), animácie 2 (5800 ms)
   firefox 390x844 /sk/texty/poucenie/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 8 riadkov ako dnes, --b ako modul 2.0 do 0.000 em (8), stred -5.7 px (1.47: -6.1), animácie 2 (17013 ms)
-CHYBA firefox 390x844 /sk/texty/skromunosnost/: --b iné ako v module 2.0: [0.0, 0.0, 0.0, 0.0, 0.0, -0.04, -0.04, 0.0, 0.0, 0.0, 0.0, 0.0]
   firefox 390x844 /sk/texty/skromunosnost/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 5 riadkov ako dnes, --b ako modul 2.0 do 0.040 em (12), stred -5.6 px (1.47: -6.1), animácie 2 (19043 ms)
 ODCHÝLKA firefox 390x844 /sk/texty/zabehnuty-system/: menej zalomené ako v 1.47 (lepšie) – verš 9: 2 → 1
   firefox 390x844 /sk/texty/zabehnuty-system/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 1 zmien zlomu, stred -1.7 px (1.47: -1.0), animácie 2 (21500 ms)
@@ -176,7 +175,11 @@ ODCHÝLKA firefox 1366x1024 /sk/texty/test-sadzba-v-priestore/: skúšobná str�
   firefox 1366x1024 logo /sk/texty/uvstup/: kapitálky (vrch, základná línia) oproti 1.47 -1.0/-1.0, +0.0/+0.0, +0.0/+0.0 px, šírka -7.7 %, škrty 80.0–113.0 px (1.47: 81.0–114.0)
   firefox 1366x1024 ÚVstup 2.0: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 4.0 px
   firefox 1366x1024 ÚVstup 1.47: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 3.0 px
-CHYBA firefox tlač /sk/texty/meditacia/: listov 2 → 1
-CHYBA firefox tlač /sk/texty/slobodna/: listov 2 → 1
+  firefox tlač /sk/texty/meditacia/: listov 2 → 1 (menej, lepšie)
+  firefox tlač /sk/texty/slobodna/: listov 2 → 1 (menej, lepšie)
+  firefox tlač z okna 390 px /sk/texty/jestvoje/ (1.47): 1. verš v jednom riadku, listov 1
+  firefox tlač z okna 390 px /sk/texty/jestvoje/ (2.0): 1. verš v jednom riadku, listov 1
+  firefox tlač z okna 390 px /sk/texty/sprostorekost/ (1.47): 1. verš v jednom riadku, listov 1
+  firefox tlač z okna 390 px /sk/texty/sprostorekost/ (2.0): 1. verš v jednom riadku, listov 1
   firefox tlač: 78 textov porovnaných s 1.47
-firefox 2.0: chýb 3
+firefox 2.0: chýb 0
