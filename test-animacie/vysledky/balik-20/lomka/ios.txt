@@ -21,21 +21,39 @@ OK    ios iPhone_17_Pro /sk/druhy/uvahy/: lomiek 2 (su), animácia 6450 + 5250 m
 ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPad Pro 13-inch (M5)
   Safari: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15, okno [1032, 1244]
 OK    ios iPad_Pro_13-inch_M5 /sk/texty/uvstup/: lomiek 1 (Ú), animácia 5800 + 4600 ms, 2.0 oproti 2.0a do 0.0000 px, --lomka-x 2.0 0.0696em
-      snímky po „prehrať znova“: 2.0a = bez animácie; 2.0 = bez animácie
+CHYBA ios iPad_Pro_13-inch_M5 /sk/texty/uvstup/ 2.0: stránka bez animácie inak ako pri ostatných verziách (2592 bodov)
+CHYBA ios iPad_Pro_13-inch_M5 /sk/texty/uvstup/ 2.0: po „prehrať znova“ inak ako text bez animácie (2592 bodov)
+      snímky po „prehrať znova“: 2.0a = bez animácie
 OK    ios iPad_Pro_13-inch_M5 /sk/texty/jestvoje/: lomiek 2 (su), animácia 6450 + 5250 ms, 2.0 oproti 2.0a do 0.0000 px, --lomka-x 2.0 0.0696em,0.0696em
-      snímky po „prehrať znova“: 2.0a = bez animácie; 2.0 = bez animácie
+CHYBA ios iPad_Pro_13-inch_M5 /sk/texty/jestvoje/ 2.0: stránka bez animácie inak ako pri ostatných verziách (2714 bodov)
+CHYBA ios iPad_Pro_13-inch_M5 /sk/texty/jestvoje/ 2.0: po „prehrať znova“ inak ako text bez animácie (2714 bodov)
+      snímky po „prehrať znova“: 2.0a = bez animácie
 OK    ios iPad_Pro_13-inch_M5 /sk/texty/skromunosnost/: lomiek 7 (au..ín?), animácia 19043 + 17843 ms, 2.0 oproti 2.0a do 0.0000 px, --lomka-x 2.0 0.0696em,0.0696em,0.0696em,0.0696em,0.0696em,0.0696em,0.0696em
-      snímky po „prehrať znova“: 2.0a = bez animácie; 2.0 = bez animácie
+CHYBA ios iPad_Pro_13-inch_M5 /sk/texty/skromunosnost/ 2.0: stránka bez animácie inak ako pri ostatných verziách (880 bodov)
+CHYBA ios iPad_Pro_13-inch_M5 /sk/texty/skromunosnost/ 2.0: po „prehrať znova“ inak ako text bez animácie (880 bodov)
+      snímky po „prehrať znova“: 2.0a = bez animácie
 OK    ios iPad_Pro_13-inch_M5 /sk/texty/svedectvo/: lomiek 1 (u), animácia 7868 + 6668 ms, 2.0 oproti 2.0a do 0.0000 px, --lomka-x 2.0 0.0696em
-      snímky po „prehrať znova“: 2.0a = bez animácie; 2.0 = bez animácie
+CHYBA ios iPad_Pro_13-inch_M5 /sk/texty/svedectvo/ 2.0: stránka bez animácie inak ako pri ostatných verziách (2748 bodov)
+CHYBA ios iPad_Pro_13-inch_M5 /sk/texty/svedectvo/ 2.0: po „prehrať znova“ inak ako text bez animácie (2748 bodov)
+      snímky po „prehrať znova“: 2.0a = bez animácie
 OK    ios iPad_Pro_13-inch_M5 /sk/texty/duchovne-skoly/: lomiek 1 (š), animácia 5758 + 4558 ms, 2.0 oproti 2.0a do 0.0000 px, --lomka-x 2.0 0.0696em
-      snímky po „prehrať znova“: 2.0a = bez animácie; 2.0 = bez animácie
+CHYBA ios iPad_Pro_13-inch_M5 /sk/texty/duchovne-skoly/ 2.0: stránka bez animácie inak ako pri ostatných verziách (3175 bodov)
+CHYBA ios iPad_Pro_13-inch_M5 /sk/texty/duchovne-skoly/ 2.0: po „prehrať znova“ inak ako text bez animácie (3175 bodov)
+      snímky po „prehrať znova“: 2.0a = bez animácie
 OK    ios iPad_Pro_13-inch_M5 /sk/texty/: lomiek 4 (Úsuš), animácia 6450 + 5250 ms, 2.0 oproti 2.0a do 0.0000 px, --lomka-x 2.0 0.0696em,0.0696em,0.0696em,0.0696em
-      snímky po „prehrať znova“: 2.0a = bez animácie; 2.0 = bez animácie
+CHYBA ios iPad_Pro_13-inch_M5 /sk/texty/ 2.0: stránka bez animácie inak ako pri ostatných verziách (880 bodov)
+CHYBA ios iPad_Pro_13-inch_M5 /sk/texty/ 2.0: po „prehrať znova“ inak ako text bez animácie (880 bodov)
+      snímky po „prehrať znova“: 2.0a = bez animácie
 OK    ios iPad_Pro_13-inch_M5 /sk/druhy/aforizmy/: lomiek 1 (Ú), animácia 5800 + 4600 ms, 2.0 oproti 2.0a do 0.0000 px, --lomka-x 2.0 0.0696em
-      snímky po „prehrať znova“: 2.0a = bez animácie; 2.0 = bez animácie
+CHYBA ios iPad_Pro_13-inch_M5 /sk/druhy/aforizmy/ 2.0: stránka bez animácie inak ako pri ostatných verziách (879 bodov)
+CHYBA ios iPad_Pro_13-inch_M5 /sk/druhy/aforizmy/ 2.0: po „prehrať znova“ inak ako text bez animácie (879 bodov)
+      snímky po „prehrať znova“: 2.0a = bez animácie
 OK    ios iPad_Pro_13-inch_M5 /sk/druhy/basne/: lomiek 1 (š), animácia 5767 + 4567 ms, 2.0 oproti 2.0a do 0.0000 px, --lomka-x 2.0 0.0696em
-      snímky po „prehrať znova“: 2.0a = bez animácie; 2.0 = bez animácie
+CHYBA ios iPad_Pro_13-inch_M5 /sk/druhy/basne/ 2.0: stránka bez animácie inak ako pri ostatných verziách (880 bodov)
+CHYBA ios iPad_Pro_13-inch_M5 /sk/druhy/basne/ 2.0: po „prehrať znova“ inak ako text bez animácie (880 bodov)
+      snímky po „prehrať znova“: 2.0a = bez animácie
 OK    ios iPad_Pro_13-inch_M5 /sk/druhy/uvahy/: lomiek 2 (su), animácia 6450 + 5250 ms, 2.0 oproti 2.0a do 0.0000 px, --lomka-x 2.0 0.0696em,0.0696em
-      snímky po „prehrať znova“: 2.0a = bez animácie; 2.0 = bez animácie
-ios lomka: chýb 0; chyba Safari so skriptom 2.0a sa prejavila na 0 z 18 stránok
+CHYBA ios iPad_Pro_13-inch_M5 /sk/druhy/uvahy/ 2.0: stránka bez animácie inak ako pri ostatných verziách (2536 bodov)
+CHYBA ios iPad_Pro_13-inch_M5 /sk/druhy/uvahy/ 2.0: po „prehrať znova“ inak ako text bez animácie (2536 bodov)
+      snímky po „prehrať znova“: 2.0a = bez animácie
+ios lomka: chýb 18; chyba Safari so skriptom 2.0a sa prejavila na 0 z 18 stránok
