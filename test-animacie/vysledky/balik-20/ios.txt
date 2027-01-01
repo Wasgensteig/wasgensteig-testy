@@ -1,0 +1,49 @@
+ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPhone 17 Pro
+  Safari: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1, okno [402, 714]
+  iPhone_17_Pro / stary: bez výsledku, otváram znova
+  iPhone_17_Pro /?anim novy: bez výsledku, otváram znova
+  iPhone_17_Pro /sk/?anim novy: bez výsledku, otváram znova
+CHYBA ios iPhone_17_Pro /: nový web bez výsledku
+  ios iPhone_17_Pro /sk/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 0 riadkov ako dnes, animácie 3 (5150 ms)
+ODCHÝLKA ios iPhone_17_Pro /sk/texty/jestvoje/: zalomené inak ako dnes (telefón) – verš 1: 1 → 2
+  ios iPhone_17_Pro /sk/texty/jestvoje/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 1 zmien zlomu, zalomené verše [1], pomer riadkov [0.81], článok v strede +0.00 px, --blok-zlom 18.0327em, stred -1.4 px (1.47: -0.9), animácie 2 (6450 ms)
+ODCHÝLKA ios iPhone_17_Pro /sk/texty/sprostorekost/: zalomené inak ako dnes (telefón) – verš 1: 1 → 2
+  ios iPhone_17_Pro /sk/texty/sprostorekost/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 1 zmien zlomu, zalomené verše [1], pomer riadkov [0.94], článok v strede -0.01 px, --blok-zlom 18.1377em, stred -1.4 px (1.47: -0.9), animácie 1 (5150 ms)
+  ios iPhone_17_Pro /sk/texty/uvstup/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 1 riadkov ako dnes, stred -1.4 px (1.47: -0.9), animácie 2 (5800 ms)
+  ios iPhone_17_Pro /sk/texty/poucenie/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 8 riadkov ako dnes, --b ako modul 2.0 do 0.000 em (8), stred -6.4 px (1.47: -6.3), animácie 2 (17014 ms)
+  ios iPhone_17_Pro /sk/texty/skromunosnost/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 5 riadkov ako dnes, --b ako modul 2.0 do 0.000 em (12), stred -6.3 px (1.47: -6.3), animácie 2 (19043 ms)
+  ios iPhone_17_Pro /sk/texty/zabehnuty-system/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 10 riadkov ako dnes, stred -1.4 px (1.47: -0.9), animácie 2 (21500 ms)
+  ios iPhone_17_Pro /sk/texty/ochrana/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 1 riadkov ako dnes, „sa“ medzi slovami -0.13273/-0.133 em, stred -6.4 px (1.47: -6.3), animácie 2 (8611 ms)
+  ios iPhone_17_Pro /sk/texty/ako-som-obisiel/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 3 riadkov ako dnes, „aj“ medzi slovami -0.13273/-0.133 em, stred -4.3 px (1.47: -3.4), animácie 2 (9650 ms)
+  ios iPhone_17_Pro /sk/texty/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 0 riadkov ako dnes, animácie 16 (6450 ms)
+  ios iPhone_17_Pro /sk/den/2027-01-01/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 4 riadkov ako dnes, animácie 2 (6474 ms)
+  ios iPhone_17_Pro /sk/hresba/argument/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 3 riadkov ako dnes, stred -1.4 px (1.47: -0.9), animácie 1 (5150 ms)
+  ios iPhone_17_Pro /sk/texty/test-vsuvka/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 3 riadkov ako dnes, --b ako modul 2.0 do 0.000 em (3), „mám“ medzi slovami -0.13273/-0.133 em, stred -5.9 px (1.47: -5.4), animácie 2 (8150 ms)
+  ios iPhone_17_Pro /sk/texty/test-zvyraznenie-nadpis-vsuvka/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 3 riadkov ako dnes, --b ako modul 2.0 do 0.000 em (7), „mám“ medzi slovami -0.13273/-0.133 em, stred -5.4 px (1.47: -4.9), animácie 2 (19507 ms)
+  ios iPhone_17_Pro /sk/texty/test-nadpis-medium/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 5 riadkov ako dnes, --b ako modul 2.0 do 0.000 em (3), „mu“ medzi slovami -0.13273/-0.133 em, stred -6.4 px (1.47: -6.3), animácie 2 (11473 ms)
+  ios iPhone_17_Pro ÚVstup 2.0: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 2.0 px
+  ios iPhone_17_Pro ÚVstup 1.47: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 1.33 px
+ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPad Pro 13-inch (M5)
+  Safari: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1, okno [1032, 1290]
+  iPad_Pro_13-inch_M5 / stary: bez výsledku, otváram znova
+  iPad_Pro_13-inch_M5 /?anim novy: bez výsledku, otváram znova
+  iPad_Pro_13-inch_M5 /sk/?anim novy: bez výsledku, otváram znova
+CHYBA ios iPad_Pro_13-inch_M5 /: nový web bez výsledku
+  ios iPad_Pro_13-inch_M5 /sk/: logo 140.05×71 px (1.47: 153.75×71, šírka -8.9 %), 0 riadkov ako dnes, animácie 3 (5150 ms)
+  ios iPad_Pro_13-inch_M5 /sk/texty/jestvoje/: logo 140.05×71 px (1.47: 153.75×71, šírka -8.9 %), 5 riadkov ako dnes, stred -1.6 px (1.47: -0.8), animácie 2 (6450 ms)
+  ios iPad_Pro_13-inch_M5 /sk/texty/sprostorekost/: logo 140.05×71 px (1.47: 153.75×71, šírka -8.9 %), 3 riadkov ako dnes, stred -1.6 px (1.47: -0.8), animácie 1 (5150 ms)
+  ios iPad_Pro_13-inch_M5 /sk/texty/uvstup/: logo 140.05×71 px (1.47: 153.75×71, šírka -8.9 %), 1 riadkov ako dnes, stred -1.6 px (1.47: -0.8), animácie 2 (5800 ms)
+  ios iPad_Pro_13-inch_M5 /sk/texty/poucenie/: logo 140.05×71 px (1.47: 153.75×71, šírka -8.9 %), 8 riadkov ako dnes, --b ako modul 2.0 do 0.000 em (8), stred -6.9 px (1.47: -6.5), animácie 2 (17014 ms)
+  ios iPad_Pro_13-inch_M5 /sk/texty/skromunosnost/: logo 140.05×71 px (1.47: 153.75×71, šírka -8.9 %), 5 riadkov ako dnes, --b ako modul 2.0 do 0.001 em (12), stred -6.8 px (1.47: -6.5), animácie 2 (19043 ms)
+  ios iPad_Pro_13-inch_M5 /sk/texty/zabehnuty-system/: logo 140.05×71 px (1.47: 153.75×71, šírka -8.9 %), 10 riadkov ako dnes, stred -1.6 px (1.47: -0.8), animácie 2 (21500 ms)
+  ios iPad_Pro_13-inch_M5 /sk/texty/ochrana/: logo 140.05×71 px (1.47: 153.75×71, šírka -8.9 %), 1 riadkov ako dnes, „sa“ medzi slovami -0.13281/-0.133 em, stred -6.9 px (1.47: -6.5), animácie 2 (8611 ms)
+  ios iPad_Pro_13-inch_M5 /sk/texty/ako-som-obisiel/: logo 140.05×71 px (1.47: 153.75×71, šírka -8.9 %), 3 riadkov ako dnes, „aj“ medzi slovami -0.13281/-0.133 em, stred -4.4 px (1.47: -3.3), animácie 2 (9650 ms)
+  ios iPad_Pro_13-inch_M5 /sk/texty/: logo 140.05×71 px (1.47: 153.75×71, šírka -8.9 %), 0 riadkov ako dnes, animácie 16 (6450 ms)
+  ios iPad_Pro_13-inch_M5 /sk/den/2027-01-01/: logo 140.05×71 px (1.47: 153.75×71, šírka -8.9 %), 4 riadkov ako dnes, animácie 2 (6474 ms)
+  ios iPad_Pro_13-inch_M5 /sk/hresba/argument/: logo 140.05×71 px (1.47: 153.75×71, šírka -8.9 %), 3 riadkov ako dnes, stred -1.6 px (1.47: -0.8), animácie 1 (5150 ms)
+  ios iPad_Pro_13-inch_M5 /sk/texty/test-vsuvka/: logo 140.05×71 px (1.47: 153.75×71, šírka -8.9 %), 3 riadkov ako dnes, --b ako modul 2.0 do 0.000 em (3), „mám“ medzi slovami -0.13281/-0.133 em, stred -6.3 px (1.47: -5.6), animácie 2 (8150 ms)
+  ios iPad_Pro_13-inch_M5 /sk/texty/test-zvyraznenie-nadpis-vsuvka/: logo 140.05×71 px (1.47: 153.75×71, šírka -8.9 %), 3 riadkov ako dnes, --b ako modul 2.0 do 0.000 em (7), „mám“ medzi slovami -0.13281/-0.133 em, stred -5.8 px (1.47: -5.1), animácie 2 (19507 ms)
+  ios iPad_Pro_13-inch_M5 /sk/texty/test-nadpis-medium/: logo 140.05×71 px (1.47: 153.75×71, šírka -8.9 %), 5 riadkov ako dnes, --b ako modul 2.0 do 0.000 em (3), „mu“ medzi slovami -0.13281/-0.133 em, stred -6.9 px (1.47: -6.5), animácie 2 (11473 ms)
+CHYBA ios iPad_Pro_13-inch_M5 ÚVstup 2.0: prekryv „V“ a lomky 90 bodov, najmenšia vzdialenosť 0.0 px
+  ios iPad_Pro_13-inch_M5 ÚVstup 1.47: prekryv „V“ a lomky 135 bodov, najmenšia vzdialenosť 0.0 px
+ios 2.0: chýb 3
