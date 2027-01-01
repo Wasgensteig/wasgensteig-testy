@@ -7,10 +7,12 @@
 set -euo pipefail
 D="$(cd "$(dirname "$0")" && pwd)"
 T="$(mktemp -d)"
+# macOS nemá sha256sum, má shasum -a 256 (rovnaký zápis odtlačkov)
+if command -v sha256sum >/dev/null; then SUM=(sha256sum); else SUM=(shasum -a 256); fi
 for f in $(awk '{print $2}' "$D/pisma.sha256"); do
   ok=0
   for u in "https://michaelhock.net/skuska-pisma/$f" "https://michaelhock.net/assets/fonts/$f" "https://michaelhock.net/assets/css/$f"; do
-    if curl -fsSL --retry 3 -o "$T/$f" "$u" && (cd "$T" && grep " $f\$" "$D/pisma.sha256" | sha256sum -c --status); then ok=1; break; fi
+    if curl -fsSL --retry 3 -o "$T/$f" "$u" && (cd "$T" && grep " $f\$" "$D/pisma.sha256" | "${SUM[@]}" -c --status); then ok=1; break; fi
   done
   [ $ok = 1 ] || { echo "Písmo $f sa nepodarilo stiahnuť alebo nesedí odtlačok."; exit 1; }
 done
