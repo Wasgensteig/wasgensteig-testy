@@ -1,0 +1,27 @@
+Balík Grafiky 2.0 (1. 1. 2027): písmo Orol 21 1.001 namiesto EB Garamond – text Regular, opravy Italic, názov Medium,
+opravy v názve Medium Italic; Wasgensteig Diakritika 2.0 a Logo 2.0 z Orla 21; ikony MH a Ty z Orla 21. Web: 18,6 px
+s riadkovaním 1,6667 (31 px), od 48 em 22 px; druh kapitálkami Orla 21 (small-caps, 0,932 em); vyvážený zlom verša
+(text-wrap: balance) a článok so zalomeným veršom v strede (blokZlom v animacia.js).
+
+Písmo: Orol 21, Diakritika 2.0 a Logo 2.0 majú všetky práva vyhradené (Michael Hock). Do tohto verejného repozitára
+nepatria (Michael 1. 1. 2027): pisma.sh ich pri každom behu stiahne z michaelhock.net (najprv dočasný /skuska-pisma/, po
+nasadení /assets/fonts/ a /assets/css/), overí odtlačky (pisma.sha256) a dá do test/. .gitignore ich nepustí do
+repozitára a PDF z tlače (obsahujú časti písma) sa neukladajú – tlač sa vyhodnotí a PDF sa zmaže.
+
+test/   = web 2.0 pred nasadením (vetva grafika-2.0), bez písma 2.0, bez /skuska-pisma/, api/ a právnych stránok;
+          skúšobné stránky test-* zo starej kópie (kopia.py: rovnaké HTML, nové ?v= a načítanie písma vopred).
+starý   = ../podoba-textu/test (web 1.47, EB Garamond).
+merania.js   meranie v stránke (písmo, druh, zlomy názvov a veršov, článok a stĺpec, --b vsuviek, vsuvka medzi slovami,
+             stred textu, logo); ?anim aj s animáciou opráv, ?skry=v / ?skry=l len názov so vsuvkami / s lomkami.
+spolocne20.py vyhodnotenie: konzola bez chýb, Orol 21 a logo načítané, druh small-caps 0,932 em; na počítači (22 px,
+             okno aspoň 48 em; aj iPad na výšku) rovnaké zlomy názvov a veršov ako dnes (skúšobné stránky len ODCHÝLKA),
+             na telefóne len informácia; zalomený verš v strede stĺpca (do 1 px) a pomer dĺžky riadkov; --b ako modul
+             príspevkov 2.0 (MODUL_B, Chromium, vstupy balíka t03, t26, t16 = č. 32, t34, 19) do 0,005 em; „sa“ medzi
+             slovami −0,133 em z každej strany; stred samotného textu ako podoba-textu/vzor.py; logo: kapitálky (vrch
+             a základná línia každého riadku) do 1 px ako dnes; ÚVstup: žiadny bod „V“ na lomke; tlač: rovnaký počet
+             listov a text najviac o 24 pt nižšie ako dnes.
+pw20.py      Playwright: chromium, firefox, webkit (aj iPhone 15); okná 390 × 844 a 1366 × 1024; tlač Chromium a Firefox.
+safari20.py  Safari na Macu (safari20.swift, WKWebView) a tlač (../tlac-safari.swift).
+ios20.py     iPhone a iPad v simulátore (skutočné Safari, jedna karta, ?riadene).
+Lomka so skriptom 2.0: ../balik-146 s LOMKA_VERZIE=2.0a,2.0 (dve kópie skriptu 2.0; 1.33 s Orlom 21 porovnať nedá).
+Výsledky: ../vysledky/balik-20 (chromium.txt, firefox.txt, webkit.txt, safari-mac.txt, ios.txt, lomka/).

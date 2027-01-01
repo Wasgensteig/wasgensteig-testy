@@ -11,3 +11,14 @@ __pycache__/
 *legal-notice*
 *privacy*
 *ochrana-udajov*
+
+# Písmo balíka Grafiky 2.0 (Orol 21, Wasgensteig Diakritika 2.0, Wasgensteig Logo 2.0): všetky práva vyhradené, do verejného repozitára nepatrí
+# (Michael Hock, 1. 1. 2027). Testy si ho sťahujú pri behu (test-animacie/balik-20/pisma.sh). PDF z tlače obsahujú časti
+# písma, preto sa pri 2.0 neukladajú.
+**/Orol21-*
+**/Orol21*.woff2
+**/Orol21*.ttf
+test-animacie/balik-20/**/wasgensteig-diakritika-*.woff2
+test-animacie/balik-20/**/wasgensteig-logo.woff2
+test-animacie/balik-146/**/wasgensteig-diakritika-*.woff2
+test-animacie/vysledky/balik-20/**/*.pdf

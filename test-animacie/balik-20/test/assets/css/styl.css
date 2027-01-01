@@ -1,0 +1,1455 @@
+/* =========================================================
+   WASGENSTEIG – vzhľad webu
+   Písmo: Orol 21 1.000, © 2026 Michael Hock, všetky práva vyhradené (pozri fonts/LICENCIA-orol-21.txt)
+   Farby: čierna na bielom podklade (dokument „Wasgensteig – identita“)
+   Texty v reze Regular; nadpisy a zvýraznenie kurzívou; názov nad textom v reze Medium
+   a opravy (vsuvka, náhrada, dopísaný text) kurzívou (Grafika 1.45, variant B4, Michael 19. 12. 2026).
+   Postup: najprv mobil, na konci úpravy pre širšie obrazovky
+   ========================================================= */
+
+
+/* ---------- Písmo ---------- */
+/* Orol 21 1.000 (Grafika 2.0, 31. 12. 2026): Regular a Italic sú základ, Medium (500) a Medium Italic pre názov nad
+   textom a opravy v ňom (B4), Semibold a Bold (600, 700) pre hrubé písmo. Prehliadač stiahne len rezy, ktoré stránka
+   použije. Druh textu kapitálkami Orla 21 (smcp), samostatné písmo kapitálok už netreba. */
+
+@font-face {
+  font-family: "Orol 21";
+  src: url("../fonts/Orol21-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Orol 21";
+  src: url("../fonts/Orol21-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Orol 21";
+  src: url("../fonts/Orol21-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Orol 21";
+  src: url("../fonts/Orol21-MediumItalic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Orol 21";
+  src: url("../fonts/Orol21-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Orol 21";
+  src: url("../fonts/Orol21-SemiboldItalic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Orol 21";
+  src: url("../fonts/Orol21-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Orol 21";
+  src: url("../fonts/Orol21-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+/* ---------- Základné hodnoty ---------- */
+
+:root {
+  --text: #000000;        /* čierna */
+  --podklad: #ffffff;     /* biela */
+  --sirka-textu: 33rem;   /* šírka stĺpca s textom */
+  --okraj: 1.25rem;       /* bočný okraj na mobile */
+  /* Výška záhlavia (logo, menu, čiara; Grafika 1.39): vrch kapitálok 1. riadku loga + 1,178 × písmo loga
+     (po základnú líniu 2. riadku) + odstup pod logom + 0,1455 × písmo menu (dĺžnik pod líniou menu) + 1 px čiary.
+     Vrch kapitálok ostáva, kde bol pri logu v jednom riadku: 44,5 px na mobile, 58,5 px od 768 px, 72,5 px od 1200 px. */
+  --vrch-loga: 2.78125rem;
+  --odstup-loga: 0.5rem;
+  --hlavicka: calc(var(--vrch-loga) + 1.178 * var(--logo-pismo) * 650 / 453 + var(--odstup-loga) + 0.165 * var(--pismo-menu) + 1px);
+
+  /* Farby v textoch (palimpsesty) podľa dokumentu „Wasgensteig – identita“.
+     Len funkčne: farebný text a svetlý podklad, nikdy veľké plochy.
+     Kontrast na bielom: červená 6,5 : 1, zelená 5,8 : 1, modrá 6,7 : 1. */
+  --cervena: #A73923;     /* rumelka */
+  --zelena: #1E7359;      /* medenka */
+  --modra: #3A5AA1;       /* lazurit */
+
+  /* Svetlé podklady na zvýraznenie (ako zvýrazňovač) */
+  --cervena-svetla: #F3E3E0;
+  --zelena-svetla: #E0EBE8;
+  --modra-svetla: #E3E8F2;
+  --seda-svetla: #DBDBDB;   /* zvýraznenie bez farby: čierna na 14 % (Grafika, balík 1.30; do 30. 11. 2026 #e2e2e2) */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--podklad);
+  color: var(--text);
+  font-family: "Orol 21", Georgia, "Times New Roman", serif;
+  font-synthesis: none;   /* prehliadač nevyrába falošné rezy */
+  font-kerning: normal;
+  font-size: 1.1625rem;   /* 18,6 px (Orol 21, Michael 31. 12. 2026) */
+  line-height: 1.6667;    /* 31 px pri 18,6 px (Michael 31. 12. 2026) */
+  text-rendering: optimizeLegibility;
+
+  /* Stránka je vždy aspoň taká vysoká ako okno,
+     aby pätička pri krátkom obsahu stála na spodku. */
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+/* Odkaz „Preskočiť na obsah“ – objaví sa len pri ovládaní klávesnicou */
+.preskocit {
+  position: absolute;
+  left: -100vw;
+  top: 0;
+}
+
+.preskocit:focus {
+  left: var(--okraj);
+  top: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--podklad);
+}
+
+/* Text len pre čítačky obrazovky (na obrazovke ho nevidno) */
+.skryte {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* ---------- Rozloženie ---------- */
+
+.hlavicka,
+main,
+.paticka {
+  width: 100%;
+  max-width: calc(var(--sirka-textu) + 2 * var(--okraj));
+  margin-inline: auto;
+  padding-inline: var(--okraj);
+}
+
+.menu ul,
+.paticka ul,
+.vyber-jazyka {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+
+/* ---------- Hlavička (záhlavie ako v knihe) ---------- */
+
+/* Logo tvorby „poetické texty“ vľavo, menu vpravo, pod nimi tenká čiara (výber jazyka je od
+   5. 12. 2026 v pätičke). Záhlavie je na každej stránke rovnaké; obsah začína pod čiarou. */
+.hlavicka {
+  min-height: var(--hlavicka);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;   /* riadok s čiarou stojí na spodku záhlavia */
+}
+
+.hlavicka-riadok {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: last baseline;   /* spodný riadok loga (TEXTY) na základnej línii menu (Grafika 1.39) */
+  gap: 0.5rem 1.25rem;
+  padding-bottom: var(--odstup-loga);
+  border-bottom: 1px solid var(--text);
+}
+
+/* Logo tvorby „poetické texty“ v podobe C2 (Grafika 1.38, 5. 12. 2026; súbor poeticke-texty-logo.svg):
+   trieda logo-tvorby z wasgensteig-vsuvka.css 1.39 – písmo Wasgensteig Logo (od 2.0 kapitálky Orla 21 Medium, do 1.47
+   EB Garamond; prestrkanie 0,06 em), čierne, „po“ a „tex“ prečiarknuté rumelkou 0,079 em stredom písmen (do 1.47 0,075).
+   Vysádzané písmom kvôli animácii škrtov. Prestrkanie ani kapitálky sa tu nenastavujú (má ich písmo).
+   --logo-pismo je doterajšia veľkosť (ako predtým heslo pod čiarou, variant B, 21. 11. 2026): na mobile
+   20,6 px, od 768 px 23,8 px, od 1200 px 29,8 px. Kapitálky majú byť vysoké ako verzálky, preto je písmo
+   loga 650/453-násobkom: 29,5 px, 34,2 px, 42,7 px.
+   Od 6. 12. 2026 (Grafika 1.39) je logo v dvoch riadkoch („poetické“ / „texty“, zarovnané vľavo) s riadkovaním
+   0,725 em (1,6 × výška kapitálok); spodný riadok stojí na základnej línii menu, „Obsah“ je posunutý do výšky
+   stredu loga (pravidlo .menu nižšie). Posun loga hore (top) pri jednom riadku odpadol.
+   Od balíka 1.40 je riadkovanie zaokrúhlené na celé body (21 / 25 / 31 px, na vstupnej stránke 30 px): Safari
+   inak riadkovanie zaokrúhľuje nadol samo a riadky boli až o 1 px bližšie ako v Chromiu a Firefoxe. Riadok
+   s .725 je len pre prehliadače bez round(). */
+:root {
+  --logo-pismo: calc(9.5rem * 0.135323);
+  --pismo-menu: 1.1625rem;   /* písmo menu = písmo stránky (body) */
+}
+
+.logo {
+  display: block;
+  margin: 0 auto 0 0;   /* odsunie menu a výber jazyka doprava */
+  font-size: calc(var(--logo-pismo) * 650 / 453);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 0.725;
+  line-height: round(.725em, 1px);   /* em = písmo loga (Grafika 1.40) */
+  white-space: nowrap;
+  color: var(--text);
+  text-decoration: none;
+}
+
+a.logo:hover {
+  text-decoration: none;
+}
+
+/* Hlavné menu. Riadok menu stojí na základnej línii 2. riadku loga (align-items: last baseline) a posunie sa
+   tak, aby stred písmena O bol vo výške stredu loga, v strede medzi vrchom kapitálok 1. riadku a základnou
+   líniou 2. riadku: 0,589 em loga nad ňou, polovica výšky verzálok menu je 0,325 em (Grafika 1.39). */
+.menu {
+  line-height: 1;
+  position: relative;
+  top: calc(-0.589 * var(--logo-pismo) * 650 / 453 + 0.345 * var(--pismo-menu));
+}
+
+.menu ul {
+  gap: 0.25em 1.25em;
+}
+
+.menu a {
+  text-decoration: none;
+}
+
+/* Podčiarknutie len pri prejdení myšou (nie ako označenie aktuálnej stránky) */
+.menu a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+/* ---------- Hlavná časť stránky ---------- */
+
+main {
+  flex: 1 0 auto;         /* obsah zaberie voľné miesto, pätička ide dole */
+  padding-top: 3rem;
+  padding-bottom: 5rem;
+}
+
+/* Nadpisy kurzívou v reze Regular (dokument „identita“) */
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.25;
+}
+
+/* Zvýraznenie v nadpise sa sádza opačným rezom ako nadpis
+   (dokument „identita“): v kurzívnom nadpise teda obyčajným rezom.
+   V obsahu je názov obyčajným rezom, zvýraznenie ostáva kurzívou. */
+h1 em,
+h2 em,
+h3 em {
+  font-style: normal;
+}
+
+h1 {
+  font-size: 1.25em;
+  margin: 0 0 1.5rem;
+  letter-spacing: -0.018em;   /* Orol 21: tesnejšie medzery v nadpisoch (Michael 31. 12. 2026) */
+}
+
+h2 {
+  font-size: 1.1em;
+  margin: 2.5rem 0 1rem;
+  letter-spacing: -0.010em;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+/* Bežné zvýraznenie je kurzíva (*slovo*). Hrubé písmo (**slovo**)
+   je autorský prostriedok v texte, nie bežné zvýraznenie. */
+strong,
+b {
+  font-weight: 600;
+}
+
+/* ---------- Značky v textoch (nastroje/znacky.js) ---------- */
+
+/* Farba písma: [červená: …] [modrá: …] [zelená: …]
+   Farebný text v riadku je oprava (dopísaný text); kurzívu mu dáva
+   wasgensteig-vsuvka.css (od 1.40, predtým obyčajný rez), aj v nadpise a s kurzívou vo vnútri. */
+.farba-cervena { color: var(--cervena); }
+.farba-modra   { color: var(--modra); }
+.farba-zelena  { color: var(--zelena); }
+
+/* Podčiarknuté: [podčiarknuté: …]
+   Čiara v pozadí prvku (od 22. 11. 2026; predtým text-decoration na tom istom mieste): tú istú čiaru
+   odkrýva animácia opráv bez písmen a všetky prehliadače ju kreslia rovnako. Horný okraj 0,15 em pod
+   základnou líniou (Orol 21: základná línia 0,96 em pod vrchom prvku; EB Garamond 1,007 em), hrúbka 1 px; čiara ide aj
+   cez dolné ťahy a medzery, ako perom (rovnako v príspevkoch), pri zalomení pokračuje na ďalšom riadku
+   a tlačí sa aj bez tlače pozadí. Vo vsuvke kreslí podčiarknutie wasgensteig-vsuvka.css (Grafika). */
+:where(.podciarknute) { --farba-podciarknutia: currentColor; }   /* nulová váha: farbu prebije znacka-… */
+.podciarknute:not(ins.vsuvka *) {
+  background-image: linear-gradient(var(--farba-podciarknutia), var(--farba-podciarknutia));
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: 0 calc(0.96em + 0.15em);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Prečiarknuté: [prečiarknuté: …], ~~…~~
+   Čiara ide stredom malých písmen (Orol 21 od Grafiky 2.0: stred 0,26 em nad
+   základnou líniou, do 1.47 pri EB Garamond 0,215; hrúbka 0,05 výšky písma),
+   rovnako ako v príspevkoch (projekt Grafika).
+   Prehliadač by ju inak kreslil vyššie, takmer na horný okraj malých písmen.
+   Výška čiary sa meria od horného okraja riadku písma. Ten prehliadače
+   počítajú rôzne, preto sú tu dve hodnoty (pozri nižšie).
+   Každé prečiarknutie je oprava, preto je čiara predvolene v rumelke
+   (dokument „identita“, 19. 11. 2026; wasgensteig-vsuvka.css 1.11).
+   Inú farbu dáva [prečiarknuté zelenou/modrou: …], čiernu len výnimočne
+   [prečiarknuté čiernou: …] (trieda znacka-cierna).
+   Od 21. 11. 2026 ide čiara cez písmená (ťah pera korektora) a kreslí ju
+   wasgensteig-vsuvka.css (Grafika, od 1.13) pre všetky prečiarknutia; vlastné
+   pravidlo čiary tu už nie je, web nastavuje len farbu čiary. Výšku čiary
+   určuje CSS Grafiky; od 1.36 ju skript Grafiky (1.26) zmeria v každom
+   prehliadači (od 2.0 stred 0,26 em nad základnou líniou, bez skriptu 0,675 em).
+   Vlastné pravidlo pre --vyska-ciary web nemá. */
+.preciarknute,
+s,
+del {
+  --farba-ciary: var(--cervena);
+}
+
+/* Zvýraznené ako zvýrazňovačom: [zvýraznené: …]
+   Tvar podkladu (výška 1,365 em, presah 0,1 em, ktorý nezaberá miesto, zlom riadku bez presahu,
+   mix-blend-mode: multiply; aj vo vsuvke a v texte náhrady) dáva od 30. 11. 2026 wasgensteig-vsuvka.css
+   1.32 (Grafika, balík 1.30), rovnako ako v príspevku; vlastný padding, margin, border-radius,
+   box-decoration-break ani display tu preto nie sú. Web určuje len farbu podkladu (rovnaké farby ako balík). */
+.zvyraznene {
+  background-color: var(--seda-svetla);
+}
+
+/* Zakrúžkované: [zakrúžkované: …]
+   Krúžok (elipsu okolo písmen slova, aj jej farbu podľa znacka-…) kreslí od 22. 11. 2026
+   wasgensteig-vsuvka.css 1.24 (Grafika) cez .zakruzkovane::before, stred nastaví wasgensteig-vsuvka.js
+   1.15 (--kr-stred); vlastné pravidlo s rámikom tu už nie je. Slovo v krúžku sa nezalamuje. */
+
+/* Farba čiary a zvýraznenia: [podčiarknuté červenou: …] atď. */
+.podciarknute.znacka-cervena { --farba-podciarknutia: var(--cervena); }
+.preciarknute.znacka-cervena  { --farba-ciary: var(--cervena); }
+.zvyraznene.znacka-cervena   { background-color: var(--cervena-svetla); }
+
+.podciarknute.znacka-modra   { --farba-podciarknutia: var(--modra); }
+.preciarknute.znacka-modra    { --farba-ciary: var(--modra); }
+.zvyraznene.znacka-modra     { background-color: var(--modra-svetla); }
+
+.podciarknute.znacka-zelena  { --farba-podciarknutia: var(--zelena); }
+.preciarknute.znacka-zelena   { --farba-ciary: var(--zelena); }
+.preciarknute.znacka-cierna,
+s.znacka-cierna,
+del.znacka-cierna             { --farba-ciary: #000000; }   /* výnimka: čierna čiara */
+.zvyraznene.znacka-zelena    { background-color: var(--zelena-svetla); }
+
+/* Symboly: [háčik] [krížik] [políčko] [políčko s háčikom] */
+.symbol {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  vertical-align: -0.05em;
+  overflow: visible;
+}
+
+
+/* ---------- Text (báseň, báseň v próze, lyrická próza, aforizmus, epigram, palimpsest, príslovie, oživená fráza, úvaha) ---------- */
+
+/* Strana s textom (Grafika 9. 12. 2026, variant 2, vybral Michael): na okrajoch strany je rám – logo, druh, menu,
+   šípky –, na stredovej osi text – názov, verše, číslo (ako v starých zbierkach a časopisoch). Názov má rovnakú
+   veľkosť ako text, ako v príspevkoch podľa dokumentu „identita“. Verše a odseky sa nemenia (doľava, prózy do bloku). */
+.text-hlavicka {
+  margin-bottom: 1.5em;
+}
+
+/* Druh textu vľavo hore pod čiarou záhlavia, mimo článku (v main pred ním; na stránke dňa medzi dátumom a textom),
+   na každej stránke textu na tom istom mieste; pod ním medzera (od 48 em 3rem). Odkaz na stránku druhu.
+   Kapitálky Orla 21 (Grafika 2.0; do 1.47 písmo Wasgensteig Kapitalky 0,9 em): pri 0,932 em sú vysoké ako malé písmená textu. */
+p.druh {
+  margin: 0 0 2.5rem;
+  font-family: "Orol 21", Georgia, serif;
+  font-variant-caps: small-caps;   /* kapitálky Orla 21 (smcp) */
+  letter-spacing: 0.025em;          /* prestrkanie kapitálok */
+  font-size: 0.932em;               /* kapitálky vysoké ako malé písmená textu (0,518 × 0,932 = 0,483) */
+  text-align: left;
+}
+
+/* Text bez druhu: názov nestojí nalepený na čiare (padding, nie okraj názvu: tlačidlo „prehrať znova“
+   si berie polohu z miesta pred názvom) */
+main > article.text:first-child .text-hlavicka {
+  padding-top: 2.5rem;
+}
+
+.text h1 {
+  font-size: 1em;
+  margin: 0;
+  text-align: center;     /* názov v strede nad textom (Grafika 9. 12. 2026) */
+  /* Názov nad textom (stránka textu, stránka dňa, Hrešba) v reze Medium obyčajným rezom, rovnako veľký ako text;
+     opravy v ňom (vsuvka, náhrada, dopísaný text) Medium Italic – kurzívu im dáva wasgensteig-vsuvka.css 1.40
+     (--rez-opravy predvolene italic), hrúbku --vaha-opravy (Grafika 1.45, variant B4, Michael 19. 12. 2026;
+     predtým názov kurzívou v reze Regular). Názvy v obsahu a na stránkach druhov ostávajú Regular. */
+  font-style: normal;
+  font-weight: 500;
+  --vaha-opravy: 500;
+}
+
+/* Zvýraznenie v názve opačným rezom ako názov, teda kurzívou (Medium Italic) */
+.text h1 em {
+  font-style: italic;
+}
+
+/* Animovaný text: názov sa zalomí skôr, než by zasiahol do plochy tlačidla „prehrať znova“ na pravom okraji
+   stĺpca – najviac stĺpec bez 2 × 2,75 rem, v strede (Grafika 9. 12. 2026). Šírku článku to nemení: dnes je
+   najmenšia medzera medzi koncom názvu a šípkou 65 px (okno 360 px, Cap záhradníkom). */
+[data-animacia] .text-hlavicka h1 {
+  max-width: calc(min(100vw - 2 * var(--okraj), var(--sirka-textu)) - 5.5rem);
+  margin-inline: auto;
+}
+
+/* Text bez názvu (bezNazvu: true): miesto jednoriadkového názvu ostane prázdne,
+   text začína tam, kde by začal pod názvom. Názov je len pre čítačku obrazovky. */
+.text h1.bez-nazvu {
+  min-height: 1.25em;     /* jeden riadok nadpisu (line-height 1.25) */
+}
+
+/* Próza (odsek v jednom riadku v súbore: úvaha, báseň v próze, lyrická próza, aforizmus, oživená fráza)
+   je zarovnaná do bloku. Slová sa automaticky nedelia – prehliadače
+   delia slovenské slová často chybne (napr. „pret-várky“). Ak treba
+   dlhé slovo rozdeliť, dá sa to v texte ručne znakom &shy;
+   (napr. pre&shy;tvár&shy;ky) – prehliadač ho rozdelí len tam a len vtedy,
+   keď sa nezmestí do riadku.
+   Verše (odsek s viacerými riadkami) sú vždy zarovnané doľava –
+   v básni, epigrame, palimpseste aj vo veršovanom aforizme. */
+.text-telo p:not(.strofa) {
+  text-align: justify;
+  text-wrap: pretty;      /* vyhnúť sa jednému slovu na poslednom riadku */
+}
+
+/* Strofa; prázdny riadok v súbore = medzera medzi strofami */
+.strofa {
+  margin: 0 0 1.4em;
+}
+
+/* Jednoriadkový odsek v básni (napr. samostatná otázka medzi strofami)
+   má pod sebou rovnakú medzeru ako strofa. */
+.text-telo:has(.strofa) > p:not(.strofa) {
+  margin-bottom: 1.4em;
+}
+
+.text-telo > :last-child,
+.text-telo:has(.strofa) > p:last-child {   /* aj jednoriadkový odsek na konci básne (9. 12. 2026: Svedectvo,
+                                               Kto má čas čítať? mali pod textom o 1,4 em viac) */
+  margin-bottom: 0;
+}
+
+/* Poznámka pod čiarou [poznámka: …] (nastroje/poznamky.js): za slovom malá hviezdička,
+   pod textom krátka čiara a poznámka drobným písmom – ako v knihe. Hviezdička nemení
+   riadkovanie (line-height: 0) a je odkazom na poznámku. */
+.poznamka-znacka {
+  font-size: 0.7em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+.poznamka-znacka a {
+  color: inherit;
+  text-decoration: none;
+  margin-left: 0.05em;
+}
+
+.poznamky {
+  margin-top: 2.5em;
+  font-size: 0.8em;
+}
+
+.poznamky::before {
+  content: "";
+  display: block;
+  width: 2.5em;
+  border-top: 1px solid currentColor;
+  margin-bottom: 0.9em;
+}
+
+.poznamky p {
+  margin: 0 0 0.4em;
+  text-align: left;
+}
+
+.poznamka-hviezdicka {
+  margin-right: 0.2em;
+}
+
+/* Text na stred (Michael 6. 12. 2026; na webe aj v aplikácii, rovnako v príspevkoch): text stojí ako celok
+   v strede stĺpca, jeho šírku určuje najdlhší riadok (verš alebo názov). Verše, druh aj názov sú v ňom
+   zarovnané doľava pod sebou, písmo sa nemení. Próza s dlhšími odsekmi zaberá celú šírku ako doteraz.
+   Poznámky pod čiarou šírku neurčujú (contain). Pri animácii opráv sa šírka nemení (zmerané 6. 12. 2026).
+   Sadzba v priestore (Grafika 1.41, ako príspevok): odsadenie a schod sú súčasťou riadku (šírku určí CSS).
+   Text s okrajom [okraj: …] zaberá celé pole 18,684 em (710 / 38) a okraj lícuje s jeho pravým okrajom;
+   +0,1 px, aby ho skript Grafiky nemeral ako užší (inak by skracoval odstup okraja). Text so stĺpcami
+   bez okraja: skript Grafiky meria dostupnú šírku podľa šírky veršov, preto článok najprv zaberie celý
+   stĺpec a šírku bloku (--blok-sirka, trieda blok-sadzby) zapíše až animacia.js po rozložení stĺpcov.
+   Na užšej obrazovke je článok cez celú šírku a platí doterajšie pravidlo (variant C). */
+article.text:not(:has(.stlpec, .okraj)) {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+article.text:has(.okraj) {
+  width: min(100%, calc(710em / 38 + 0.1px));
+  margin-inline: auto;
+}
+
+article.text.blok-sadzby {
+  width: min(100%, var(--blok-sirka));
+  margin-inline: auto;
+}
+
+/* Vyvážený zlom verša (Michael 1. 1. 2027, Grafika 2.0): zalomený verš sa rozdelí na podobne dlhé riadky,
+   nie dlhý riadok a jedno slovo. Článok so zalomeným veršom je potom široký ako jeho najdlhší vysádzaný riadok
+   (--blok-zlom, trieda blok-zlom – zapíše animacia.js), aby text stál v strede stĺpca ako nezalomený. */
+article.text .vers {
+  text-wrap: balance;
+}
+
+article.text.blok-zlom {
+  width: min(100%, var(--blok-zlom));
+  margin-inline: auto;
+}
+
+article.text .poznamky {
+  contain: inline-size;
+}
+
+/* Každý verš je samostatný riadok. Ak sa na úzkej obrazovke
+   nezmestí, pokračovanie začne na začiatku nového riadku (bez odsadenia). */
+.vers {
+  display: block;
+}
+
+/* Sadzba v priestore (od 29. 11. 2026; nastroje/sadzba.js, wasgensteig-vsuvka.css 1.29+ a .js 1.21+):
+   odsadenie, [schod], [stĺpec] a [okraj: …] kreslí balík Grafiky (pole 18,684 em ako príspevok).
+   Na užšej obrazovke (skript 1.21, variant C, rozhodol Michael 29. 11. 2026): pole je široké ako text,
+   okraj stojí pri jeho pravom okraji, odstup pred okrajom sa skráti najviac na 0,5 em a až potom skript
+   zapíše na článok mierku písma --sadzba-mierka (len o toľko, koľko chýba; pri okraji najmenej 0,85).
+   Písmo zmenší toto pravidlo; šírka .text-telo nezávisí od jeho písma (je to šírka článku).
+   Bez mierky je písmo rovnaké ako doteraz (1em). Pri tlači skript počíta s plným písmom.
+   Skript 1.22 (30. 11. 2026) po zmenšení text zmeria znova a mierku prípadne doladí (sadzbaInfo: doladenie). */
+.text-telo {
+  font-size: calc(var(--sadzba-mierka, 1) * 1em);
+}
+
+/* Listovanie pod textom: ← 27 →
+   Šípky vedú na predchádzajúci a nasledujúci text, číslo do obsahu.
+   Stojí vždy dole na strane, ako číslo strany v knihe.
+   Strana s textom (Grafika 8. 12. 2026, návrh „Výber“): zaberá celú prvú obrazovku pod záhlavím,
+   listovanie stojí na jej spodku a pätička začína až pod ňou (vidno ju po posunutí).
+   Krátky text stojí v strede medzi čiarou záhlavia a listovaním; dlhý začína hore ako doteraz.
+   svh = výška okna s ukázanými lištami prehliadača (Safari na iPhone), staršie prehliadače vezmú vh.
+   Len stránky s listovaním (texty); úvod, obsah, Autor a stránka dňa sa nemenia. */
+main:has(.listovanie) {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--hlavicka));
+  min-height: calc(100svh - var(--hlavicka));
+  padding-top: 1rem;
+  padding-bottom: 2.5rem;
+}
+
+main:has(.listovanie) > .text {
+  margin-block: auto;
+}
+
+/* Krátky text v strede (Michael 11. 12. 2026: text bol na iPade aj na telefóne priveľmi nízko; od 12. 12. 2026 Michael:
+   na stred sa ráta len samotný text, názov stojí nad ním – názov aj text sú tak o necelý riadok vyššie a texty so skrytým
+   názvom stoja rovnako ako ostatné). Samotný text stojí v strede medzi čiarou záhlavia a číslom pod ním. Nad textom je
+   odstup strany, riadok druhu, medzera pod druhom a hlavička článku (názov a 1,5 em pod ním; pri skrytom názve jeho prázdne
+   miesto), pod textom len horný okraj listovania (4 rem); s rovnakými okrajmi (margin auto) by text stál o polovicu rozdielu
+   nižšie. Vložka ::after medzi textom a listovaním (listovanie má order 1) preto najprv zoberie z voľného miesta tento rozdiel
+   (max-height) a zvyšok si rovnako rozdelia okraje textu; pri malom voľnom mieste text začne hore, dlhý text sa nemení
+   (voľné miesto 0). Výšku hlavičky (od vrchu názvu po začiatok textu) zapíše animacia.js do --vyska-hlavicky, aj keď
+   sa názov zalomí; bez skriptu sa ráta s jednoriadkovým názvom (riadok 1,25 em + 1,5 em pod hlavičkou).
+   Riadok druhu: 0,932 em × riadkovanie 1,6667 (Grafika 2.0; do 1.47 0,9 em × 1,55). Len na obrazovke, tlač bez zmeny. */
+@media screen {
+  main:has(.listovanie)::after {
+    content: "";
+    flex: 1 1 0;
+    max-height: calc(1rem + 0.932em * 1.6667 + 2.5rem - 4rem + var(--vyska-hlavicky, 2.75em));
+  }
+  main:has(.listovanie) > .listovanie { order: 1; }
+}
+@media screen and (min-width: 48em) {
+  main:has(.listovanie)::after {
+    max-height: calc(1.25rem + 0.932em * 1.6667 + 3rem - 4rem + var(--vyska-hlavicky, 2.75em));
+  }
+}
+
+/* Telefón (dotyk a úzke okno; Grafika 9. 12. 2026): Safari na iPhone (iOS 26) kreslí stránku až po spodok displeja
+   pod plávajúcou lištou, asi 100 bodov pod 100svh (lvh − svh je len 40 px). Na stránke textu je preto pätička nižšie,
+   aby z nej na prvej obrazovke nebolo nič vidieť; listovanie ostáva na spodku strany. iPad a počítač bez zmeny,
+   pri tlači tiež (screen). Hodnota overená v simulátore iPhone 17 (wasgensteig-testy, podoba-textu). */
+@media screen and (pointer: coarse) and (max-width: 40em) {
+  main:has(.listovanie) + .paticka {
+    margin-top: 7rem;
+  }
+}
+
+.listovanie {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-top: 0;          /* dole ho drží text (margin-block: auto) */
+  padding-top: 4rem;
+  font-size: 0.8em;       /* rovnako malé ako pätička */
+}
+
+.listovanie a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem;
+  margin: -0.6rem;        /* väčšia plocha na ťuknutie, šípka ostane na okraji */
+  text-decoration: none;
+}
+
+.listovanie-spat {
+  justify-self: start;
+}
+
+.listovanie-dalej {
+  justify-self: end;
+}
+
+.listovanie-cislo:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.sipka {
+  width: 2em;
+  height: 0.75em;
+  overflow: visible;
+}
+
+
+/* ---------- Úvodná stránka ---------- */
+
+.uvod > :last-child {
+  margin-bottom: 0;
+}
+
+/* Úvod ako samostatná strana (site.js: „uvodCelaStrana“: true):
+   úvod a krátka čiara vyplnia presne prvú obrazovku. Úvod stojí v strede
+   medzi čiarou hlavičky a krátkou čiarou pri spodnom okraji (Grafika 1.35,
+   5. 12. 2026; predtým opticky o 1rem vyššie). Obsah začína až pod ňou –
+   po posunutí nadol, ako ďalšia strana. */
+main:has(.uvodna-strana) {
+  padding-top: 0;
+}
+
+.uvodna-strana {
+  min-height: calc(100vh - var(--hlavicka));
+  min-height: calc(100svh - var(--hlavicka));
+  display: flex;
+  flex-direction: column;
+}
+
+.uvodna-strana .uvod {
+  margin-block: auto;
+  padding-block: 3rem;
+}
+
+.uvodna-strana .predel {
+  margin: 0 auto 1.75rem;
+}
+
+.uvodna-strana + .vynatok {
+  padding-top: 3rem;
+}
+
+/* Krátka čiara medzi úvodom a obsahom */
+.predel {
+  width: 2.5rem;
+  margin: 2.5rem auto;
+  border: 0;
+  border-top: 1px solid var(--text);
+}
+
+.vynatok h2 {
+  margin-top: 0;
+}
+
+.cely-obsah {
+  margin: 1.5rem 0 0;
+}
+
+/* ---------- Právne texty (Datenschutz) ---------- */
+
+/* Menšie písmo, delenie dlhých nemeckých slov na mobile */
+.pravne {
+  font-size: 0.9em;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.pravne h1 {
+  font-size: 1.4em;
+}
+
+.pravne h2 {
+  font-size: 1.15em;
+}
+
+.pravne h3 {
+  font-size: 1em;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.pravne ul {
+  padding-left: 1.2em;
+  margin: 0 0 1em;
+}
+
+.pravne li {
+  margin-bottom: 0.4em;
+}
+
+/* Poznámka nad nemeckým textom na slovenskej a anglickej stránke */
+.poznamka {
+  font-style: italic;
+  margin-bottom: 2.5rem;
+}
+
+/* Povinný odkaz na generátor na konci */
+.seal {
+  margin-top: 3rem;
+  font-size: 0.85em;
+}
+
+
+/* ---------- Impressum ---------- */
+
+/* Riadok „Quelle“ pod Impressom: menší, dlhá adresa sa zalomí aj na mobile */
+.zdroj {
+  margin-top: 3rem;
+  font-size: 0.8em;
+  overflow-wrap: anywhere;
+}
+
+
+/* ---------- Obsah (zoznam textov ako v knihe) ---------- */
+
+/* Názov ........ číslo */
+.obsah {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.obsah li {
+  margin: 0 0 0.4em;
+}
+
+.obsah a {
+  display: flex;
+  align-items: flex-end;
+  align-items: last baseline;   /* bodky a číslo pri poslednom riadku názvu */
+  gap: 0.35em;
+  text-decoration: none;
+}
+
+.obsah a:hover .obsah-nazov {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+/* Bodky medzi názvom a číslom */
+.obsah-bodky {
+  flex: 1 1 1.5em;
+  min-width: 1.5em;
+  height: 0.16em;
+  background-image: radial-gradient(circle, currentColor 0.045em, transparent 0.06em);
+  background-size: 0.4em 0.16em;
+  background-repeat: repeat-x;
+  background-position: left bottom;
+}
+
+.obsah-cislo {
+  flex: none;
+}
+
+/* „…“ na úvodnej stránke: pred výňatkom sú ďalšie texty */
+.obsah-vynechane {
+  margin-bottom: 0.4em;
+}
+
+.zoznam-prazdny {
+  font-style: italic;
+}
+
+
+/* ---------- Pätička ---------- */
+
+/* Zrkadlí záhlavie: tenká čiara, pod ňou dva stĺpce (Michael, 6. 12. 2026, variant 2). Vľavo
+   Pridať na plochu (prehliadač) alebo Pripomienka (aplikácia) a pod tým © Michael Hock (odkaz na stránku
+   Autor), vpravo Impressum a pod ním Ochrana údajov, zarovnané k okraju. Medzi čiarou záhlavia a čiarou
+   pätičky je „strana“; nad a pod nimi to, čo patrí webu. Skryté položky (len-web, len-aplikacia)
+   miesto nezaberajú. */
+.paticka {
+  padding-bottom: 2rem;
+  font-size: 0.8em;
+}
+
+.paticka-stlpce {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1em;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--text);
+}
+
+.paticka ul {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0.25em;
+}
+
+.paticka-vpravo {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.paticka a {
+  text-decoration: none;
+}
+
+.paticka a:hover,
+.paticka a[aria-current] {
+  text-decoration: underline;
+}
+
+
+/* ---------- Vstupná stránka wasgensteig.com (výber jazyka) ---------- */
+
+.vstup main {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 0;
+}
+
+.vstup main {
+  padding-top: 0;
+}
+
+/* Logo ako blok na stred stránky, dva riadky v ňom zarovnané vľavo, riadkovanie z .logo (Grafika 1.39, 1.40) */
+.vstup .logo {
+  font-size: calc(13.5rem * 0.135323 * 650 / 453);   /* kapitálky loga C2 vysoké ako verzálky (Grafika 1.38) */
+  margin: 0;
+}
+
+.vyber-jazyka {
+  justify-content: center;
+  gap: 0.5em 1.5em;
+  margin-top: 2rem;
+  font-style: italic;
+}
+
+.vyber-jazyka a {
+  text-decoration: none;
+}
+
+.vyber-jazyka a:hover {
+  text-decoration: underline;
+}
+
+
+/* ---------- Širšie obrazovky (od 768 px) ---------- */
+
+@media (min-width: 48em) {
+  :root {
+    --okraj: 2rem;
+  }
+
+  body {
+    font-size: 1.375rem;  /* 22 px (Michael 1. 1. 2027) */
+  }
+
+  :root {
+    --vrch-loga: 3.65625rem;   /* 58,5 px */
+  }
+
+  :root {
+    --logo-pismo: calc(11rem * 0.135323);
+    --pismo-menu: 1.375rem;
+  }
+
+  main {
+    padding-top: 4rem;
+  }
+
+  main:has(.listovanie) {
+    padding-top: 1.25rem;
+  }
+
+  p.druh {
+    margin-bottom: 3rem;
+  }
+}
+
+
+/* ---------- Veľké obrazovky (od 1200 px) ---------- */
+
+/* Celá stránka o štvrtinu väčšia – písmo, stĺpec, logo aj medzery.
+   Tvar ostáva rovnaký, len lepšie vyplní veľkú obrazovku
+   (zodpovedá zväčšeniu prehliadača na 125 %). */
+@media (min-width: 75em) {
+  html {
+    font-size: 125%;
+  }
+
+  :root {
+    --vrch-loga: 3.625rem;     /* 72,5 px (rem je tu 20 px) */
+  }
+}
+
+/* Úvod a stránky s „trieda: proza“ (O mne) sú zarovnané do bloku. */
+.uvod p,
+.proza p {
+  text-align: justify;
+  text-wrap: pretty;
+}
+
+
+/* ---------- Vsuvka ---------- */
+
+/* Vzhľad vsuvky je v súbore wasgensteig-vsuvka.css z projektu Grafika
+   (dokument „identita“, bod Vsuvka); tu sú len doplnky pre web. */
+
+/* Slovo so vsuvkou písmena sa na konci riadku nerozdelí. */
+.vsuvka-slovo {
+  white-space: nowrap;
+}
+
+/* Vsuvka siaha najviac asi 1,23 em nad základnú líniu (wasgensteig-vsuvka.css 1.3)
+   a potrebuje riadkovanie aspoň 1,55. Nadpis má riadkovanie 1,25,
+   takže v zalomenom nadpise by sa vsuvka dotýkala dolných ťahov (g, j, p, y)
+   riadku nad ňou. Nadpis so vsuvkou preto dostane riadkovanie textu (1,55).
+   V texte a v obsahu to netreba – medzera je tam aspoň 0,09 em. */
+h1:has(ins.vsuvka),
+h2:has(ins.vsuvka),
+h3:has(ins.vsuvka) {
+  line-height: 1.6667;    /* 31 px pri 18,6 px (Michael 31. 12. 2026) */
+}
+
+/* ---------- Animácia opráv (texty s „animacia: true“) ----------
+   Stránka je hneď hotová; nijaký prvok vo farbe podkladu nič nezakrýva. Skript
+   /assets/js/animacia.js dáva každej oprave masku na nej samej, a to len kým sa kreslí
+   alebo maže (cez style a triedy nižšie); celá oprava je bez zásahu, skrytá úplne vypnutá.
+   Pri maske dostane vsuvka širší rámik (výplň so záporným okrajom, nič sa neposunie);
+   stríška by sa s rámikom posunula, preto ju vráti okraj o rovnakú hodnotu. */
+ins.vsuvka.animacia-ramik::after {
+  margin-left: var(--anim-pl, 0px);
+  margin-top: var(--anim-pt, 0px);
+}
+
+/* Lomka (v texte aj vo vsuvke) a čiara vo vsuvke počas kreslenia a mazania: kreslí ich ::after
+   Grafiky (wasgensteig-vsuvka.css 1.14 a novšie) a maska ide priamo naň; hranu masky nastaví skript
+   (--anim-a, --anim-b). Skrytá čiara má triedu bez-ciary (Grafika). Vodorovnú čiaru v texte kreslí
+   skript priamo vo vrstvách Grafiky. */
+.animacia-ciara::after {
+  -webkit-mask-image: linear-gradient(to right, #000 var(--anim-a, 0px), transparent var(--anim-b, 0px));
+  mask-image: linear-gradient(to right, #000 var(--anim-a, 0px), transparent var(--anim-b, 0px));
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Tlačidlo „prehrať opravy znova“ (tenká šípka v kruhu, rovnaká hrúbka čiary ako šípky listovania; ukáže ho až
+   skript animácie): od 9. 12. 2026 (Grafika, variant 2) na pravom okraji stĺpca – okraj šípky na okraji stĺpca ako
+   „Obsah“ – a zvisle na strede 1. riadku názvu (pri skrytom názve na jeho prázdnom mieste). Stojí v hlavičke článku
+   pred názvom: absolútne bez „top“ ostane vo výške začiatku názvu, vodorovne ho drží main (position: relative).
+   Plocha 44 × 44 px, šípka 24 × 24 px v strede: o 10 px za okraj stĺpca, stred plochy na strede riadku názvu
+   (riadok 1,25 em, preto 0,625 em – 22 px; font-size: inherit, tlačidlo má inak vlastné písmo prehliadača). */
+main:has(.animacia-znova) {
+  position: relative;
+}
+.animacia-znova {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  right: calc(var(--okraj) - 10px);
+  width: 44px;
+  height: 44px;
+  margin: calc(0.625em - 22px) 0 0;
+  font-size: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  line-height: 0;
+  box-shadow: none;
+  transition: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.animacia-znova[hidden] { display: none; }
+
+/* Tlač: tlačidlo „prehrať znova“ na papieri nemá zmysel (animácia sa pred tlačou zastaví, skript).
+   Masky animácie sa pri tlači vypnú aj pre istotu: Safari tlačí masku ako plnú plochu s čiernym tvarom
+   (wasgensteig-vsuvka.css 1.21); masky na vsuvke a dopísanom texte dáva skript priamo do style. */
+@media print {
+  .animacia-znova { display: none; }
+  /* Firefox presunie celý text na ďalšiu stranu, keď sa text na prvú zmestí, ale spodný okraj
+     pod ním už nie (Meditácia, Slobodná; zistené 29. 11. 2026). Pri tlači ho netreba. */
+  main { padding-bottom: 0; }
+  /* Strana s textom cez celú obrazovku a text v strede (Grafika 8. 12. 2026) platia len na obrazovke. Pri tlači
+     by min-height so 100vh poslala pätičku na ďalší list. Pri tlači je text hore (porovnané so starou tlačou
+     9. 12. 2026 v Chromiu, Firefoxe, Safari, na iPhone a iPade). */
+  main:has(.listovanie) { min-height: auto; }
+  main:has(.listovanie) > .text { margin-block: 0; }
+  /* Listovanie sa netlačí (Grafika a Michael 9. 12. 2026): šípky na papieri nemajú zmysel a s číslom priamo pod
+     textom Firefox niektoré texty presunul celé na 2. list (prázdny 1. list; 9. 12. Žalúzie, predtým Meditácia
+     a Slobodná – článok sa vo Firefoxe neoddelí od toho, čo je pod ním). Pätička sa nedelí na dva listy a nemá
+     spodný okraj (okraj má list): Safari pri Mieri a láske, kde sa text s pätičkou na list práve zmestil, pridalo
+     kvôli nemu prázdny 2. list. */
+  .listovanie { display: none; }
+  .paticka { break-inside: avoid; padding-bottom: 0; }
+  /* Výška stránky pri tlači v percentách, nie vo vh (9. 12. 2026): Safari (Mac, iPad) počíta 100vh aj pri tlači
+     z výšky okna, takže v okne vyššom ako list išlo číslo a pätička krátkeho textu na druhý list. Percentá sa
+     počítajú z listu vo všetkých prehliadačoch; Chromium a Firefox tlačia rovnako ako doteraz. */
+  html { height: 100%; }
+  body { min-height: 100%; }
+  .animacia-ciara::after,
+  [data-animacia] .zakruzkovane::before,
+  [data-animacia] ins.vsuvka,
+  [data-animacia] :is(.farba-cervena, .farba-zelena, .farba-modra) {
+    -webkit-mask: none !important;
+    mask: none !important;
+  }
+}
+
+
+/* ---------- Web ako aplikácia (PWA, len michaelhock.net; 6. 12. 2026) ---------- */
+
+/* Odkaz „Pridať na plochu“ v pätičke: v aplikácii pridanej na plochu je zbytočný.
+   Trieda .aplikacia je pre staršie iPhony bez display-mode (aplikacia.js). */
+@media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui) {
+  .len-web { display: none; }
+}
+.aplikacia .len-web { display: none; }
+
+/* Naopak len v aplikácii: „Dnes“ v menu, „Upozornenia“ v pätičke, nadpis „Archív“. */
+@media not all and (display-mode: standalone) {
+  html:not(.aplikacia) .len-aplikacia { display: none; }
+}
+
+/* Návod „Pridať na plochu“ a stránka „Ste offline“ */
+.navod ol:not(.obsah) {
+  padding-left: 1.4em;
+  margin: 0 0 1em;
+}
+
+.navod ol:not(.obsah) li {
+  margin-bottom: 0.4em;
+}
+
+/* Tlačidlo „Pridať na plochu“ (len Chrome a Edge, keď ho ponúknu): tenký rámik, kurzíva */
+.tlacidlo {
+  font: inherit;
+  font-style: italic;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--text);
+  border-radius: 0;
+  padding: 0.3em 1em;
+  cursor: pointer;
+}
+
+.tlacidlo:hover {
+  text-decoration: underline;
+}
+
+.ulozene h2 {
+  margin-top: 2.5rem;
+}
+
+
+/* ---------- Kalendár v aplikácii: text dňa (6. 12. 2026, podľa sobrane.sk) ---------- */
+
+/* Dátum: číslo dňa rumelkou, vedľa deň v týždni a mesiac, vpravo šípky na susedné dni. */
+.den-datum {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: 0.75rem;
+  margin: 0 0 2.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--text);
+}
+
+.den-cislo {
+  margin: 0;
+  font-size: 3.2em;
+  line-height: 1;
+  color: var(--cervena);
+}
+
+.den-slovom {
+  margin: 0;
+  line-height: 1.3;
+}
+
+.den-tyzden,
+.den-mesiac {
+  display: block;
+}
+
+.den-mesiac {
+  font-size: 0.8em;
+}
+
+.den-listovanie {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.den-listovanie a,
+.den-listovanie span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem;
+  margin: -0.6rem;          /* väčšia plocha na ťuknutie */
+  color: var(--text);
+}
+
+.den-listovanie [aria-disabled] {
+  opacity: 0.2;
+  cursor: default;
+}
+
+.den-navrat {
+  margin: -1.5rem 0 2rem;
+  font-size: 0.8em;
+  text-align: right;
+}
+
+/* Dlhý text: časť a odkaz na celý text */
+/* Krátka ukážka na stránke dňa (aplikacia.js, Michael 6. 12. 2026): text je celý vysadený, viditeľný je len
+   začiatok do výšky --vysek. Orezáva sa len zvislo (overflow-y: clip, vodorovne nič); horný presah
+   (vsuvky nad prvým veršom) drží výplň 1,5 em, ktorú záporný okraj vráti – text sa neposunie.
+   Pri tlači je text celý. */
+.vysek-zatvorene .den-vysek {
+  overflow: hidden;       /* staršie prehliadače bez clip */
+  overflow-x: visible;
+  overflow-y: clip;
+  padding-top: 1.5em;
+  margin-top: -1.5em;
+  height: calc(var(--vysek, 8em) + 1.5em);
+}
+
+.vysek-zatvorene .poznamky {
+  display: none;
+}
+
+.vysek-zatvorene .animacia-znova {
+  visibility: hidden;
+}
+
+.vysek-dalej {
+  margin: 1.5em 0 0;
+}
+
+@media print {
+  .vysek-zatvorene .den-vysek {
+    overflow: visible;
+    padding-top: 0;
+    margin-top: 0;
+    height: auto;
+  }
+
+  .vysek-dalej {
+    display: none;
+  }
+}
+
+.den-cely {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2.5rem 0 0;
+}
+
+.den-cast {
+  font-size: 0.8em;
+}
+
+.den-cely .tlacidlo {
+  text-decoration: none;
+}
+
+/* Predošlé dni a odkaz do archívu */
+.den-predosle {
+  margin-top: 4rem;
+}
+
+.den-predosle h2 {
+  font-size: 0.8em;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 0.75rem;
+}
+
+.den-zoznam {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.den-zoznam li {
+  border-bottom: 1px solid var(--seda-svetla);
+}
+
+.den-zoznam a {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  text-decoration: none;
+}
+
+.den-zoznam-datum {
+  flex: 0 0 3.5em;
+  font-size: 0.8em;
+}
+
+.den-archiv {
+  margin: 1.5rem 0 0;
+  font-size: 0.8em;
+}
+
+/* Upozornenia */
+.upoz input[type=time] {
+  font: inherit;
+  margin-left: 0.4em;
+  padding: 0.1em 0.3em;
+  border: 1px solid var(--text);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+}
+
+.upoz .tlacidla {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.upoz .stav {
+  font-style: italic;
+}
+
+
+/* ---------- Výber druhu nad obsahom (Michael 8. 12. 2026) ----------
+   „všetky · aforizmy · palimpsesty …“ malým písmom ako druh nad textom; vybraný druh kurzívou
+   (ako nadpis Obsah), ostatné odkazy bez podčiarknutia, podčiarknu sa pod myšou. */
+.vyber-druhu {
+  margin: -0.75rem 0 2rem;
+  font-size: 0.8em;
+}
+.vyber-druhu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.35em;
+}
+.vyber-druhu li:not(:last-child)::after {   /* bodka na konci riadku, nie na začiatku ďalšieho */
+  content: "·";
+  padding: 0 0.5em;
+}
+.vyber-druhu a {
+  text-decoration: none;
+}
+.vyber-druhu a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.vyber-druhu [aria-current] {
+  font-style: italic;
+}
+
+/* Druh nad textom vedie na texty toho druhu; vyzerá ako doteraz, podčiarkne sa pod myšou. */
+.druh a {
+  color: inherit;
+  text-decoration: none;
+}
+.druh a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+
+/* ---------- Hrešba (Michael 12. 12. 2026) ----------
+   Texty s vulgarizmami v samostatnej časti. Pri druhu nad textom „· hrešba“ s bodkou ako vo výbere druhu;
+   medzistránka /sk/hresba/: nadpis, Michaelova veta a dve tlačidlá (rovnaké ako „Pridať na plochu“) vedľa seba,
+   všetko pod čiarou záhlavia v optickom strede: voľné miesto nad a pod oznámením v pomere 2 : 3, veta asi vo výške
+   40 % plochy (Michael 13. 12. 2026, variant B; predtým v strede, pôsobilo nízko), pätička až pod ňou ako pri texte. */
+@media screen {
+  main:has(.hresba-brana) {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - var(--hlavicka));
+    min-height: calc(100svh - var(--hlavicka));
+    padding-block: 1rem;
+  }
+  main:has(.hresba-brana)::before {
+    content: "";
+    flex: 2 1 0;
+  }
+  main:has(.hresba-brana)::after {
+    content: "";
+    flex: 3 1 0;
+  }
+}
+.hresba-brana {
+  text-align: center;
+}
+.hresba-brana h1 {
+  margin-top: 0;
+}
+.hresba-brana .hresba-volby {
+  justify-content: center;
+}
+.druh-oddel {
+  padding: 0 0.5em;
+}
+.hresba-volby {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  margin-top: 2rem;
+}
+.hresba-volby .tlacidlo {
+  text-decoration: none;
+}
+.hresba-volby .tlacidlo:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+/* Karty nad obsahom (Michael 12. 12. 2026): na stránke Obsah stojí vedľa nadpisu „Obsah“ rovnako veľké „Hrešba“,
+   v Hrešbe naopak „Obsah“ vedľa nadpisu „Hrešba“ – ako dve karty. Obe kurzívou ako nadpis; vybraná (nadpis) je
+   podčiarknutá rumelkou čiarou ako pri značke [podčiarknuté červenou: …] – 1 px, 0,15 em pod základnou líniou
+   (variant B, Michael 12. 12. 2026); druhá je odkaz, pod myšou sa podčiarkne čiernou. */
+.karty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.25em;
+  margin: 0 0 1.5rem;
+}
+.karty h1 {
+  margin: 0;
+}
+.karty h1 a,
+.karta {
+  color: inherit;
+  text-decoration: none;
+}
+.karta {
+  font-size: 1.25em;
+  font-style: italic;
+  line-height: 1.25;
+}
+.karta:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.karta-vybrana {
+  background-image: linear-gradient(var(--cervena), var(--cervena));
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: 0 calc(0.96em + 0.15em);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}

@@ -1,0 +1,10 @@
+Wasgensteig Logo 2.0
+© 2026 Michael Hock (https://michaelhock.net). Všetky práva vyhradené.
+
+Písmo je odvodené z písma Orol 21 Medium a platí preň jeho licencia (LICENCIA-orol-21.txt): smie ho používať, šíriť
+a upravovať len Michael Hock alebo ten, komu to písomne dovolí. Obsahuje len písmená loga „poetické texty“ ako kapitálky
+s prestrkaním 0,06 em. Úpravu pripravil Claude (Anthropic) pre Michaela Hocka, 1. 1. 2027.
+Verzia 1.0 bola odvodená z EB Garamond (SIL Open Font License 1.1).
+
+All rights reserved. This font is derived from Orol 21 and may be used, distributed or modified only by Michael Hock
+or with his written permission.

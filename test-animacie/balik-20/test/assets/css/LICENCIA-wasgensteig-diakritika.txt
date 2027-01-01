@@ -1,0 +1,15 @@
+Wasgensteig Diakritika 2.0 a WIG Cislice 2.0
+© 2026 Michael Hock (https://michaelhock.net). Všetky práva vyhradené.
+
+Obe písma sú odvodené z písma Orol 21 1.001 (1. 1. 2027) a platí pre ne jeho licencia (LICENCIA-orol-21.txt):
+smie ich používať, šíriť a upravovať len Michael Hock alebo ten, komu to písomne dovolí.
+
+Wasgensteig Diakritika 2.0: znaky Orla 21 (latinka, interpunkcia); 84 písmen, ktorých znamienko je od písmena oddelené,
+má dve farebné vrstvy (COLR 0 a CPAL): písmeno vo farbe textu a znamienko vo farbe palety (0 rumelka #A73923,
+1 medenka #1E7359, 2 lazurit #3A5AA1). Obrysy, šírky a dvojice sú z Orla 21 bez zmeny.
+WIG Cislice 2.0: číslice 0 – 9 Orla 21 (vložené v wasgensteig-ig.js).
+Úpravu pripravil Claude (Anthropic) pre Michaela Hocka, 31. 12. 2026.
+Do verzie 1.x boli obe písma odvodené z EB Garamond (SIL Open Font License 1.1).
+
+All rights reserved. These fonts are derived from Orol 21 and may be used, distributed or modified only by Michael Hock
+or with his written permission.
