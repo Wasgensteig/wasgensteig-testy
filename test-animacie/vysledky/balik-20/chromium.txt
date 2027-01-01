@@ -1,5 +1,4 @@
 chromium 161.0.8219.4
-  chromium 390x844 /: logo 121×61 px (1.47: 133×60, šírka -9.0 %), 0 riadkov ako dnes
   chromium 390x844 /sk/: logo 121×61 px (1.47: 133×60, šírka -9.0 %), 0 riadkov ako dnes, animácie 3 (5150 ms)
 ODCHÝLKA chromium 390x844 /sk/texty/jestvoje/: zalomené inak ako dnes (telefón) – verš 1: 1 → 2
   chromium 390x844 /sk/texty/jestvoje/: logo 121×61 px (1.47: 133×60, šírka -9.0 %), 1 zmien zlomu, zalomené verše [1], pomer riadkov [0.82], článok v strede -0.01 px, --blok-zlom 18.1383em, stred -1.5 px (1.47: -0.5), animácie 2 (6450 ms)
@@ -86,11 +85,10 @@ ODCHÝLKA chromium 390x844 /sk/texty/test-sadzba-v-priestore/: zalomené inak ak
   chromium 390x844 /sk/texty/zivnost/: logo 121×61 px (1.47: 133×60, šírka -9.0 %), 5 riadkov ako dnes, stred -1.5 px (1.47: -0.5)
   chromium 390x844 /sk/texty/zlost/: logo 121×61 px (1.47: 133×60, šírka -9.0 %), 5 riadkov ako dnes, stred -1.5 px (1.47: -0.5)
   chromium 390x844 /sk/texty/zrkadlo-lasky/: logo 121×61 px (1.47: 133×60, šírka -9.0 %), 1 riadkov ako dnes, stred -1.5 px (1.47: -0.5)
-CHYBA chromium 390x844 logo /: kapitálky (vrch, základná línia) oproti 1.47 -2.0/-1.0, -1.0/+0.0, +0.0/+0.0 px, šírka -7.4 %, škrty 40.0–78.0 px (1.47: 37.0–78.0)
+CHYBA chromium 390x844 logo /sk/: kapitálky (vrch, základná línia) oproti 1.47 -2.0/-1.0, -1.0/+0.0, +0.0/+0.0 px, šírka -7.4 %, škrty 40.0–78.0 px (1.47: 37.0–78.0)
 CHYBA chromium 390x844 logo /sk/texty/uvstup/: kapitálky (vrch, základná línia) oproti 1.47 -2.0/-1.0, -1.0/+0.0, +0.0/+0.0 px, šírka -7.4 %, škrty 40.0–78.0 px (1.47: 37.0–78.0)
-CHYBA chromium 390x844 ÚVstup 2.0: prekryv „V“ a lomky 50 bodov, najmenšia vzdialenosť 0.0 px
-  chromium 390x844 ÚVstup 1.47: prekryv „V“ a lomky 62 bodov, najmenšia vzdialenosť 0.0 px
-  chromium 1366x1024 /: logo 176×87 px (1.47: 192×87, šírka -8.3 %), 0 riadkov ako dnes
+  chromium 390x844 ÚVstup 2.0: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 3.2 px
+  chromium 390x844 ÚVstup 1.47: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 2.0 px
   chromium 1366x1024 /sk/: logo 176×87 px (1.47: 192×87, šírka -8.3 %), 0 riadkov ako dnes, animácie 3 (5150 ms)
   chromium 1366x1024 /sk/texty/jestvoje/: logo 176×87 px (1.47: 192×87, šírka -8.3 %), 5 riadkov ako dnes, stred -2.0 px (1.47: -1.0), animácie 2 (6450 ms)
   chromium 1366x1024 /sk/texty/sprostorekost/: logo 176×87 px (1.47: 192×87, šírka -8.3 %), 3 riadkov ako dnes, stred -2.0 px (1.47: -1.0), animácie 1 (5150 ms)
@@ -152,8 +150,7 @@ CHYBA chromium 1366x1024 /sk/texty/skromunosnost/: --b iné ako v module 2.0: [0
   chromium 1366x1024 /sk/texty/sloboda/: logo 176×87 px (1.47: 192×87, šírka -8.3 %), 4 riadkov ako dnes, stred -2.0 px (1.47: -1.0)
   chromium 1366x1024 /sk/texty/slobodna/: logo 176×87 px (1.47: 192×87, šírka -8.3 %), 17 riadkov ako dnes, text hore (málo miesta, +59.7 px) (1.47: +58.5)
   chromium 1366x1024 /sk/texty/snaha-zaujat/: logo 176×87 px (1.47: 192×87, šírka -8.3 %), 1 riadkov ako dnes, stred -2.0 px (1.47: -1.0)
-CHYBA chromium 1366x1024 /sk/texty/spro-100ty/: text mimo stredu o -99.3 px
-  chromium 1366x1024 /sk/texty/spro-100ty/: logo 176×87 px (1.47: 192×87, šírka -8.3 %), 5 riadkov ako dnes, stred -99.3 px (1.47: -94.4)
+  chromium 1366x1024 /sk/texty/spro-100ty/: logo 176×87 px (1.47: 192×87, šírka -8.3 %), 5 riadkov ako dnes, mimo stredu už v 1.47 (poznámka pod textom), stred -99.3 px (1.47: -94.4)
   chromium 1366x1024 /sk/texty/staromodny/: logo 176×87 px (1.47: 192×87, šírka -8.3 %), 3 riadkov ako dnes, stred -2.0 px (1.47: -1.0)
   chromium 1366x1024 /sk/texty/svedectvo/: logo 176×87 px (1.47: 192×87, šírka -8.3 %), 3 riadkov ako dnes, stred -2.0 px (1.47: -1.0)
   chromium 1366x1024 /sk/texty/svedenie/: logo 176×87 px (1.47: 192×87, šírka -8.3 %), 4 riadkov ako dnes, stred -2.0 px (1.47: -1.0)
@@ -175,11 +172,11 @@ ODCHÝLKA chromium 1366x1024 /sk/texty/test-sadzba-v-priestore/: skúšobná str
   chromium 1366x1024 /sk/texty/zivnost/: logo 176×87 px (1.47: 192×87, šírka -8.3 %), 5 riadkov ako dnes, stred -2.0 px (1.47: -1.0)
   chromium 1366x1024 /sk/texty/zlost/: logo 176×87 px (1.47: 192×87, šírka -8.3 %), 5 riadkov ako dnes, stred -2.0 px (1.47: -1.0)
   chromium 1366x1024 /sk/texty/zrkadlo-lasky/: logo 176×87 px (1.47: 192×87, šírka -8.3 %), 1 riadkov ako dnes, stred -2.0 px (1.47: -1.0)
-  chromium 1366x1024 logo /: kapitálky (vrch, základná línia) oproti 1.47 -1.0/+0.0, -1.0/+0.0, +0.0/+0.0 px, šírka -7.2 %, škrty 65.0–121.0 px (1.47: 60.0–121.0)
+  chromium 1366x1024 logo /sk/: kapitálky (vrch, základná línia) oproti 1.47 -1.0/+0.0, -1.0/+0.0, +0.0/+0.0 px, šírka -7.2 %, škrty 65.0–121.0 px (1.47: 60.0–121.0)
   chromium 1366x1024 logo /sk/texty/uvstup/: kapitálky (vrch, základná línia) oproti 1.47 -1.0/+0.0, -1.0/+0.0, +0.0/+0.0 px, šírka -7.2 %, škrty 65.0–121.0 px (1.47: 60.0–121.0)
-CHYBA chromium 1366x1024 ÚVstup 2.0: prekryv „V“ a lomky 84 bodov, najmenšia vzdialenosť 0.0 px
-  chromium 1366x1024 ÚVstup 1.47: prekryv „V“ a lomky 88 bodov, najmenšia vzdialenosť 0.0 px
+  chromium 1366x1024 ÚVstup 2.0: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 4.0 px
+  chromium 1366x1024 ÚVstup 1.47: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 2.2 px
 CHYBA chromium tlač /sk/texty/kusok-hliny/: listov 3 → 4
 CHYBA chromium tlač /sk/texty/okienko/: listov 1 → 2
   chromium tlač: 78 textov porovnaných s 1.47
-chromium 2.0: chýb 9
+chromium 2.0: chýb 6

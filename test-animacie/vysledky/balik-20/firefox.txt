@@ -1,5 +1,4 @@
 firefox 162.0.1
-  firefox 390x844 /: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 0 riadkov ako dnes
   firefox 390x844 /sk/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 0 riadkov ako dnes, animácie 3 (5150 ms)
 ODCHÝLKA firefox 390x844 /sk/texty/jestvoje/: zalomené inak ako dnes (telefón) – verš 1: 1 → 2
   firefox 390x844 /sk/texty/jestvoje/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 1 zmien zlomu, zalomené verše [1], pomer riadkov [0.81], článok v strede -0.01 px, --blok-zlom 18.0209em, stred -1.7 px (1.47: -1.0), animácie 2 (6450 ms)
@@ -9,8 +8,8 @@ ODCHÝLKA firefox 390x844 /sk/texty/sprostorekost/: zalomené inak ako dnes (tel
   firefox 390x844 /sk/texty/poucenie/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 8 riadkov ako dnes, --b ako modul 2.0 do 0.000 em (8), stred -5.7 px (1.47: -6.1), animácie 2 (17013 ms)
 CHYBA firefox 390x844 /sk/texty/skromunosnost/: --b iné ako v module 2.0: [0.0, 0.0, 0.0, 0.0, 0.0, -0.04, -0.04, 0.0, 0.0, 0.0, 0.0, 0.0]
   firefox 390x844 /sk/texty/skromunosnost/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 5 riadkov ako dnes, --b ako modul 2.0 do 0.040 em (12), stred -5.6 px (1.47: -6.1), animácie 2 (19043 ms)
-ODCHÝLKA firefox 390x844 /sk/texty/zabehnuty-system/: zalomené inak ako dnes (telefón) – verš 8: 1 → 2
-  firefox 390x844 /sk/texty/zabehnuty-system/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 1 zmien zlomu, zalomené verše [8, 9], pomer riadkov [0.98, 0.98], článok v strede +0.00 px, --blok-zlom 14.6687em, stred -1.7 px (1.47: -1.0), animácie 2 (21500 ms)
+ODCHÝLKA firefox 390x844 /sk/texty/zabehnuty-system/: menej zalomené ako v 1.47 (lepšie) – verš 9: 2 → 1
+  firefox 390x844 /sk/texty/zabehnuty-system/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 1 zmien zlomu, stred -1.7 px (1.47: -1.0), animácie 2 (21500 ms)
   firefox 390x844 /sk/texty/ochrana/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 1 riadkov ako dnes, „sa“ medzi slovami -0.13306/-0.13306 em, stred -5.7 px (1.47: -6.1), animácie 2 (8611 ms)
   firefox 390x844 /sk/texty/ako-som-obisiel/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 3 riadkov ako dnes, „aj“ medzi slovami -0.13306/-0.13306 em, stred -3.6 px (1.47: -3.2), animácie 2 (9650 ms)
   firefox 390x844 /sk/texty/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 0 riadkov ako dnes, animácie 16 (6450 ms)
@@ -86,19 +85,18 @@ ODCHÝLKA firefox 390x844 /sk/texty/test-sadzba-v-priestore/: zalomené inak ako
   firefox 390x844 /sk/texty/zivnost/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 5 riadkov ako dnes, stred -1.7 px (1.47: -1.0)
   firefox 390x844 /sk/texty/zlost/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 5 riadkov ako dnes, stred -1.7 px (1.47: -1.0)
   firefox 390x844 /sk/texty/zrkadlo-lasky/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 1 riadkov ako dnes, stred -1.7 px (1.47: -1.0)
-  firefox 390x844 logo /: kapitálky (vrch, základná línia) oproti 1.47 +0.0/+0.0, +1.0/+1.0, +0.0/+0.0 px, šírka -7.5 %, škrty 50.0–73.0 px (1.47: 51.0–73.0)
+  firefox 390x844 logo /sk/: kapitálky (vrch, základná línia) oproti 1.47 +0.0/+0.0, +1.0/+1.0, +0.0/+0.0 px, šírka -7.5 %, škrty 50.0–73.0 px (1.47: 51.0–73.0)
   firefox 390x844 logo /sk/texty/uvstup/: kapitálky (vrch, základná línia) oproti 1.47 +0.0/+0.0, +1.0/+1.0, +0.0/+0.0 px, šírka -7.5 %, škrty 50.0–73.0 px (1.47: 51.0–73.0)
   firefox 390x844 ÚVstup 2.0: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 3.0 px
   firefox 390x844 ÚVstup 1.47: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 2.0 px
-  firefox 1366x1024 /: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 0 riadkov ako dnes
   firefox 1366x1024 /sk/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 0 riadkov ako dnes, animácie 3 (5150 ms)
   firefox 1366x1024 /sk/texty/jestvoje/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 5 riadkov ako dnes, stred -2.4 px (1.47: -1.3), animácie 2 (6450 ms)
   firefox 1366x1024 /sk/texty/sprostorekost/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 3 riadkov ako dnes, stred -2.4 px (1.47: -1.3), animácie 1 (5150 ms)
   firefox 1366x1024 /sk/texty/uvstup/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 1 riadkov ako dnes, stred -2.4 px (1.47: -1.3), animácie 2 (5800 ms)
   firefox 1366x1024 /sk/texty/poucenie/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 8 riadkov ako dnes, --b ako modul 2.0 do 0.000 em (8), stred -8.5 px (1.47: -8.5), animácie 2 (17017 ms)
   firefox 1366x1024 /sk/texty/skromunosnost/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 5 riadkov ako dnes, --b ako modul 2.0 do 0.002 em (12), stred -8.4 px (1.47: -8.5), animácie 2 (19044 ms)
-CHYBA firefox 1366x1024 /sk/texty/zabehnuty-system/: zalomené inak ako dnes – verš 8: 1 → 2
-  firefox 1366x1024 /sk/texty/zabehnuty-system/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 1 zmien zlomu, zalomené verše [8, 9], pomer riadkov [0.98, 0.98], článok v strede +0.00 px, --blok-zlom 14.6764em, text hore (málo miesta, +53.5 px) (1.47: +9.9), animácie 2 (21500 ms)
+ODCHÝLKA firefox 1366x1024 /sk/texty/zabehnuty-system/: menej zalomené ako v 1.47 (lepšie) – verš 9: 2 → 1
+  firefox 1366x1024 /sk/texty/zabehnuty-system/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 1 zmien zlomu, text hore (málo miesta, +7.7 px) (1.47: +9.9), animácie 2 (21500 ms)
   firefox 1366x1024 /sk/texty/ochrana/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 1 riadkov ako dnes, „sa“ medzi slovami -0.13305/-0.13305 em, stred -8.5 px (1.47: -8.5), animácie 2 (8611 ms)
   firefox 1366x1024 /sk/texty/ako-som-obisiel/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 3 riadkov ako dnes, „aj“ medzi slovami -0.13305/-0.13305 em, stred -5.4 px (1.47: -4.5), animácie 2 (9650 ms)
   firefox 1366x1024 /sk/texty/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 0 riadkov ako dnes, animácie 16 (6450 ms)
@@ -152,8 +150,7 @@ CHYBA firefox 1366x1024 /sk/texty/zabehnuty-system/: zalomené inak ako dnes –
   firefox 1366x1024 /sk/texty/sloboda/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 4 riadkov ako dnes, stred -2.4 px (1.47: -1.3)
   firefox 1366x1024 /sk/texty/slobodna/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 17 riadkov ako dnes, text hore (málo miesta, +59.3 px) (1.47: +58.2)
   firefox 1366x1024 /sk/texty/snaha-zaujat/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 1 riadkov ako dnes, stred -2.4 px (1.47: -1.3)
-CHYBA firefox 1366x1024 /sk/texty/spro-100ty/: text mimo stredu o -99.7 px
-  firefox 1366x1024 /sk/texty/spro-100ty/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 5 riadkov ako dnes, stred -99.7 px (1.47: -94.7)
+  firefox 1366x1024 /sk/texty/spro-100ty/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 5 riadkov ako dnes, mimo stredu už v 1.47 (poznámka pod textom), stred -99.7 px (1.47: -94.7)
   firefox 1366x1024 /sk/texty/staromodny/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 3 riadkov ako dnes, stred -2.4 px (1.47: -1.3)
   firefox 1366x1024 /sk/texty/svedectvo/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 3 riadkov ako dnes, stred -2.4 px (1.47: -1.3)
   firefox 1366x1024 /sk/texty/svedenie/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 4 riadkov ako dnes, stred -2.4 px (1.47: -1.3)
@@ -175,11 +172,11 @@ ODCHÝLKA firefox 1366x1024 /sk/texty/test-sadzba-v-priestore/: skúšobná str�
   firefox 1366x1024 /sk/texty/zivnost/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 5 riadkov ako dnes, stred -2.4 px (1.47: -1.3)
   firefox 1366x1024 /sk/texty/zlost/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 5 riadkov ako dnes, stred -2.4 px (1.47: -1.3)
   firefox 1366x1024 /sk/texty/zrkadlo-lasky/: logo 175.08×87.5 px (1.47: 192.18×87, šírka -8.9 %), 1 riadkov ako dnes, stred -2.4 px (1.47: -1.3)
-  firefox 1366x1024 logo /: kapitálky (vrch, základná línia) oproti 1.47 -1.0/-1.0, +0.0/+0.0, +0.0/+0.0 px, šírka -7.7 %, škrty 80.0–113.0 px (1.47: 81.0–114.0)
+  firefox 1366x1024 logo /sk/: kapitálky (vrch, základná línia) oproti 1.47 -1.0/-1.0, +0.0/+0.0, +0.0/+0.0 px, šírka -7.7 %, škrty 80.0–113.0 px (1.47: 81.0–114.0)
   firefox 1366x1024 logo /sk/texty/uvstup/: kapitálky (vrch, základná línia) oproti 1.47 -1.0/-1.0, +0.0/+0.0, +0.0/+0.0 px, šírka -7.7 %, škrty 80.0–113.0 px (1.47: 81.0–114.0)
   firefox 1366x1024 ÚVstup 2.0: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 4.0 px
   firefox 1366x1024 ÚVstup 1.47: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 3.0 px
 CHYBA firefox tlač /sk/texty/meditacia/: listov 2 → 1
 CHYBA firefox tlač /sk/texty/slobodna/: listov 2 → 1
   firefox tlač: 78 textov porovnaných s 1.47
-firefox 2.0: chýb 5
+firefox 2.0: chýb 3
