@@ -19,6 +19,10 @@ ODCHÝLKA ios iPhone_17_Pro /sk/texty/sprostorekost/: zalomené inak ako dnes (t
   ios iPhone_17_Pro /sk/texty/test-nadpis-medium/: logo 120.95×61 px (1.47: 132.78×60, šírka -8.9 %), 5 riadkov ako dnes, --b ako modul 2.0 do 0.000 em (3), „mu“ medzi slovami -0.13273/-0.133 em, stred -6.4 px (1.47: -6.3), animácie 2 (11473 ms)
   ios iPhone_17_Pro ÚVstup 2.0: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 2.0 px
   ios iPhone_17_Pro ÚVstup 1.47: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 1.33 px
+  ios iPhone_17_Pro tlač z iPhonu /sk/texty/jestvoje/ (1.47): 1. verš v jednom riadku, listov 1, okno 402 px
+  ios iPhone_17_Pro tlač z iPhonu /sk/texty/jestvoje/ (2.0): 1. verš v jednom riadku, listov 1, okno 402 px, na obrazovke blok-zlom
+  ios iPhone_17_Pro tlač z iPhonu /sk/texty/sprostorekost/ (1.47): 1. verš v jednom riadku, listov 1, okno 402 px
+  ios iPhone_17_Pro tlač z iPhonu /sk/texty/sprostorekost/ (2.0): 1. verš v jednom riadku, listov 1, okno 402 px, na obrazovke blok-zlom
 ZARIADENIE com.apple.CoreSimulator.SimRuntime.iOS-26-5 iPad Pro 13-inch (M5)
   Safari: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15, okno [1032, 1290]
   ios iPad_Pro_13-inch_M5 /sk/: logo 140.05×71 px (1.47: 153.75×71, šírka -8.9 %), 0 riadkov ako dnes, animácie 3 (5150 ms)
