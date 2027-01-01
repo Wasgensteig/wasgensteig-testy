@@ -1,5 +1,4 @@
 webkit 27.2
-  webkit 390x844 /: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 0 riadkov ako dnes
   webkit 390x844 /sk/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 0 riadkov ako dnes, animácie 3 (5150 ms)
 ODCHÝLKA webkit 390x844 /sk/texty/jestvoje/: zalomené inak ako dnes (telefón) – verš 1: 1 → 2
   webkit 390x844 /sk/texty/jestvoje/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 1 zmien zlomu, zalomené verše [1], pomer riadkov [0.81], článok v strede +0.00 px, --blok-zlom 18.0327em, stred -1.6 px (1.47: -1.0), animácie 2 (6450 ms)
@@ -72,7 +71,7 @@ ODCHÝLKA webkit 390x844 /sk/texty/ked-sa-laska-zalubi/: zalomené inak ako dnes
 ODCHÝLKA webkit 390x844 /sk/texty/test-sadzba-v-priestore/: zalomené inak ako dnes (telefón) – verš 18: 1 → 2
   webkit 390x844 /sk/texty/test-sadzba-v-priestore/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 1 zmien zlomu, text hore (málo miesta, +34.5 px) (1.47: +36.5)
   webkit 390x844 /sk/texty/test-schody/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 16 riadkov ako dnes, text hore (málo miesta, +34.4 px) (1.47: +36.5)
-CHYBA webkit 390x844 /sk/texty/test-stlpce/: konzola ['error: ResizeObserver loop completed with undelivered notifications.', 'konzola: ResizeObserver loop completed with undelivered notifications.']
+ODCHÝLKA webkit 390x844 /sk/texty/test-stlpce/: konzola ako v 1.47 ['error: ResizeObserver loop completed with undelivered notifications.', 'konzola: ResizeObserver loop completed with undelivered notifications.']
   webkit 390x844 /sk/texty/test-stlpce/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 16 riadkov ako dnes, text hore (málo miesta, +34.4 px) (1.47: +36.5)
   webkit 390x844 /sk/texty/test-vsuvka-na-konci-riadku/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 1 riadkov ako dnes, stred -1.6 px (1.47: -1.0)
   webkit 390x844 /sk/texty/tri-podoby-jazyka/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 7 riadkov ako dnes, stred -1.6 px (1.47: -1.0)
@@ -86,11 +85,10 @@ CHYBA webkit 390x844 /sk/texty/test-stlpce/: konzola ['error: ResizeObserver loo
   webkit 390x844 /sk/texty/zivnost/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 5 riadkov ako dnes, stred -1.6 px (1.47: -1.0)
   webkit 390x844 /sk/texty/zlost/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 5 riadkov ako dnes, stred -1.6 px (1.47: -1.0)
   webkit 390x844 /sk/texty/zrkadlo-lasky/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 1 riadkov ako dnes, stred -1.6 px (1.47: -1.0)
-  webkit 390x844 logo /: kapitálky (vrch, základná línia) oproti 1.47 +0.0/+0.0, +0.0/+0.0, +0.0/+0.0 px, šírka -7.5 %, škrty 50.0–73.0 px (1.47: 51.0–73.0)
+  webkit 390x844 logo /sk/: kapitálky (vrch, základná línia) oproti 1.47 +0.0/+0.0, +0.0/+0.0, +0.0/+0.0 px, šírka -7.5 %, škrty 50.0–73.0 px (1.47: 51.0–73.0)
   webkit 390x844 logo /sk/texty/uvstup/: kapitálky (vrch, základná línia) oproti 1.47 +0.0/+0.0, +0.0/+0.0, +0.0/+0.0 px, šírka -7.5 %, škrty 50.0–73.0 px (1.47: 51.0–73.0)
   webkit 390x844 ÚVstup 2.0: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 3.0 px
   webkit 390x844 ÚVstup 1.47: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 2.0 px
-  webkit 1366x1024 /: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 0 riadkov ako dnes
   webkit 1366x1024 /sk/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 0 riadkov ako dnes, animácie 3 (5150 ms)
   webkit 1366x1024 /sk/texty/jestvoje/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 5 riadkov ako dnes, stred -2.3 px (1.47: -1.4), animácie 2 (6450 ms)
   webkit 1366x1024 /sk/texty/sprostorekost/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 3 riadkov ako dnes, stred -2.3 px (1.47: -1.4), animácie 1 (5150 ms)
@@ -151,8 +149,7 @@ CHYBA webkit 390x844 /sk/texty/test-stlpce/: konzola ['error: ResizeObserver loo
   webkit 1366x1024 /sk/texty/sloboda/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 4 riadkov ako dnes, stred -2.3 px (1.47: -1.4)
   webkit 1366x1024 /sk/texty/slobodna/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 17 riadkov ako dnes, text hore (málo miesta, +59.4 px) (1.47: +58.1)
   webkit 1366x1024 /sk/texty/snaha-zaujat/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 1 riadkov ako dnes, stred -2.3 px (1.47: -1.4)
-CHYBA webkit 1366x1024 /sk/texty/spro-100ty/: text mimo stredu o -99.6 px
-  webkit 1366x1024 /sk/texty/spro-100ty/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 5 riadkov ako dnes, stred -99.6 px (1.47: -94.8)
+  webkit 1366x1024 /sk/texty/spro-100ty/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 5 riadkov ako dnes, mimo stredu už v 1.47 (poznámka pod textom), stred -99.6 px (1.47: -94.8)
   webkit 1366x1024 /sk/texty/staromodny/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 3 riadkov ako dnes, stred -2.3 px (1.47: -1.4)
   webkit 1366x1024 /sk/texty/svedectvo/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 3 riadkov ako dnes, stred -2.3 px (1.47: -1.4)
   webkit 1366x1024 /sk/texty/svedenie/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 4 riadkov ako dnes, stred -2.3 px (1.47: -1.4)
@@ -161,7 +158,6 @@ CHYBA webkit 1366x1024 /sk/texty/spro-100ty/: text mimo stredu o -99.6 px
 ODCHÝLKA webkit 1366x1024 /sk/texty/test-sadzba-v-priestore/: skúšobná stránka (nie zverejnený text) zalomená inak ako dnes – verš 18: 1 → 2
   webkit 1366x1024 /sk/texty/test-sadzba-v-priestore/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 1 zmien zlomu, text hore (málo miesta, +59.4 px) (1.47: +58.1)
   webkit 1366x1024 /sk/texty/test-schody/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 16 riadkov ako dnes, text hore (málo miesta, +59.4 px) (1.47: +58.1)
-CHYBA webkit 1366x1024 /sk/texty/test-stlpce/: konzola ['error: ResizeObserver loop completed with undelivered notifications.', 'konzola: ResizeObserver loop completed with undelivered notifications.']
   webkit 1366x1024 /sk/texty/test-stlpce/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 16 riadkov ako dnes, text hore (málo miesta, +59.4 px) (1.47: +58.1)
   webkit 1366x1024 /sk/texty/test-vsuvka-na-konci-riadku/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 1 riadkov ako dnes, stred -8.4 px (1.47: -8.4)
   webkit 1366x1024 /sk/texty/tri-podoby-jazyka/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 7 riadkov ako dnes, stred -2.3 px (1.47: -1.4)
@@ -175,11 +171,10 @@ CHYBA webkit 1366x1024 /sk/texty/test-stlpce/: konzola ['error: ResizeObserver l
   webkit 1366x1024 /sk/texty/zivnost/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 5 riadkov ako dnes, stred -2.3 px (1.47: -1.4)
   webkit 1366x1024 /sk/texty/zlost/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 5 riadkov ako dnes, stred -2.3 px (1.47: -1.4)
   webkit 1366x1024 /sk/texty/zrkadlo-lasky/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 1 riadkov ako dnes, stred -2.3 px (1.47: -1.4)
-  webkit 1366x1024 logo /: kapitálky (vrch, základná línia) oproti 1.47 -1.0/-1.0, +0.0/+0.0, +0.0/+0.0 px, šírka -7.7 %, škrty 80.0–114.0 px (1.47: 81.0–114.0)
+  webkit 1366x1024 logo /sk/: kapitálky (vrch, základná línia) oproti 1.47 -1.0/-1.0, +0.0/+0.0, +0.0/+0.0 px, šírka -7.7 %, škrty 80.0–114.0 px (1.47: 81.0–114.0)
   webkit 1366x1024 logo /sk/texty/uvstup/: kapitálky (vrch, základná línia) oproti 1.47 -1.0/-1.0, +0.0/+0.0, +0.0/+0.0 px, šírka -7.7 %, škrty 80.0–114.0 px (1.47: 81.0–114.0)
   webkit 1366x1024 ÚVstup 2.0: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 3.2 px
   webkit 1366x1024 ÚVstup 1.47: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 2.0 px
-  webkit iPhone /: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 0 riadkov ako dnes
   webkit iPhone /sk/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 0 riadkov ako dnes, animácie 3 (5150 ms)
 ODCHÝLKA webkit iPhone /sk/texty/jestvoje/: zalomené inak ako dnes (telefón) – verš 1: 1 → 2
   webkit iPhone /sk/texty/jestvoje/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 1 zmien zlomu, zalomené verše [1], pomer riadkov [0.81], článok v strede +0.00 px, --blok-zlom 18.0327em, stred -1.6 px (1.47: -1.0), animácie 2 (6450 ms)
@@ -242,7 +237,6 @@ ODCHÝLKA webkit iPhone /sk/texty/sprostorekost/: zalomené inak ako dnes (telef
   webkit iPhone /sk/texty/sloboda/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 4 riadkov ako dnes, stred -1.6 px (1.47: -1.0)
   webkit iPhone /sk/texty/slobodna/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 17 riadkov ako dnes, text hore (málo miesta, +34.4 px) (1.47: +36.5)
   webkit iPhone /sk/texty/snaha-zaujat/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 1 riadkov ako dnes, stred -1.6 px (1.47: -1.0)
-CHYBA webkit iPhone /sk/texty/spro-100ty/: text hore, hoci by sa zmestil do stredu (-55.0 px)
   webkit iPhone /sk/texty/spro-100ty/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 5 riadkov ako dnes, text hore (málo miesta, -55.0 px) (1.47: -51.6)
   webkit iPhone /sk/texty/staromodny/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 3 riadkov ako dnes, stred -1.6 px (1.47: -1.0)
   webkit iPhone /sk/texty/svedectvo/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 3 riadkov ako dnes, stred -1.6 px (1.47: -1.0)
@@ -267,4 +261,4 @@ ODCHÝLKA webkit iPhone /sk/texty/test-sadzba-v-priestore/: zalomené inak ako d
   webkit iPhone /sk/texty/zrkadlo-lasky/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 1 riadkov ako dnes, stred -1.6 px (1.47: -1.0)
   webkit iPhone ÚVstup 2.0: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 2.23 px
   webkit iPhone ÚVstup 1.47: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 1.0 px
-webkit 2.0: chýb 4
+webkit 2.0: chýb 0
