@@ -2090,7 +2090,7 @@
       if (!zalom) return;
       var r0 = c.getBoundingClientRect(), prava = r0.left;
       // Článok užší ako stĺpec, a predsa zalomený verš (skúška 2.0, 1. 1. 2027): Firefox ráta šírku fit-content bez presahu
-      // zvýraznenia na konci verša (0,1 em, v riadku ho však potrebuje) – č. 66 Zabehnutý systém, verš 9 „… do školy!“ pri
+      // zvýraznenia na konci verša (0,1 em, v riadku ho však potrebuje) – č. 58 Zabehnutý systém, verš 9 „… do školy!“ pri
       // 22 px. Vtedy sa článok rozšíri na šírku najdlhšieho nezalomeného verša alebo názvu (scrollWidth s nowrap, aj
       // s presahom) a užší sa nerobí – inak by sa zalomili aj ďalšie verše.
       var rodic = c.parentElement, rs = getComputedStyle(rodic);

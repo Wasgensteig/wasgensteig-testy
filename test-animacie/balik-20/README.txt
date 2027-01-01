@@ -30,7 +30,7 @@ Výsledky 1. 1. 2027 (beh 53083076906; Chromium 161 a Firefox 162 na Linuxe, Web
 iPhone 17 Pro a iPad Pro 13 v iOS 26.5):
 - písmo Orol 21, Diakritika a Logo 2.0 načítané všade, druh small-caps 0,932 em; konzola bez nových chýb (ResizeObserver
   na skúšobnej test-stlpce vo WebKite/Safari je aj v 1.47);
-- na počítači (22 px, aj iPad) všetky názvy a verše zalomené ako dnes; Firefox: č. 66 Zabehnutý systém, verš 9 bol v 1.47
+- na počítači (22 px, aj iPad) všetky názvy a verše zalomené ako dnes; Firefox: č. 58 Zabehnutý systém, verš 9 bol v 1.47
   zalomený, teraz nie (oprava blokZlom vo webe: článok užší ako stĺpec sa pri zalomenom verši rozšíri, nezúži – Firefox
   ráta fit-content bez presahu zvýraznenia na konci verša); skúšobná test-sadzba-v-priestore: verš 18 v poli 18,684 em
   zalomený (Orol 21 je širší);
