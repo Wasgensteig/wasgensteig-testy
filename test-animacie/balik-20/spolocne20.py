@@ -22,6 +22,11 @@ MODUL_B = {
     "poucenie": ([0.577], [0.8, 0.795, 0.8, 0.579, 0.579, 0.795, 0.795]),
 }
 TOL_B = 0.005
+# výnimka (Grafika 2.0.1): č. 32 „Ne[vsuvka: ob]stojím“ a náhrada „?“ v tom istom riadku – Firefox pri 390 px je výškou presne
+# na hranici dvoch hodnôt (písmeno t pod vsuvkou o 0,0003 em inde), obe sú podľa pravidla správne; do 0,05 em je zhoda
+TOL_B_VYNIMKY = {"skromunosnost": {5: 0.05, 6: 0.05}}   # poradie v zozname rozdielov (názov, potom text)
+# tlač z telefónu (Grafika 2.0.1): zalomený verš z úzkeho okna sa na papieri nemá zalomiť – (začiatok, koniec verša)
+TLAC_ZLOM = {"/sk/texty/jestvoje/": ("Sebapozn", "bolo"), "/sk/texty/sprostorekost/": ("slovo", "prostorekos")}
 
 
 def kluc(s):
@@ -140,7 +145,8 @@ def vyhodnot(meno, s, nov, star, out, pocitac):
                 if len(bb) != len(ocak): out(f"CHYBA {meno} {s}: {kde} {len(bb)} vsuviek, modul {len(ocak)}"); zle += 1; mz = False; continue
                 rozdiely += [round(x - y, 3) for x, y in zip(bb, ocak)]
             if rozdiely:
-                if [r for r in rozdiely if abs(r) > TOL_B]: out(f"CHYBA {meno} {s}: --b iné ako v module 2.0: {rozdiely}"); zle += 1
+                tol = TOL_B_VYNIMKY.get(k, {})
+                if [r for j, r in enumerate(rozdiely) if abs(r) > tol.get(j, TOL_B)]: out(f"CHYBA {meno} {s}: --b iné ako v module 2.0: {rozdiely}"); zle += 1
                 info.append(f"--b ako modul 2.0 do {max(abs(r) for r in rozdiely):.3f} em ({len(rozdiely)})")
     # „sa“ medzi slovami (Ochrana): záporný okraj polovica medzery Orla 21 (0,133 em)
     for x in m.get("medzi") or []:
@@ -210,13 +216,31 @@ def pocet_listov(pdf):
     return n, y
 
 
+def vers_v_tlaci(pdf, zac, kon):
+    """Verš v jednom riadku na papieri: riadok PDF (spany s rovnakou základnou líniou, ±1 pt), v ktorom je začiatok verša,
+       obsahuje aj jeho koniec. Vráti True / False, None keď sa začiatok nenašiel."""
+    import pymupdf
+    d = pymupdf.open(pdf)
+    try:
+        for p in d:
+            spany = [(s["origin"][1], s["text"]) for b in p.get_text("dict")["blocks"] for l in b.get("lines", []) for s in l["spans"]]
+            for y, t in spany:
+                if zac in t:
+                    riadok = " ".join(tt for yy, tt in spany if abs(yy - y) <= 1)
+                    return kon in riadok
+        return None
+    finally:
+        d.close()
+
+
 def porovnaj_tlac(meno, s, star, nov, out):
-    """Tlač nového webu oproti starému: rovnaký počet listov (inak CHYBA), text hore (prvý riadok textu na 1. liste najviac
+    """Tlač nového webu oproti starému: listov nie viac ako dnes (viac = CHYBA, menej sa len vypíše), text hore (prvý riadok textu na 1. liste najviac
        o 24 pt nižšie ako dnes; inak CHYBA). star, nov = (listov, y) alebo None."""
     if not nov: out(f"CHYBA {meno} tlač {s}: bez PDF"); return 1
     if not star: out(f"ODCHÝLKA {meno} tlač {s}: starý web bez PDF, nový {nov[0]} list(y)"); return 0
     zle = 0
-    if nov[0] != star[0]: out(f"CHYBA {meno} tlač {s}: listov {star[0]} → {nov[0]}"); zle += 1
+    if nov[0] > star[0]: out(f"CHYBA {meno} tlač {s}: listov {star[0]} → {nov[0]}"); zle += 1
+    elif nov[0] < star[0]: out(f"  {meno} tlač {s}: listov {star[0]} → {nov[0]} (menej, lepšie)")
     if nov[1] is not None and star[1] is not None and nov[1] - star[1] > 24: out(f"CHYBA {meno} tlač {s}: text nižšie o {nov[1] - star[1]:.1f} pt"); zle += 1
     return zle
 

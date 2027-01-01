@@ -11,14 +11,14 @@
 // - Nič sa neposiela na žiadny server; všetko ostáva v zariadení čitateľa.
 'use strict';
 
-var VERZIA = "4dd2374cd3";
+var VERZIA = "f40c32658f";
 // Súbory, ktoré si zariadenie uloží hneď pri prvej návšteve: [adresa, kľúč v pamäti].
 var SUBORY = [
-  ["/assets/css/styl.css?v=mycfk1i0","/assets/css/styl.css?v=mycfk1i0"],
-  ["/assets/css/wasgensteig-vsuvka.css?v=mycfk1i0","/assets/css/wasgensteig-vsuvka.css?v=mycfk1i0"],
-  ["/assets/js/wasgensteig-vsuvka.js?v=mycfk1i0","/assets/js/wasgensteig-vsuvka.js?v=mycfk1i0"],
-  ["/assets/js/animacia.js?v=mycfk1i0","/assets/js/animacia.js?v=mycfk1i0"],
-  ["/assets/js/aplikacia.js?v=mycfk1i0","/assets/js/aplikacia.js?v=mycfk1i0"],
+  ["/assets/css/styl.css?v=mycrlk5o","/assets/css/styl.css?v=mycrlk5o"],
+  ["/assets/css/wasgensteig-vsuvka.css?v=mycrlk5o","/assets/css/wasgensteig-vsuvka.css?v=mycrlk5o"],
+  ["/assets/js/wasgensteig-vsuvka.js?v=mycrlk5o","/assets/js/wasgensteig-vsuvka.js?v=mycrlk5o"],
+  ["/assets/js/animacia.js?v=mycrlk5o","/assets/js/animacia.js?v=mycrlk5o"],
+  ["/assets/js/aplikacia.js?v=mycrlk5o","/assets/js/aplikacia.js?v=mycrlk5o"],
   ["/assets/css/wasgensteig-diakritika-italic.woff2","/assets/css/wasgensteig-diakritika-italic.woff2?o=42988e0783"],
   ["/assets/css/wasgensteig-diakritika-medium-italic.woff2","/assets/css/wasgensteig-diakritika-medium-italic.woff2?o=f955e0ffe4"],
   ["/assets/css/wasgensteig-diakritika-medium.woff2","/assets/css/wasgensteig-diakritika-medium.woff2?o=9fae0cf577"],
@@ -35,7 +35,7 @@ var SUBORY = [
 ];
 // Odtlačok obsahu každého súboru bez ?v= (písma, ikony): pri zmene súboru sa zmení aj kľúč.
 var ODTLACKY = {
-  "/assets/css/styl.css": "c9dc017192",
+  "/assets/css/styl.css": "01d9fa3f48",
   "/assets/css/wasgensteig-diakritika-italic.woff2": "42988e0783",
   "/assets/css/wasgensteig-diakritika-medium-italic.woff2": "f955e0ffe4",
   "/assets/css/wasgensteig-diakritika-medium.woff2": "9fae0cf577",
@@ -51,7 +51,7 @@ var ODTLACKY = {
   "/assets/fonts/Orol21-Semibold.woff2": "bae1ecac1b",
   "/assets/fonts/Orol21-SemiboldItalic.woff2": "41141a18ca",
   "/assets/img/wasgensteig-napis.svg": "2ec2443242",
-  "/assets/js/animacia.js": "6e64b6da73",
+  "/assets/js/animacia.js": "b70705b9f5",
   "/assets/js/aplikacia.js": "1581e2119f",
   "/assets/js/wasgensteig-vsuvka.js": "40f0b8d42f",
   "/favicon.ico": "8ea49066fb",

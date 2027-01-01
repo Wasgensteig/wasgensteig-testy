@@ -2,6 +2,11 @@ Balík Grafiky 2.0 (1. 1. 2027): písmo Orol 21 1.001 namiesto EB Garamond – t
 opravy v názve Medium Italic; Wasgensteig Diakritika 2.0 a Logo 2.0 z Orla 21; ikony MH a Ty z Orla 21. Web: 18,6 px
 s riadkovaním 1,6667 (31 px), od 48 em 22 px; druh kapitálkami Orla 21 (small-caps, 0,932 em); vyvážený zlom verša
 (text-wrap: balance) a článok so zalomeným veršom v strede (blokZlom v animacia.js).
+2.0.1 (Grafika 1. 1. 2027, odpoveď na hlásenie): tlač na list od 48 em písmom 1,279 rem (20,46 px, riadky 34,1 px ako v 1.47),
+medzera pod druhom pri tlači o 0,5 rem menšia, blok-zlom len na obrazovke (verš z telefónu sa na papieri nezalomí).
+Chromium v CI ako plný prehliadač (channel „chromium“; chrome-headless-shell zaokrúhľuje šírky písmen na celé px – --b
+v č. 32 vychádzal 0,579 / 0,663). Vsuvka „ob“ v č. 32 a náhrada „?“ v jej riadku: do 0,05 em je zhoda (Firefox pri 390 px
+na hranici dvoch hodnôt; Grafika 2.0.1).
 
 Písmo: Orol 21, Diakritika 2.0 a Logo 2.0 majú všetky práva vyhradené (Michael Hock). Do tohto verejného repozitára
 nepatria (Michael 1. 1. 2027): pisma.sh ich pri každom behu stiahne z michaelhock.net (najprv dočasný /skuska-pisma/, po
@@ -18,11 +23,14 @@ spolocne20.py vyhodnotenie: konzola bez chýb, Orol 21 a logo načítané, druh 
              na telefóne len informácia; zalomený verš v strede stĺpca (do 1 px) a pomer dĺžky riadkov; --b ako modul
              príspevkov 2.0 (MODUL_B, Chromium, vstupy balíka t03, t26, t16 = č. 32, t34, 19) do 0,005 em; „sa“ medzi
              slovami −0,133 em z každej strany; stred samotného textu ako podoba-textu/vzor.py; logo: kapitálky (vrch
-             a základná línia každého riadku) do 1 px ako dnes; ÚVstup: žiadny bod „V“ na lomke; tlač: rovnaký počet
-             listov a text najviac o 24 pt nižšie ako dnes.
-pw20.py      Playwright: chromium, firefox, webkit (aj iPhone 15); okná 390 × 844 a 1366 × 1024; tlač Chromium a Firefox.
+             a základná línia každého riadku) do 1 px ako dnes; ÚVstup: žiadny bod „V“ na lomke; tlač: listov nie viac
+             ako dnes (menej sa len vypíše) a text najviac o 24 pt nižšie ako dnes; tlač z telefónu (TLAC_ZLOM):
+             1. verš Jestvoje a Sprostorekosti v PDF v jednom riadku.
+pw20.py      Playwright: chromium, firefox, webkit (aj iPhone 15); okná 390 × 844 a 1366 × 1024; tlač Chromium (okraj 0
+             a 0,4 palca) a Firefox, v oboch aj tlač z okna 390 px.
 safari20.py  Safari na Macu (safari20.swift, WKWebView) a tlač (../tlac-safari.swift).
-ios20.py     iPhone a iPad v simulátore (skutočné Safari, jedna karta, ?riadene).
+ios20.py     iPhone a iPad v simulátore (skutočné Safari, jedna karta, ?riadene); tlač z iPhonu v aplikácii WKWebView
+             (../balik-132/ios, UIPrintPageRenderer, A4).
 Lomka so skriptom 2.0: ../balik-146 s LOMKA_VERZIE=2.0a,2.0 (dve kópie skriptu 2.0; 1.33 s Orlom 21 porovnať nedá).
 Výsledky: ../vysledky/balik-20 (chromium.txt, firefox.txt, webkit.txt, safari-mac.txt, ios.txt, lomka/).
 

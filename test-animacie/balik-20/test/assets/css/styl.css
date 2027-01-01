@@ -581,9 +581,11 @@ article.text .vers {
   text-wrap: balance;
 }
 
-article.text.blok-zlom {
-  width: min(100%, var(--blok-zlom));
-  margin-inline: auto;
+@media screen {   /* pri tlači nie: na papieri je miesta viac a verš z telefónu by ostal zalomený (Grafika 1. 1. 2027) */
+  article.text.blok-zlom {
+    width: min(100%, var(--blok-zlom));
+    margin-inline: auto;
+  }
 }
 
 article.text .poznamky {
@@ -1095,6 +1097,9 @@ main:has(.animacia-znova) {
      počítajú z listu vo všetkých prehliadačoch; Chromium a Firefox tlačia rovnako ako doteraz. */
   html { height: 100%; }
   body { min-height: 100%; }
+  /* Orol 21 (Grafika 1. 1. 2027): medzera pod druhom o 0,5 rem menšia, aby sa texty, ktoré list práve naplnia, zmestili
+     ako do 1.47 (Mier a láska v Safari na Macu). Väčšie písmo širokého listu je v bloku pod týmto. */
+  p.druh { margin-bottom: 2rem; }
   .animacia-ciara::after,
   [data-animacia] .zakruzkovane::before,
   [data-animacia] ins.vsuvka,
@@ -1102,6 +1107,13 @@ main:has(.animacia-znova) {
     -webkit-mask: none !important;
     mask: none !important;
   }
+}
+
+/* Tlač na list široký aspoň 48em: písmo 20,46 px namiesto 22 px, aby riadky mali 34,1 px ako do 1.47 (22 px × 1,55).
+   Pomer riadkovania k písmu (1,6667) ostáva, preto sa vsuvky, čiary a oblúčiky nemenia. (Grafika 1. 1. 2027) */
+@media print and (min-width: 48em) {
+  body { font-size: 1.279rem; }
+  p.druh { margin-bottom: 2.5rem; }
 }
 
 
