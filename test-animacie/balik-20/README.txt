@@ -25,3 +25,22 @@ safari20.py  Safari na Macu (safari20.swift, WKWebView) a tlač (../tlac-safari.
 ios20.py     iPhone a iPad v simulátore (skutočné Safari, jedna karta, ?riadene).
 Lomka so skriptom 2.0: ../balik-146 s LOMKA_VERZIE=2.0a,2.0 (dve kópie skriptu 2.0; 1.33 s Orlom 21 porovnať nedá).
 Výsledky: ../vysledky/balik-20 (chromium.txt, firefox.txt, webkit.txt, safari-mac.txt, ios.txt, lomka/).
+
+Výsledky 1. 1. 2027 (beh 53083076906; Chromium 161 a Firefox 162 na Linuxe, WebKit 27.2, Safari na Macu macOS 26.7.3,
+iPhone 17 Pro a iPad Pro 13 v iOS 26.5):
+- písmo Orol 21, Diakritika a Logo 2.0 načítané všade, druh small-caps 0,932 em; konzola bez nových chýb (ResizeObserver
+  na skúšobnej test-stlpce vo WebKite/Safari je aj v 1.47);
+- na počítači (22 px, aj iPad) všetky názvy a verše zalomené ako dnes; Firefox: č. 66 Zabehnutý systém, verš 9 bol v 1.47
+  zalomený, teraz nie (oprava blokZlom vo webe: článok užší ako stĺpec sa pri zalomenom verši rozšíri, nezúži – Firefox
+  ráta fit-content bez presahu zvýraznenia na konci verša); skúšobná test-sadzba-v-priestore: verš 18 v poli 18,684 em
+  zalomený (Orol 21 je širší);
+- Jestvoje a Sprostorekosť pri 390 px: prvý verš zalomený vyvážene (pomer riadkov 0,81 a 0,94), článok v strede (do 0,01 px);
+- --b ako modul 2.0 do 0,001 em vo WebKite, Safari, iPhone a iPade; v Chromiu 161 a Firefoxe č. 32 Skromunosnosť,
+  „Ne[vsuvka: ob]stojím“ a náhrada „?“ v tom istom riadku 0,579 em (390 px; Chromium aj pri 1366 px 0,663) – modul 0,619;
+- „sa“ / „aj“ / „mu“ medzi slovami −0,133 em z každej strany; ÚVstup: „V“ 2 – 4 px od lomky (1.47: 1 – 3 px);
+- logo: kapitálky do 1 px ako v 1.47, o 7,5 – 8 % užšie (Chromium na Linuxe pri 390 px 2 px – meranie pri farebnom
+  vyhladzovaní písma, na snímke je logo v poriadku);
+- lomka so skriptom 2.0 (../balik-146, 2.0a/2.0): po „prehrať znova“ ako bez animácie všade (iPad: rozdiel len v paneli
+  Safari – iná adresa), iPhone ÚVstup 6× bez chyby;
+- tlač (78 textov oproti 1.47): Chromium Okienko 1 → 2 listy (posledný riadok a pätička) a Kúsok hliny 3 → 4 (pätička),
+  Safari na Macu Mier a láska 1 → 2 (aj skúšobná test-schody), Firefox Meditácia a Slobodná 2 → 1; ostatné rovnako.
