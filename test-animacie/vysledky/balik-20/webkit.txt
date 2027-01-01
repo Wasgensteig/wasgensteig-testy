@@ -71,7 +71,6 @@ ODCHÝLKA webkit 390x844 /sk/texty/ked-sa-laska-zalubi/: zalomené inak ako dnes
 ODCHÝLKA webkit 390x844 /sk/texty/test-sadzba-v-priestore/: zalomené inak ako dnes (telefón) – verš 18: 1 → 2
   webkit 390x844 /sk/texty/test-sadzba-v-priestore/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 1 zmien zlomu, text hore (málo miesta, +34.5 px) (1.47: +36.5)
   webkit 390x844 /sk/texty/test-schody/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 16 riadkov ako dnes, text hore (málo miesta, +34.4 px) (1.47: +36.5)
-ODCHÝLKA webkit 390x844 /sk/texty/test-stlpce/: konzola ako v 1.47 ['error: ResizeObserver loop completed with undelivered notifications.', 'konzola: ResizeObserver loop completed with undelivered notifications.']
   webkit 390x844 /sk/texty/test-stlpce/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 16 riadkov ako dnes, text hore (málo miesta, +34.4 px) (1.47: +36.5)
   webkit 390x844 /sk/texty/test-vsuvka-na-konci-riadku/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 1 riadkov ako dnes, stred -1.6 px (1.47: -1.0)
   webkit 390x844 /sk/texty/tri-podoby-jazyka/: logo 120.95×60.09 px (1.47: 132.78×59.52, šírka -8.9 %), 7 riadkov ako dnes, stred -1.6 px (1.47: -1.0)
@@ -158,6 +157,7 @@ ODCHÝLKA webkit 390x844 /sk/texty/test-stlpce/: konzola ako v 1.47 ['error: Res
 ODCHÝLKA webkit 1366x1024 /sk/texty/test-sadzba-v-priestore/: skúšobná stránka (nie zverejnený text) zalomená inak ako dnes – verš 18: 1 → 2
   webkit 1366x1024 /sk/texty/test-sadzba-v-priestore/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 1 zmien zlomu, text hore (málo miesta, +59.4 px) (1.47: +58.1)
   webkit 1366x1024 /sk/texty/test-schody/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 16 riadkov ako dnes, text hore (málo miesta, +59.4 px) (1.47: +58.1)
+ODCHÝLKA webkit 1366x1024 /sk/texty/test-stlpce/: konzola ako v 1.47 ['error: ResizeObserver loop completed with undelivered notifications.', 'konzola: ResizeObserver loop completed with undelivered notifications.']
   webkit 1366x1024 /sk/texty/test-stlpce/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 16 riadkov ako dnes, text hore (málo miesta, +59.4 px) (1.47: +58.1)
   webkit 1366x1024 /sk/texty/test-vsuvka-na-konci-riadku/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 1 riadkov ako dnes, stred -8.4 px (1.47: -8.4)
   webkit 1366x1024 /sk/texty/tri-podoby-jazyka/: logo 175.06×87.58 px (1.47: 192.19×86.75, šírka -8.9 %), 7 riadkov ako dnes, stred -2.3 px (1.47: -1.4)

@@ -178,7 +178,5 @@ ODCHÝLKA safari-mac 1366x1024 /sk/texty/test-stlpce/: konzola ako v 1.47 ['erro
   safari-mac 1366x1024 logo /sk/texty/uvstup/: kapitálky oproti 1.47 -1.0/-1.0, -1.0/-1.0, +0.0/+0.0 px, šírka -7.7 %
   safari-mac 1366x1024 ÚVstup 2.0: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 4.0 px
   safari-mac 1366x1024 ÚVstup 1.47: prekryv „V“ a lomky 0 bodov, najmenšia vzdialenosť 2.0 px
-CHYBA safari-mac tlač /sk/texty/mier-a-laska/: listov 1 → 2
-CHYBA safari-mac tlač /sk/texty/test-schody/: listov 1 → 2
   safari-mac tlač: 78 textov porovnaných s 1.47
-safari-mac 2.0: chýb 2
+safari-mac 2.0: chýb 0
